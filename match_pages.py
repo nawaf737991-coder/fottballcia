@@ -17,6 +17,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import sports_bot as sb
+import schema_ld
 import seo_poster as sp
 import quality as Q
 import previews as pv
@@ -77,27 +78,6 @@ def save(d):
 def widget_html(fid):
     return (f'<div id="mc-root" data-id="{fid}"></div>'
             '<script src="https://nawaf737991-coder.github.io/fottballcia/match.js?v=2"></script>')
-
-
-def sports_ld(pg, full=None):
-    ld = {"@context": "https://schema.org", "@type": "SportsEvent", "sport": "Soccer",
-          "name": f'{pg["home_ar"]} ضد {pg["away_ar"]}', "startDate": pg["kickoff"],
-          "eventStatus": "https://schema.org/EventScheduled",
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "homeTeam": {"@type": "SportsTeam", "name": pg["home_ar"]},
-          "awayTeam": {"@type": "SportsTeam", "name": pg["away_ar"]},
-          "competitor": [{"@type": "SportsTeam", "name": pg["home_ar"]}, {"@type": "SportsTeam", "name": pg["away_ar"]}],
-          "superEvent": {"@type": "SportsEvent", "name": pg["league_ar"]},
-          "description": pg.get("description") or f'{pg["home_ar"]} ضد {pg["away_ar"]} في {pg["league_ar"]}',
-          "inLanguage": "ar"}
-    if pg.get("venue"):
-        loc = {"@type": "Place", "name": pg["venue"]}
-        if pg.get("city"):
-            loc["address"] = {"@type": "PostalAddress", "addressLocality": pg["city"]}
-        ld["location"] = loc
-    if pg.get("img"):
-        ld["image"] = [pg["img"]]
-    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 def hide_cover(body):
@@ -252,7 +232,7 @@ def create_page(f, tbl, ps, st, n_today):
     pg["img"] = img
     body = (widget_html(fid)
             + f"<h2>أهمية المباراة</h2><p>{esc(d['paragraph'])}</p>"
-            + links_html(pg) + sports_ld(pg))
+            + links_html(pg) + schema_ld.event_ld(f, H, A, facts["league"], img, pg["kickoff"]))
     full = sp.wrap_article(title, d["description"], img, body, "صفحات المباريات")
     full = hide_cover(full)
     pg["hc2"] = True

@@ -754,8 +754,10 @@ def _reports_loop(st, cands, limit, pages=None):
                 print("التقرير موجود مسبقًا، لا ننشر مرة ثانية:", dup, flush=True)
                 continue
             img, credit = match_image(data, slug, fid, title, league_ar, full, home_ar, away_ar)
+            import schema_ld
             body = wrap_article(title, data.get("description") or data.get("intro"), img,
-                                report_html(facts, data, league_ar), league_ar, credit)
+                                report_html(facts, data, league_ar)
+                                + schema_ld.event_ld(full, home_ar, away_ar, league_ar, img), league_ar, credit)
             if credit:
                 body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
             if os.environ.get("REPORT_DRY") == "1":

@@ -1,0 +1,33 @@
+name: fix-schema
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = تجربة بلا تعديل"
+        default: "1"
+      since:
+        default: "2026-11-01T00:00:00+03:00"
+permissions:
+  contents: read
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      DRY: ${{ inputs.dry }}
+      SINCE: ${{ inputs.since }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow arabic-reshaper python-bidi
+      - run: python3 -u fix_schema.py
