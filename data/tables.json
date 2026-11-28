@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:00:47+03:00",
+ "updated": "2026-11-28T21:00:51+03:00",
  "leagues": [
   {
    "id": 39,
@@ -60,6 +60,32 @@
     },
     {
      "r": 5,
+     "t": "Brentford",
+     "l": "https://media.api-sports.io/football/teams/55.png",
+     "p": 12,
+     "w": 5,
+     "d": 5,
+     "ls": 2,
+     "gd": 13,
+     "pts": 20,
+     "f": "WWLWD",
+     "g": ""
+    },
+    {
+     "r": 6,
+     "t": "Leeds",
+     "l": "https://media.api-sports.io/football/teams/63.png",
+     "p": 12,
+     "w": 5,
+     "d": 5,
+     "ls": 2,
+     "gd": 8,
+     "pts": 20,
+     "f": "WWWLD",
+     "g": ""
+    },
+    {
+     "r": 7,
      "t": "Bournemouth",
      "l": "https://media.api-sports.io/football/teams/35.png",
      "p": 11,
@@ -69,32 +95,6 @@
      "gd": 4,
      "pts": 18,
      "f": "WWWWW",
-     "g": ""
-    },
-    {
-     "r": 6,
-     "t": "Brentford",
-     "l": "https://media.api-sports.io/football/teams/55.png",
-     "p": 11,
-     "w": 4,
-     "d": 5,
-     "ls": 2,
-     "gd": 9,
-     "pts": 17,
-     "f": "WLWDL",
-     "g": ""
-    },
-    {
-     "r": 7,
-     "t": "Leeds",
-     "l": "https://media.api-sports.io/football/teams/63.png",
-     "p": 11,
-     "w": 4,
-     "d": 5,
-     "ls": 2,
-     "gd": 5,
-     "pts": 17,
-     "f": "WWLDD",
      "g": ""
     },
     {
@@ -192,13 +192,13 @@
      "r": 15,
      "t": "Coventry",
      "l": "https://media.api-sports.io/football/teams/1346.png",
-     "p": 11,
+     "p": 12,
      "w": 4,
      "d": 0,
-     "ls": 7,
-     "gd": -8,
+     "ls": 8,
+     "gd": -11,
      "pts": 12,
-     "f": "WLWLL",
+     "f": "LWLWL",
      "g": ""
     },
     {
@@ -244,13 +244,13 @@
      "r": 19,
      "t": "Manchester United",
      "l": "https://media.api-sports.io/football/teams/33.png",
-     "p": 11,
+     "p": 12,
      "w": 1,
      "d": 5,
-     "ls": 5,
-     "gd": -9,
+     "ls": 6,
+     "gd": -13,
      "pts": 8,
-     "f": "LDLLD",
+     "f": "LLDLL",
      "g": ""
     },
     {
@@ -408,13 +408,13 @@
      "r": 4,
      "t": "Real Betis",
      "l": "https://media.api-sports.io/football/teams/543.png",
-     "p": 13,
+     "p": 14,
      "w": 8,
      "d": 3,
-     "ls": 2,
-     "gd": 5,
+     "ls": 3,
+     "gd": 4,
      "pts": 27,
-     "f": "DWWDL",
+     "f": "LDWWD",
      "g": ""
     },
     {
@@ -523,6 +523,19 @@
     },
     {
      "r": 13,
+     "t": "Rayo Vallecano",
+     "l": "https://media.api-sports.io/football/teams/728.png",
+     "p": 13,
+     "w": 4,
+     "d": 3,
+     "ls": 6,
+     "gd": -6,
+     "pts": 15,
+     "f": "WLLWL",
+     "g": ""
+    },
+    {
+     "r": 14,
      "t": "Osasuna",
      "l": "https://media.api-sports.io/football/teams/727.png",
      "p": 13,
@@ -535,7 +548,7 @@
      "g": ""
     },
     {
-     "r": 14,
+     "r": 15,
      "t": "Celta Vigo",
      "l": "https://media.api-sports.io/football/teams/538.png",
      "p": 13,
@@ -548,7 +561,7 @@
      "g": ""
     },
     {
-     "r": 15,
+     "r": 16,
      "t": "Levante",
      "l": "https://media.api-sports.io/football/teams/539.png",
      "p": 14,
@@ -558,19 +571,6 @@
      "gd": -7,
      "pts": 12,
      "f": "LDDLL",
-     "g": ""
-    },
-    {
-     "r": 16,
-     "t": "Rayo Vallecano",
-     "l": "https://media.api-sports.io/football/teams/728.png",
-     "p": 12,
-     "w": 3,
-     "d": 3,
-     "ls": 6,
-     "gd": -7,
-     "pts": 12,
-     "f": "LLWLD",
      "g": ""
     },
     {
@@ -726,6 +726,19 @@
    "table": [
     {
      "r": 1,
+     "t": "Al-Hilal Saudi FC",
+     "l": "https://media.api-sports.io/football/teams/2932.png",
+     "p": 12,
+     "w": 11,
+     "d": 0,
+     "ls": 1,
+     "gd": 25,
+     "pts": 33,
+     "f": "WWWWW",
+     "g": ""
+    },
+    {
+     "r": 2,
      "t": "Al-Qadisiyah FC",
      "l": "https://media.api-sports.io/football/teams/2933.png",
      "p": 13,
@@ -738,29 +751,16 @@
      "g": ""
     },
     {
-     "r": 2,
-     "t": "Al-Hilal Saudi FC",
-     "l": "https://media.api-sports.io/football/teams/2932.png",
-     "p": 11,
-     "w": 10,
-     "d": 0,
-     "ls": 1,
-     "gd": 23,
-     "pts": 30,
-     "f": "WWWWW",
-     "g": ""
-    },
-    {
      "r": 3,
      "t": "Al-Nassr",
      "l": "https://media.api-sports.io/football/teams/2939.png",
-     "p": 12,
-     "w": 9,
+     "p": 13,
+     "w": 10,
      "d": 1,
      "ls": 2,
-     "gd": 15,
-     "pts": 28,
-     "f": "LWWWW",
+     "gd": 16,
+     "pts": 31,
+     "f": "WLWWW",
      "g": ""
     },
     {
@@ -806,13 +806,13 @@
      "r": 7,
      "t": "Al-Ettifaq",
      "l": "https://media.api-sports.io/football/teams/2934.png",
-     "p": 12,
+     "p": 13,
      "w": 5,
      "d": 4,
-     "ls": 3,
-     "gd": 1,
+     "ls": 4,
+     "gd": -1,
      "pts": 19,
-     "f": "DWLWD",
+     "f": "LDWLW",
      "g": ""
     },
     {
@@ -910,13 +910,13 @@
      "r": 15,
      "t": "Al-Hazm",
      "l": "https://media.api-sports.io/football/teams/2945.png",
-     "p": 12,
+     "p": 13,
      "w": 2,
      "d": 4,
-     "ls": 6,
-     "gd": -6,
+     "ls": 7,
+     "gd": -7,
      "pts": 10,
-     "f": "LDLLD",
+     "f": "LLDLL",
      "g": ""
     },
     {
@@ -1124,6 +1124,19 @@
     },
     {
      "r": 6,
+     "t": "Frosinone",
+     "l": "https://media.api-sports.io/football/teams/512.png",
+     "p": 13,
+     "w": 7,
+     "d": 2,
+     "ls": 4,
+     "gd": 8,
+     "pts": 23,
+     "f": "WLLWW",
+     "g": ""
+    },
+    {
+     "r": 7,
      "t": "Juventus",
      "l": "https://media.api-sports.io/football/teams/496.png",
      "p": 12,
@@ -1133,19 +1146,6 @@
      "gd": 7,
      "pts": 21,
      "f": "WDWLW",
-     "g": ""
-    },
-    {
-     "r": 7,
-     "t": "Frosinone",
-     "l": "https://media.api-sports.io/football/teams/512.png",
-     "p": 12,
-     "w": 6,
-     "d": 2,
-     "ls": 4,
-     "gd": 5,
-     "pts": 20,
-     "f": "LLWWD",
      "g": ""
     },
     {
@@ -1267,19 +1267,6 @@
     },
     {
      "r": 17,
-     "t": "Parma",
-     "l": "https://media.api-sports.io/football/teams/523.png",
-     "p": 12,
-     "w": 2,
-     "d": 2,
-     "ls": 8,
-     "gd": -12,
-     "pts": 8,
-     "f": "LLWDL",
-     "g": ""
-    },
-    {
-     "r": 18,
      "t": "Sassuolo",
      "l": "https://media.api-sports.io/football/teams/488.png",
      "p": 12,
@@ -1289,6 +1276,19 @@
      "gd": -15,
      "pts": 8,
      "f": "LLLLL",
+     "g": ""
+    },
+    {
+     "r": 18,
+     "t": "Parma",
+     "l": "https://media.api-sports.io/football/teams/523.png",
+     "p": 13,
+     "w": 2,
+     "d": 2,
+     "ls": 9,
+     "gd": -15,
+     "pts": 8,
+     "f": "LLLWD",
      "g": ""
     },
     {
@@ -1433,13 +1433,13 @@
      "r": 2,
      "t": "Bayern München",
      "l": "https://media.api-sports.io/football/teams/157.png",
-     "p": 10,
+     "p": 11,
      "w": 6,
-     "d": 4,
+     "d": 5,
      "ls": 0,
      "gd": 20,
-     "pts": 22,
-     "f": "DWDWW",
+     "pts": 23,
+     "f": "DDWDW",
      "g": ""
     },
     {
@@ -1509,6 +1509,32 @@
     },
     {
      "r": 8,
+     "t": "1. FC Köln",
+     "l": "https://media.api-sports.io/football/teams/192.png",
+     "p": 11,
+     "w": 3,
+     "d": 4,
+     "ls": 4,
+     "gd": 1,
+     "pts": 13,
+     "f": "WDLDD",
+     "g": ""
+    },
+    {
+     "r": 9,
+     "t": "SC Paderborn 07",
+     "l": "https://media.api-sports.io/football/teams/185.png",
+     "p": 11,
+     "w": 3,
+     "d": 4,
+     "ls": 4,
+     "gd": 0,
+     "pts": 13,
+     "f": "WLDDW",
+     "g": ""
+    },
+    {
+     "r": 10,
      "t": "VfB Stuttgart",
      "l": "https://media.api-sports.io/football/teams/172.png",
      "p": 10,
@@ -1521,20 +1547,46 @@
      "g": ""
     },
     {
-     "r": 9,
-     "t": "SV Elversberg",
-     "l": "https://media.api-sports.io/football/teams/1660.png",
-     "p": 10,
+     "r": 11,
+     "t": "FSV Mainz 05",
+     "l": "https://media.api-sports.io/football/teams/164.png",
+     "p": 11,
      "w": 4,
      "d": 1,
-     "ls": 5,
+     "ls": 6,
      "gd": -2,
      "pts": 13,
-     "f": "LLWLW",
+     "f": "WLLLL",
      "g": ""
     },
     {
-     "r": 10,
+     "r": 12,
+     "t": "SV Elversberg",
+     "l": "https://media.api-sports.io/football/teams/1660.png",
+     "p": 11,
+     "w": 4,
+     "d": 1,
+     "ls": 6,
+     "gd": -7,
+     "pts": 13,
+     "f": "LLLWL",
+     "g": ""
+    },
+    {
+     "r": 13,
+     "t": "Hamburger SV",
+     "l": "https://media.api-sports.io/football/teams/175.png",
+     "p": 11,
+     "w": 4,
+     "d": 1,
+     "ls": 6,
+     "gd": -14,
+     "pts": 13,
+     "f": "DLWLL",
+     "g": ""
+    },
+    {
+     "r": 14,
      "t": "FC Augsburg",
      "l": "https://media.api-sports.io/football/teams/170.png",
      "p": 10,
@@ -1547,7 +1599,7 @@
      "g": ""
     },
     {
-     "r": 11,
+     "r": 15,
      "t": "1899 Hoffenheim",
      "l": "https://media.api-sports.io/football/teams/167.png",
      "p": 10,
@@ -1560,81 +1612,29 @@
      "g": ""
     },
     {
-     "r": 12,
-     "t": "Hamburger SV",
-     "l": "https://media.api-sports.io/football/teams/175.png",
-     "p": 10,
-     "w": 4,
-     "d": 0,
-     "ls": 6,
-     "gd": -14,
-     "pts": 12,
-     "f": "LWLLW",
-     "g": ""
-    },
-    {
-     "r": 13,
-     "t": "FSV Mainz 05",
-     "l": "https://media.api-sports.io/football/teams/164.png",
-     "p": 10,
-     "w": 3,
-     "d": 1,
-     "ls": 6,
-     "gd": -3,
-     "pts": 10,
-     "f": "LLLLW",
-     "g": ""
-    },
-    {
-     "r": 14,
-     "t": "1. FC Köln",
-     "l": "https://media.api-sports.io/football/teams/192.png",
-     "p": 10,
-     "w": 2,
-     "d": 4,
-     "ls": 4,
-     "gd": -4,
-     "pts": 10,
-     "f": "DLDDL",
-     "g": ""
-    },
-    {
-     "r": 15,
-     "t": "SC Paderborn 07",
-     "l": "https://media.api-sports.io/football/teams/185.png",
-     "p": 10,
-     "w": 2,
-     "d": 4,
-     "ls": 4,
-     "gd": -7,
-     "pts": 10,
-     "f": "LDDWD",
-     "g": ""
-    },
-    {
      "r": 16,
      "t": "FC Schalke 04",
      "l": "https://media.api-sports.io/football/teams/174.png",
-     "p": 10,
+     "p": 11,
      "w": 1,
      "d": 4,
-     "ls": 5,
-     "gd": -6,
+     "ls": 6,
+     "gd": -13,
      "pts": 7,
-     "f": "DLLDL",
+     "f": "LDLLD",
      "g": ""
     },
     {
      "r": 17,
      "t": "Union Berlin",
      "l": "https://media.api-sports.io/football/teams/182.png",
-     "p": 10,
+     "p": 11,
      "w": 1,
      "d": 4,
-     "ls": 5,
-     "gd": -18,
+     "ls": 6,
+     "gd": -19,
      "pts": 7,
-     "f": "LLDDD",
+     "f": "LLLDD",
      "g": ""
     },
     {
