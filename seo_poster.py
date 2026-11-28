@@ -572,7 +572,8 @@ def run_reports():
     done = set(st["reports"])
     dc = Q.day_counts(st)
     cap = int(os.environ.get("DAILY_REPORTS", "2"))
-    limit = min(int(os.environ.get("MAX_REPORTS", "1")), cap - dc["rep"])
+    limit = min(int(os.environ.get("MAX_REPORTS", "1")), cap - dc["rep"],
+                int(os.environ.get("DAILY_LIVE_TOTAL", "7")) - dc["rep"] - dc["pub"])  # المجموع لا يتجاوز 7 منشورة + 3 مسودات
     if limit <= 0:
         print("اكتملت حصة تقارير اليوم")
         return
@@ -895,11 +896,42 @@ def _forced(urls):
         desc = re.sub(r"<[^>]+>", "", (it.findtext("description") if it is not None else "") or "").strip()
         out.append((9, u, hashlib.md5(Q.norm_link(u).encode()).hexdigest(), title, desc))
     return out
+def _pending_important(st):
+    """عدد المباريات المهمة اليوم (فريق كبير أو صفحة مباراة) التي لم يُكتب تقريرها بعد ولم تنتهِ منذ زمن"""
+    try:
+        today = datetime.now(sb.TZ).strftime("%Y-%m-%d")
+        with open(os.path.join(ROOT, "data", "days", f"{today}.json"), encoding="utf-8") as f:
+            ms = json.load(f).get("matches", [])
+    except Exception:
+        return 2  # احتياط إذا تعذرت القراءة
+    pf, done, n = _page_fids(), set(st.get("reports", [])), 0
+    now = datetime.now(sb.TZ)
+    for m in ms:
+        if m.get("id") in done or m.get("status") in ("PST", "CANC", "ABD", "AWD", "WO"):
+            continue
+        if Q.is_women(m.get("home", ""), m.get("away", ""), m.get("league", "")):
+            continue
+        try:
+            ko = datetime.fromisoformat(m["time"])
+        except Exception:
+            continue
+        if now > ko + timedelta(hours=5):
+            continue
+        if str(m.get("id")) in pf or m.get("home") in Q.BIG_TEAMS_API or m.get("away") in Q.BIG_TEAMS_API:
+            n += 1
+    # ليست كل مباراة لفريق كبير تستحق تقريرًا، فنحجز نصفها تقريبًا
+    return (n + 1) // 2
 def _news_loop(seen, st):
     made = 0
     dc = Q.day_counts(st)
-    cap_live = int(os.environ.get("DAILY_NEWS", "2"))
     cap_draft = int(os.environ.get("DAILY_DRAFTS", "3"))
+    # حصة مرنة (29 نوفمبر): 10 يوميًا = 3 مسودات + 7 منشورة تتقاسمها التقارير والأخبار.
+    # نحجز أماكن للمباريات المهمة المتبقية اليوم فقط، وإذا ما فيه مباريات تذهب كل الأماكن لأهم الأخبار.
+    live_total = int(os.environ.get("DAILY_LIVE_TOTAL", "7"))
+    rep_cap = int(os.environ.get("DAILY_REPORTS", "4"))
+    reserve = min(max(0, rep_cap - dc["rep"]), _pending_important(st))
+    cap_live = max(0, live_total - dc["rep"] - reserve)
+    print(f"حصة الأخبار اليوم: {cap_live} (تقارير منشورة {dc['rep']}، محجوز لمباريات مهمة متبقية {reserve})", flush=True)
     per_run = int(os.environ.get("MAX_NEWS", "1"))
     recent = st.setdefault("titles", [])
     force = [u.strip() for u in os.environ.get("FORCE_URLS", "").split() if u.strip()]

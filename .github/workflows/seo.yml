@@ -40,7 +40,7 @@ jobs:
       DAILY_REPORTS: '4'
       DAILY_NEWS: '3'
       DAILY_DRAFTS: '3'
-      MAX_NEWS: '1'
+      MAX_NEWS: '2'
       FORCE_URLS: ${{ inputs.force_urls || '' }}
       REPORT_DRY: ${{ inputs.report_dry || '0' }}
     steps:

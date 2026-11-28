@@ -343,7 +343,8 @@ def finish_pages(ps, st):
     if cands:
         # سياسة 28 نوفمبر: تقرير في مقال جديد، والصفحة الأصلية تبقى كما هي بلا تعديل
         dc = sp.Q.day_counts(st)
-        lim = min(3, int(os.environ.get("DAILY_REPORTS", "4")) - dc["rep"])
+        lim = min(3, int(os.environ.get("DAILY_REPORTS", "4")) - dc["rep"],
+                  int(os.environ.get("DAILY_LIVE_TOTAL", "7")) - dc["rep"] - dc["pub"])
         if lim > 0:
             sp._reports_loop(st, cands, lim, pages=ps["pages"])
         for full in cands:
