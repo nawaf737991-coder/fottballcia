@@ -12,6 +12,9 @@ on:
         description: "روابط أخبار محددة تُكتب كمسودات (مسافة بينها)"
         default: ""
 
+      report_dry:
+        description: "1 = dry report"
+        default: "0"
 permissions:
   contents: write
 
