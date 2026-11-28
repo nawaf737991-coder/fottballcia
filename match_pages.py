@@ -106,6 +106,8 @@ def hide_cover(body):
 
 
 def fix_covers(ps):
+    if os.environ.get("EDIT_OLD_POSTS") != "1":
+        return  # سياسة 28 نوفمبر: لا يُعدَّل أي مقال منشور
     for fid, pg in ps["pages"].items():
         if pg.get("final") or pg.get("hc2") or not pg.get("post_id"):
             continue
@@ -339,7 +341,14 @@ def finish_pages(ps, st):
             print("مباراة مؤجلة/ملغاة:", fid, s, flush=True)
     print("صفحات جاهزة للتحويل إلى تقرير:", len(cands), flush=True)
     if cands:
-        sp._reports_loop(st, cands, 3, pages=ps["pages"])
+        # سياسة 28 نوفمبر: تقرير في مقال جديد، والصفحة الأصلية تبقى كما هي بلا تعديل
+        dc = sp.Q.day_counts(st)
+        lim = min(3, int(os.environ.get("DAILY_REPORTS", "4")) - dc["rep"])
+        if lim > 0:
+            sp._reports_loop(st, cands, lim, pages=ps["pages"])
+        for full in cands:
+            if full["fixture"]["id"] in st["reports"]:
+                ps["pages"][str(full["fixture"]["id"])]["final"] = True
 
 
 def main():

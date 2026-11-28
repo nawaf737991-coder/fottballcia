@@ -275,10 +275,84 @@ def match_facts(fx):
         "home": home,
         "away": away,
         "score": f"{fx['goals']['home']}-{fx['goals']['away']}",
+        "halftime": "{}-{}".format(*[((fx.get("score") or {}).get("halftime") or {}).get(k) for k in ("home", "away")])
+                    if ((fx.get("score") or {}).get("halftime") or {}).get("home") is not None else None,
+        "penalties": "{}-{}".format(*[((fx.get("score") or {}).get("penalty") or {}).get(k) for k in ("home", "away")])
+                     if ((fx.get("score") or {}).get("penalty") or {}).get("home") is not None else None,
         "status": fx["fixture"]["status"]["short"],
+        "kickoff_ksa": datetime.fromisoformat(fx["fixture"]["date"]).astimezone(sb.TZ).strftime("%Y-%m-%d %H:%M"),
         "venue": (fx["fixture"].get("venue") or {}).get("name"),
         "events": ev,
     }
+
+
+def match_standings(fx):
+    """ترتيب الفريقين من جدول API-Football (للدوريات فقط). لا شيء إن لم يتوفر"""
+    try:
+        res = sb.football("standings", league=fx["league"]["id"], season=fx["league"]["season"])
+        groups = res[0]["league"]["standings"]
+    except Exception:
+        return {}
+    ids = {fx["teams"]["home"]["id"]: "home", fx["teams"]["away"]["id"]: "away"}
+    out = {}
+    for grp in groups:
+        for r in grp:
+            side = ids.get((r.get("team") or {}).get("id"))
+            if side:
+                out[side] = {"rank": r.get("rank"), "points": r.get("points"), "played": (r.get("all") or {}).get("played"),
+                             "group": r.get("group") if len(groups) > 1 else None,
+                             "updated": (r.get("update") or "")[:16]}
+    return out if len(out) == 2 else {}
+
+
+def videos_html(fid):
+    """فيديو الملخص الرسمي من يوتيوب إن وُجد وقت النشر (data/embed_videos.json)"""
+    try:
+        with open(os.path.join(ROOT, "data", "embed_videos.json"), encoding="utf-8") as f:
+            v = (json.load(f).get("matches", {}).get(str(fid)) or [])[:1]
+    except Exception:
+        return ""
+    if not v:
+        return ""
+    v = v[0]
+    return ('<h2>فيديو ملخص المباراة</h2><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px">'
+            f'<iframe src="https://www.youtube.com/embed/{html.escape(v["v"])}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" '
+            'allowfullscreen loading="lazy" title="ملخص المباراة"></iframe></div>'
+            f'<p style="font-size:12px;color:#6b7a89">المصدر: قناة {html.escape(v.get("c", ""))} الرسمية على يوتيوب.</p>')
+
+
+def prematch_link(fid):
+    """رابط مقال/صفحة ما قبل المباراة إن وُجد في الموقع (قراءة فقط، بلا أي تعديل عليه)"""
+    try:
+        with open(os.path.join(ROOT, "data", "match_pages_state.json"), encoding="utf-8") as f:
+            pg = json.load(f).get("pages", {}).get(str(fid))
+        if pg and pg.get("url") and not pg.get("dead"):
+            return pg["url"]
+    except Exception:
+        pass
+    try:
+        with open(os.path.join(ROOT, "data", "previews_state.json"), encoding="utf-8") as f:
+            for p in json.load(f).get("posts", []):
+                if p.get("fid") == fid and p.get("post_id"):
+                    return p.get("url") or sb.blogger(f"/posts/{p['post_id']}").get("url")
+    except Exception:
+        pass
+    return ""
+
+
+def report_exists(home_ar, away_ar, score):
+    """فحص Blogger قبل النشر: هل يوجد تقرير لنفس المباراة بنفس النتيجة خلال الأيام الأخيرة؟"""
+    try:
+        res = sb.blogger("/posts/search", q=f"{home_ar} {away_ar}", fetchBodies="false")
+    except Exception as e:
+        print("تعذر فحص التكرار في بلوجر:", why(e), flush=True)
+        return False
+    s1, s2 = score, "-".join(reversed(score.split("-")))
+    for p in res.get("items") or []:
+        t = p.get("title", "")
+        if home_ar in t and away_ar in t and (s1 in t or s2 in t):
+            return p.get("url") or True
+    return False
 
 
 STAT_AR = {
@@ -381,7 +455,11 @@ def report_html(facts, data, league_ar):
              f"<p><strong>{esc(data['intro'])}</strong></p>"]
     if facts.get("score"):
         parts.append('<p style="text-align:center;font-size:20px;font-weight:800;background:#f1f5f9;padding:10px;border-radius:10px">'
-                     f'{esc(data.get("home_ar") or facts["home"])} {esc(str(facts["score"]))} {esc(data.get("away_ar") or facts["away"])}</p>')
+                     f'{esc(data.get("home_ar") or facts["home"])} {esc(str(facts["score"]))} {esc(data.get("away_ar") or facts["away"])}'
+                     + (f'<br><span style="font-size:13px;font-weight:600;color:#5b6b7c">الشوط الأول: {esc(facts["halftime"])}'
+                        + (f' · ركلات الترجيح: {esc(facts["penalties"])}' if facts.get("penalties") else "")
+                        + f' · {esc(facts.get("kickoff_ksa") or "")} بتوقيت السعودية</span>' if facts.get("halftime") else "")
+                     + "</p>")
     goals = [e for e in facts["events"] if e["type"] == "Goal"]
     cards = [e for e in facts["events"] if e["type"] == "Card"]
     if goals:
@@ -399,13 +477,32 @@ def report_html(facts, data, league_ar):
     tw = tweets_html(facts.get("fid"))
     if tw:
         parts.append('<div class="tw-embeds">' + tw + "</div><!--tw-->")
-    parts.append("<h2>ملخص المباراة</h2>")
-    parts += [f"<p>{esc(p)}</p>" for p in data.get("paragraphs", [])]
+    vd = videos_html(facts.get("fid"))
+    if vd:
+        parts.append(vd)
+    parts.append("<h2>مجريات المباراة</h2>")
+    fh = [p for p in (data.get("first_half") or []) if isinstance(p, str) and p.strip()]
+    sh = [p for p in (data.get("second_half") or []) if isinstance(p, str) and p.strip()]
+    if fh:
+        parts.append("<h3>الشوط الأول</h3>")
+        parts += [f"<p>{esc(p)}</p>" for p in fh]
+    if sh:
+        parts.append("<h3>الشوط الثاني</h3>")
+        parts += [f"<p>{esc(p)}</p>" for p in sh]
+    pl = [p for p in (data.get("players") or []) if isinstance(p, str) and p.strip()]
+    if pl:
+        parts.append("<h3>أبرز اللاعبين</h3>")
+        parts += [f"<p>{esc(p)}</p>" for p in pl]
+    parts += [f"<p>{esc(p)}</p>" for p in data.get("paragraphs", []) if isinstance(p, str)]
+    reds = [e for e in cards if "Red" in (e["detail"] or "")]
+    if reds:
+        parts.append("<h2>البطاقات الحمراء</h2><ul>" + "".join(
+            f"<li>الدقيقة {e['min']}: {esc(e['player'] or '')} ({esc(e['team'])})</li>" for e in reds) + "</ul>")
+    cards = [e for e in cards if "Red" not in (e["detail"] or "")]
     if cards:
-        parts.append("<h2>البطاقات</h2><ul>")
+        parts.append("<h3>البطاقات الصفراء</h3><ul>")
         for e in cards:
-            c = "حمراء" if "Red" in (e["detail"] or "") else "صفراء"
-            parts.append(f"<li>الدقيقة {e['min']}: بطاقة {c} - {esc(e['player'] or '')} ({esc(e['team'])})</li>")
+            parts.append(f"<li>الدقيقة {e['min']}: {esc(e['player'] or '')} ({esc(e['team'])})</li>")
         parts.append("</ul>")
     stats = facts.get("stats") or {}
     if stats:
@@ -434,9 +531,14 @@ def report_html(facts, data, league_ar):
             if t.get("coach"):
                 head += f" - المدرب: {t['coach']}"
             parts.append(f"<p><strong>{esc(head)}</strong>: {esc('، '.join(n for n in t['xi'] if n))}</p>")
+    if (data.get("standings_text") or "").strip() and facts.get("standings"):
+        parts.append("<h2>أثر النتيجة على الترتيب</h2>")
+        parts.append(f"<p>{esc(data['standings_text'].strip())}</p>")
     if data.get("conclusion"):
         parts.append("<h2>ماذا تعني النتيجة؟</h2>")
         parts.append(f"<p>{esc(data['conclusion'])}</p>")
+    if facts.get("prematch_url"):
+        parts.append(f'<p>اقرأ أيضًا: <a href="{esc(facts["prematch_url"])}">صفحة المباراة قبل انطلاقها</a></p>')
     parts.append(extras_html(facts, data, league_ar))
     parts.append(
         f'<p><small>{esc(league_ar)} - آخر تحديث: {datetime.now(sb.TZ).strftime("%Y-%m-%d %H:%M")} بتوقيت الرياض. '
@@ -473,17 +575,25 @@ def run_reports():
              if f["fixture"]["status"]["short"] in FINISHED
              and f["league"]["id"] in LEAGUES
              and f["fixture"]["id"] not in done
-             and str(f["fixture"]["id"]) not in _page_fids()
              and not Q.is_women(f["teams"]["home"]["name"], f["teams"]["away"]["name"], f["league"].get("name"))
              and (Q.team_big(f) >= 1 or f["league"]["id"] in (2, 12, 17, 1))]
-    # الأهم أولًا: حسب ترتيب الدوريات في القائمة
+    # الأهم أولًا: مباريات صفحات المباريات الكبيرة، ثم حسب ترتيب الدوريات في القائمة
     order = list(LEAGUES)
-    cands.sort(key=lambda f: (-Q.team_big(f), order.index(f["league"]["id"])))
+    pf = _page_fids()
+    cands.sort(key=lambda f: (str(f["fixture"]["id"]) not in pf, -Q.team_big(f), order.index(f["league"]["id"])))
     print("مباريات مرشحة:", len(cands), flush=True)
     try:
-        _reports_loop(st, cands, limit)
+        _reports_loop(st, cands, limit, pages=_pages())
     finally:
         save(st)
+
+
+def _pages():
+    try:
+        with open(os.path.join(ROOT, "data", "match_pages_state.json"), encoding="utf-8") as f:
+            return json.load(f).get("pages", {})
+    except Exception:
+        return {}
 
 
 def match_image(data, slug, fid, title, league_ar, full, home_ar, away_ar):
@@ -512,15 +622,28 @@ def match_image(data, slug, fid, title, league_ar, full, home_ar, away_ar):
                      home_goals=g.get("home"), away_goals=g.get("away"))
     return img, ""
 def _reports_loop(st, cands, limit, pages=None):
+    """سياسة 28 نوفمبر: كل تقرير مقال جديد، ولا يُعدَّل أي مقال قديم أبدًا"""
     made = 0
     fails = 0
+    now = datetime.now(sb.TZ)
     for f in cands:
         if made >= limit or fails >= 3:
             break
         fid = f["fixture"]["id"]
+        if fid in st["reports"]:
+            continue
         try:
+            ko = datetime.fromisoformat(f["fixture"]["date"])
+            if now < ko + timedelta(minutes=125):
+                continue  # ننتظر قليلًا بعد صافرة النهاية حتى تستقر النتيجة والإحصائيات
             full = sb.football("fixtures", id=fid)[0]
+            if full["fixture"]["status"]["short"] not in FINISHED:
+                print("لم تنتهِ رسميًا بعد:", fid, full["fixture"]["status"]["short"], flush=True)
+                continue
             pg = (pages or {}).get(str(fid))
+            if pg and pg.get("final"):
+                st["reports"].append(fid)  # صفحة تحولت سابقًا إلى تقرير (قبل 28 نوفمبر): لا تقرير ثانٍ
+                continue
             why_ = Q.report_notable(full, full.get("events")) or (["مباراة كبيرة"] if pg else [])
             if not why_:
                 st["reports"].append(fid)  # مباراة عادية بلا شيء مميز: لا نكتب عنها (سياسة 27 نوفمبر)
@@ -531,75 +654,86 @@ def _reports_loop(st, cands, limit, pages=None):
             facts["why_notable"] = why_
             facts["stats"] = match_stats(fid)
             facts["lineups"] = match_lineups(fid)
+            facts["standings"] = match_standings(full)
+            facts["prematch_url"] = prematch_link(fid)
             league_ar = LEAGUES[f["league"]["id"]]
             raw = sb.claude(
                 "أنت محرر رياضي عربي محترف في موقع أخبار كرة قدم. اكتب تقرير ما بعد المباراة على طريقة موقع كووورة "
-                "(النتيجة، والأهداف ودقائقها، وأبرز اللحظات، ونجم المباراة) مع إبراز سبب أهمية المباراة المذكور في why_notable. "
-                "اكتب بالعربي الفصيح المبسط "
+                "(النتيجة، ومجرى المباراة شوطًا بشوط، والأهداف ودقائقها، والبطاقات الحمراء، وأبرز اللاعبين، والإحصائيات، "
+                "وأثر النتيجة على الترتيب) مع إبراز سبب أهمية المباراة المذكور في why_notable. "
+                "اكتب بعربية فصحى سليمة وطبيعية بلا حشو، وكل الأوقات بتوقيت السعودية، "
                 "اعتمادًا فقط على البيانات التالية. ممنوع إضافة أي معلومة أو رقم أو لاعب أو تاريخ غير موجود فيها، "
-                "وممنوع التخمين عن ترتيب الدوري أو الأداء العام. استخدم الأسماء العربية المعروفة للفرق واللاعبين "
+                "وممنوع التخمين. إذا لم تتوفر معلومة فلا تذكرها أصلًا ولا تكتب أنها غير متوفرة. "
+                "نتيجة الشوط الأول في halftime، والدقائق في events: استخدمها لتقسيم الأحداث على الشوطين (1-45 أول، 46-90 ثانٍ، وما بعد 90 أشواط إضافية). "
+                "الترتيب في standings هو آخر ما في الجدول (rank المركز، points النقاط، played عدد المباريات)؛ اذكره كما هو بصيغة "
+                "'يحتل المركز ... برصيد ... نقطة'، ولا تستنتج تقدمًا أو تراجعًا في المراكز. إذا كانت standings فارغة فاترك standings_text فارغًا. "
+                "استخدم الأسماء العربية المعروفة للفرق واللاعبين "
                 "المشهورين فقط، وما لا تعرف اسمه العربي اتركه كما هو بالإنجليزية.\n"
                 "أعد JSON فقط بهذا الشكل بدون أي نص آخر:\n"
-                '{"title": "عنوان جذاب وصادق بلا مبالغة أو تضليل بحدود 60 حرفًا يحتوي اسمي الفريقين والنتيجة",'
-                ' "description": "وصف للبحث بحدود 150 حرفًا",'
+                '{"description": "وصف للبحث بحدود 150 حرفًا فيه الفريقان والنتيجة والبطولة",'
                 ' "home_ar": "اسم الفريق المضيف بالعربي", "away_ar": "اسم الفريق الضيف بالعربي",'
                 ' "intro": "مقدمة من 3 جمل تحتوي الاسمين والنتيجة والبطولة والجولة والملعب إن وجد",'
                 ' "highlights": ["3 إلى 5 من أبرز لحظات المباراة، كل واحدة جملة قصيرة تبدأ بالدقيقة إن وجدت"],'
                 ' "star_ar": "اسم نجم المباراة بالعربي من البيانات (صاحب هدف حاسم أو هاتريك أو أبرز لاعب في الأحداث)",'
                 ' "star_reason": "جملة أو جملتان عن سبب اختياره نجمًا للمباراة وفق البيانات فقط",'
-                ' "paragraphs": ["فقرة من 4 جمل على الأقل عن مجريات الشوط الأول وفق الأحداث", "فقرة من 4 جمل عن الشوط الثاني والأهداف والبطاقات والتبديلات", "فقرة عن أبرز اللاعبين المذكورين في الأحداث ودورهم"],'
+                ' "first_half": ["فقرة أو فقرتان (4 جمل فأكثر) عن الشوط الأول: أهدافه وبطاقاته ونتيجته"],'
+                ' "second_half": ["فقرة أو فقرتان (4 جمل فأكثر) عن الشوط الثاني وما بعده: الأهداف والبطاقات والنتيجة النهائية"],'
+                ' "players": ["فقرة عن أبرز اللاعبين المذكورين في الأحداث ودورهم"],'
                 ' "analysis": ["فقرة من 4 جمل تحلل الإحصائيات (الاستحواذ والتسديدات والتمريرات) وماذا تقول عن أسلوب كل فريق", "فقرة تقارن فاعلية الفريقين الهجومية والدفاعية بالأرقام والتشكيلة"],'
-                ' "conclusion": "فقرة ختامية من 3 جمل عن دلالة النتيجة للفريقين دون تخمين ترتيب الدوري",'
+                ' "standings_text": "فقرة من 2-3 جمل عن موقع الفريقين في الترتيب وفق standings فقط، أو فارغ",'
+                ' "conclusion": "فقرة ختامية من 3 جمل عن دلالة النتيجة للفريقين بلا تخمين",'
                 ' "star_en": "عنوان صفحة ويكيبيديا الإنجليزية بالضبط لأبرز لاعب في الفريق الفائز من البيانات (صاحب هدف، أو أشهر لاعب فيه عند التعادل) مثل Erling Haaland، أو فارغ",'
                 ' "venue_en": "عنوان صفحة ويكيبيديا الإنجليزية لملعب المباراة إن وُجد في البيانات، أو فارغ"}\n'
-                "اجعل التقرير مركزًا بلا حشو أو تكرار. المطلوب أن يكون مجموع النص 300 كلمة على الأقل. إن لم توجد إحصائيات فاترك analysis فارغة وأطل الفقرات الأخرى.\n\n"
+                "اجعل التقرير مركزًا بلا حشو أو تكرار. المطلوب أن يكون مجموع النص بين 500 و800 كلمة. إن لم توجد إحصائيات فاترك analysis فارغة وأطل الفقرات الأخرى بالوقائع المتاحة فقط.\n\n"
                 f"البطولة: {league_ar}\nالبيانات: {json.dumps(facts, ensure_ascii=False)}",
-                max_tokens=4000,
+                max_tokens=6000,
             )
             data = parse_json(raw)
-            if not data.get("title") or not data.get("intro"):
+            if not data.get("intro"):
                 raise ValueError("مخرجات ناقصة")
             data = Q.proofread(data)
-            prose = " ".join([data.get("intro", ""), data.get("conclusion", "")] + list(data.get("paragraphs") or [])
-                             + list(data.get("analysis") or []))
-            if len(prose.split()) < 230:
-                if not pg:
-                    st["reports"].append(fid)  # لا نعيد المحاولة على نفس المباراة حتى لا نستهلك حصة Gemini
+            prose = " ".join([data.get("intro", ""), data.get("conclusion", ""), data.get("standings_text", ""),
+                              data.get("star_reason", "")]
+                             + [x for k in ("first_half", "second_half", "players", "paragraphs", "analysis", "highlights")
+                                for x in (data.get(k) or []) if isinstance(x, str)])
+            if len(prose.split()) < 380:
+                st.setdefault("rep_tries", {})[str(fid)] = st.get("rep_tries", {}).get(str(fid), 0) + 1
+                if st["rep_tries"][str(fid)] >= 2:
+                    st["reports"].append(fid)  # محاولتان فقط حتى لا نستهلك حصة Gemini
                 raise ValueError(f"التقرير قصير ({len(prose.split())} كلمة)")
             t = full.get("teams", {})
             g = full.get("goals", {})
             th, ta = t.get("home", {}), t.get("away", {})
             slug = slug_words(f'{th.get("name", "")} vs {ta.get("name", "")} '
                               f'{g.get("home", "")} {g.get("away", "")}', 10)
-            title = data["title"].strip()
             home_ar = (data.get("home_ar") or th.get("name") or "").strip()
             away_ar = (data.get("away_ar") or ta.get("name") or "").strip()
+            if pg:
+                home_ar, away_ar = pg.get("home_ar") or home_ar, pg.get("away_ar") or away_ar
+                data["home_ar"], data["away_ar"] = home_ar, away_ar
+            # صيغة العنوان المطلوبة (28 نوفمبر)
+            title = f"نتيجة وملخص مباراة {home_ar} و{away_ar} {g.get('home')}-{g.get('away')} | {league_ar}"
+            dup = report_exists(home_ar, away_ar, f"{g.get('home')}-{g.get('away')}")
+            if dup:
+                st["reports"].append(fid)
+                print("التقرير موجود مسبقًا، لا ننشر مرة ثانية:", dup, flush=True)
+                continue
             img, credit = match_image(data, slug, fid, title, league_ar, full, home_ar, away_ar)
             body = wrap_article(title, data.get("description") or data.get("intro"), img,
                                 report_html(facts, data, league_ar), league_ar, credit)
             if credit:
                 body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
-            if pg:
-                # نفس الصفحة ونفس الرابط: نحدّث العنوان والمحتوى فقط (لا مقال جديد ولا تحسب من الحد اليومي)
-                import match_pages as mp
-                title = mp.clean(title)
-                inner = mp.widget_html(fid) + report_html(facts, Q._walk(data, mp.clean), league_ar) + mp.sports_ld(pg)
-                body = wrap_article(title, mp.clean(data.get("description") or data.get("intro")), img, inner, league_ar, credit)
-                if credit:
-                    body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
-                if mp.DRY:
-                    print("=== DRY تحويل الصفحة ===", title, pg["url"])
-                else:
-                    sb.blogger(f"/posts/{pg['post_id']}", "PATCH",
-                               {"title": title, "content": body,
-                                "labels": ["صفحات المباريات", "تقارير المباريات", league_ar] + clean_tags([home_ar, away_ar])})
-                    pg["final"], pg["final_title"] = True, title
-                    st["reports"].append(fid)
-                    print("تحويل الصفحة إلى تقرير:", title, pg.get("url"), flush=True)
+            if os.environ.get("REPORT_DRY") == "1":
+                with open("/tmp/report_dry.html", "w", encoding="utf-8") as fh:
+                    fh.write(body)
+                print("=== DRY تقرير ===", title, slug, f"{len(prose.split())} كلمة", flush=True)
                 made += 1
                 continue
             publish(title, body, ["تقارير المباريات", league_ar] + clean_tags([home_ar, away_ar]), slug=slug)
             st["reports"].append(fid)
+            print("نُشر تقرير جديد:", title, (_last.get("post") or {}).get("url"), flush=True)
+            if pg:
+                pg["report_url"] = (_last.get("post") or {}).get("url")
             try:
                 st.setdefault("report_posts", {})[str(fid)] = _last["post"]["id"]
                 st["report_posts"] = dict(list(st["report_posts"].items())[-60:])

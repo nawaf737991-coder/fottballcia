@@ -34,11 +34,12 @@ jobs:
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       SEO_DRAFT: ${{ vars.SEO_DRAFT || '0' }}
       MAX_REPORTS: '2'
-      DAILY_REPORTS: '3'
-      DAILY_NEWS: '4'
+      DAILY_REPORTS: '4'
+      DAILY_NEWS: '3'
       DAILY_DRAFTS: '3'
       MAX_NEWS: '1'
       FORCE_URLS: ${{ inputs.force_urls || '' }}
+      REPORT_DRY: ${{ inputs.report_dry || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,8 +49,11 @@ jobs:
         run: pip install -q pillow arabic-reshaper python-bidi
       - name: Publish
         run: python3 -u seo_poster.py ${{ inputs.mode || 'all' }}
+      - name: Dry output
+        if: always() && inputs.report_dry == '1'
+        run: python3 -c "import re;s=open('/tmp/report_dry.html').read();print(re.sub(r'<(?!/?h[23])[^>]+>',' ',s)[:9000]);print('WORDS',len(re.sub('<[^>]+>',' ',s).split()))" || true
       - name: Commit data
-        if: always()
+        if: always() && inputs.report_dry != '1'
         run: |
           git config user.name "fottballcia-bot"
           git config user.email "bot@users.noreply.github.com"

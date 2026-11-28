@@ -59,7 +59,7 @@ try:
     pid = (st.get("report_posts") or {}).get(fid)
 except Exception:
     pid = None
-if pid and os.environ.get("BLOGGER_BLOG_ID"):
+if pid and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("EDIT_OLD_POSTS") == "1":
     sys.path.insert(0, ROOT)
     import sports_bot as sb
     try:
@@ -83,4 +83,5 @@ if pid and os.environ.get("BLOGGER_BLOG_ID"):
     except Exception as e:
         print("تعذر تحديث مقال التقرير:", str(e)[:200])
 else:
-    print("لا يوجد مقال تقرير لهذه المباراة بعد؛ التغريدة تظهر في مركز المباراة، وتُضاف تلقائيًا لأي تقرير يُكتب لاحقًا")
+    print("التغريدة أُضيفت لمركز المباراة، وستُضمَّن في تقرير المباراة الجديد إن لم يُنشر بعد (لا تعديل للمقالات المنشورة)")
+    print("لا يوجد تعديل على مقال منشور؛ التغريدة تظهر في مركز المباراة، وتُضاف تلقائيًا لأي تقرير يُكتب لاحقًا")

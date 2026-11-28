@@ -122,7 +122,7 @@ if changed:
 # ---- إضافة الفيديو لمقال التقرير ----
 posts = st.get("report_posts", {})
 sys.path.insert(0, ROOT)
-if any(f in posts and f not in store["posted"] for f in store["matches"]):
+if os.environ.get("EDIT_OLD_POSTS") == "1" and any(f in posts and f not in store["posted"] for f in store["matches"]):
     import sports_bot as sb
     for fid, vids in store["matches"].items():
         pid = posts.get(fid)
