@@ -1,7 +1,21 @@
 {
- "updated": "2026-11-29T02:30:18+03:00",
- "ts": 1795908618,
+ "updated": "2026-11-29T02:40:22+03:00",
+ "ts": 1795909222,
  "matches": [
+  {
+   "id": 1505572,
+   "league": "Chile - Primera División",
+   "home": "Colo Colo",
+   "away": "D. La Serena",
+   "hl": "https://media.api-sports.io/football/teams/2315.png",
+   "al": "https://media.api-sports.io/football/teams/2341.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-11-28T23:30:00+00:00",
+   "ev": []
+  },
   {
    "id": 1557238,
    "league": "USA - USL Super League",
@@ -12,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 22,
+   "minute": 33,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": []
   },
@@ -26,7 +40,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 23,
+   "minute": 33,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -57,7 +71,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 23,
+   "minute": 33,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -86,11 +100,20 @@
    "hl": "https://media.api-sports.io/football/teams/24663.png",
    "al": "https://media.api-sports.io/football/teams/25855.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 22,
+   "minute": 33,
    "time": "2026-11-28T23:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 31,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Puerta"
+    }
+   ]
   },
   {
    "id": 1632073,
@@ -102,9 +125,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-28T23:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nicolás Maná"
+    }
+   ]
   },
   {
    "id": 1636054,
@@ -114,9 +146,9 @@
    "hl": "https://media.api-sports.io/football/teams/19907.png",
    "al": "https://media.api-sports.io/football/teams/26525.png",
    "gh": 2,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -134,6 +166,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -145,9 +185,9 @@
    "hl": "https://media.api-sports.io/football/teams/26722.png",
    "al": "https://media.api-sports.io/football/teams/2537.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 31,
+   "minute": 42,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -157,8 +197,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
+  },
+  {
+   "id": 1645554,
+   "league": "Bolivia - Primera División",
+   "home": "Nacional Potosí",
+   "away": "Oriente Petrolero",
+   "hl": "https://media.api-sports.io/football/teams/3706.png",
+   "al": "https://media.api-sports.io/football/teams/3707.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-11-28T23:30:00+00:00",
+   "ev": []
   },
   {
    "id": 1650249,
@@ -170,7 +232,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -209,7 +271,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -219,6 +281,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "L. Silba"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Varela"
     }
    ]
   },
@@ -232,9 +302,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-28T23:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nahuel Banegas"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Manuel Lanzini"
+    }
+   ]
   },
   {
    "id": 1652981,
@@ -246,7 +333,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -269,7 +356,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 66,
+   "minute": 77,
    "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
@@ -291,26 +378,26 @@
     {
      "m": 47,
      "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "R. Melendez"
-    },
-    {
-     "m": 47,
-     "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": "F. Duran"
     },
     {
-     "m": 55,
+     "m": 47,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "C. Arrue"
+     "p": "R. Melendez"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Duran"
     },
     {
      "m": 55,
@@ -323,10 +410,18 @@
     {
      "m": 55,
      "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "C. Arrue"
+    },
+    {
+     "m": 69,
+     "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "F. Duran"
+     "p": "F. Arenas"
     }
    ]
   },
@@ -337,10 +432,10 @@
    "away": "Real Refineros",
    "hl": "https://media.api-sports.io/football/teams/22051.png",
    "al": "https://media.api-sports.io/football/teams/28307.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 65,
+   "minute": 76,
    "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
@@ -366,6 +461,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 71,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -379,7 +482,7 @@
    "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 59,
+   "minute": 69,
    "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
@@ -417,185 +520,6 @@
    ]
   },
   {
-   "id": 1636052,
-   "league": "Mexico - Primera Premier",
-   "home": "Zacatepec 1948",
-   "away": "Los Cabos United",
-   "hl": "https://media.api-sports.io/football/teams/2303.png",
-   "al": "https://media.api-sports.io/football/teams/19908.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-28T21:30:00+00:00",
-   "ev": [
-    {
-     "m": 79,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 90,
-     "x": 2,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1636053,
-   "league": "Mexico - Primera Premier",
-   "home": "Racing de Veracruz",
-   "away": "Pioneros de Cancún",
-   "hl": "https://media.api-sports.io/football/teams/22046.png",
-   "al": "https://media.api-sports.io/football/teams/15936.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-28T21:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1639809,
-   "league": "Ecuador - Liga Pro",
-   "home": "Barcelona SC",
-   "away": "Aucas",
-   "hl": "https://media.api-sports.io/football/teams/1152.png",
-   "al": "https://media.api-sports.io/football/teams/1156.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-28T21:30:00+00:00",
-   "ev": [
-    {
-     "m": 46,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Alex Rodrigo Zova Cacierra"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Michael Carcelen"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Alex Daniel Rangel Corozo"
-    },
-    {
-     "m": 68,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Santiago Morales"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty confirmed",
-     "p": "Erick Mendoza"
-    },
-    {
-     "m": 75,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Darío Benedetto"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Andres Mena"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Agostino Spina"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Johan Garcia"
-    },
-    {
-     "m": 90,
-     "x": 9,
-     "s": "h",
-     "t": "Var",
-     "d": "Card upgrade confirmed",
-     "p": "Alex Daniel Rangel Corozo"
-    },
-    {
-     "m": 90,
-     "x": 10,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Alex Daniel Rangel Corozo"
-    }
-   ]
-  },
-  {
-   "id": 1649503,
-   "league": "USA - Major League Soccer",
-   "home": "Philadelphia Union",
-   "away": "New England Revolution",
-   "hl": "https://media.api-sports.io/football/teams/1599.png",
-   "al": "https://media.api-sports.io/football/teams/1609.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-28T21:30:00+00:00",
-   "ev": [
-    {
-     "m": 86,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Milan Iloski"
-    }
-   ]
-  },
-  {
    "id": 1649535,
    "league": "Dominican-Republic - Liga Mayor",
    "home": "Cibao",
@@ -605,7 +529,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 81,
    "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
@@ -628,7 +552,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 70,
+   "minute": 81,
    "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
