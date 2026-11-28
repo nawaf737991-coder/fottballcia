@@ -421,6 +421,16 @@ def tweets_html(fid):
     if not out:
         return ""
     return "<h2>مقاطع المباراة</h2>" + "".join(out)
+_NAMES = None
+def _ar_name(n):
+    global _NAMES
+    if _NAMES is None:
+        try:
+            with open(os.path.join(ROOT, "data", "names_cache.json"), encoding="utf-8") as f:
+                _NAMES = json.load(f)
+        except Exception:
+            _NAMES = {}
+    return _NAMES.get(n) or _NAMES.get(re.sub(r"^(FC|CF|AC|SC) | (FC|CF|SC)$", "", n)) or n
 def extras_html(facts, data, league_ar):
     """صندوق المباريات القادمة + روابط + زر تفاصيل المباراة"""
     esc = html.escape
@@ -436,7 +446,9 @@ def extras_html(facts, data, league_ar):
             f = nx[0]
             dt = datetime.fromisoformat(f["fixture"]["date"]).astimezone(sb.TZ).strftime("%Y-%m-%d %H:%M")
             vs = f["teams"]["away"]["name"] if f["teams"]["home"]["id"] == tid else f["teams"]["home"]["name"]
-            rows.append(f'<li><strong>{esc(nm)}</strong> يلاقي {esc(vs)} ({esc(f["league"]["name"])}) - {dt} بتوقيت السعودية '
+            vs = _ar_name(vs)
+            lg = LEAGUES.get(f["league"]["id"]) or f["league"]["name"]
+            rows.append(f'<li><strong>{esc(nm)}</strong> يلاقي {esc(vs)} ({esc(lg)}) - {dt} بتوقيت السعودية '
                         f'<a href="{SITE_URL.rstrip("/")}/p/match.html?id={f["fixture"]["id"]}">تفاصيل</a></li>')
     out.append("<ul>" + "".join(rows) + "</ul>" if rows else "<p>لم تُحدَّد المباراة القادمة بعد.</p>")
     links = [f'<a href="{SITE_URL.rstrip("/")}/p/matches-today.html">مباريات اليوم</a>']
@@ -460,8 +472,10 @@ def report_html(facts, data, league_ar):
                         + (f' · ركلات الترجيح: {esc(facts["penalties"])}' if facts.get("penalties") else "")
                         + f' · {esc(facts.get("kickoff_ksa") or "")} بتوقيت السعودية</span>' if facts.get("halftime") else "")
                      + "</p>")
-    goals = [e for e in facts["events"] if e["type"] == "Goal"]
-    cards = [e for e in facts["events"] if e["type"] == "Card"]
+    tn = {facts["home"]: data.get("home_ar") or facts["home"], facts["away"]: data.get("away_ar") or facts["away"]}
+    evs = [dict(e, team=tn.get(e["team"], e["team"])) for e in facts["events"]]
+    goals = [e for e in evs if e["type"] == "Goal"]
+    cards = [e for e in evs if e["type"] == "Card"]
     if goals:
         parts.append("<h2>أهداف المباراة</h2><ul>")
         for e in goals:
@@ -691,6 +705,22 @@ def _reports_loop(st, cands, limit, pages=None):
             data = parse_json(raw)
             if not data.get("intro"):
                 raise ValueError("مخرجات ناقصة")
+            try:
+                raw2 = sb.claude(
+                    "أنت مدقق حقائق ولغة في موقع رياضي. أمامك تقرير مباراة بصيغة JSON والبيانات الرسمية للمباراة. "
+                    "راجع كل جملة في التقرير مقابل البيانات: صحح أي دقيقة أو رقم أو اسم لاعب أو فريق خاطئ، "
+                    "وصحح أي مقارنة معكوسة بين الفريقين (من تفوق في الاستحواذ والتسديدات والركنيات وغيرها)، "
+                    "واحذف أي جملة أو معلومة غير موجودة في البيانات. صحح الأخطاء الإملائية والنحوية. "
+                    "لا تضف معلومات جديدة، ولا تختصر النص الصحيح. أعد JSON فقط بنفس المفاتيح.\n\n"
+                    f"البيانات: {json.dumps(facts, ensure_ascii=False)}\n\nالتقرير: {json.dumps(data, ensure_ascii=False)}",
+                    max_tokens=6000,
+                )
+                chk = parse_json(raw2)
+                if chk.get("intro") and (chk.get("first_half") or chk.get("paragraphs")):
+                    data = chk
+                    print("تم تدقيق الحقائق", flush=True)
+            except Exception as e:
+                print("تعذر تدقيق الحقائق، نكمل بالنسخة الأولى:", why(e), flush=True)
             data = Q.proofread(data)
             prose = " ".join([data.get("intro", ""), data.get("conclusion", ""), data.get("standings_text", ""),
                               data.get("star_reason", "")]
