@@ -64,6 +64,7 @@ STATUS = {"PST": "https://schema.org/EventPostponed", "CANC": "https://schema.or
           "ABD": "https://schema.org/EventCancelled", "AWD": "https://schema.org/EventCancelled",
           "WO": "https://schema.org/EventCancelled"}
 _team_country = {}
+CITY_FIX = {"Daman": "Dammam", "Dammām": "Dammam", "Riyadh, Saudi Arabia": "Riyadh"}  # أخطاء إملائية معروفة في API-Football
 
 
 def venue_country(fx):
@@ -100,7 +101,7 @@ def event_ld(fx, home_ar, away_ar, league_ar, image="", stored_kickoff=None):
     fmt = lambda d: d.replace(second=0, microsecond=0).isoformat(timespec="seconds")
     addr = {"@type": "PostalAddress"}
     if venue.get("city"):
-        addr["addressLocality"] = venue["city"]
+        addr["addressLocality"] = CITY_FIX.get(venue["city"], venue["city"])
     if cc:
         addr["addressCountry"] = cc
     loc = {"@type": "Place", "name": venue["name"]}
