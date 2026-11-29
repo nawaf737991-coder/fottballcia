@@ -1,124 +1,7 @@
 {
- "updated": "2026-11-29T07:50:22+03:00",
- "ts": 1795927822,
+ "updated": "2026-11-29T08:00:26+03:00",
+ "ts": 1795928426,
  "matches": [
-  {
-   "id": 1555835,
-   "league": "Japan - J3 League",
-   "home": "Roasso Kumamoto",
-   "away": "Osaka",
-   "hl": "https://media.api-sports.io/football/teams/314.png",
-   "al": "https://media.api-sports.io/football/teams/7138.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-29T04:00:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Y. Minakuchi"
-    },
-    {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "N. Mishina"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Toya"
-    }
-   ]
-  },
-  {
-   "id": 1606787,
-   "league": "Japan - J2 League",
-   "home": "Vanraure Hachinohe",
-   "away": "Fujieda MYFC",
-   "hl": "https://media.api-sports.io/football/teams/4326.png",
-   "al": "https://media.api-sports.io/football/teams/4317.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-29T04:00:00+00:00",
-   "ev": [
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Takayoshi"
-    }
-   ]
-  },
-  {
-   "id": 1639065,
-   "league": "New-Zealand - National League - National",
-   "home": "Birkenhead United",
-   "away": "Miramar",
-   "hl": "https://media.api-sports.io/football/teams/20650.png",
-   "al": "https://media.api-sports.io/football/teams/20672.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T03:00:00+00:00",
-   "ev": [
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": null
-    },
-    {
-     "m": 51,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    }
-   ]
-  },
   {
    "id": 1650223,
    "league": "Mexico - Liga de Expansión MX",
@@ -129,7 +12,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 86,
+   "minute": 90,
    "time": "2026-11-29T03:00:00+00:00",
    "ev": [
     {
@@ -197,12 +80,20 @@
      "p": "José Flores"
     },
     {
-     "m": 83,
+     "m": 82,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Raul Sandoval"
+     "p": "Orlando Botello"
+    },
+    {
+     "m": 90,
+     "x": 1,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Orlando Botello"
     }
    ]
   },
@@ -214,9 +105,9 @@
    "hl": "https://media.api-sports.io/football/teams/2287.png",
    "al": "https://media.api-sports.io/football/teams/2282.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-11-29T03:10:00+00:00",
    "ev": [
     {
@@ -238,18 +129,18 @@
     {
      "m": 68,
      "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Penalty confirmed",
-     "p": "Óliver Torres"
-    },
-    {
-     "m": 68,
-     "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
      "p": "Edwin Cerrillo"
+    },
+    {
+     "m": 68,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Óliver Torres"
     },
     {
      "m": 70,
@@ -258,6 +149,76 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Lucas Orellano"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Uros Djurdjevic"
+    }
+   ]
+  },
+  {
+   "id": 1555835,
+   "league": "Japan - J3 League",
+   "home": "Roasso Kumamoto",
+   "away": "Osaka",
+   "hl": "https://media.api-sports.io/football/teams/314.png",
+   "al": "https://media.api-sports.io/football/teams/7138.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T04:00:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Y. Minakuchi"
+    },
+    {
+     "m": 17,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "N. Mishina"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Toya"
+    }
+   ]
+  },
+  {
+   "id": 1606787,
+   "league": "Japan - J2 League",
+   "home": "Vanraure Hachinohe",
+   "away": "Fujieda MYFC",
+   "hl": "https://media.api-sports.io/football/teams/4326.png",
+   "al": "https://media.api-sports.io/football/teams/4317.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T04:00:00+00:00",
+   "ev": [
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Takayoshi"
     }
    ]
   },
