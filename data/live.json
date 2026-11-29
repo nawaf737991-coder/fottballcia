@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T03:33:36+03:00",
- "ts": 1795912416,
+ "updated": "2026-11-29T03:40:25+03:00",
+ "ts": 1795912825,
  "matches": [
   {
    "id": 1492471,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 33,
+   "minute": 40,
    "time": "2026-11-29T00:00:00+00:00",
    "ev": [
     {
@@ -32,16 +32,32 @@
    "away": "Tapachula",
    "hl": "https://media.api-sports.io/football/teams/2293.png",
    "al": "https://media.api-sports.io/football/teams/24954.png",
-   "gh": 0,
+   "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 18,
    "time": "2026-11-29T00:00:00+00:00",
    "ev": [
     {
      "m": 2,
      "x": null,
      "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 17,
+     "x": null,
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -58,9 +74,40 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 2,
+   "minute": 9,
    "time": "2026-11-29T00:30:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1505572,
+   "league": "Chile - Primera División",
+   "home": "Colo Colo",
+   "away": "D. La Serena",
+   "hl": "https://media.api-sports.io/football/teams/2315.png",
+   "al": "https://media.api-sports.io/football/teams/2341.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 46,
+   "time": "2026-11-28T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Matías Marín"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ángelo Henríquez"
+    }
+   ]
   },
   {
    "id": 1557238,
@@ -72,7 +119,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 69,
+   "minute": 76,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -103,7 +150,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 67,
+   "minute": 75,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -134,7 +181,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 68,
+   "minute": 75,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -173,7 +220,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 66,
+   "minute": 73,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -191,6 +238,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "A. Puerta"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Puerta"
     }
    ]
   },
@@ -204,7 +259,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 75,
+   "minute": 82,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -240,10 +295,10 @@
    "away": "Chapulineros",
    "hl": "https://media.api-sports.io/football/teams/19907.png",
    "al": "https://media.api-sports.io/football/teams/26525.png",
-   "gh": 4,
+   "gh": 6,
    "ga": 1,
    "status": "2H",
-   "minute": 75,
+   "minute": 82,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -285,6 +340,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -298,7 +369,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 77,
+   "minute": 85,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -320,6 +391,53 @@
    ]
   },
   {
+   "id": 1645554,
+   "league": "Bolivia - Primera División",
+   "home": "Nacional Potosí",
+   "away": "Oriente Petrolero",
+   "hl": "https://media.api-sports.io/football/teams/3706.png",
+   "al": "https://media.api-sports.io/football/teams/3707.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-11-28T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Hector Alberto Villalba"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "luis pavia"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Goal confirmed",
+     "p": "Tommy Tobar"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Tommy Tobar"
+    }
+   ]
+  },
+  {
    "id": 1650249,
    "league": "Brazil - Serie B",
    "home": "Fortaleza EC",
@@ -329,7 +447,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 72,
+   "minute": 79,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -373,10 +491,10 @@
    "away": "Gimnasia Jujuy",
    "hl": "https://media.api-sports.io/football/teams/1929.png",
    "al": "https://media.api-sports.io/football/teams/479.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 67,
+   "minute": 75,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -425,6 +543,22 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
+     "p": "C. Menendez"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Cosi"
+    },
+    {
+     "m": 74,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": null
     }
    ]
@@ -439,7 +573,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 75,
+   "minute": 82,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -465,6 +599,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Felipe Tempone"
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Facundo Zabala"
     }
    ]
   },
@@ -478,7 +620,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 76,
+   "minute": 83,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -533,7 +675,7 @@
    "gh": 0,
    "ga": 2,
    "status": "ET",
-   "minute": 116,
+   "minute": 124,
    "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
@@ -551,76 +693,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Martinez"
-    }
-   ]
-  },
-  {
-   "id": 1505572,
-   "league": "Chile - Primera División",
-   "home": "Colo Colo",
-   "away": "D. La Serena",
-   "hl": "https://media.api-sports.io/football/teams/2315.png",
-   "al": "https://media.api-sports.io/football/teams/2341.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:30:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Matías Marín"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ángelo Henríquez"
-    }
-   ]
-  },
-  {
-   "id": 1645554,
-   "league": "Bolivia - Primera División",
-   "home": "Nacional Potosí",
-   "away": "Oriente Petrolero",
-   "hl": "https://media.api-sports.io/football/teams/3706.png",
-   "al": "https://media.api-sports.io/football/teams/3707.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:30:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Hector Alberto Villalba"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "luis pavia"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Goal confirmed",
-     "p": "Tommy Tobar"
     }
    ]
   },
