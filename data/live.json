@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T11:20:25+03:00",
- "ts": 1795940425,
+ "updated": "2026-11-29T11:30:28+03:00",
+ "ts": 1795941028,
  "matches": [
   {
    "id": 1629493,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 16,
+   "minute": 26,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -23,12 +23,29 @@
    "away": "Azkals",
    "hl": "https://media.api-sports.io/football/teams/21580.png",
    "al": "https://media.api-sports.io/football/teams/16190.png",
-   "gh": 0,
-   "ga": 0,
+   "gh": 1,
+   "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-11-29T08:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1639394,
@@ -40,7 +57,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": [
     {
@@ -63,7 +80,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -77,7 +94,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -91,7 +108,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -105,7 +122,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": [
     {
@@ -125,10 +142,10 @@
    "away": "Champasak United",
    "hl": "https://media.api-sports.io/football/teams/26367.png",
    "al": "https://media.api-sports.io/football/teams/18750.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 16,
+   "minute": 26,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": [
     {
@@ -138,37 +155,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1647386,
-   "league": "South-Korea - K League 1",
-   "home": "Incheon United",
-   "away": "Gangwon FC",
-   "hl": "https://media.api-sports.io/football/teams/2763.png",
-   "al": "https://media.api-sports.io/football/teams/2746.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-29T07:30:00+00:00",
-   "ev": [
-    {
-     "m": 42,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Choe Byeong-chan"
     },
     {
-     "m": 44,
+     "m": 22,
      "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Kang Seong-Yun"
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -182,7 +176,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -216,6 +210,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Tete Yengi"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Itsuki Someno"
     }
    ]
   },
@@ -227,9 +229,9 @@
    "hl": "https://media.api-sports.io/football/teams/20392.png",
    "al": "https://media.api-sports.io/football/teams/4467.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 3,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -249,7 +251,7 @@
      "p": "Lucas Kawan"
     },
     {
-     "m": 49,
+     "m": 48,
      "x": null,
      "s": "h",
      "t": "Card",
@@ -262,6 +264,22 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
+     "p": "Michel Renner"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Almazan"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": "Michel Renner"
     }
    ]
@@ -276,7 +294,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -286,6 +304,37 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1647386,
+   "league": "South-Korea - K League 1",
+   "home": "Incheon United",
+   "away": "Gangwon FC",
+   "hl": "https://media.api-sports.io/football/teams/2763.png",
+   "al": "https://media.api-sports.io/football/teams/2746.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T07:30:00+00:00",
+   "ev": [
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Choe Byeong-chan"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kang Seong-Yun"
     }
    ]
   }
