@@ -22,6 +22,8 @@ DRY = os.environ.get("DRY_RUN", "0") == "1"
 SLUG = "matches-today"
 TITLE = "مباريات اليوم ونتائجها مباشرة"
 SITE = "https://www.fottballcia.com"
+# صورة ثابتة داخل السكربت حتى لا تُمسح مع كل تحديث (تظهر كصورة مصغرة للصفحة)
+BANNER = "https://nawaf737991-coder.github.io/fottballcia/img/pages/matches-today.jpg"
 
 # ترتيب الظهور = الأهمية
 LEAGUES = [
@@ -165,6 +167,7 @@ def build(today_fx, tomorrow_fx, now, cache):
              ("تقارير المباريات", "/search/label/" + urllib.parse.quote("تقارير المباريات"))]
     rel = " · ".join(f"<a href='{SITE}{html.escape(u)}'>{t}</a>" for t, u in links)
     return f"""<div dir="rtl" style="line-height:1.9">
+<div class="separator" style="text-align:center;margin:0 0 12px"><img src="{BANNER}" alt="مباريات اليوم ونتائجها مباشرة" width="1200" height="630" style="width:100%;max-width:820px;height:auto;border-radius:12px"></div>
 <p><strong>مباريات اليوم {ar_date(now)}</strong>: جدول كامل بمواعيد ونتائج مباريات اليوم في الدوري السعودي والدوريات الأوروبية الكبرى ودوري أبطال أوروبا وآسيا والبطولات العربية، مع النتيجة المباشرة لكل مباراة. {summary(today_fx)}</p>
 <p style="font-size:13px;color:#5b6b7c">جميع المواعيد بتوقيت مكة المكرمة (السعودية). آخر تحديث: {now.strftime('%H:%M')} - يتم تحديث الصفحة تلقائيًا خلال اليوم.</p>
 {day_section('جدول مباريات اليوم ' + ar_date(now), today_fx, cache)}
