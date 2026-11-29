@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T00:10:12+03:00",
- "ts": 1795986612,
+ "updated": "2026-11-30T00:20:18+03:00",
+ "ts": 1795987218,
  "matches": [
   {
    "id": 1505574,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-11-29T21:00:00+00:00",
    "ev": []
   },
@@ -26,9 +26,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-29T21:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 18,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Martin Gomez"
+    }
+   ]
   },
   {
    "id": 1575549,
@@ -40,7 +49,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 38,
+   "minute": 45,
    "time": "2026-11-29T20:30:00+00:00",
    "ev": [
     {
@@ -62,35 +71,18 @@
    ]
   },
   {
-   "id": 1632068,
-   "league": "Paraguay - Division Profesional - Clausura",
-   "home": "Cerro Porteno",
-   "away": "Club Guarani",
-   "hl": "https://media.api-sports.io/football/teams/1176.png",
-   "al": "https://media.api-sports.io/football/teams/1174.png",
+   "id": 1645556,
+   "league": "Bolivia - Primera División",
+   "home": "Bolívar",
+   "away": "Always Ready",
+   "hl": "https://media.api-sports.io/football/teams/3702.png",
+   "al": "https://media.api-sports.io/football/teams/3700.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 0,
    "status": "1H",
-   "minute": 40,
-   "time": "2026-11-29T20:30:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "A. Cañete"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Giovanni Emanuel Gómez Lezcano"
-    }
-   ]
+   "minute": 4,
+   "time": "2026-11-29T21:15:00+00:00",
+   "ev": []
   },
   {
    "id": 1550209,
@@ -102,7 +94,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-11-29T19:45:00+00:00",
    "ev": [
     {
@@ -155,9 +147,9 @@
    "hl": "https://media.api-sports.io/football/teams/80.png",
    "al": "https://media.api-sports.io/football/teams/91.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 65,
+   "minute": 75,
    "time": "2026-11-29T19:45:00+00:00",
    "ev": [
     {
@@ -191,6 +183,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Eric Dier"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ernest Nuamah"
+    },
+    {
+     "m": 71,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Vanderson"
     }
    ]
   },
@@ -204,7 +212,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -254,6 +262,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Andres Ferrari"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Gaspar Campos"
     }
    ]
   },
@@ -264,10 +280,10 @@
    "away": "Sevilla",
    "hl": "https://media.api-sports.io/football/teams/548.png",
    "al": "https://media.api-sports.io/football/teams/536.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -301,6 +317,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Jon Aramburu"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Luka Sučić"
     }
    ]
   },
@@ -314,7 +338,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 78,
+   "minute": 88,
    "time": "2026-11-29T19:30:00+00:00",
    "ev": [
     {
@@ -384,6 +408,61 @@
    ]
   },
   {
+   "id": 1650521,
+   "league": "Argentina - Torneo Federal A",
+   "home": "Cipolletti",
+   "away": "Sarmiento de La Banda",
+   "hl": "https://media.api-sports.io/football/teams/1949.png",
+   "al": "https://media.api-sports.io/football/teams/23255.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 56,
+   "time": "2026-11-29T20:00:00+00:00",
+   "ev": [
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Trejo"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. T. Garcia"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Peralta"
+    },
+    {
+     "m": 47,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Obregon"
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
+  },
+  {
    "id": 1650569,
    "league": "Argentina - Primera C",
    "home": "Berazategui",
@@ -393,7 +472,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 46,
+   "minute": 56,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -407,6 +486,20 @@
    ]
   },
   {
+   "id": 1650570,
+   "league": "Argentina - Primera C",
+   "home": "Canuelas",
+   "away": "Estrella Del Sur",
+   "hl": "https://media.api-sports.io/football/teams/1947.png",
+   "al": "https://media.api-sports.io/football/teams/23099.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-11-29T20:00:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1651255,
    "league": "Argentina - Primera B Metropolitana",
    "home": "Deportivo Armenio",
@@ -416,7 +509,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 46,
+   "minute": 56,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -438,6 +531,45 @@
    ]
   },
   {
+   "id": 1651256,
+   "league": "Argentina - Primera B Metropolitana",
+   "home": "Deportivo Camioneros",
+   "away": "Talleres Remedios",
+   "hl": "https://media.api-sports.io/football/teams/3943.png",
+   "al": "https://media.api-sports.io/football/teams/1927.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 50,
+   "time": "2026-11-29T20:00:00+00:00",
+   "ev": [
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Aguirre"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Enrique"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "F. Aguirre"
+    }
+   ]
+  },
+  {
    "id": 1651534,
    "league": "Peru - Segunda División",
    "home": "Deportiva Agropecuaria",
@@ -447,7 +579,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -461,6 +593,69 @@
    ]
   },
   {
+   "id": 1651628,
+   "league": "Peru - Primera División",
+   "home": "Sport Huancayo",
+   "away": "Universitario",
+   "hl": "https://media.api-sports.io/football/teams/2555.png",
+   "al": "https://media.api-sports.io/football/teams/2540.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-11-29T20:00:00+00:00",
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Daniel porozo"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Caín Fara"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Card upgrade confirmed",
+     "p": "Aldo Corzo"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Aldo Corzo"
+    },
+    {
+     "m": 45,
+     "x": 8,
+     "s": "h",
+     "t": "Var",
+     "d": "Card upgrade confirmed",
+     "p": "Piero Magallanes"
+    },
+    {
+     "m": 45,
+     "x": 8,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Piero Magallanes"
+    }
+   ]
+  },
+  {
    "id": 1651631,
    "league": "Argentina - Liga Profesional Argentina",
    "home": "Rosario Central",
@@ -470,7 +665,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -507,9 +702,9 @@
    "hl": "https://media.api-sports.io/football/teams/2552.png",
    "al": "https://media.api-sports.io/football/teams/2551.png",
    "gh": 3,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -551,6 +746,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "G. Rodriguez"
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Munoz"
     }
    ]
   },
@@ -564,7 +767,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -573,6 +776,14 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
      "p": null
     }
    ]
@@ -585,13 +796,21 @@
    "hl": "https://media.api-sports.io/football/teams/3437.png",
    "al": "https://media.api-sports.io/football/teams/28416.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 46,
+   "minute": 57,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
-     "m": 3,
+     "m": 4,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Mullings"
+    },
+    {
+     "m": 52,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -610,7 +829,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -647,9 +866,9 @@
    "hl": "https://media.api-sports.io/football/teams/3440.png",
    "al": "https://media.api-sports.io/football/teams/3441.png",
    "gh": 0,
-   "ga": 3,
+   "ga": 5,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -673,8 +892,24 @@
      "x": null,
      "s": "a",
      "t": "Goal",
-     "d": "Normal Goal",
+     "d": "Penalty",
      "p": "D. Merrick"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Ramsey"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "K. Bowen"
     }
    ]
   },
@@ -686,9 +921,9 @@
    "hl": "https://media.api-sports.io/football/teams/25556.png",
    "al": "https://media.api-sports.io/football/teams/16617.png",
    "gh": 2,
-   "ga": 2,
-   "status": "BT",
-   "minute": null,
+   "ga": 3,
+   "status": "ET",
+   "minute": 100,
    "time": "2026-11-29T19:00:00+00:00",
    "ev": [
     {
@@ -722,42 +957,11 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1650521,
-   "league": "Argentina - Torneo Federal A",
-   "home": "Cipolletti",
-   "away": "Sarmiento de La Banda",
-   "hl": "https://media.api-sports.io/football/teams/1949.png",
-   "al": "https://media.api-sports.io/football/teams/23255.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-29T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 27,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
     },
     {
-     "m": 33,
+     "m": 93,
      "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "h",
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -765,118 +969,33 @@
    ]
   },
   {
-   "id": 1650570,
-   "league": "Argentina - Primera C",
-   "home": "Canuelas",
-   "away": "Estrella Del Sur",
-   "hl": "https://media.api-sports.io/football/teams/1947.png",
-   "al": "https://media.api-sports.io/football/teams/23099.png",
+   "id": 1632068,
+   "league": "Paraguay - Division Profesional - Clausura",
+   "home": "Cerro Porteno",
+   "away": "Club Guarani",
+   "hl": "https://media.api-sports.io/football/teams/1176.png",
+   "al": "https://media.api-sports.io/football/teams/1174.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "HT",
    "minute": 45,
-   "time": "2026-11-29T20:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1651256,
-   "league": "Argentina - Primera B Metropolitana",
-   "home": "Deportivo Camioneros",
-   "away": "Talleres Remedios",
-   "hl": "https://media.api-sports.io/football/teams/3943.png",
-   "al": "https://media.api-sports.io/football/teams/1927.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-29T20:00:00+00:00",
+   "time": "2026-11-29T20:30:00+00:00",
    "ev": [
     {
-     "m": 23,
+     "m": 17,
      "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "F. Aguirre"
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "A. Cañete"
     },
     {
-     "m": 26,
+     "m": 33,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "F. Enrique"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "F. Aguirre"
-    }
-   ]
-  },
-  {
-   "id": 1651628,
-   "league": "Peru - Primera División",
-   "home": "Sport Huancayo",
-   "away": "Universitario",
-   "hl": "https://media.api-sports.io/football/teams/2555.png",
-   "al": "https://media.api-sports.io/football/teams/2540.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-29T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 21,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Daniel porozo"
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Caín Fara"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Aldo Corzo"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Card upgrade confirmed",
-     "p": "Aldo Corzo"
-    },
-    {
-     "m": 45,
-     "x": 8,
-     "s": "h",
-     "t": "Var",
-     "d": "Card upgrade confirmed",
-     "p": "Piero Magallanes"
-    },
-    {
-     "m": 45,
-     "x": 8,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Piero Magallanes"
+     "p": "Giovanni Emanuel Gómez Lezcano"
     }
    ]
   }
