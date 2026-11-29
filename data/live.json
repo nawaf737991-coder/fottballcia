@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T02:00:16+03:00",
- "ts": 1795993216,
+ "updated": "2026-11-30T02:10:18+03:00",
+ "ts": 1795993818,
  "matches": [
   {
    "id": 1492470,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-29T22:30:00+00:00",
    "ev": [
     {
@@ -26,16 +26,67 @@
    ]
   },
   {
+   "id": 1632069,
+   "league": "Paraguay - Division Profesional - Clausura",
+   "home": "Libertad Asuncion",
+   "away": "2 de Mayo",
+   "hl": "https://media.api-sports.io/football/teams/1179.png",
+   "al": "https://media.api-sports.io/football/teams/2140.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 7,
+   "time": "2026-11-29T23:00:00+00:00",
+   "ev": [
+    {
+     "m": 1,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Alan Gómez"
+    }
+   ]
+  },
+  {
+   "id": 1632071,
+   "league": "Paraguay - Division Profesional - Clausura",
+   "home": "Club Sp. San Lorenzo",
+   "away": "Sportivo Ameliano",
+   "hl": "https://media.api-sports.io/football/teams/2125.png",
+   "al": "https://media.api-sports.io/football/teams/10487.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 7,
+   "time": "2026-11-29T23:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1651118,
+   "league": "Argentina - Torneo Federal A",
+   "home": "Olimpo Bahia Blanca",
+   "away": "Douglas Haig",
+   "hl": "https://media.api-sports.io/football/teams/443.png",
+   "al": "https://media.api-sports.io/football/teams/789.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-11-29T23:00:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1651538,
    "league": "Venezuela - Primera División",
    "home": "Deportivo Tachira FC",
    "away": "Carabobo FC",
    "hl": "https://media.api-sports.io/football/teams/2807.png",
    "al": "https://media.api-sports.io/football/teams/2810.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-11-29T22:30:00+00:00",
    "ev": [
     {
@@ -53,6 +104,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Berios"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Pollero"
     }
    ]
   },
@@ -66,7 +125,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-11-29T21:30:00+00:00",
    "ev": [
     {
@@ -119,19 +178,19 @@
     },
     {
      "m": 45,
-     "x": 1,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "André Carrillo"
-    },
-    {
-     "m": 45,
      "x": 2,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Francis Amuzu"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "André Carrillo"
     },
     {
      "m": 48,
@@ -148,6 +207,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Wallace Gomes da Silva Santos"
+    },
+    {
+     "m": 71,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kaio César"
     }
    ]
   },
@@ -161,7 +228,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 65,
+   "minute": 75,
    "time": "2026-11-29T21:30:00+00:00",
    "ev": [
     {
@@ -179,6 +246,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Gustavo Neves"
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Lucas Henrique Barbosa"
     }
    ]
   },
@@ -192,7 +267,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-11-29T21:30:00+00:00",
    "ev": [
     {
@@ -254,93 +329,6 @@
    ]
   },
   {
-   "id": 1645556,
-   "league": "Bolivia - Primera División",
-   "home": "Bolívar",
-   "away": "Always Ready",
-   "hl": "https://media.api-sports.io/football/teams/3702.png",
-   "al": "https://media.api-sports.io/football/teams/3700.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-11-29T21:15:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Dairon Asprilla"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Robson Matheus"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J.Uzeda"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "José Sagredo"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Erwin Mario Saavedra"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nicolas Benjamin Villarroel Galindo"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Dairon Asprilla"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Carlitos Rodriguez"
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Joel Amoroso"
-    }
-   ]
-  },
-  {
    "id": 1600700,
    "league": "Chile - Segunda División",
    "home": "Deportes Rengo",
@@ -349,8 +337,8 @@
    "al": "https://media.api-sports.io/football/teams/18776.png",
    "gh": 0,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 53,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
@@ -380,8 +368,8 @@
    "al": "https://media.api-sports.io/football/teams/21117.png",
    "gh": 4,
    "ga": 2,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 48,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
@@ -443,8 +431,8 @@
    "al": "https://media.api-sports.io/football/teams/19737.png",
    "gh": 0,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 51,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
