@@ -1,7 +1,72 @@
 {
- "updated": "2026-11-30T02:30:29+03:00",
- "ts": 1795995029,
+ "updated": "2026-11-30T02:40:11+03:00",
+ "ts": 1795995611,
  "matches": [
+  {
+   "id": 1505571,
+   "league": "Chile - Primera División",
+   "home": "A. Italiano",
+   "away": "Palestino",
+   "hl": "https://media.api-sports.io/football/teams/2329.png",
+   "al": "https://media.api-sports.io/football/teams/2318.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-11-29T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nicolás Meza"
+    }
+   ]
+  },
+  {
+   "id": 1505575,
+   "league": "Chile - Primera División",
+   "home": "Everton de Vina",
+   "away": "O'Higgins",
+   "hl": "https://media.api-sports.io/football/teams/2325.png",
+   "al": "https://media.api-sports.io/football/teams/2320.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-11-29T23:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1505576,
+   "league": "Chile - Primera División",
+   "home": "Nublense",
+   "away": "Cobresal",
+   "hl": "https://media.api-sports.io/football/teams/2337.png",
+   "al": "https://media.api-sports.io/football/teams/2331.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-11-29T23:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1505578,
+   "league": "Chile - Primera División",
+   "home": "Union La Calera",
+   "away": "Universidad de Concepcion",
+   "hl": "https://media.api-sports.io/football/teams/2326.png",
+   "al": "https://media.api-sports.io/football/teams/2324.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-11-29T23:30:00+00:00",
+   "ev": []
+  },
   {
    "id": 1632069,
    "league": "Paraguay - Division Profesional - Clausura",
@@ -12,7 +77,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T23:00:00+00:00",
    "ev": [
     {
@@ -32,10 +97,10 @@
    "away": "Sportivo Ameliano",
    "hl": "https://media.api-sports.io/football/teams/2125.png",
    "al": "https://media.api-sports.io/football/teams/10487.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T23:00:00+00:00",
    "ev": [
     {
@@ -53,8 +118,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Barrios"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "J. Barrios"
     }
    ]
+  },
+  {
+   "id": 1645557,
+   "league": "Bolivia - Primera División",
+   "home": "Blooming",
+   "away": "San Antonio Bulo Bulo",
+   "hl": "https://media.api-sports.io/football/teams/3701.png",
+   "al": "https://media.api-sports.io/football/teams/17760.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-11-29T23:30:00+00:00",
+   "ev": []
   },
   {
    "id": 1651118,
@@ -66,7 +153,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-11-29T23:00:00+00:00",
    "ev": [
     {
@@ -80,6 +167,29 @@
    ]
   },
   {
+   "id": 1651154,
+   "league": "Colombia - Primera A",
+   "home": "Independiente Medellin",
+   "away": "Once Caldas",
+   "hl": "https://media.api-sports.io/football/teams/1128.png",
+   "al": "https://media.api-sports.io/football/teams/1136.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-11-29T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Luis Escorcia"
+    }
+   ]
+  },
+  {
    "id": 1652887,
    "league": "Argentina - Liga Profesional Argentina",
    "home": "Boca Juniors",
@@ -89,173 +199,46 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 1,
+   "minute": 10,
    "time": "2026-11-29T23:30:00+00:00",
    "ev": []
   },
   {
-   "id": 1492473,
+   "id": 1492470,
    "league": "Brazil - Serie A",
-   "home": "Corinthians",
-   "away": "Gremio",
-   "hl": "https://media.api-sports.io/football/teams/131.png",
-   "al": "https://media.api-sports.io/football/teams/130.png",
-   "gh": 3,
+   "home": "Atletico-MG",
+   "away": "Vasco DA Gama",
+   "hl": "https://media.api-sports.io/football/teams/1062.png",
+   "al": "https://media.api-sports.io/football/teams/133.png",
+   "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T21:30:00+00:00",
+   "minute": 49,
+   "time": "2026-11-29T22:30:00+00:00",
    "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mathias Villasanti"
-    },
-    {
-     "m": 9,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yuri Alberto"
-    },
-    {
-     "m": 13,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Wallace Gomes da Silva Santos"
-    },
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kaio César"
-    },
-    {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "Fabián Balbuena"
-    },
     {
      "m": 28,
      "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Memphis Depay"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "André Carrillo"
-    },
-    {
-     "m": 45,
-     "x": 2,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Francis Amuzu"
+     "p": "Bruno Duarte Da Silva"
     },
     {
-     "m": 48,
+     "m": 39,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Danilo Barbosa da Silva"
+     "p": "Lucas Freitas"
     },
     {
-     "m": 53,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Wallace Gomes da Silva Santos"
-    },
-    {
-     "m": 71,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Kaio César"
-    }
-   ]
-  },
-  {
-   "id": 1492476,
-   "league": "Brazil - Serie A",
-   "home": "Internacional",
-   "away": "RB Bragantino",
-   "hl": "https://media.api-sports.io/football/teams/119.png",
-   "al": "https://media.api-sports.io/football/teams/794.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T21:30:00+00:00",
-   "ev": [
-    {
-     "m": 9,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Matheus Bahia"
-    },
-    {
-     "m": 41,
+     "m": 44,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Gustavo Neves"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Lucas Henrique Barbosa"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Gabriel Mercado"
-    },
-    {
-     "m": 90,
-     "x": 4,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Alix Vinicius"
-    },
-    {
-     "m": 90,
-     "x": 1,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Bruno Gomes"
+     "p": "Brenner"
     }
    ]
   },
@@ -269,7 +252,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 74,
+   "minute": 83,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
@@ -300,7 +283,7 @@
    "gh": 4,
    "ga": 2,
    "status": "2H",
-   "minute": 69,
+   "minute": 78,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
@@ -379,7 +362,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 72,
+   "minute": 81,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
@@ -401,45 +384,6 @@
    ]
   },
   {
-   "id": 1492470,
-   "league": "Brazil - Serie A",
-   "home": "Atletico-MG",
-   "away": "Vasco DA Gama",
-   "hl": "https://media.api-sports.io/football/teams/1062.png",
-   "al": "https://media.api-sports.io/football/teams/133.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-29T22:30:00+00:00",
-   "ev": [
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Bruno Duarte Da Silva"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Lucas Freitas"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Brenner"
-    }
-   ]
-  },
-  {
    "id": 1651538,
    "league": "Venezuela - Primera División",
    "home": "Deportivo Tachira FC",
@@ -448,8 +392,8 @@
    "al": "https://media.api-sports.io/football/teams/2810.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 47,
    "time": "2026-11-29T22:30:00+00:00",
    "ev": [
     {
