@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T11:40:11+03:00",
- "ts": 1795941611,
+ "updated": "2026-11-29T11:50:15+03:00",
+ "ts": 1795942215,
  "matches": [
   {
    "id": 1607348,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 19,
    "time": "2026-11-29T08:30:00+00:00",
    "ev": []
   },
@@ -23,12 +23,21 @@
    "away": "Persebaya Surabaya",
    "hl": "https://media.api-sports.io/football/teams/2438.png",
    "al": "https://media.api-sports.io/football/teams/2446.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-29T08:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Farisi"
+    }
+   ]
   },
   {
    "id": 1622852,
@@ -40,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-29T08:30:00+00:00",
    "ev": []
   },
@@ -51,10 +60,10 @@
    "away": "Kocaelispor U19",
    "hl": "https://media.api-sports.io/football/teams/28242.png",
    "al": "https://media.api-sports.io/football/teams/28250.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -65,184 +74,19 @@
    "away": "PSGC Ciamis",
    "hl": "https://media.api-sports.io/football/teams/2451.png",
    "al": "https://media.api-sports.io/football/teams/4234.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-29T08:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1639119,
-   "league": "Philippines - PFL",
-   "home": "Tuloy",
-   "away": "Azkals",
-   "hl": "https://media.api-sports.io/football/teams/21580.png",
-   "al": "https://media.api-sports.io/football/teams/16190.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-29T08:00:00+00:00",
-   "ev": [
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 29,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1639394,
-   "league": "Chinese-Taipei - Taiwan Football Premier League",
-   "home": "Taichung Futuro",
-   "away": "Tatung",
-   "hl": "https://media.api-sports.io/football/teams/12542.png",
-   "al": "https://media.api-sports.io/football/teams/8048.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-29T08:00:00+00:00",
    "ev": [
     {
      "m": 10,
      "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 38,
-     "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1640892,
-   "league": "South-Africa - Diski Challenge",
-   "home": "Mamelodi Sundowns U23",
-   "away": "Marumo Gallants U23",
-   "hl": "https://media.api-sports.io/football/teams/15993.png",
-   "al": "https://media.api-sports.io/football/teams/17717.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-29T08:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1640893,
-   "league": "South-Africa - Diski Challenge",
-   "home": "Polokwane City U23",
-   "away": "Durban City U23",
-   "hl": "https://media.api-sports.io/football/teams/22378.png",
-   "al": "https://media.api-sports.io/football/teams/15994.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-29T08:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1641034,
-   "league": "South-Africa - Diski Challenge",
-   "home": "Siwelele U23",
-   "away": "Milford FC U23",
-   "hl": "https://media.api-sports.io/football/teams/26576.png",
-   "al": "https://media.api-sports.io/football/teams/28444.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-11-29T08:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1641946,
-   "league": "Laos - Lao League",
-   "home": "Lao Toyota",
-   "away": "Master 7",
-   "hl": "https://media.api-sports.io/football/teams/8032.png",
-   "al": "https://media.api-sports.io/football/teams/9425.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 37,
-   "time": "2026-11-29T08:00:00+00:00",
-   "ev": [
-    {
-     "m": 3,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1641947,
-   "league": "Laos - Lao League",
-   "home": "Salavan United",
-   "away": "Champasak United",
-   "hl": "https://media.api-sports.io/football/teams/26367.png",
-   "al": "https://media.api-sports.io/football/teams/18750.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "1H",
-   "minute": 36,
-   "time": "2026-11-29T08:00:00+00:00",
-   "ev": [
-    {
-     "m": 9,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "p": "F. Cadenazzi"
     }
    ]
   },
@@ -253,10 +97,10 @@
    "away": "Pesik",
    "hl": "https://media.api-sports.io/football/teams/20074.png",
    "al": "https://media.api-sports.io/football/teams/28719.png",
-   "gh": 1,
+   "gh": 3,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-29T08:30:00+00:00",
    "ev": [
     {
@@ -265,7 +109,23 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "F. Reza"
+    },
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Bissa"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Shabir"
     }
    ]
   },
@@ -276,10 +136,10 @@
    "away": "Tokyo Verdy",
    "hl": "https://media.api-sports.io/football/teams/303.png",
    "al": "https://media.api-sports.io/football/teams/306.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -329,6 +189,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Yuya Fukuda"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tete Yengi"
     }
    ]
   },
@@ -342,7 +210,7 @@
    "gh": 0,
    "ga": 3,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -402,10 +270,10 @@
    "away": "Taipower",
    "hl": "https://media.api-sports.io/football/teams/18841.png",
    "al": "https://media.api-sports.io/football/teams/9427.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -418,6 +286,14 @@
     },
     {
      "m": 78,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 87,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -436,7 +312,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-11-29T07:30:00+00:00",
    "ev": [
     {
@@ -454,6 +330,204 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Kang Seong-Yun"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Choe Byeong-chan"
+    },
+    {
+     "m": 58,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kang Joon-Hyuck"
+    }
+   ]
+  },
+  {
+   "id": 1639119,
+   "league": "Philippines - PFL",
+   "home": "Tuloy",
+   "away": "Azkals",
+   "hl": "https://media.api-sports.io/football/teams/21580.png",
+   "al": "https://media.api-sports.io/football/teams/16190.png",
+   "gh": 3,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T08:00:00+00:00",
+   "ev": [
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1639394,
+   "league": "Chinese-Taipei - Taiwan Football Premier League",
+   "home": "Taichung Futuro",
+   "away": "Tatung",
+   "hl": "https://media.api-sports.io/football/teams/12542.png",
+   "al": "https://media.api-sports.io/football/teams/8048.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T08:00:00+00:00",
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1640892,
+   "league": "South-Africa - Diski Challenge",
+   "home": "Mamelodi Sundowns U23",
+   "away": "Marumo Gallants U23",
+   "hl": "https://media.api-sports.io/football/teams/15993.png",
+   "al": "https://media.api-sports.io/football/teams/17717.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T08:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1640893,
+   "league": "South-Africa - Diski Challenge",
+   "home": "Polokwane City U23",
+   "away": "Durban City U23",
+   "hl": "https://media.api-sports.io/football/teams/22378.png",
+   "al": "https://media.api-sports.io/football/teams/15994.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T08:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1641034,
+   "league": "South-Africa - Diski Challenge",
+   "home": "Siwelele U23",
+   "away": "Milford FC U23",
+   "hl": "https://media.api-sports.io/football/teams/26576.png",
+   "al": "https://media.api-sports.io/football/teams/28444.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T08:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1641946,
+   "league": "Laos - Lao League",
+   "home": "Lao Toyota",
+   "away": "Master 7",
+   "hl": "https://media.api-sports.io/football/teams/8032.png",
+   "al": "https://media.api-sports.io/football/teams/9425.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T08:00:00+00:00",
+   "ev": [
+    {
+     "m": 3,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1641947,
+   "league": "Laos - Lao League",
+   "home": "Salavan United",
+   "away": "Champasak United",
+   "hl": "https://media.api-sports.io/football/teams/26367.png",
+   "al": "https://media.api-sports.io/football/teams/18750.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T08:00:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
