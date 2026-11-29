@@ -498,6 +498,23 @@ def update_official(st):
             for t, nm in zip(res[:2], (e["home_ar"], e["away_ar"])):
                 teams.append({"name": nm, "formation": t.get("formation"), "coach": (t.get("coach") or {}).get("name"),
                               "xi": [(x.get("player") or {}).get("name") for x in t.get("startXI") or []]})
+            if e.get("src") == "page":
+                e["official"] = True
+                if e.get("tk"):
+                    miss = [n for t in teams for n in t["xi"] if n and n not in pa]
+                    if miss:
+                        pa.update(translate_names(miss))
+                        e["players_ar"] = pa
+                    e["tk"]["xi_title"] = "التشكيلة الرسمية"
+                    e["tk"]["xi_home"] = [pa.get(n) or n for n in teams[0]["xi"] if n]
+                    e["tk"]["xi_away"] = [pa.get(n) or n for n in teams[1]["xi"] if n]
+                    e["tk"]["form_home"], e["tk"]["form_away"] = teams[0]["formation"], teams[1]["formation"]
+                    nv = make_tiktok(e["tk"], sp.slug_words(e.get("url", "x y").split("/")[-1].replace("-", " ").replace(".html", ""), 10), e["fid"], "off")
+                    if nv:
+                        e["video"] = nv
+                        e["video_official"] = True
+                    print("فيديو التشكيلة الرسمية جاهز:", e["home_ar"], "×", e["away_ar"], flush=True)
+                continue
             block = lineup_block({}, {"home_ar": e["home_ar"], "away_ar": e["away_ar"], "players_ar": pa}, official=teams)
             post = sb.blogger(f"/posts/{e['post_id']}")
             content = post.get("content", "")
@@ -526,6 +543,51 @@ def update_official(st):
         except Exception as ex:
             sp.check_billing(ex)
             print("فشل تحديث التشكيلة", e["fid"], sp.why(ex))
+
+
+def sync_match_pages(st):
+    """سياسة 27-28 نوفمبر أوقفت مقالات ما قبل المباراة، فصارت التغريدات وفيديو تيك توك
+    تُبنى من صفحات المباريات الكبيرة (match_pages_state). لا يُعدَّل أي مقال هنا."""
+    try:
+        pages = (json.load(open(os.path.join(ROOT, "data", "match_pages_state.json"), encoding="utf-8")).get("pages") or {})
+    except Exception as e:
+        print("تعذر قراءة صفحات المباريات:", e)
+        return
+    now = datetime.now(sb.TZ)
+    have = {str(e.get("fid")) for e in st["posts"]}
+    import x_post
+    for fid, pg in pages.items():
+        if str(fid) in have or not pg.get("post_id") or not pg.get("url") or not pg.get("kickoff"):
+            continue
+        ko = datetime.fromisoformat(pg["kickoff"]).astimezone(ZoneInfo("Asia/Riyadh"))
+        hrs = (ko - now).total_seconds() / 3600
+        if not (-1 <= hrs <= 40):
+            continue
+        try:
+            fx = sb.football("fixtures", id=int(fid))
+            fx = fx[0] if fx else {}
+            H, A = pg["home_ar"], pg["away_ar"]
+            lid = pg.get("league_id") or (fx.get("league") or {}).get("id")
+            tk = {"home": H, "away": A, "league": pg.get("league_ar") or "",
+                  "when": f"{DAYS[ko.weekday()]} {ko.day} {MONTHS[ko.month - 1]} - {hm(ko)}",
+                  "home_logo": ((fx.get("teams") or {}).get("home") or {}).get("logo"),
+                  "away_logo": ((fx.get("teams") or {}).get("away") or {}).get("logo"),
+                  "channels": TV.get(lid) or [],
+                  "times": [(n, hm(ko.astimezone(ZoneInfo(z)))) for n, z in ZONES],
+                  "xi_home": [], "xi_away": [], "form_home": None, "form_away": None, "pred": ""}
+            slug = sp.slug_words(pg["url"].split("/")[-1].replace(".html", "").replace("-", " "), 10)
+            vid = make_tiktok(tk, slug, fid) if tk["home_logo"] else ""
+            text = x_post.page_text(H, A, tk["league"], hm(ko), TV.get(lid), pg["url"])
+            st["posts"].append({"fid": int(fid), "post_id": pg["post_id"], "src": "page", "kickoff": pg["kickoff"],
+                                "home_ar": H, "away_ar": A, "players_ar": {},
+                                "published": now.isoformat(timespec="seconds"), "official": False,
+                                "url": pg["url"], "tweet": text, "tweet_id": None, "img": pg.get("img"),
+                                "tk": tk, "video": vid})
+            have.add(str(fid))
+            print("تغريدة جاهزة لصفحة مباراة:", H, "×", A, "| فيديو:", bool(vid), flush=True)
+        except Exception as ex:
+            sp.check_billing(ex)
+            print("::warning::تعذر تجهيز تغريدة صفحة المباراة", fid, sp.why(ex), flush=True)
 
 
 def tiktok_caption(e):
@@ -708,6 +770,7 @@ def tweets_page(st):
 def main():
     st = load()
     try:
+        sync_match_pages(st)
         update_official(st)
         try:
             run_results(st)

@@ -64,5 +64,15 @@ def preview_text(home, away, league, kickoff_hm, channels, url):
     return "\n".join(lines)
 
 
+def page_text(home, away, league, kickoff_hm, channels, url):
+    """تغريدة قبل المباراة لصفحة المباراة الكبيرة (بدون تشكيلة متوقعة)"""
+    lines = [f"🔥 {home} × {away}", f"🏆 {league}", f"⏰ {kickoff_hm} بتوقيت السعودية"]
+    if channels:
+        lines.append("📺 " + "، ".join(channels))
+    lines += ["", "النتيجة والأهداف والأحداث لحظة بلحظة 👇", url, "",
+              " ".join(t for t in (tag(home), tag(away), tag(league)) if t)]
+    return "\n".join(lines)
+
+
 def intent(text):
     return "https://x.com/intent/tweet?text=" + urllib.parse.quote(text)

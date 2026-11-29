@@ -140,7 +140,7 @@ def slide_xi(v):
 def slide_pred(v):
     img = _bg()
     d = ImageDraw.Draw(img, "RGBA")
-    _center(d, 300, "توقعنا للمباراة", 60, C.ACCENT)
+    _center(d, 300, "توقعنا للمباراة" if v.get("pred") else "وش توقعك للمباراة؟", 60, C.ACCENT)
     _badge(img, v["home_logo"], VW - 115, 560, 78)
     _badge(img, v["away_logo"], 115, 560, 78)
     sc = (v.get("pred") or "?-?").replace(" ", "")
@@ -150,7 +150,7 @@ def slide_pred(v):
     except Exception:
         pass
     d.text((VW / 2, 560), sc, font=C._font(C.FONT_BOLD, 110), fill=C.TEXT, anchor="mm")
-    _center(d, 760, "وش توقعك أنت؟ اكتبه في التعليقات", 40, C.TEXT)
+    _center(d, 760, "وش توقعك أنت؟ اكتبه في التعليقات" if v.get("pred") else "اكتب توقعك في التعليقات", 40, C.TEXT)
     _pill(d, 930, "التفاصيل كاملة على عالم المستديرة", 36)
     _center(d, 1040, "ابحث في قوقل: عالم المستديرة", 38, C.ACCENT)
     return img
@@ -196,7 +196,7 @@ def make_video(path, v, slides=None):
 def caption(v):
     tags = " ".join(t for t in (_tag(v["home"]), _tag(v["away"]), _tag(v["league"]), "#كرة_القدم", "#عالم_المستديرة", "#اكسبلور") if t)
     return (f"{v['home']} × {v['away']} 🔥\n{v['league']} - {v['when']}\n"
-            "القنوات الناقلة والتشكيلة المتوقعة وتوقعنا 👆 وش توقعك؟\n"
+            + ("القنوات الناقلة والتشكيلة المتوقعة وتوقعنا 👆 وش توقعك؟\n" if v.get("pred") else "القنوات الناقلة والتوقيت 👆 وش توقعك؟\n") +
             "التفاصيل كاملة على موقع عالم المستديرة - ابحث في قوقل: عالم المستديرة أو fottballcia.com\n" + tags)
 
 
