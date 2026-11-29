@@ -1,30 +1,7 @@
 {
- "updated": "2026-11-29T03:40:25+03:00",
- "ts": 1795912825,
+ "updated": "2026-11-29T03:50:28+03:00",
+ "ts": 1795913428,
  "matches": [
-  {
-   "id": 1492471,
-   "league": "Brazil - Serie A",
-   "home": "Botafogo",
-   "away": "Bahia",
-   "hl": "https://media.api-sports.io/football/teams/120.png",
-   "al": "https://media.api-sports.io/football/teams/118.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-29T00:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Rodrigo Nestor"
-    }
-   ]
-  },
   {
    "id": 1636055,
    "league": "Mexico - Primera Premier",
@@ -35,7 +12,7 @@
    "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-11-29T00:00:00+00:00",
    "ev": [
     {
@@ -74,9 +51,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-29T00:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Andrés Sarmiento"
+    }
+   ]
   },
   {
    "id": 1505572,
@@ -85,10 +71,10 @@
    "away": "D. La Serena",
    "hl": "https://media.api-sports.io/football/teams/2315.png",
    "al": "https://media.api-sports.io/football/teams/2341.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 46,
+   "minute": 56,
    "time": "2026-11-28T23:30:00+00:00",
    "ev": [
     {
@@ -106,6 +92,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Ángelo Henríquez"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Joaquín Sosa"
     }
    ]
   },
@@ -117,9 +111,9 @@
    "hl": "https://media.api-sports.io/football/teams/24657.png",
    "al": "https://media.api-sports.io/football/teams/24664.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -137,6 +131,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Thompson"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "T. King"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "A. Mccain"
     }
    ]
   },
@@ -147,10 +157,10 @@
    "away": "Dallas Trinity W",
    "hl": "https://media.api-sports.io/football/teams/24658.png",
    "al": "https://media.api-sports.io/football/teams/24660.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -168,6 +178,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Groom"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. George"
     }
    ]
   },
@@ -181,7 +199,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -220,7 +238,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -256,10 +274,10 @@
    "away": "Deportivo Recoleta",
    "hl": "https://media.api-sports.io/football/teams/1187.png",
    "al": "https://media.api-sports.io/football/teams/10476.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -285,6 +303,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Aldo Walmor González Román"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Gustavo Viera"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Bruno Valdez"
     }
    ]
   },
@@ -298,7 +332,7 @@
    "gh": 6,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -369,7 +403,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 85,
+   "minute": 90,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -397,10 +431,10 @@
    "away": "Oriente Petrolero",
    "hl": "https://media.api-sports.io/football/teams/3706.png",
    "al": "https://media.api-sports.io/football/teams/3707.png",
-   "gh": 1,
+   "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-11-28T23:30:00+00:00",
    "ev": [
     {
@@ -434,6 +468,22 @@
      "t": "Goal",
      "d": "Missed Penalty",
      "p": "Tommy Tobar"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tommy Tobar"
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Óscar Damián Villalba"
     }
    ]
   },
@@ -447,7 +497,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -494,7 +544,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -559,7 +609,38 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "M. Meli"
+    }
+   ]
+  },
+  {
+   "id": 1651122,
+   "league": "USA - Major League Soccer",
+   "home": "FC Cincinnati",
+   "away": "Nashville SC",
+   "hl": "https://media.api-sports.io/football/teams/2242.png",
+   "al": "https://media.api-sports.io/football/teams/9569.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-11-28T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 41,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Miles Robinson"
+    },
+    {
+     "m": 48,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Goal cancelled",
+     "p": "Hany Mukhtar"
     }
    ]
   },
@@ -573,7 +654,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -620,7 +701,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
@@ -666,56 +747,25 @@
    ]
   },
   {
-   "id": 1649535,
-   "league": "Dominican-Republic - Liga Mayor",
-   "home": "Cibao",
-   "away": "Vega Real",
-   "hl": "https://media.api-sports.io/football/teams/8004.png",
-   "al": "https://media.api-sports.io/football/teams/16142.png",
+   "id": 1492471,
+   "league": "Brazil - Serie A",
+   "home": "Botafogo",
+   "away": "Bahia",
+   "hl": "https://media.api-sports.io/football/teams/120.png",
+   "al": "https://media.api-sports.io/football/teams/118.png",
    "gh": 0,
-   "ga": 2,
-   "status": "ET",
-   "minute": 124,
-   "time": "2026-11-28T22:00:00+00:00",
-   "ev": [
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Frantz"
-    },
-    {
-     "m": 99,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Martinez"
-    }
-   ]
-  },
-  {
-   "id": 1651122,
-   "league": "USA - Major League Soccer",
-   "home": "FC Cincinnati",
-   "away": "Nashville SC",
-   "hl": "https://media.api-sports.io/football/teams/2242.png",
-   "al": "https://media.api-sports.io/football/teams/9569.png",
-   "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "HT",
    "minute": 45,
-   "time": "2026-11-28T23:30:00+00:00",
+   "time": "2026-11-29T00:00:00+00:00",
    "ev": [
     {
-     "m": 41,
+     "m": 7,
      "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Miles Robinson"
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Rodrigo Nestor"
     }
    ]
   }
