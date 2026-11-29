@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T11:10:19+03:00",
- "ts": 1795939819,
+ "updated": "2026-11-29T11:20:25+03:00",
+ "ts": 1795940425,
  "matches": [
   {
    "id": 1629493,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 16,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -40,7 +40,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": [
     {
@@ -60,10 +60,10 @@
    "away": "Marumo Gallants U23",
    "hl": "https://media.api-sports.io/football/teams/15993.png",
    "al": "https://media.api-sports.io/football/teams/17717.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -77,7 +77,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -91,7 +91,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": []
   },
@@ -105,7 +105,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-11-29T08:00:00+00:00",
    "ev": [
     {
@@ -125,12 +125,21 @@
    "away": "Champasak United",
    "hl": "https://media.api-sports.io/football/teams/26367.png",
    "al": "https://media.api-sports.io/football/teams/18750.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 16,
    "time": "2026-11-29T08:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1647386,
@@ -140,11 +149,28 @@
    "hl": "https://media.api-sports.io/football/teams/2763.png",
    "al": "https://media.api-sports.io/football/teams/2746.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 41,
+   "minute": 45,
    "time": "2026-11-29T07:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Choe Byeong-chan"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kang Seong-Yun"
+    }
+   ]
   },
   {
    "id": 1556165,
@@ -153,10 +179,10 @@
    "away": "Tokyo Verdy",
    "hl": "https://media.api-sports.io/football/teams/303.png",
    "al": "https://media.api-sports.io/football/teams/306.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -182,6 +208,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Ryosuke Shirai"
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tete Yengi"
     }
    ]
   },
@@ -195,7 +229,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
@@ -228,7 +262,7 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "Michel Renner"
     }
    ]
   },
@@ -242,7 +276,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-11-29T07:00:00+00:00",
    "ev": [
     {
