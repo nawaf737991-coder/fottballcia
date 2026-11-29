@@ -1,7 +1,52 @@
 {
- "updated": "2026-11-29T06:50:19+03:00",
- "ts": 1795924219,
+ "updated": "2026-11-29T07:00:21+03:00",
+ "ts": 1795924821,
  "matches": [
+  {
+   "id": 1649504,
+   "league": "USA - Major League Soccer",
+   "home": "Portland Timbers",
+   "away": "FC Dallas",
+   "hl": "https://media.api-sports.io/football/teams/1617.png",
+   "al": "https://media.api-sports.io/football/teams/1597.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-11-29T03:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1639065,
+   "league": "New-Zealand - National League - National",
+   "home": "Birkenhead United",
+   "away": "Miramar",
+   "hl": "https://media.api-sports.io/football/teams/20650.png",
+   "al": "https://media.api-sports.io/football/teams/20672.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T03:00:00+00:00",
+   "ev": [
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    }
+   ]
+  },
   {
    "id": 1650223,
    "league": "Mexico - Liga de Expansión MX",
@@ -11,7 +56,7 @@
    "al": "https://media.api-sports.io/football/teams/2284.png",
    "gh": 3,
    "ga": 0,
-   "status": "1H",
+   "status": "HT",
    "minute": 45,
    "time": "2026-11-29T03:00:00+00:00",
    "ev": [
@@ -66,8 +111,8 @@
    "al": "https://media.api-sports.io/football/teams/2282.png",
    "gh": 0,
    "ga": 0,
-   "status": "1H",
-   "minute": 38,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-11-29T03:10:00+00:00",
    "ev": [
     {
@@ -77,140 +122,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Fidel Ambriz"
-    }
-   ]
-  },
-  {
-   "id": 1642322,
-   "league": "Honduras - Liga Nacional",
-   "home": "Atletico Independiente",
-   "away": "Platense FC",
-   "hl": "https://media.api-sports.io/football/teams/28005.png",
-   "al": "https://media.api-sports.io/football/teams/1057.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-11-29T01:00:00+00:00",
-   "ev": [
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "L. Melendez"
-    },
-    {
-     "m": 29,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "E. Alvarez"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Luna"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Arzu"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Salinas"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Lopez"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Urbina"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. K. Tatum Ferrera"
-    },
-    {
-     "m": 71,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Cruz"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "E. Alvarez"
-    }
-   ]
-  },
-  {
-   "id": 1639065,
-   "league": "New-Zealand - National League - National",
-   "home": "Birkenhead United",
-   "away": "Miramar",
-   "hl": "https://media.api-sports.io/football/teams/20650.png",
-   "al": "https://media.api-sports.io/football/teams/20672.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-29T03:00:00+00:00",
-   "ev": [
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": null
     }
    ]
   }
