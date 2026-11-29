@@ -232,6 +232,34 @@ def main():
         save(STATE, st)
         print("حُدّثت:", slug)
         __import__("time").sleep(4)
+    # بطولات بلا ترتيب بعد (مثل أبطال أفريقيا قبل دور المجموعات): صفحة مؤقتة حتى لا يكون الرابط 404
+    have = {l["id"] for l in leagues}
+    for lid, (slug, full, short) in PAGES.items():
+        if lid in have or DRY:
+            continue
+        rec = ids.get(slug) or {}
+        if rec.get("sig") == "placeholder-v1":
+            continue
+        rel = " · ".join(f"<a href='{SITE}/p/{PAGES[o][0]}.html'>ترتيب {PAGES[o][1]}</a>" for o in others)
+        content = f"""<div dir="rtl" style="line-height:1.9">
+<p style="text-align:center"><img src="https://media.api-sports.io/football/leagues/{lid}.png" alt="ترتيب {full}" width="120" height="120" style="width:120px;height:auto;background:#fff;border-radius:12px;padding:6px"></p>
+<p><strong>ترتيب {full}</strong>: هنا تجد جدول ترتيب {short} وقائمة الهدافين فور انطلاق دور المجموعات، ويتحدث الجدول تلقائيًا بعد نهاية كل مباراة اعتمادًا على مصادر بيانات رياضية موثوقة.</p>
+<p>لم ينطلق دور المجموعات بعد، وسيظهر الجدول في هذه الصفحة تلقائيًا مع أول جولة.</p>
+<p>تابع أيضًا: <a href="{SITE}/p/matches-today.html">مباريات اليوم ونتائجها مباشرة</a> · {rel}</p>
+</div>"""
+        pid = rec.get("id")
+        if not pid:
+            if existing is None:
+                existing = api("/pages", status="live").get("items", []) or []
+            pid = find_page(slug, existing)
+        if not pid:
+            page = api("/pages", "POST", {"title": slug.replace("-", " "), "content": content})
+            pid = page["id"]
+            print("أُنشئت صفحة مؤقتة:", page.get("url"))
+        api(f"/pages/{pid}", "PATCH", {"title": f"ترتيب {full} وقائمة الهدافين", "content": content})
+        ids[slug] = {"id": pid, "sig": "placeholder-v1"}
+        save(STATE, st)
+        print("صفحة مؤقتة:", slug)
 
 
 if __name__ == "__main__":
