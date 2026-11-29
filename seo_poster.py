@@ -976,7 +976,10 @@ def _news_loop(seen, st):
                     "لا تترجم حرفيًا ولا تنسخ الجمل، بل أعد الصياغة بأسلوبك ورتّب المعلومات واشرح السياق للقارئ العربي، "
                     "وممنوع إضافة أي معلومة أو رقم أو تصريح أو تاريخ غير موجود في المصدر. "
                     "استخدم الأسماء العربية المعروفة للأندية واللاعبين.\n"
-                    "العنوان جذاب وصادق ومتوافق مع البحث، بلا مبالغة ولا تضليل. إذا كان الخبر شائعة أو تقارير غير مؤكدة "
+                    "العنوان جذاب وصادق ومتوافق مع البحث، بلا مبالغة ولا تضليل، وممنوع فيه كلمات: موعد، مواعيد، بث مباشر، مشاهدة، رابط. "
+                    "إذا كان الخبر عن مباراة قادمة (توقيت أو قنوات أو تشكيلة متوقعة) فنوّع الصياغة مثل: "
+                    "«الهلال ضد النصر: التوقيت والقنوات والتشكيل المتوقع» أو «كل ما تريد معرفته قبل قمة ليفربول وأرسنال» "
+                    "أو «ليفربول وأرسنال: متى تنطلق القمة وأين تتابعها؟»، واكتب الأوقات بتوقيت السعودية. إذا كان الخبر شائعة أو تقارير غير مؤكدة "
                     "فاكتبه صراحة كتقارير (مثل: تقارير: ...) ولا تقدمه كخبر مؤكد.\n"
                     "أعد JSON فقط بهذا الشكل:\n"
                     '{"talk_today": "نعم أو لا: هل سيتكلم عنه جمهور كرة القدم العربي اليوم؟ (هدف عالمي، تألق نجم، رقم قياسي، مباراة مثيرة، انتقال كبير، إقالة، تصريح مثير، إصابة مؤثرة، قصة لاعب لافتة)",'
@@ -1002,7 +1005,8 @@ def _news_loop(seen, st):
                 if not data.get("title") or not data.get("sections"):
                     raise ValueError("مخرجات ناقصة")
                 cat = str(data.get("category") or "").strip().lower()
-                if not force and (str(data.get("talk_today", "")).strip().startswith("لا") or cat in ("schedule", "lineup", "tv", "women", "other")):
+                if not force and (str(data.get("talk_today", "")).strip().startswith("لا") or cat in ("women", "other")
+                                  or (cat in ("schedule", "lineup", "tv") and sc < 2)):
                     seen.add(key)
                     print("تخطي خبر غير لافت أو ممنوع:", cat, title, flush=True)
                     continue
@@ -1013,7 +1017,12 @@ def _news_loop(seen, st):
                     data.pop(k, None)
                 data = Q.proofread(data)
                 esc = html.escape
-                ar_title = data["title"].strip()
+                ar_title = Q.clean_title(data["title"].strip())
+                data["title"] = ar_title
+                if Q.bad_title(ar_title) or len(ar_title) < 15:
+                    seen.add(key)
+                    print("تخطي: عنوان فيه كلمة ممنوعة:", ar_title, flush=True)
+                    continue
                 if Q.is_women(json.dumps(data, ensure_ascii=False)):
                     seen.add(key)
                     print("تخطي خبر عن كرة القدم النسائية (فحص النص العربي):", ar_title, flush=True)

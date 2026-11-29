@@ -31,19 +31,42 @@ def is_women(*texts):
 def news_score(title, desc=""):
     t = f"{title} {desc}".lower()
     if BANNED_RE.search(t):
-        return 0  # مواعيد/قنوات/تشكيلات متوقعة/معاينات: ممنوعة بسياسة 27 نوفمبر
+        return 0
     s = sum(1 for k in BIG_EN if k in t)
+    if MATCHDAY_RE.search(t):
+        # مواعيد/قنوات/تشكيلات: نقبلها فقط إذا كانت مباراة مهمة (فريقان أو اسمان كبيران على الأقل)
+        return s if s >= 2 else 0
     if s and BUZZ_RE.search(t):
         s += 1  # خبر لافت يتكلم عنه الجمهور
     return s
 
 
 # سياسة 27 نوفمبر: ممنوع مقالات المواعيد والقنوات والتشكيلات المتوقعة والمعاينات
+# ممنوع دائمًا: مراهنات وبث وتغطيات حية ومباريات اليوم العامة
 BANNED_RE = re.compile(
+    r"\bbetting\b|\bodds\b|\btips\b|live stream|\blive:|live updates|as it happened|مباريات اليوم|بث مباشر", re.I)
+# مسموح فقط للمباريات المهمة (تعديل 29 نوفمبر مساءً): مواعيد وقنوات وتشكيلات متوقعة ومعاينات
+MATCHDAY_RE = re.compile(
     r"predicted line|possible line|probable line|expected line|team news|\bline-?ups?\b|starting xi|confirmed xi|"
-    r"how to watch|where to watch|tv channel|live stream|kick-?off time|what time is|\bpreview|\bprediction|"
-    r"\bbetting\b|\bodds\b|\btips\b|\blive:|live updates|as it happened|"
-    r"موعد مباراة|مواعيد مباريات|مباريات اليوم|القنوات الناقلة|القناة الناقلة|التشكيلة? المتوقع", re.I)
+    r"how to watch|where to watch|tv channel|kick-?off time|what time is|\bpreview|\bprediction|"
+    r"موعد مباراة|مواعيد مباريات|القنوات الناقلة|القناة الناقلة|التشكيلة? المتوقع", re.I)
+# كلمات ممنوعة في العناوين (أدسنس + طلب المالك: بدون «موعد»)
+_TITLE_FIX = [(r"\s*\bموعدا?\b\s*و?", " "), (r"\bمواعيد\b", "جدول"), (r"بث\s+مباشر", "مباشر"),
+              (r"\bمشاهدة\b", "متابعة"), (r"\bروابط?\b", ""), (r"\bرابط\b", "")]
+
+
+def clean_title(t):
+    t = t or ""
+    for a, b in _TITLE_FIX:
+        t = re.sub(a, b, t)
+    t = re.sub(r"\s+", " ", t).strip(" :|-،")
+    return t
+
+
+def bad_title(t):
+    return bool(re.search(r"موعد|مواعيد|بث مباشر|مشاهدة|رابط", t or ""))
+
+
 BUZZ_RE = re.compile(
     r"\brecord\b|stunning|comeback|remontada|wonder ?goal|screamer|goal of the|hat-?trick|\bsacked\b|\bfired\b|"
     r"here we go|\bblasts?\b|\bslams?\b|\brow\b|controvers|furious|historic|\bhistory\b|first time|\bshock|"
