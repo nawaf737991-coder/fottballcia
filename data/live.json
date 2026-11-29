@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T07:40:18+03:00",
- "ts": 1795927218,
+ "updated": "2026-11-29T07:50:22+03:00",
+ "ts": 1795927822,
  "matches": [
   {
    "id": 1555835,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 37,
+   "minute": 45,
    "time": "2026-11-29T04:00:00+00:00",
    "ev": [
     {
@@ -51,7 +51,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 37,
+   "minute": 45,
    "time": "2026-11-29T04:00:00+00:00",
    "ev": [
     {
@@ -65,37 +65,6 @@
    ]
   },
   {
-   "id": 1649504,
-   "league": "USA - Major League Soccer",
-   "home": "Portland Timbers",
-   "away": "FC Dallas",
-   "hl": "https://media.api-sports.io/football/teams/1617.png",
-   "al": "https://media.api-sports.io/football/teams/1597.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-29T03:30:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Petar Musa"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Osaze Urhoghide"
-    }
-   ]
-  },
-  {
    "id": 1639065,
    "league": "New-Zealand - National League - National",
    "home": "Birkenhead United",
@@ -105,7 +74,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 85,
+   "minute": 90,
    "time": "2026-11-29T03:00:00+00:00",
    "ev": [
     {
@@ -158,9 +127,9 @@
    "hl": "https://media.api-sports.io/football/teams/19024.png",
    "al": "https://media.api-sports.io/football/teams/2284.png",
    "gh": 3,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-11-29T03:00:00+00:00",
    "ev": [
     {
@@ -202,6 +171,38 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Martín Barragán"
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ramón Pasquel"
+    },
+    {
+     "m": 78,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Marco García"
+    },
+    {
+     "m": 79,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "José Flores"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Raul Sandoval"
     }
    ]
   },
@@ -213,9 +214,9 @@
    "hl": "https://media.api-sports.io/football/teams/2287.png",
    "al": "https://media.api-sports.io/football/teams/2282.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-11-29T03:10:00+00:00",
    "ev": [
     {
@@ -233,6 +234,69 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Jorge Rodríguez"
+    },
+    {
+     "m": 68,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Óliver Torres"
+    },
+    {
+     "m": 68,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Edwin Cerrillo"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Lucas Orellano"
+    }
+   ]
+  },
+  {
+   "id": 1649504,
+   "league": "USA - Major League Soccer",
+   "home": "Portland Timbers",
+   "away": "FC Dallas",
+   "hl": "https://media.api-sports.io/football/teams/1617.png",
+   "al": "https://media.api-sports.io/football/teams/1597.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-29T03:30:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Petar Musa"
+    },
+    {
+     "m": 25,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Osaze Urhoghide"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Herman Johansson"
     }
    ]
   }
