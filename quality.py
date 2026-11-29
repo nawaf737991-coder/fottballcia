@@ -7,7 +7,8 @@ from datetime import datetime
 import sports_bot as sb
 
 WOMEN_RE = re.compile(r"\bwomen\b|\bwomens\b|\bwomen's\b|\bladies\b|\bfemenin\w*\b|\bfeminin\w*\b|\bfrauen\b|\bwsl\b|\bnwsl\b|"
-                      r"\bfemmes\b|\(w\)|\bgirls\b|نساء|سيدات|الستات|للسيدات|النسائ", re.I)
+                      r"\bfemmes\b|\(w\)|\bgirls\b|\blionesses\b|\bmatildas\b|\bher side\b|\bher team\b|"
+                      r"نساء|سيدات|الستات|للسيدات|النسائ|المدربة|مدربة|اللاعبات|لاعبات|اللاعبة", re.I)
 # أندية ومنتخبات ولاعبون ذوو أهمية عالية (بالإنجليزية كما تأتي من الخلاصات)
 BIG_EN = ["liverpool", "manchester united", "man utd", "man united", "manchester city", "man city", "arsenal", "chelsea",
           "tottenham", "spurs", "newcastle", "real madrid", "barcelona", "atletico", "atlético", "bayern", "dortmund",

@@ -1,0 +1,28 @@
+name: admin-fix
+on:
+  workflow_dispatch:
+    inputs:
+      revert_urls:
+        description: "روابط مقالات تُرجع إلى مسودة (مسافة بينها)"
+        default: ""
+      fix_broken:
+        description: "dry أو apply لحذف الروابط الداخلية المكسورة"
+        default: ""
+      probe_league:
+        description: "رقم بطولة لفحص الترتيب في API"
+        default: ""
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      REVERT_URLS: ${{ inputs.revert_urls }}
+      PROBE_LEAGUE: ${{ inputs.probe_league }}
+      FIX_BROKEN: ${{ inputs.fix_broken }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u admin_fix.py

@@ -1000,6 +1000,10 @@ def _news_loop(seen, st):
                 data = Q.proofread(data)
                 esc = html.escape
                 ar_title = data["title"].strip()
+                if Q.is_women(json.dumps(data, ensure_ascii=False)):
+                    seen.add(key)
+                    print("تخطي خبر عن كرة القدم النسائية (فحص النص العربي):", ar_title, flush=True)
+                    continue
                 if Q.dup_site(ar_title, on_site) or ai_dup(ar_title, data.get("intro", ""), on_site):
                     seen.add(key)
                     print("تخطي خبر منشور سابقًا في الموقع:", ar_title, flush=True)
