@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T08:30:17+03:00",
- "ts": 1795930217,
+ "updated": "2026-11-29T08:40:22+03:00",
+ "ts": 1795930822,
  "matches": [
   {
    "id": 1510507,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -46,10 +46,10 @@
    "away": "Hwaseong",
    "hl": "https://media.api-sports.io/football/teams/7078.png",
    "al": "https://media.api-sports.io/football/teams/7087.png",
-   "gh": 1,
+   "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -61,12 +61,12 @@
      "p": "Lee Hak-Min"
     },
     {
-     "m": 30,
+     "m": 32,
      "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kim Jung-Min"
     }
    ]
   },
@@ -78,11 +78,20 @@
    "hl": "https://media.api-sports.io/football/teams/2751.png",
    "al": "https://media.api-sports.io/football/teams/2749.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-29T05:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 31,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kim Hyun"
+    }
+   ]
   },
   {
    "id": 1510512,
@@ -92,11 +101,36 @@
    "hl": "https://media.api-sports.io/football/teams/2760.png",
    "al": "https://media.api-sports.io/football/teams/2765.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-29T05:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Lee Geon-hee"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "E. Dubickas"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1510513,
@@ -105,10 +139,10 @@
    "away": "Cheongju",
    "hl": "https://media.api-sports.io/football/teams/2756.png",
    "al": "https://media.api-sports.io/football/teams/7061.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -118,6 +152,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Baek Kyeong"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Matheus Frizzo"
     }
    ]
   },
@@ -131,7 +173,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": []
   },
@@ -142,10 +184,10 @@
    "away": "Kamatamare Sanuki",
    "hl": "https://media.api-sports.io/football/teams/2236.png",
    "al": "https://media.api-sports.io/football/teams/317.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -155,6 +197,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "K. Kawashima"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -168,7 +218,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -177,7 +227,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "H. Nagakura"
     }
    ]
   },
@@ -188,12 +238,21 @@
    "away": "Matsumoto Yamaga",
    "hl": "https://media.api-sports.io/football/teams/756.png",
    "al": "https://media.api-sports.io/football/teams/304.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Tamashiro"
+    }
+   ]
   },
   {
    "id": 1555837,
@@ -205,7 +264,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -226,9 +285,9 @@
    "hl": "https://media.api-sports.io/football/teams/7117.png",
    "al": "https://media.api-sports.io/football/teams/318.png",
    "gh": 2,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -245,6 +304,14 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "R. Koizumi"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -259,7 +326,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -269,6 +336,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "R. Nakayama"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "R. Higashi"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -282,7 +365,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": []
   },
@@ -294,9 +377,9 @@
    "hl": "https://media.api-sports.io/football/teams/296.png",
    "al": "https://media.api-sports.io/football/teams/292.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -306,6 +389,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Rio Nitta"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Teruhito Nakagawa"
     }
    ]
   },
@@ -316,10 +407,10 @@
    "away": "Montedio Yamagata",
    "hl": "https://media.api-sports.io/football/teams/286.png",
    "al": "https://media.api-sports.io/football/teams/312.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -344,7 +435,15 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "Lee Dong-Hee"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Iwabuchi"
     }
    ]
   },
@@ -358,11 +457,19 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
      "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 27,
      "x": null,
      "s": "a",
      "t": "Card",
@@ -381,7 +488,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": []
   },
@@ -395,7 +502,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -426,7 +533,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -435,7 +542,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "K. Arima"
     }
    ]
   },
@@ -449,7 +556,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -459,6 +566,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Y. Naito"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -472,7 +587,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -495,7 +610,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-29T05:00:00+00:00",
    "ev": [
     {
@@ -513,6 +628,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Cho Wi-Je"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Yong-Woo Park"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Yoon Jong-Gyu"
     }
    ]
   },
@@ -524,9 +655,9 @@
    "hl": "https://media.api-sports.io/football/teams/314.png",
    "al": "https://media.api-sports.io/football/teams/7138.png",
    "gh": 1,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-11-29T04:00:00+00:00",
    "ev": [
     {
@@ -559,7 +690,15 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "T. Kitsui"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Yoshida"
     }
    ]
   },
@@ -573,7 +712,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-11-29T04:00:00+00:00",
    "ev": [
     {
@@ -593,10 +732,10 @@
    "away": "FC Dallas",
    "hl": "https://media.api-sports.io/football/teams/1617.png",
    "al": "https://media.api-sports.io/football/teams/1597.png",
-   "gh": 0,
-   "ga": 1,
+   "gh": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-11-29T03:30:00+00:00",
    "ev": [
     {
@@ -638,6 +777,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Kristoffer Velde"
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ran Binyamin"
+    },
+    {
+     "m": 79,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jose Caicedo"
     }
    ]
   }
