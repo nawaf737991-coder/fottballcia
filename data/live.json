@@ -1,7 +1,30 @@
 {
- "updated": "2026-11-29T03:00:29+03:00",
- "ts": 1795910429,
+ "updated": "2026-11-29T03:10:13+03:00",
+ "ts": 1795911013,
  "matches": [
+  {
+   "id": 1492471,
+   "league": "Brazil - Serie A",
+   "home": "Botafogo",
+   "away": "Bahia",
+   "hl": "https://media.api-sports.io/football/teams/120.png",
+   "al": "https://media.api-sports.io/football/teams/118.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-11-29T00:00:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Rodrigo Nestor"
+    }
+   ]
+  },
   {
    "id": 1505572,
    "league": "Chile - Primera División",
@@ -12,7 +35,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 38,
    "time": "2026-11-28T23:30:00+00:00",
    "ev": [
     {
@@ -43,9 +66,17 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-28T23:30:00+00:00",
    "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Hector Alberto Villalba"
+    },
     {
      "m": 20,
      "x": null,
@@ -74,112 +105,109 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 29,
    "time": "2026-11-28T23:30:00+00:00",
    "ev": []
   },
   {
-   "id": 1600730,
-   "league": "Chile - Segunda División",
-   "home": "Linares Unido",
-   "away": "Municipal Salamanca",
-   "hl": "https://media.api-sports.io/football/teams/15717.png",
-   "al": "https://media.api-sports.io/football/teams/18775.png",
+   "id": 1557238,
+   "league": "USA - USL Super League",
+   "home": "Brooklyn W",
+   "away": "Lexington W",
+   "hl": "https://media.api-sports.io/football/teams/24657.png",
+   "al": "https://media.api-sports.io/football/teams/24664.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 0,
    "status": "2H",
-   "minute": 90,
-   "time": "2026-11-28T22:00:00+00:00",
+   "minute": 46,
+   "time": "2026-11-28T23:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1632073,
+   "league": "Paraguay - Division Profesional - Clausura",
+   "home": "Sportivo Trinidense",
+   "away": "Deportivo Recoleta",
+   "hl": "https://media.api-sports.io/football/teams/1187.png",
+   "al": "https://media.api-sports.io/football/teams/10476.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
-     "m": 42,
+     "m": 40,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "C. Arrue"
-    },
+     "p": "Nicolás Maná"
+    }
+   ]
+  },
+  {
+   "id": 1636054,
+   "league": "Mexico - Primera Premier",
+   "home": "Deportiva Venados",
+   "away": "Chapulineros",
+   "hl": "https://media.api-sports.io/football/teams/19907.png",
+   "al": "https://media.api-sports.io/football/teams/26525.png",
+   "gh": 3,
+   "ga": 1,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-11-28T23:00:00+00:00",
+   "ev": [
     {
-     "m": 45,
-     "x": 3,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     },
     {
-     "m": 47,
+     "m": 17,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 38,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "F. Duran"
+     "p": null
     },
     {
-     "m": 47,
+     "m": 44,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "R. Melendez"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Arrue"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "C. Arrue"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "F. Duran"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "F. Arenas"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
   },
   {
-   "id": 1631830,
-   "league": "Mexico - Liga Premier Serie A",
-   "home": "Guerreros",
-   "away": "Atlético Saltillo",
-   "hl": "https://media.api-sports.io/football/teams/26426.png",
-   "al": "https://media.api-sports.io/football/teams/15919.png",
-   "gh": 2,
+   "id": 1639062,
+   "league": "New-Zealand - National League - National",
+   "home": "Auckland FC 2",
+   "away": "Auckland City",
+   "hl": "https://media.api-sports.io/football/teams/26722.png",
+   "al": "https://media.api-sports.io/football/teams/2537.png",
+   "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 89,
-   "time": "2026-11-28T22:00:00+00:00",
+   "minute": 54,
+   "time": "2026-11-28T23:00:00+00:00",
    "ev": [
     {
-     "m": 28,
+     "m": 14,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -187,11 +215,120 @@
      "p": null
     },
     {
-     "m": 31,
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1650249,
+   "league": "Brazil - Serie B",
+   "home": "Fortaleza EC",
+   "away": "Criciuma",
+   "hl": "https://media.api-sports.io/football/teams/154.png",
+   "al": "https://media.api-sports.io/football/teams/140.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 48,
+   "time": "2026-11-28T23:00:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Rómulo Otero"
+    },
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Lucas Xavier Gazal"
+    },
+    {
+     "m": 27,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "Maílton"
+    },
+    {
+     "m": 45,
+     "x": 4,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Lucas Xavier Gazal"
+    }
+   ]
+  },
+  {
+   "id": 1651632,
+   "league": "Argentina - Liga Profesional Argentina",
+   "home": "Velez Sarsfield",
+   "away": "Independiente",
+   "hl": "https://media.api-sports.io/football/teams/438.png",
+   "al": "https://media.api-sports.io/football/teams/453.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-11-28T23:00:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nahuel Banegas"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Manuel Lanzini"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Felipe Tempone"
+    }
+   ]
+  },
+  {
+   "id": 1652981,
+   "league": "Nicaragua - Primera Division",
+   "home": "UNAN Managua",
+   "away": "Walter Ferretti",
+   "hl": "https://media.api-sports.io/football/teams/4647.png",
+   "al": "https://media.api-sports.io/football/teams/4648.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-11-28T23:00:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
      "p": null
     },
     {
@@ -203,9 +340,9 @@
      "p": null
     },
     {
-     "m": 56,
+     "m": 51,
      "x": null,
-     "s": "h",
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -221,8 +358,8 @@
    "al": "https://media.api-sports.io/football/teams/16142.png",
    "gh": 0,
    "ga": 1,
-   "status": "BT",
-   "minute": null,
+   "status": "ET",
+   "minute": 99,
    "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
@@ -234,20 +371,6 @@
      "p": "B. Frantz"
     }
    ]
-  },
-  {
-   "id": 1557238,
-   "league": "USA - USL Super League",
-   "home": "Brooklyn W",
-   "away": "Lexington W",
-   "hl": "https://media.api-sports.io/football/teams/24657.png",
-   "al": "https://media.api-sports.io/football/teams/24664.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:00:00+00:00",
-   "ev": []
   },
   {
    "id": 1557239,
@@ -351,154 +474,6 @@
    ]
   },
   {
-   "id": 1632073,
-   "league": "Paraguay - Division Profesional - Clausura",
-   "home": "Sportivo Trinidense",
-   "away": "Deportivo Recoleta",
-   "hl": "https://media.api-sports.io/football/teams/1187.png",
-   "al": "https://media.api-sports.io/football/teams/10476.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nicolás Maná"
-    }
-   ]
-  },
-  {
-   "id": 1636054,
-   "league": "Mexico - Primera Premier",
-   "home": "Deportiva Venados",
-   "away": "Chapulineros",
-   "hl": "https://media.api-sports.io/football/teams/19907.png",
-   "al": "https://media.api-sports.io/football/teams/26525.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1639062,
-   "league": "New-Zealand - National League - National",
-   "home": "Auckland FC 2",
-   "away": "Auckland City",
-   "hl": "https://media.api-sports.io/football/teams/26722.png",
-   "al": "https://media.api-sports.io/football/teams/2537.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1650249,
-   "league": "Brazil - Serie B",
-   "home": "Fortaleza EC",
-   "away": "Criciuma",
-   "hl": "https://media.api-sports.io/football/teams/154.png",
-   "al": "https://media.api-sports.io/football/teams/140.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Rómulo Otero"
-    },
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Lucas Xavier Gazal"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Maílton"
-    },
-    {
-     "m": 45,
-     "x": 4,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Lucas Xavier Gazal"
-    }
-   ]
-  },
-  {
    "id": 1651070,
    "league": "Argentina - Primera Nacional",
    "home": "Deportivo Madryn",
@@ -546,63 +521,32 @@
    ]
   },
   {
-   "id": 1651632,
-   "league": "Argentina - Liga Profesional Argentina",
-   "home": "Velez Sarsfield",
-   "away": "Independiente",
-   "hl": "https://media.api-sports.io/football/teams/438.png",
-   "al": "https://media.api-sports.io/football/teams/453.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:00:00+00:00",
+   "id": 1631830,
+   "league": "Mexico - Liga Premier Serie A",
+   "home": "Guerreros",
+   "away": "Atlético Saltillo",
+   "hl": "https://media.api-sports.io/football/teams/26426.png",
+   "al": "https://media.api-sports.io/football/teams/15919.png",
+   "gh": 2,
+   "ga": 2,
+   "status": "P",
+   "minute": null,
+   "time": "2026-11-28T22:00:00+00:00",
    "ev": [
     {
-     "m": 30,
+     "m": 28,
      "x": null,
      "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nahuel Banegas"
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     },
     {
-     "m": 38,
+     "m": 31,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Manuel Lanzini"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Felipe Tempone"
-    }
-   ]
-  },
-  {
-   "id": 1652981,
-   "league": "Nicaragua - Primera Division",
-   "home": "UNAN Managua",
-   "away": "Walter Ferretti",
-   "hl": "https://media.api-sports.io/football/teams/4647.png",
-   "al": "https://media.api-sports.io/football/teams/4648.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-28T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     },
     {
@@ -611,6 +555,30 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 7,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 5,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
      "p": null
     }
    ]
