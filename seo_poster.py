@@ -86,8 +86,10 @@ def publish(title, content, labels, slug="", draft=None):
         print("=== DRY ===", title, "| slug:", slug, labels)
         print(content)
         return
-    first = slug if (slug and not draft) else title
-    post = sb.publish(first, content, labels, draft=draft)
+    # الرابط الثابت يُبنى من عنوان أول نشر، فننشر بعنوان إنجليزي ثم نرجع العنوان العربي.
+    # المسودات: ننشرها لحظيًا بالعنوان الإنجليزي ثم نرجعها مسودة فيبقى رابطها الإنجليزي عند نشرك لها.
+    first = slug or title
+    post = sb.publish(first, content, labels, draft=draft and first == title)
     _last["post"] = post
     if first != title:
         # نرجع العنوان العربي فورًا ويبقى الرابط الإنجليزي
@@ -100,6 +102,14 @@ def publish(title, content, labels, slug="", draft=None):
                 time.sleep(5)
         else:
             print("::warning::نُشر بعنوان إنجليزي ولم يُحدَّث: " + post.get("url", ""), flush=True)
+        if draft:
+            for i in range(3):
+                try:
+                    sb.blogger(f"/posts/{post['id']}/revert", "POST")
+                    break
+                except Exception as e:
+                    print("تعذر إرجاعه مسودة، إعادة المحاولة", why(e), flush=True)
+                    time.sleep(5)
     print("نُشر" + (" (مسودة)" if draft else "") + ":", title, post.get("url", ""))
 
 
@@ -573,7 +583,7 @@ def run_reports():
     dc = Q.day_counts(st)
     cap = int(os.environ.get("DAILY_REPORTS", "2"))
     limit = min(int(os.environ.get("MAX_REPORTS", "1")), cap - dc["rep"],
-                int(os.environ.get("DAILY_LIVE_TOTAL", "7")) - dc["rep"] - dc["pub"])  # المجموع لا يتجاوز 7 منشورة + 3 مسودات
+                int(os.environ.get("DAILY_LIVE_TOTAL", "60")) - dc["rep"] - dc["pub"])  # حد مفتوح (29 نوفمبر مساءً) مع بقاء الفلترة
     if limit <= 0:
         print("اكتملت حصة تقارير اليوم")
         return
@@ -766,7 +776,9 @@ def _reports_loop(st, cands, limit, pages=None):
                 print("=== DRY تقرير ===", title, slug, f"{len(prose.split())} كلمة", flush=True)
                 made += 1
                 continue
-            publish(title, body, ["تقارير المباريات", league_ar] + clean_tags([home_ar, away_ar]), slug=slug)
+            big = th.get("name") in Q.BIG_TEAMS_API and ta.get("name") in Q.BIG_TEAMS_API
+            publish(title, body, ["تقارير المباريات", league_ar] + (["أخبار مهمة"] if big else [])
+                    + clean_tags([home_ar, away_ar]), slug=slug)
             st["reports"].append(fid)
             print("نُشر تقرير جديد:", title, (_last.get("post") or {}).get("url"), flush=True)
             if pg:
@@ -929,7 +941,7 @@ def _news_loop(seen, st):
     cap_draft = int(os.environ.get("DAILY_DRAFTS", "3"))
     # حصة مرنة (29 نوفمبر): 10 يوميًا = 3 مسودات + 7 منشورة تتقاسمها التقارير والأخبار.
     # نحجز أماكن للمباريات المهمة المتبقية اليوم فقط، وإذا ما فيه مباريات تذهب كل الأماكن لأهم الأخبار.
-    live_total = int(os.environ.get("DAILY_LIVE_TOTAL", "7"))
+    live_total = int(os.environ.get("DAILY_LIVE_TOTAL", "60"))  # حد مفتوح بطلب المالك، والفلترة كما هي
     rep_cap = int(os.environ.get("DAILY_REPORTS", "4"))
     reserve = min(max(0, rep_cap - dc["rep"]), _pending_important(st))
     cap_live = max(0, live_total - dc["rep"] - reserve)
@@ -970,6 +982,7 @@ def _news_loop(seen, st):
                     '{"talk_today": "نعم أو لا: هل سيتكلم عنه جمهور كرة القدم العربي اليوم؟ (هدف عالمي، تألق نجم، رقم قياسي، مباراة مثيرة، انتقال كبير، إقالة، تصريح مثير، إصابة مؤثرة، قصة لاعب لافتة)",'
                     ' "category": "واحد من: transfer, sacking, statement, record, star, goal, injury, story, match, schedule, lineup, tv, women, other",'
                     ' "confirmed": "نعم إذا كان الخبر مؤكدًا رسميًا أو من مصدر موثوق، لا إذا كان شائعة",'
+                    ' "important": "نعم فقط إذا كان خبرًا كبيرًا أو عاجلًا مؤكدًا (انتقال كبير رسمي، إقالة مدرب كبير، إصابة نجم كبير، رقم قياسي تاريخي، خبر منتخب مهم)، وإلا لا",'
                     ' "title": "عنوان واضح للبحث بحدود 60 حرفًا يتضمن الاسم الأبرز",'
                     ' "description": "وصف للبحث بحدود 150 حرفًا",'
                     ' "intro": "فقرة افتتاحية من جملتين تلخص الخبر",'
@@ -995,7 +1008,8 @@ def _news_loop(seen, st):
                     continue
                 if str(data.get("confirmed", "")).strip().startswith("لا") and not re.search(r"تقارير|تقرير|أنباء|مصادر", data["title"]):
                     data["title"] = "تقارير: " + data["title"].strip()
-                for k in ("talk_today", "category", "confirmed"):
+                important = sc >= 3 or str(data.get("important", "")).strip().startswith("نعم")
+                for k in ("talk_today", "category", "confirmed", "important"):
                     data.pop(k, None)
                 data = Q.proofread(data)
                 esc = html.escape
@@ -1032,7 +1046,8 @@ def _news_loop(seen, st):
                                     "أخبار كرة القدم", credit)
                 if LAST_IMAGE_KIND in ("photo", "teams"):
                     body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
-                publish(ar_title, body, ["أخبار كرة القدم"] + tags, slug=slug, draft=want_draft)
+                labels = ["أخبار كرة القدم"] + (["أخبار مهمة"] if important else []) + tags
+                publish(ar_title, body, labels, slug=slug, draft=want_draft)
                 seen.add(key)
                 dc["draft" if want_draft else "pub"] += 1
                 recent.append(title)
