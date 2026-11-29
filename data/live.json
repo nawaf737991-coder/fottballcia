@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T21:20:22+03:00",
- "ts": 1795976422,
+ "updated": "2026-11-29T21:30:26+03:00",
+ "ts": 1795977026,
  "matches": [
   {
    "id": 1494819,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-11-29T18:15:00+00:00",
    "ev": [
     {
@@ -35,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 3,
+   "minute": 13,
    "time": "2026-11-29T18:15:00+00:00",
    "ev": []
   },
@@ -46,10 +46,10 @@
    "away": "Club Brugge KV",
    "hl": "https://media.api-sports.io/football/teams/733.png",
    "al": "https://media.api-sports.io/football/teams/569.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 40,
+   "minute": 45,
    "time": "2026-11-29T17:30:00+00:00",
    "ev": [
     {
@@ -67,6 +67,14 @@
      "t": "Var",
      "d": "Goal cancelled",
      "p": "Hugo Vetlesen"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Salieu Drammeh"
     }
    ]
   },
@@ -77,12 +85,21 @@
    "away": "Liège",
    "hl": "https://media.api-sports.io/football/teams/5931.png",
    "al": "https://media.api-sports.io/football/teams/6220.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-11-29T18:15:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Mathisse Dassen"
+    }
+   ]
   },
   {
    "id": 1565312,
@@ -91,10 +108,10 @@
    "away": "FC Botosani",
    "hl": "https://media.api-sports.io/football/teams/6231.png",
    "al": "https://media.api-sports.io/football/teams/2581.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-11-29T18:00:00+00:00",
    "ev": [
     {
@@ -120,6 +137,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "F. Stojilkovic"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "C. Vulturar"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Sinyan"
     }
    ]
   },
@@ -133,9 +166,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-11-29T18:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jonathan Buatu"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Walace França"
+    }
+   ]
   },
   {
    "id": 1629752,
@@ -147,7 +197,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-11-29T18:00:00+00:00",
    "ev": []
   },
@@ -161,7 +211,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-11-29T18:00:00+00:00",
    "ev": []
   },
@@ -175,7 +225,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-11-29T18:00:00+00:00",
    "ev": [
     {
@@ -198,7 +248,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 16,
+   "minute": 26,
    "time": "2026-11-29T18:00:00+00:00",
    "ev": []
   },
@@ -210,15 +260,23 @@
    "hl": "https://media.api-sports.io/football/teams/13116.png",
    "al": "https://media.api-sports.io/football/teams/22354.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 16,
+   "minute": 26,
    "time": "2026-11-29T18:00:00+00:00",
    "ev": [
     {
      "m": 7,
      "x": null,
      "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 16,
+     "x": null,
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -235,7 +293,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -269,6 +327,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Noa Skoko"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Slavko Bralić"
     }
    ]
   },
@@ -282,7 +348,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -345,7 +411,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 59,
+   "minute": 69,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -379,6 +445,14 @@
      "t": "Var",
      "d": "Penalty cancelled",
      "p": "Samuele Birindelli"
+    },
+    {
+     "m": 66,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Andrea Carboni"
     }
    ]
   },
@@ -392,7 +466,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -406,235 +480,6 @@
    ]
   },
   {
-   "id": 1553240,
-   "league": "Poland - Ekstraklasa",
-   "home": "Legia Warszawa",
-   "away": "Wieczysta Kraków",
-   "hl": "https://media.api-sports.io/football/teams/339.png",
-   "al": "https://media.api-sports.io/football/teams/17115.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Bartosz Kapustka"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Michal Sevcik"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Michal Sevcik"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "José Antonio de la Rosa Garrido"
-    }
-   ]
-  },
-  {
-   "id": 1557477,
-   "league": "England - Premier League",
-   "home": "Arsenal",
-   "away": "Manchester City",
-   "hl": "https://media.api-sports.io/football/teams/42.png",
-   "al": "https://media.api-sports.io/football/teams/50.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Riccardo Calafiori"
-    },
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mikel Merino"
-    },
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mikel Arteta Amatriain"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Enzo Fernández"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Erling Haaland"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Iliman Ndiaye"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kai Havertz"
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Bruno Guimarães"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Enzo Fernández"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jurriën Timber"
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Gianluigi Donnarumma"
-    }
-   ]
-  },
-  {
-   "id": 1558051,
-   "league": "Slovenia - 1. SNL",
-   "home": "Koper",
-   "away": "Celje",
-   "hl": "https://media.api-sports.io/football/teams/4374.png",
-   "al": "https://media.api-sports.io/football/teams/4360.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 86,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Z. Zuzek"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Kucys"
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Kucys"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Bangaly"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "B. Negouai"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Seslar"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Irabor"
-    }
-   ]
-  },
-  {
    "id": 1560088,
    "league": "Czech-Republic - Czech Liga",
    "home": "Zlin",
@@ -644,7 +489,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -699,7 +544,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-11-29T16:45:00+00:00",
    "ev": [
     {
@@ -749,6 +594,69 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Maksim Nenakhov"
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Makhmud Makhamadzhonov"
+    },
+    {
+     "m": 74,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nikolay Titkov"
+    }
+   ]
+  },
+  {
+   "id": 1570851,
+   "league": "Spain - Primera División RFEF - Group 1",
+   "home": "Real Avilés",
+   "away": "Mirandes",
+   "hl": "https://media.api-sports.io/football/teams/9632.png",
+   "al": "https://media.api-sports.io/football/teams/799.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-11-29T17:15:00+00:00",
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Martinez"
+    },
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Arambarri"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Lozano"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Dorrio"
     }
    ]
   },
@@ -759,10 +667,10 @@
    "away": "Girona II",
    "hl": "https://media.api-sports.io/football/teams/9675.png",
    "al": "https://media.api-sports.io/football/teams/15343.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -772,6 +680,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "B. El Amerani"
+    },
+    {
+     "m": 72,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -785,7 +701,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -799,85 +715,6 @@
    ]
   },
   {
-   "id": 1575232,
-   "league": "Germany - Bundesliga",
-   "home": "1899 Hoffenheim",
-   "away": "FC Augsburg",
-   "hl": "https://media.api-sports.io/football/teams/167.png",
-   "al": "https://media.api-sports.io/football/teams/170.png",
-   "gh": 0,
-   "ga": 4,
-   "status": "2H",
-   "minute": 84,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yannik Keitel"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Juma Bah"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Mats Rots"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Fabian Rieder"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty cancelled",
-     "p": "Andrej Kramarić"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Marius Wolf"
-    },
-    {
-     "m": 45,
-     "x": 7,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Juma Bah"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Hennes Behrens"
-    }
-   ]
-  },
-  {
    "id": 1593367,
    "league": "Greece - Super League 1",
    "home": "Aris Thessalonikis",
@@ -887,7 +724,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -897,6 +734,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Lorenzo Pirola"
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Tino Kadewere"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nayair Tiknizyan"
     }
    ]
   },
@@ -910,7 +763,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 58,
+   "minute": 68,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -936,6 +789,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "S. Yago"
+    },
+    {
+     "m": 67,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Pepe"
     }
    ]
   },
@@ -949,7 +810,7 @@
    "gh": 3,
    "ga": 3,
    "status": "2H",
-   "minute": 87,
+   "minute": 90,
    "time": "2026-11-29T16:30:00+00:00",
    "ev": [
     {
@@ -1027,368 +888,6 @@
    ]
   },
   {
-   "id": 1608390,
-   "league": "Italy - Serie C - Girone A",
-   "home": "Renate",
-   "away": "Folgore Caratese",
-   "hl": "https://media.api-sports.io/football/teams/875.png",
-   "al": "https://media.api-sports.io/football/teams/9450.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Dore"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "K. Mezsargs"
-    },
-    {
-     "m": 64,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "L. Kerrigan"
-    },
-    {
-     "m": 66,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Dore"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Careccia"
-    }
-   ]
-  },
-  {
-   "id": 1608761,
-   "league": "Italy - Serie C - Girone B",
-   "home": "Atalanta II",
-   "away": "Forli",
-   "hl": "https://media.api-sports.io/football/teams/22104.png",
-   "al": "https://media.api-sports.io/football/teams/1688.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "V. Coveri"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "L. Munaretti"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Idele"
-    },
-    {
-     "m": 46,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Guerini"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "G. Misitano"
-    },
-    {
-     "m": 79,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "D. Macri"
-    }
-   ]
-  },
-  {
-   "id": 1608770,
-   "league": "Italy - Serie C - Girone B",
-   "home": "Vis Pesaro",
-   "away": "Sambenedettese",
-   "hl": "https://media.api-sports.io/football/teams/1708.png",
-   "al": "https://media.api-sports.io/football/teams/871.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 24,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Ebano"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Nicoli"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Candellori"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Maucci"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Di Paola"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Pucciarelli"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Faggioli"
-    }
-   ]
-  },
-  {
-   "id": 1609141,
-   "league": "Italy - Serie C - Girone C",
-   "home": "Bari",
-   "away": "Savoia",
-   "hl": "https://media.api-sports.io/football/teams/508.png",
-   "al": "https://media.api-sports.io/football/teams/9564.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Della Morte"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Darboe"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Mendicino"
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Scotti"
-    }
-   ]
-  },
-  {
-   "id": 1609145,
-   "league": "Italy - Serie C - Girone C",
-   "home": "Crotone",
-   "away": "AZ Picerno",
-   "hl": "https://media.api-sports.io/football/teams/501.png",
-   "al": "https://media.api-sports.io/football/teams/1587.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Egharevba"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Tordini"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Zunno"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Giron"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Egharevba"
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Bellodi"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "N. Armini"
-    }
-   ]
-  },
-  {
-   "id": 1613118,
-   "league": "Spain - Tercera División RFEF - Group 2",
-   "home": "Caudal",
-   "away": "San Martín",
-   "hl": "https://media.api-sports.io/football/teams/9619.png",
-   "al": "https://media.api-sports.io/football/teams/9633.png",
-   "gh": 2,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 50,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1614342,
    "league": "Spain - Tercera División RFEF - Group 6",
    "home": "Crevillente",
@@ -1398,7 +897,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-11-29T17:15:00+00:00",
    "ev": []
   },
@@ -1412,7 +911,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 65,
+   "minute": 75,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -1435,206 +934,9 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1618021,
-   "league": "Spain - Tercera División RFEF - Group 18",
-   "home": "Villarrobledo",
-   "away": "Illescas",
-   "hl": "https://media.api-sports.io/football/teams/9602.png",
-   "al": "https://media.api-sports.io/football/teams/9901.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 61,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1622668,
-   "league": "Kuwait - Premier League",
-   "home": "Al Nasar",
-   "away": "Al Jahra",
-   "hl": "https://media.api-sports.io/football/teams/3536.png",
-   "al": "https://media.api-sports.io/football/teams/3534.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "2H",
-   "minute": 85,
-   "time": "2026-11-29T16:35:00+00:00",
-   "ev": [
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1628054,
-   "league": "Iraq - Iraqi League",
-   "home": "Duhok",
-   "away": "Diyala",
-   "hl": "https://media.api-sports.io/football/teams/20463.png",
-   "al": "https://media.api-sports.io/football/teams/25061.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 5,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Dhulfiqar Younis Al-Imari"
-    },
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Sadiq Jamal Hamd"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mohammad Anez"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Mahmoud Al Mawas"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Karsan Doski"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Sadiq Jamal Hamd"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Muntadher Mohammed"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Igor Henrique"
-    },
-    {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Younis Hamoud"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "hassan emad"
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Safaa Hadi"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Youssri Arfaoui"
-    }
-   ]
   },
   {
    "id": 1628056,
@@ -1646,7 +948,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-11-29T16:30:00+00:00",
    "ev": [
     {
@@ -1798,62 +1100,15 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1648823,
-   "league": "Malta - Premier League",
-   "home": "Marsaxlokk",
-   "away": "Sliema Wanderers",
-   "hl": "https://media.api-sports.io/football/teams/14507.png",
-   "al": "https://media.api-sports.io/football/teams/4628.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-11-29T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Garcia"
+     "p": "A. Curcio"
     },
     {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "O. El Hasni"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "U. Arias"
-    },
-    {
-     "m": 78,
-     "x": null,
+     "m": 90,
+     "x": 6,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "A. Satariano"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Mafoumbi"
+     "p": "I. Saric"
     }
    ]
   },
@@ -1864,10 +1119,10 @@
    "away": "Pitbulls Santa Barbara FC",
    "hl": "https://media.api-sports.io/football/teams/2043.png",
    "al": "https://media.api-sports.io/football/teams/26343.png",
-   "gh": 6,
+   "gh": 5,
    "ga": 0,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-11-29T17:00:00+00:00",
    "ev": [
     {
@@ -1904,14 +1159,6 @@
     },
     {
      "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 60,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -2027,53 +1274,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Georges Mikautadze"
-    }
-   ]
-  },
-  {
-   "id": 1570851,
-   "league": "Spain - Primera División RFEF - Group 1",
-   "home": "Real Avilés",
-   "away": "Mirandes",
-   "hl": "https://media.api-sports.io/football/teams/9632.png",
-   "al": "https://media.api-sports.io/football/teams/799.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-29T17:15:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Martinez"
-    },
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Arambarri"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Lozano"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Dorrio"
     }
    ]
   },
