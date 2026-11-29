@@ -1,7 +1,21 @@
 {
- "updated": "2026-11-30T01:30:27+03:00",
- "ts": 1795991427,
+ "updated": "2026-11-30T01:40:29+03:00",
+ "ts": 1795992029,
  "matches": [
+  {
+   "id": 1492470,
+   "league": "Brazil - Serie A",
+   "home": "Atletico-MG",
+   "away": "Vasco DA Gama",
+   "hl": "https://media.api-sports.io/football/teams/1062.png",
+   "al": "https://media.api-sports.io/football/teams/133.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-11-29T22:30:00+00:00",
+   "ev": []
+  },
   {
    "id": 1600700,
    "league": "Chile - Segunda División",
@@ -12,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 32,
+   "minute": 42,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
@@ -21,6 +35,14 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
      "p": null
     }
    ]
@@ -35,7 +57,7 @@
    "gh": 3,
    "ga": 2,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
@@ -88,18 +110,79 @@
    "hl": "https://media.api-sports.io/football/teams/818.png",
    "al": "https://media.api-sports.io/football/teams/19737.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-11-29T22:00:00+00:00",
    "ev": [
     {
-     "m": 22,
+     "m": 39,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1651538,
+   "league": "Venezuela - Primera División",
+   "home": "Deportivo Tachira FC",
+   "away": "Carabobo FC",
+   "hl": "https://media.api-sports.io/football/teams/2807.png",
+   "al": "https://media.api-sports.io/football/teams/2810.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-11-29T22:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1492477,
+   "league": "Brazil - Serie A",
+   "home": "Mirassol",
+   "away": "Atletico Paranaense",
+   "hl": "https://media.api-sports.io/football/teams/7848.png",
+   "al": "https://media.api-sports.io/football/teams/134.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-11-29T21:30:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Carlos Eduardo de Oliveira Alve"
+    },
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Edson Carioca"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Lucas Oliveira"
+    },
+    {
+     "m": 45,
+     "x": 3,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jose Roberto"
     }
    ]
   },
@@ -113,7 +196,7 @@
    "gh": 0,
    "ga": 4,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-11-29T21:00:00+00:00",
    "ev": [
     {
@@ -184,7 +267,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-11-29T21:00:00+00:00",
    "ev": [
     {
@@ -250,61 +333,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Martin Gomez"
-    }
-   ]
-  },
-  {
-   "id": 1575549,
-   "league": "Portugal - Primeira Liga",
-   "home": "FC Porto",
-   "away": "Sporting CP",
-   "hl": "https://media.api-sports.io/football/teams/212.png",
-   "al": "https://media.api-sports.io/football/teams/228.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-29T20:30:00+00:00",
-   "ev": [
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gabri Veiga"
     },
     {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Samuel Aghehowa"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Zaidu Sanusi"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jan Bednarek"
-    },
-    {
-     "m": 86,
+     "m": 70,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Ibrahima Ba"
+     "p": "Cristian Toro"
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kevin Altez"
     }
    ]
   },
@@ -315,10 +359,10 @@
    "away": "Always Ready",
    "hl": "https://media.api-sports.io/football/teams/3702.png",
    "al": "https://media.api-sports.io/football/teams/3700.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 57,
+   "minute": 67,
    "time": "2026-11-29T21:15:00+00:00",
    "ev": [
     {
@@ -360,6 +404,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Erwin Mario Saavedra"
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nicolas Benjamin Villarroel Galindo"
     }
    ]
   },
@@ -373,7 +425,7 @@
    "gh": 2,
    "ga": 2,
    "status": "ET",
-   "minute": 116,
+   "minute": 120,
    "time": "2026-11-29T20:00:00+00:00",
    "ev": [
     {
@@ -513,19 +565,19 @@
     },
     {
      "m": 45,
-     "x": 1,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "André Carrillo"
-    },
-    {
-     "m": 45,
      "x": 2,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Francis Amuzu"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "André Carrillo"
     }
    ]
   },
@@ -557,53 +609,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Gustavo Neves"
-    }
-   ]
-  },
-  {
-   "id": 1492477,
-   "league": "Brazil - Serie A",
-   "home": "Mirassol",
-   "away": "Atletico Paranaense",
-   "hl": "https://media.api-sports.io/football/teams/7848.png",
-   "al": "https://media.api-sports.io/football/teams/134.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-29T21:30:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Carlos Eduardo de Oliveira Alve"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Edson Carioca"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Lucas Oliveira"
-    },
-    {
-     "m": 45,
-     "x": 3,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jose Roberto"
     }
    ]
   }
