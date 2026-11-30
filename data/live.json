@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T17:10:28+03:00",
- "ts": 1796047828,
+ "updated": "2026-11-30T17:20:15+03:00",
+ "ts": 1796048415,
  "matches": [
   {
    "id": 1507265,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": []
   },
@@ -26,9 +26,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-11-30T14:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "T. Oloko-Obi"
+    }
+   ]
   },
   {
    "id": 1507268,
@@ -40,9 +49,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-11-30T14:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "P. Marakvelidze"
+    }
+   ]
   },
   {
    "id": 1577607,
@@ -54,8 +72,31 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-11-30T14:00:00+00:00",
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1606570,
+   "league": "Qatar - Second Division",
+   "home": "Al Rayyan SC B",
+   "away": "Al Bidda SC",
+   "hl": "https://media.api-sports.io/football/teams/2909.png",
+   "al": "https://media.api-sports.io/football/teams/2925.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-11-30T14:15:00+00:00",
    "ev": []
   },
   {
@@ -65,10 +106,10 @@
    "away": "Millwall U21",
    "hl": "https://media.api-sports.io/football/teams/11912.png",
    "al": "https://media.api-sports.io/football/teams/20095.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": [
     {
@@ -77,7 +118,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "T. Ndige"
     },
     {
      "m": 6,
@@ -85,7 +126,15 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "T. Woodward"
+    },
+    {
+     "m": 16,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Y. Griffith"
     }
    ]
   },
@@ -113,40 +162,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1653244,
-   "league": "World - World Cup - U17",
-   "home": "Belgium U17",
-   "away": "Saudi Arabia U17",
-   "hl": "https://media.api-sports.io/football/teams/17942.png",
-   "al": "https://media.api-sports.io/football/teams/21444.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-11-30T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Edgard Opoku"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jelle Driessen"
-    }
-   ]
   },
   {
    "id": 1553926,
@@ -158,7 +176,7 @@
    "gh": 1,
    "ga": 3,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -242,10 +260,10 @@
    "away": "Fratria",
    "hl": "https://media.api-sports.io/football/teams/8543.png",
    "al": "https://media.api-sports.io/football/teams/21836.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -311,6 +329,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": null
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -324,7 +350,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -358,6 +384,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -371,7 +405,7 @@
    "gh": 3,
    "ga": 2,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-11-30T12:35:00+00:00",
    "ev": [
     {
@@ -466,7 +500,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -489,7 +523,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -544,7 +578,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -580,9 +614,33 @@
      "p": "slimane bouteldja"
     },
     {
-     "m": 48,
+     "m": 47,
      "x": null,
      "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Cheick Kamara Issouf"
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "salim akkal"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "abdelhamid driss"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
      "t": "Card",
      "d": "Yellow Card",
      "p": null
@@ -597,9 +655,9 @@
    "hl": "https://media.api-sports.io/football/teams/2463.png",
    "al": "https://media.api-sports.io/football/teams/2467.png",
    "gh": 0,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 73,
+   "minute": 82,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -617,6 +675,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "D. Omedi"
+    },
+    {
+     "m": 74,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "P. Okoth"
     }
    ]
   },
@@ -630,7 +696,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -661,7 +727,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -700,7 +766,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": []
   },
@@ -714,7 +780,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 78,
+   "minute": 88,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": []
   },
@@ -728,7 +794,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-11-30T12:45:00+00:00",
    "ev": [
     {
@@ -742,6 +808,29 @@
    ]
   },
   {
+   "id": 1651528,
+   "league": "Tunisia - Ligue 2",
+   "home": "Ksour Essef",
+   "away": "Kalaâ Sport",
+   "hl": "https://media.api-sports.io/football/teams/10649.png",
+   "al": "https://media.api-sports.io/football/teams/10614.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-11-30T13:00:00+00:00",
+   "ev": [
+    {
+     "m": 45,
+     "x": 1,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
    "id": 1651530,
    "league": "Tunisia - Ligue 2",
    "home": "Sfax Railways",
@@ -751,8 +840,22 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-11-30T13:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1652057,
+   "league": "Kenya - Super League",
+   "home": "Naivas",
+   "away": "BB FC",
+   "hl": "https://media.api-sports.io/football/teams/19488.png",
+   "al": "https://media.api-sports.io/football/teams/28565.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-11-30T12:00:00+00:00",
    "ev": []
   },
   {
@@ -765,7 +868,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -860,7 +963,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -904,10 +1007,10 @@
    "away": "Mozambique U17",
    "hl": "https://media.api-sports.io/football/teams/12502.png",
    "al": "https://media.api-sports.io/football/teams/27742.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 62,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -925,45 +1028,47 @@
      "t": "Var",
      "d": "Card upgrade cancelled",
      "p": "Diego Elias Pelembe"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Rodrigo Azevedo de Souza Júnior"
     }
    ]
   },
   {
-   "id": 1651528,
-   "league": "Tunisia - Ligue 2",
-   "home": "Ksour Essef",
-   "away": "Kalaâ Sport",
-   "hl": "https://media.api-sports.io/football/teams/10649.png",
-   "al": "https://media.api-sports.io/football/teams/10614.png",
+   "id": 1653244,
+   "league": "World - World Cup - U17",
+   "home": "Belgium U17",
+   "away": "Saudi Arabia U17",
+   "hl": "https://media.api-sports.io/football/teams/17942.png",
+   "al": "https://media.api-sports.io/football/teams/21444.png",
    "gh": 1,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-11-30T13:00:00+00:00",
+   "time": "2026-11-30T13:30:00+00:00",
    "ev": [
     {
-     "m": 45,
-     "x": 1,
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Edgard Opoku"
+    },
+    {
+     "m": 34,
+     "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Jelle Driessen"
     }
    ]
-  },
-  {
-   "id": 1652057,
-   "league": "Kenya - Super League",
-   "home": "Naivas",
-   "away": "BB FC",
-   "hl": "https://media.api-sports.io/football/teams/19488.png",
-   "al": "https://media.api-sports.io/football/teams/28565.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-30T12:00:00+00:00",
-   "ev": []
   }
  ]
 }
