@@ -1,7 +1,21 @@
 {
- "updated": "2026-11-30T14:00:22+03:00",
- "ts": 1796036422,
+ "updated": "2026-11-30T14:10:27+03:00",
+ "ts": 1796037027,
  "matches": [
+  {
+   "id": 1565541,
+   "league": "Ukraine - Premier League",
+   "home": "Kudrivka",
+   "away": "FC Kharkiv",
+   "hl": "https://media.api-sports.io/football/teams/21953.png",
+   "al": "https://media.api-sports.io/football/teams/3628.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 7,
+   "time": "2026-11-30T11:00:00+00:00",
+   "ev": []
+  },
   {
    "id": 1581572,
    "league": "Armenia - Premier League",
@@ -12,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 1,
+   "minute": 11,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": []
   },
@@ -26,7 +40,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-30T10:30:00+00:00",
    "ev": [
     {
@@ -57,8 +71,22 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-30T10:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1650666,
+   "league": "Hong-Kong - Premier League U22",
+   "home": "Eastern District U22",
+   "away": "Hong Kong FC U22",
+   "hl": "https://media.api-sports.io/football/teams/28698.png",
+   "al": "https://media.api-sports.io/football/teams/28699.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-11-30T11:00:00+00:00",
    "ev": []
   },
   {
@@ -92,9 +120,9 @@
    "hl": "https://media.api-sports.io/football/teams/28563.png",
    "al": "https://media.api-sports.io/football/teams/26663.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": []
   },
@@ -108,7 +136,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 74,
+   "minute": 84,
    "time": "2026-11-30T09:30:00+00:00",
    "ev": [
     {
@@ -178,8 +206,8 @@
    "al": "https://media.api-sports.io/football/teams/24585.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-11-30T10:00:00+00:00",
    "ev": [
     {
@@ -205,6 +233,37 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Danylo Sydorenko"
+    }
+   ]
+  },
+  {
+   "id": 1637729,
+   "league": "Indonesia - Liga 2",
+   "home": "Persiku Kudus",
+   "away": "PSMS Medan",
+   "hl": "https://media.api-sports.io/football/teams/24997.png",
+   "al": "https://media.api-sports.io/football/teams/2447.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 55,
+   "time": "2026-11-30T08:30:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Arrahim"
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Rangga"
     }
    ]
   },
@@ -236,37 +295,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "orest lepskyi"
-    }
-   ]
-  },
-  {
-   "id": 1637729,
-   "league": "Indonesia - Liga 2",
-   "home": "Persiku Kudus",
-   "away": "PSMS Medan",
-   "hl": "https://media.api-sports.io/football/teams/24997.png",
-   "al": "https://media.api-sports.io/football/teams/2447.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-30T08:30:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "B. Arrahim"
-    },
-    {
-     "m": 29,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Rangga"
     }
    ]
   }
