@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T00:40:19+03:00",
- "ts": 1796074819,
+ "updated": "2026-12-01T00:50:24+03:00",
+ "ts": 1796075424,
  "matches": [
   {
    "id": 1640092,
@@ -24,9 +24,9 @@
    "hl": "https://media.api-sports.io/football/teams/26900.png",
    "al": "https://media.api-sports.io/football/teams/26901.png",
    "gh": 4,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 31,
    "time": "2026-11-30T21:00:00+00:00",
    "ev": [
     {
@@ -60,6 +60,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Joao Choco"
+    },
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kenu Leandro"
     }
    ]
   },
@@ -73,7 +81,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-11-30T20:00:00+00:00",
    "ev": [
     {
@@ -107,6 +115,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Orel Mangala"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Leandro Cabrera"
     }
    ]
   },
@@ -117,10 +133,10 @@
    "away": "Famalicao",
    "hl": "https://media.api-sports.io/football/teams/211.png",
    "al": "https://media.api-sports.io/football/teams/242.png",
-   "gh": 1,
+   "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 67,
+   "minute": 77,
    "time": "2026-11-30T20:15:00+00:00",
    "ev": [
     {
@@ -146,6 +162,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Pedro Santos"
+    },
+    {
+     "m": 71,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Vangelis Pavlidis"
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Rodrigo Pinheiro"
+    },
+    {
+     "m": 75,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Vangelis Pavlidis"
     }
    ]
   },
@@ -159,7 +199,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-11-30T20:15:00+00:00",
    "ev": [
     {
@@ -209,164 +249,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Domingos José Gabriel Bandeira"
-    }
-   ]
-  },
-  {
-   "id": 1596046,
-   "league": "England - Non League Premier - Isthmian",
-   "home": "Carshalton Athletic",
-   "away": "Whyteleafe",
-   "hl": "https://media.api-sports.io/football/teams/7707.png",
-   "al": "https://media.api-sports.io/football/teams/7262.png",
-   "gh": 3,
-   "ga": 5,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Hayles"
     },
     {
-     "m": 13,
+     "m": 69,
      "x": null,
      "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Bennett"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Aromolaran"
-    },
-    {
-     "m": 46,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. West"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Aromolaran"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Fadahunsi"
-    },
-    {
-     "m": 82,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Edwards"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Sablier"
-    }
-   ]
-  },
-  {
-   "id": 1608768,
-   "league": "Italy - Serie C - Girone B",
-   "home": "Reggiana",
-   "away": "Ostia Mare",
-   "hl": "https://media.api-sports.io/football/teams/880.png",
-   "al": "https://media.api-sports.io/football/teams/9530.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 47,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "E. Tesauro"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "R. Tonin"
-    },
-    {
-     "m": 64,
-     "x": null,
-     "s": "h",
      "t": "Card",
      "d": "Red Card",
-     "p": "M. Battistini"
-    },
-    {
-     "m": 79,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Basili"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Cavaliere"
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "F. Carbone"
-    },
-    {
-     "m": 90,
-     "x": 7,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "N. Girma"
-    },
-    {
-     "m": 90,
-     "x": 2,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "K. Jonsson"
+     "p": "Diogo Martins Travassos"
     }
    ]
   },
@@ -377,10 +267,10 @@
    "away": "Tecnico Universitario",
    "hl": "https://media.api-sports.io/football/teams/1162.png",
    "al": "https://media.api-sports.io/football/teams/1151.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 3,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-30T20:30:00+00:00",
    "ev": [
     {
@@ -406,6 +296,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Julián Anaya"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Bagner Delgado"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Tomson Minda"
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "Ayrton Morales"
     }
    ]
   },
@@ -419,7 +333,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 71,
+   "minute": 82,
    "time": "2026-11-30T20:00:00+00:00",
    "ev": [
     {
@@ -461,6 +375,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Soufyan Ahannach"
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "ibrahim dieng"
     }
    ]
   }
