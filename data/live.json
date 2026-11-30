@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T12:10:14+03:00",
- "ts": 1796029814,
+ "updated": "2026-11-30T12:20:19+03:00",
+ "ts": 1796030419,
  "matches": [
   {
    "id": 1634870,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T09:00:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
+   "minute": 45,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -54,10 +54,10 @@
    "away": "Ngada",
    "hl": "https://media.api-sports.io/football/teams/28711.png",
    "al": "https://media.api-sports.io/football/teams/28710.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 40,
+   "minute": 45,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -67,22 +67,16 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "R. Bhara"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
-  },
-  {
-   "id": 1650720,
-   "league": "Indonesia - Liga Nusantara",
-   "home": "Persinab Nabire",
-   "away": "Persikutim",
-   "hl": "https://media.api-sports.io/football/teams/28716.png",
-   "al": "https://media.api-sports.io/football/teams/28714.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 39,
-   "time": "2026-11-30T08:30:00+00:00",
-   "ev": []
   },
   {
    "id": 1650721,
@@ -94,7 +88,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 40,
+   "minute": 45,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -133,7 +127,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 40,
+   "minute": 45,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -142,7 +136,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "R. Fariz"
     }
    ]
   },
@@ -156,7 +150,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-11-30T08:00:00+00:00",
    "ev": [
     {
@@ -168,6 +162,20 @@
      "p": "R. Abisha"
     }
    ]
+  },
+  {
+   "id": 1650720,
+   "league": "Indonesia - Liga Nusantara",
+   "home": "Persinab Nabire",
+   "away": "Persikutim",
+   "hl": "https://media.api-sports.io/football/teams/28716.png",
+   "al": "https://media.api-sports.io/football/teams/28714.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T08:30:00+00:00",
+   "ev": []
   }
  ]
 }
