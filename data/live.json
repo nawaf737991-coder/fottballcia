@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T15:50:29+03:00",
- "ts": 1796043029,
+ "updated": "2026-11-30T16:00:14+03:00",
+ "ts": 1796043614,
  "matches": [
   {
    "id": 1571640,
@@ -12,9 +12,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-11-30T12:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1602569,
@@ -26,32 +43,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1604074,
-   "league": "Saudi-Arabia - Division 1",
-   "home": "Al Anwar",
-   "away": "Al Zulfi",
-   "hl": "https://media.api-sports.io/football/teams/10503.png",
-   "al": "https://media.api-sports.io/football/teams/10524.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-30T12:05:00+00:00",
-   "ev": [
-    {
-     "m": 4,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "B. Malango"
-    }
-   ]
   },
   {
    "id": 1604076,
@@ -60,10 +54,10 @@
    "away": "Hajer",
    "hl": "https://media.api-sports.io/football/teams/2977.png",
    "al": "https://media.api-sports.io/football/teams/2948.png",
-   "gh": 1,
-   "ga": 0,
+   "gh": 2,
+   "ga": 1,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-11-30T12:35:00+00:00",
    "ev": [
     {
@@ -73,37 +67,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Z. Gano"
-    }
-   ]
-  },
-  {
-   "id": 1629143,
-   "league": "Kenya - FKF Premier League",
-   "home": "Mara Sugar",
-   "away": "Homeboyz",
-   "hl": "https://media.api-sports.io/football/teams/19483.png",
-   "al": "https://media.api-sports.io/football/teams/2462.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-30T12:00:00+00:00",
-   "ev": [
+    },
     {
-     "m": 12,
+     "m": 17,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "V. Ngume"
+     "p": "Z. Gano"
     },
     {
      "m": 20,
      "x": null,
-     "s": "h",
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "V. Ngume"
+     "p": "A. Amoah"
     }
    ]
   },
@@ -117,7 +96,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 17,
+   "minute": 26,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -131,6 +110,34 @@
    ]
   },
   {
+   "id": 1640092,
+   "league": "World - CAF Confederation Cup",
+   "home": "Panthers",
+   "away": "USM Alger",
+   "hl": "https://media.api-sports.io/football/teams/28151.png",
+   "al": "https://media.api-sports.io/football/teams/910.png",
+   "gh": null,
+   "ga": null,
+   "status": "1H",
+   "minute": null,
+   "time": "2026-10-20T19:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1648455,
+   "league": "Iran - Azadegan League",
+   "home": "Naft Bandar Abbas",
+   "away": "Mes Kerman",
+   "hl": "https://media.api-sports.io/football/teams/24800.png",
+   "al": "https://media.api-sports.io/football/teams/2718.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 1,
+   "time": "2026-11-30T13:00:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1648456,
    "league": "Iran - Azadegan League",
    "home": "Novin Ahvaz",
@@ -140,7 +147,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 1,
+   "minute": 10,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": []
   },
@@ -154,71 +161,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 15,
    "time": "2026-11-30T12:45:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1650509,
-   "league": "Kosovo - Superliga",
-   "home": "Drenica Skënderaj",
-   "away": "Vushtrria",
-   "hl": "https://media.api-sports.io/football/teams/14392.png",
-   "al": "https://media.api-sports.io/football/teams/14396.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-30T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "G. Kote"
-    }
-   ]
-  },
-  {
-   "id": 1650510,
-   "league": "Kosovo - Superliga",
-   "home": "Dukagjini",
-   "away": "Ballkani",
-   "hl": "https://media.api-sports.io/football/teams/14393.png",
-   "al": "https://media.api-sports.io/football/teams/12733.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-30T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 29,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
   },
   {
    "id": 1653241,
@@ -230,7 +175,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -244,73 +189,33 @@
    ]
   },
   {
-   "id": 1565541,
-   "league": "Ukraine - Premier League",
-   "home": "Kudrivka",
-   "away": "FC Kharkiv",
-   "hl": "https://media.api-sports.io/football/teams/21953.png",
-   "al": "https://media.api-sports.io/football/teams/3628.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-11-30T11:00:00+00:00",
+   "id": 1653242,
+   "league": "World - World Cup - U17",
+   "home": "Italy U17",
+   "away": "Tajikistan U17",
+   "hl": "https://media.api-sports.io/football/teams/12510.png",
+   "al": "https://media.api-sports.io/football/teams/12521.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "1H",
+   "minute": 30,
+   "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Yevgeniy Pasich"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Oleksandr Martynyuk"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Valeriy Dubko"
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Carlos Paraco"
-    },
-    {
-     "m": 56,
+     "m": 22,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Mykola Vechurko"
+     "p": "Davide Rigo"
     },
     {
-     "m": 69,
+     "m": 28,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Denys Svityukha"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Yevgen Pavlyuk"
+     "p": "diego perillo"
     }
    ]
   },
@@ -321,12 +226,21 @@
    "away": "Shenavarsazi Qeshm",
    "hl": "https://media.api-sports.io/football/teams/20802.png",
    "al": "https://media.api-sports.io/football/teams/22890.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 64,
    "time": "2026-11-30T11:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Assadi"
+    }
+   ]
   },
   {
    "id": 1648454,
@@ -338,7 +252,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 57,
+   "minute": 66,
    "time": "2026-11-30T11:30:00+00:00",
    "ev": [
     {
@@ -377,7 +291,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-11-30T11:30:00+00:00",
    "ev": []
   },
@@ -391,7 +305,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 65,
+   "minute": 74,
    "time": "2026-11-30T11:30:00+00:00",
    "ev": []
   },
@@ -438,6 +352,76 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "N. Raksachum"
+    }
+   ]
+  },
+  {
+   "id": 1604074,
+   "league": "Saudi-Arabia - Division 1",
+   "home": "Al Anwar",
+   "away": "Al Zulfi",
+   "hl": "https://media.api-sports.io/football/teams/10503.png",
+   "al": "https://media.api-sports.io/football/teams/10524.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T12:05:00+00:00",
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "B. Malango"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Gabriel"
+    }
+   ]
+  },
+  {
+   "id": 1629143,
+   "league": "Kenya - FKF Premier League",
+   "home": "Mara Sugar",
+   "away": "Homeboyz",
+   "hl": "https://media.api-sports.io/football/teams/19483.png",
+   "al": "https://media.api-sports.io/football/teams/2462.png",
+   "gh": 2,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T12:00:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "V. Ngume"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "V. Ngume"
+    },
+    {
+     "m": 45,
+     "x": 3,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -531,6 +515,91 @@
    "ev": [
     {
      "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1645682,
+   "league": "Syria - Premier League",
+   "home": "Al Nawaeir",
+   "away": "Al Ittihad",
+   "hl": "https://media.api-sports.io/football/teams/9112.png",
+   "al": "https://media.api-sports.io/football/teams/8019.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T13:00:00+00:00",
+   "ev": [
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1650509,
+   "league": "Kosovo - Superliga",
+   "home": "Drenica Skënderaj",
+   "away": "Vushtrria",
+   "hl": "https://media.api-sports.io/football/teams/14392.png",
+   "al": "https://media.api-sports.io/football/teams/14396.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T12:00:00+00:00",
+   "ev": [
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "G. Kote"
+    }
+   ]
+  },
+  {
+   "id": 1650510,
+   "league": "Kosovo - Superliga",
+   "home": "Dukagjini",
+   "away": "Ballkani",
+   "hl": "https://media.api-sports.io/football/teams/14393.png",
+   "al": "https://media.api-sports.io/football/teams/12733.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T12:00:00+00:00",
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 38,
      "x": null,
      "s": "a",
      "t": "Goal",
