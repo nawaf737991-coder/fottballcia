@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T17:30:27+03:00",
- "ts": 1796049027,
+ "updated": "2026-11-30T17:40:24+03:00",
+ "ts": 1796049624,
  "matches": [
   {
    "id": 1507265,
@@ -9,12 +9,21 @@
    "away": "Gareji",
    "hl": "https://media.api-sports.io/football/teams/14861.png",
    "al": "https://media.api-sports.io/football/teams/14860.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-11-30T14:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Kurmashvili"
+    }
+   ]
   },
   {
    "id": 1507267,
@@ -26,7 +35,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": [
     {
@@ -57,7 +66,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": [
     {
@@ -85,10 +94,10 @@
    "away": "Shinnik Yaroslavl",
    "hl": "https://media.api-sports.io/football/teams/1084.png",
    "al": "https://media.api-sports.io/football/teams/1998.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 38,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": [
     {
@@ -98,6 +107,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Oleg Lanin"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Artem Golubev"
     }
    ]
   },
@@ -108,12 +125,21 @@
    "away": "Al Bidda SC",
    "hl": "https://media.api-sports.io/football/teams/2909.png",
    "al": "https://media.api-sports.io/football/teams/2925.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-11-30T14:15:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1619199,
@@ -125,7 +151,7 @@
    "gh": 2,
    "ga": 2,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": [
     {
@@ -172,7 +198,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T14:20:00+00:00",
    "ev": []
   },
@@ -200,7 +226,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 39,
    "time": "2026-11-30T14:00:00+00:00",
    "ev": [
     {
@@ -210,8 +236,81 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "E. Gonzalez"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Lhungdim"
     }
    ]
+  },
+  {
+   "id": 1645888,
+   "league": "Cameroon - Elite One",
+   "home": "Aigle Royal",
+   "away": "APEJES Academy",
+   "hl": "https://media.api-sports.io/football/teams/5556.png",
+   "al": "https://media.api-sports.io/football/teams/5398.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 4,
+   "time": "2026-11-30T14:30:00+00:00",
+   "ev": [
+    {
+     "m": 1,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1645892,
+   "league": "Cameroon - Elite One",
+   "home": "Stade Renard",
+   "away": "Dynamo de Douala",
+   "hl": "https://media.api-sports.io/football/teams/5410.png",
+   "al": "https://media.api-sports.io/football/teams/16524.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 6,
+   "time": "2026-11-30T14:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1645893,
+   "league": "Cameroon - Elite One",
+   "home": "Union Abong-Mbang",
+   "away": "Victoria United",
+   "hl": "https://media.api-sports.io/football/teams/25430.png",
+   "al": "https://media.api-sports.io/football/teams/20800.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-11-30T14:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1653245,
+   "league": "World - World Cup - U17",
+   "home": "Republic of Ireland U17",
+   "away": "Côte d'Ivoire U17",
+   "hl": "https://media.api-sports.io/football/teams/17972.png",
+   "al": "https://media.api-sports.io/football/teams/25818.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-11-30T14:30:00+00:00",
+   "ev": []
   },
   {
    "id": 1553926,
@@ -221,9 +320,9 @@
    "hl": "https://media.api-sports.io/football/teams/2642.png",
    "al": "https://media.api-sports.io/football/teams/2644.png",
    "gh": 1,
-   "ga": 3,
+   "ga": 4,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -305,101 +404,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "N. Petrusic"
-    }
-   ]
-  },
-  {
-   "id": 1604076,
-   "league": "Saudi-Arabia - Division 1",
-   "home": "Al Okhdood",
-   "away": "Hajer",
-   "hl": "https://media.api-sports.io/football/teams/2977.png",
-   "al": "https://media.api-sports.io/football/teams/2948.png",
-   "gh": 3,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T12:35:00+00:00",
-   "ev": [
-    {
-     "m": 4,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Z. Gano"
     },
     {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Z. Gano"
-    },
-    {
-     "m": 20,
+     "m": 73,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "A. Amoah"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Al Hurayb"
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "K. Al Haj"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Rui Pedro"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Salem"
-    },
-    {
-     "m": 61,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Salem"
-    },
-    {
-     "m": 61,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "S. Salem"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "H. Al Harbi"
+     "p": "M. Cisse"
     }
    ]
   },
@@ -413,7 +425,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -444,7 +456,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -499,7 +511,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -569,45 +581,6 @@
    ]
   },
   {
-   "id": 1629144,
-   "league": "Kenya - FKF Premier League",
-   "home": "Mathare United",
-   "away": "GOR Mahia",
-   "hl": "https://media.api-sports.io/football/teams/2463.png",
-   "al": "https://media.api-sports.io/football/teams/2467.png",
-   "gh": 0,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Onyango"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Omedi"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Okoth"
-    }
-   ]
-  },
-  {
    "id": 1636998,
    "league": "Greece - Super League 2",
    "home": "Kallithea",
@@ -617,7 +590,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -656,7 +629,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -700,12 +673,21 @@
    "away": "Mes Kerman",
    "hl": "https://media.api-sports.io/football/teams/24800.png",
    "al": "https://media.api-sports.io/football/teams/2718.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-11-30T13:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 74,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Razani"
+    }
+   ]
   },
   {
    "id": 1649601,
@@ -715,9 +697,9 @@
    "hl": "https://media.api-sports.io/football/teams/2714.png",
    "al": "https://media.api-sports.io/football/teams/2713.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-11-30T12:45:00+00:00",
    "ev": [
     {
@@ -729,12 +711,20 @@
      "p": "M. Fakhrian"
     },
     {
-     "m": 82,
+     "m": 57,
      "x": null,
-     "s": "a",
+     "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "M. Kor"
+    },
+    {
+     "m": 88,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Shahabi"
     }
    ]
   },
@@ -748,7 +738,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": [
     {
@@ -771,7 +761,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 71,
+   "minute": 80,
    "time": "2026-11-30T13:00:00+00:00",
    "ev": []
   },
@@ -785,9 +775,111 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1653243,
+   "league": "World - World Cup - U17",
+   "home": "Brazil U17",
+   "away": "Mozambique U17",
+   "hl": "https://media.api-sports.io/football/teams/12502.png",
+   "al": "https://media.api-sports.io/football/teams/27742.png",
+   "gh": 3,
+   "ga": 0,
+   "status": "2H",
+   "minute": 82,
+   "time": "2026-11-30T13:00:00+00:00",
+   "ev": [
+    {
+     "m": 43,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Diego Elias Pelembe"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Card upgrade cancelled",
+     "p": "Diego Elias Pelembe"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Rodrigo Azevedo de Souza Júnior"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Joao Couto"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kauê Furquim"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Penalty cancelled",
+     "p": "Samuel Almeida"
+    }
+   ]
+  },
+  {
+   "id": 1653244,
+   "league": "World - World Cup - U17",
+   "home": "Belgium U17",
+   "away": "Saudi Arabia U17",
+   "hl": "https://media.api-sports.io/football/teams/17942.png",
+   "al": "https://media.api-sports.io/football/teams/21444.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-11-30T13:30:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Edgard Opoku"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jelle Driessen"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ahmed Bin Jasim Ali Al-Hanfoosh"
+    }
+   ]
   },
   {
    "id": 1653241,
@@ -798,8 +890,8 @@
    "al": "https://media.api-sports.io/football/teams/21212.png",
    "gh": 1,
    "ga": 1,
-   "status": "2H",
-   "minute": 90,
+   "status": "P",
+   "minute": null,
    "time": "2026-11-30T12:30:00+00:00",
    "ev": [
     {
@@ -889,100 +981,110 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Vito Jakovljevic"
-    }
-   ]
-  },
-  {
-   "id": 1653243,
-   "league": "World - World Cup - U17",
-   "home": "Brazil U17",
-   "away": "Mozambique U17",
-   "hl": "https://media.api-sports.io/football/teams/12502.png",
-   "al": "https://media.api-sports.io/football/teams/27742.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "2H",
-   "minute": 72,
-   "time": "2026-11-30T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 43,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Diego Elias Pelembe"
     },
     {
-     "m": 44,
+     "m": 91,
      "x": null,
      "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Pablo Barreiro"
+    },
+    {
+     "m": 92,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Jona Benkotić"
+    },
+    {
+     "m": 93,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Felipe De Leon"
+    },
+    {
+     "m": 94,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Toni Ruso"
+    },
+    {
+     "m": 94,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Bruno Bueno"
+    },
+    {
+     "m": 95,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Luka Posavec"
+    },
+    {
+     "m": 96,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Facundo Rodriguez"
+    },
+    {
+     "m": 96,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Dino Beader Trajanovski"
+    },
+    {
+     "m": 97,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Thiago Brizuela"
+    },
+    {
+     "m": 98,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Ivan Paunovic"
+    },
+    {
+     "m": 98,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Matteo Correia"
+    },
+    {
+     "m": 99,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Lovro Lojen"
+    },
+    {
+     "m": 101,
+     "x": null,
+     "s": "h",
      "t": "Var",
-     "d": "Card upgrade cancelled",
-     "p": "Diego Elias Pelembe"
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Rodrigo Azevedo de Souza Júnior"
-    },
-    {
-     "m": 64,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Joao Couto"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kauê Furquim"
-    }
-   ]
-  },
-  {
-   "id": 1653244,
-   "league": "World - World Cup - U17",
-   "home": "Belgium U17",
-   "away": "Saudi Arabia U17",
-   "hl": "https://media.api-sports.io/football/teams/17942.png",
-   "al": "https://media.api-sports.io/football/teams/21444.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-30T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Edgard Opoku"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jelle Driessen"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ahmed Bin Jasim Ali Al-Hanfoosh"
+     "d": "",
+     "p": "Vito Jakovljevic"
     }
    ]
   }
