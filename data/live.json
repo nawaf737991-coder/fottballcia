@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T14:10:27+03:00",
- "ts": 1796037027,
+ "updated": "2026-11-30T14:20:30+03:00",
+ "ts": 1796037630,
  "matches": [
   {
    "id": 1565541,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": []
   },
@@ -26,54 +26,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-11-30T11:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1629147,
-   "league": "Kenya - FKF Premier League",
-   "home": "Kenya Police",
-   "away": "Murang'a SEAL",
-   "hl": "https://media.api-sports.io/football/teams/2485.png",
-   "al": "https://media.api-sports.io/football/teams/19486.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-30T10:30:00+00:00",
    "ev": [
     {
-     "m": 12,
+     "m": 15,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Chonjo"
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     },
     {
-     "m": 16,
+     "m": 19,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Koutiama"
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
-  },
-  {
-   "id": 1646639,
-   "league": "India - I-League",
-   "home": "Sreenidi Deccan",
-   "away": "Gokulam",
-   "hl": "https://media.api-sports.io/football/teams/18305.png",
-   "al": "https://media.api-sports.io/football/teams/3464.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-30T10:30:00+00:00",
-   "ev": []
   },
   {
    "id": 1650666,
@@ -85,7 +57,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": []
   },
@@ -122,7 +94,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": []
   },
@@ -133,10 +105,10 @@
    "away": "Aragvi Dusheti",
    "hl": "https://media.api-sports.io/football/teams/13856.png",
    "al": "https://media.api-sports.io/football/teams/10015.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-11-30T09:30:00+00:00",
    "ev": [
     {
@@ -194,6 +166,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "T. Bzekalava"
+    },
+    {
+     "m": 88,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 1,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -207,7 +203,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-30T10:00:00+00:00",
    "ev": [
     {
@@ -246,7 +242,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -268,33 +264,64 @@
    ]
   },
   {
-   "id": 1581986,
-   "league": "Ukraine - Persha Liga",
-   "home": "Chernihiv",
-   "away": "Probiy Horodenka",
-   "hl": "https://media.api-sports.io/football/teams/14433.png",
-   "al": "https://media.api-sports.io/football/teams/24568.png",
-   "gh": 0,
-   "ga": 2,
+   "id": 1629147,
+   "league": "Kenya - FKF Premier League",
+   "home": "Kenya Police",
+   "away": "Murang'a SEAL",
+   "hl": "https://media.api-sports.io/football/teams/2485.png",
+   "al": "https://media.api-sports.io/football/teams/19486.png",
+   "gh": 2,
+   "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-11-30T10:00:00+00:00",
+   "time": "2026-11-30T10:30:00+00:00",
    "ev": [
     {
-     "m": 38,
+     "m": 12,
      "x": null,
-     "s": "a",
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "valentyn napuda"
+     "p": "B. Chonjo"
     },
     {
-     "m": 41,
+     "m": 16,
      "x": null,
-     "s": "a",
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "orest lepskyi"
+     "p": "Y. Koutiama"
+    }
+   ]
+  },
+  {
+   "id": 1646639,
+   "league": "India - I-League",
+   "home": "Sreenidi Deccan",
+   "away": "Gokulam",
+   "hl": "https://media.api-sports.io/football/teams/18305.png",
+   "al": "https://media.api-sports.io/football/teams/3464.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T10:30:00+00:00",
+   "ev": [
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. D P"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Siby"
     }
    ]
   }
