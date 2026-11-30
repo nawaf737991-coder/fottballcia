@@ -1,7 +1,21 @@
 {
- "updated": "2026-11-30T19:10:23+03:00",
- "ts": 1796055023,
+ "updated": "2026-11-30T19:20:31+03:00",
+ "ts": 1796055631,
  "matches": [
+  {
+   "id": 1558286,
+   "league": "Poland - I Liga",
+   "home": "Miedz Legnica",
+   "away": "Polonia Bytom",
+   "hl": "https://media.api-sports.io/football/teams/335.png",
+   "al": "https://media.api-sports.io/football/teams/12835.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 6,
+   "time": "2026-11-30T16:15:00+00:00",
+   "ev": []
+  },
   {
    "id": 1565544,
    "league": "Ukraine - Premier League",
@@ -12,22 +26,8 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-11-30T16:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1577603,
-   "league": "Russia - First League",
-   "home": "Arsenal Tula",
-   "away": "FC Sochi",
-   "hl": "https://media.api-sports.io/football/teams/1077.png",
-   "al": "https://media.api-sports.io/football/teams/2012.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-11-30T15:30:00+00:00",
    "ev": []
   },
   {
@@ -40,40 +40,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-11-30T16:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1598754,
-   "league": "Portugal - Liga Revelação U23",
-   "home": "Benfica U23",
-   "away": "Famalicão U23",
-   "hl": "https://media.api-sports.io/football/teams/15460.png",
-   "al": "https://media.api-sports.io/football/teams/15464.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-30T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 29,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": null
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
   },
   {
    "id": 1640092,
@@ -97,9 +66,9 @@
    "hl": "https://media.api-sports.io/football/teams/12505.png",
    "al": "https://media.api-sports.io/football/teams/21302.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 41,
+   "minute": 45,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -154,17 +123,33 @@
      "m": 37,
      "x": null,
      "s": "h",
-     "t": "Var",
-     "d": "Card upgrade confirmed",
+     "t": "Card",
+     "d": "Red Card",
      "p": "Esteban Paez"
     },
     {
      "m": 37,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Red Card",
+     "t": "Var",
+     "d": "Card upgrade confirmed",
      "p": "Esteban Paez"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Anas Khazri"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ilian Hadidi"
     }
    ]
   },
@@ -175,10 +160,10 @@
    "away": "Uzbekistan U17",
    "hl": "https://media.api-sports.io/football/teams/12520.png",
    "al": "https://media.api-sports.io/football/teams/21446.png",
-   "gh": 2,
-   "ga": 0,
+   "gh": 3,
+   "ga": 1,
    "status": "1H",
-   "minute": 41,
+   "minute": 45,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -206,12 +191,36 @@
      "p": "Rafael Cruz Suarez"
     },
     {
-     "m": 39,
+     "m": 41,
      "x": null,
      "s": "a",
-     "t": "Var",
-     "d": "",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": "Mukhammad Khakimov"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Mukhammad Khakimov"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jakhongirmirzo Uktamboev"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Ebrima Tunkara"
     }
    ]
   },
@@ -225,9 +234,18 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-11-30T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 51,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Z. Tsitskishvili"
+    }
+   ]
   },
   {
    "id": 1509226,
@@ -239,7 +257,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -268,7 +286,7 @@
     },
     {
      "m": 45,
-     "x": 1,
+     "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Penalty",
@@ -284,9 +302,9 @@
    "hl": "https://media.api-sports.io/football/teams/685.png",
    "al": "https://media.api-sports.io/football/teams/3505.png",
    "gh": 3,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -328,6 +346,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Matej Simic"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Guram Goshteliani"
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Luka Gurchiani"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -339,9 +381,9 @@
    "hl": "https://media.api-sports.io/football/teams/3984.png",
    "al": "https://media.api-sports.io/football/teams/1089.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -351,6 +393,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Artem Gyurdzhan"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Amir Batyrev"
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -364,7 +430,7 @@
    "gh": 0,
    "ga": 3,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -401,9 +467,9 @@
    "hl": "https://media.api-sports.io/football/teams/2586.png",
    "al": "https://media.api-sports.io/football/teams/2616.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -435,7 +501,7 @@
      "x": null,
      "s": "a",
      "t": "Card",
-     "d": "Yellow Card",
+     "d": "Red Card",
      "p": "V. Constantin"
     },
     {
@@ -443,7 +509,7 @@
      "x": null,
      "s": "a",
      "t": "Card",
-     "d": "Red Card",
+     "d": "Yellow Card",
      "p": "V. Constantin"
     },
     {
@@ -469,58 +535,11 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "A. Dandea"
-    }
-   ]
-  },
-  {
-   "id": 1634796,
-   "league": "Kuwait - Premier League",
-   "home": "Al Sulaibikhat",
-   "away": "Al Qadsia",
-   "hl": "https://media.api-sports.io/football/teams/3543.png",
-   "al": "https://media.api-sports.io/football/teams/3537.png",
-   "gh": 2,
-   "ga": 3,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-11-30T14:20:00+00:00",
-   "ev": [
-    {
-     "m": 29,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Wadi"
     },
     {
      "m": 58,
      "x": null,
      "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -534,12 +553,21 @@
    "away": "Gamo Chencha",
    "hl": "https://media.api-sports.io/football/teams/26880.png",
    "al": "https://media.api-sports.io/football/teams/28447.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-30T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1645888,
@@ -548,10 +576,10 @@
    "away": "APEJES Academy",
    "hl": "https://media.api-sports.io/football/teams/5556.png",
    "al": "https://media.api-sports.io/football/teams/5398.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 1,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-11-30T14:30:00+00:00",
    "ev": [
     {
@@ -585,6 +613,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -598,7 +634,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 89,
    "time": "2026-11-30T14:30:00+00:00",
    "ev": [
     {
@@ -637,7 +673,7 @@
    "gh": 1,
    "ga": 3,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-11-30T14:30:00+00:00",
    "ev": [
     {
@@ -684,7 +720,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-30T14:30:00+00:00",
    "ev": [
     {
@@ -723,7 +759,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -765,6 +801,76 @@
      "t": "Var",
      "d": "Goal confirmed",
      "p": "Adán Sánchez Muzquiz"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jonathan De La Fuente Trancoso"
+    }
+   ]
+  },
+  {
+   "id": 1577603,
+   "league": "Russia - First League",
+   "home": "Arsenal Tula",
+   "away": "FC Sochi",
+   "hl": "https://media.api-sports.io/football/teams/1077.png",
+   "al": "https://media.api-sports.io/football/teams/2012.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T15:30:00+00:00",
+   "ev": [
+    {
+     "m": 45,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Aleksandr Alekhin"
+    }
+   ]
+  },
+  {
+   "id": 1598754,
+   "league": "Portugal - Liga Revelação U23",
+   "home": "Benfica U23",
+   "away": "Famalicão U23",
+   "hl": "https://media.api-sports.io/football/teams/15460.png",
+   "al": "https://media.api-sports.io/football/teams/15464.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T15:30:00+00:00",
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
