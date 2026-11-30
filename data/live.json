@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T20:10:10+03:00",
- "ts": 1796058610,
+ "updated": "2026-11-30T20:20:16+03:00",
+ "ts": 1796059216,
  "matches": [
   {
    "id": 1555212,
@@ -9,12 +9,21 @@
    "away": "Bnei Yehuda",
    "hl": "https://media.api-sports.io/football/teams/4483.png",
    "al": "https://media.api-sports.io/football/teams/4508.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1555214,
@@ -26,7 +35,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T17:00:00+00:00",
    "ev": [
     {
@@ -36,6 +45,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "E. Jankauskas"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
     }
    ]
   },
@@ -49,32 +66,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T17:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1561453,
-   "league": "Russia - Premier League",
-   "home": "Fakel",
-   "away": "Spartak Moscow",
-   "hl": "https://media.api-sports.io/football/teams/1993.png",
-   "al": "https://media.api-sports.io/football/teams/558.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-30T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 35,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Srdjan Babic"
-    }
-   ]
   },
   {
    "id": 1603617,
@@ -86,38 +80,16 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 19,
    "time": "2026-11-30T17:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1606567,
-   "league": "Qatar - Second Division",
-   "home": "Al-Gharafa B",
-   "away": "Al Waab",
-   "hl": "https://media.api-sports.io/football/teams/2911.png",
-   "al": "https://media.api-sports.io/football/teams/7577.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "1H",
-   "minute": 39,
-   "time": "2026-11-30T16:30:00+00:00",
    "ev": [
     {
-     "m": 12,
+     "m": 16,
      "x": null,
      "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Coulibaly"
     }
    ]
   },
@@ -131,7 +103,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 35,
+   "minute": 45,
    "time": "2026-11-30T16:35:00+00:00",
    "ev": [
     {
@@ -159,6 +131,61 @@
    "ev": []
   },
   {
+   "id": 1558286,
+   "league": "Poland - I Liga",
+   "home": "Miedz Legnica",
+   "away": "Polonia Bytom",
+   "hl": "https://media.api-sports.io/football/teams/335.png",
+   "al": "https://media.api-sports.io/football/teams/12835.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 48,
+   "time": "2026-11-30T16:15:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Cordoba"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Mazur"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Bochnak"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Labojko"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "D. Rumin"
+    }
+   ]
+  },
+  {
    "id": 1565544,
    "league": "Ukraine - Premier League",
    "home": "Shakhtar Donetsk",
@@ -168,7 +195,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 61,
    "time": "2026-11-30T16:00:00+00:00",
    "ev": []
   },
@@ -182,7 +209,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -200,6 +227,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Aleksandr Osipov"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Vyacheslav Litvinov"
     }
    ]
   },
@@ -211,9 +246,9 @@
    "hl": "https://media.api-sports.io/football/teams/994.png",
    "al": "https://media.api-sports.io/football/teams/998.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 46,
+   "minute": 57,
    "time": "2026-11-30T16:00:00+00:00",
    "ev": [
     {
@@ -231,6 +266,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Alex Matos"
+    },
+    {
+     "m": 47,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ernest Muci"
     }
    ]
   },
@@ -244,7 +287,7 @@
    "gh": 3,
    "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -298,53 +341,6 @@
    ]
   },
   {
-   "id": 1604077,
-   "league": "Saudi-Arabia - Division 1",
-   "home": "Al Wehda Club",
-   "away": "Al Najma",
-   "hl": "https://media.api-sports.io/football/teams/2937.png",
-   "al": "https://media.api-sports.io/football/teams/2992.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T15:15:00+00:00",
-   "ev": [
-    {
-     "m": 3,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Marcos Andre"
-    },
-    {
-     "m": 29,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Morato"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Khurmi"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Cisse"
-    }
-   ]
-  },
-  {
    "id": 1653247,
    "league": "World - World Cup - U17",
    "home": "Chile U17",
@@ -354,7 +350,7 @@
    "gh": 1,
    "ga": 4,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -478,10 +474,10 @@
    "away": "Uzbekistan U17",
    "hl": "https://media.api-sports.io/football/teams/12520.png",
    "al": "https://media.api-sports.io/football/teams/21446.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -547,61 +543,84 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Mukhammadjon Mamatov"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Guillermo Trujillano"
     }
    ]
   },
   {
-   "id": 1558286,
-   "league": "Poland - I Liga",
-   "home": "Miedz Legnica",
-   "away": "Polonia Bytom",
-   "hl": "https://media.api-sports.io/football/teams/335.png",
-   "al": "https://media.api-sports.io/football/teams/12835.png",
-   "gh": 2,
+   "id": 1561453,
+   "league": "Russia - Premier League",
+   "home": "Fakel",
+   "away": "Spartak Moscow",
+   "hl": "https://media.api-sports.io/football/teams/1993.png",
+   "al": "https://media.api-sports.io/football/teams/558.png",
+   "gh": 0,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-11-30T16:15:00+00:00",
+   "time": "2026-11-30T16:30:00+00:00",
    "ev": [
     {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Cordoba"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Mazur"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Bochnak"
-    },
-    {
-     "m": 38,
+     "m": 35,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "M. Labojko"
+     "p": "Srdjan Babic"
     },
     {
-     "m": 41,
+     "m": 44,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "D. Rumin"
+     "p": "Gedson Fernandes"
+    }
+   ]
+  },
+  {
+   "id": 1606567,
+   "league": "Qatar - Second Division",
+   "home": "Al-Gharafa B",
+   "away": "Al Waab",
+   "hl": "https://media.api-sports.io/football/teams/2911.png",
+   "al": "https://media.api-sports.io/football/teams/7577.png",
+   "gh": 0,
+   "ga": 3,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T16:30:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
