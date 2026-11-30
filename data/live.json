@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T01:40:27+03:00",
- "ts": 1796078427,
+ "updated": "2026-12-01T01:50:29+03:00",
+ "ts": 1796079029,
  "matches": [
   {
    "id": 1640092,
@@ -23,10 +23,10 @@
    "away": "Dendele",
    "hl": "https://media.api-sports.io/football/teams/26903.png",
    "al": "https://media.api-sports.io/football/teams/26897.png",
-   "gh": 2,
-   "ga": 0,
+   "gh": 3,
+   "ga": 1,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T22:00:00+00:00",
    "ev": [
     {
@@ -52,22 +52,32 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Felipe Viana"
+    },
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ryan Soares"
+    },
+    {
+     "m": 9,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ryan Soares"
+    },
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Brabox"
     }
    ]
-  },
-  {
-   "id": 1652984,
-   "league": "Brazil - Copa Fares Lopes",
-   "home": "Vila Real",
-   "away": "Tirol/CEFAT",
-   "hl": "https://media.api-sports.io/football/teams/26142.png",
-   "al": "https://media.api-sports.io/football/teams/18799.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-30T22:00:00+00:00",
-   "ev": []
   },
   {
    "id": 1653345,
@@ -79,8 +89,22 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 35,
+   "minute": 45,
    "time": "2026-11-30T22:05:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1652984,
+   "league": "Brazil - Copa Fares Lopes",
+   "home": "Vila Real",
+   "away": "Tirol/CEFAT",
+   "hl": "https://media.api-sports.io/football/teams/26142.png",
+   "al": "https://media.api-sports.io/football/teams/18799.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T22:00:00+00:00",
    "ev": []
   }
  ]
