@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T00:30:16+03:00",
- "ts": 1796074216,
+ "updated": "2026-12-01T00:40:19+03:00",
+ "ts": 1796074819,
  "matches": [
   {
    "id": 1640092,
@@ -23,10 +23,10 @@
    "away": "Furia",
    "hl": "https://media.api-sports.io/football/teams/26900.png",
    "al": "https://media.api-sports.io/football/teams/26901.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T21:00:00+00:00",
    "ev": [
     {
@@ -52,45 +52,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "M. Hariel"
-    }
-   ]
-  },
-  {
-   "id": 1550208,
-   "league": "Italy - Serie A",
-   "home": "Cagliari",
-   "away": "AC Milan",
-   "hl": "https://media.api-sports.io/football/teams/490.png",
-   "al": "https://media.api-sports.io/football/teams/489.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-11-30T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Adrien Rabiot"
     },
     {
-     "m": 12,
+     "m": 9,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Daniel Maldini"
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Diego Moreira"
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Joao Choco"
     }
    ]
   },
@@ -104,7 +73,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-11-30T20:00:00+00:00",
    "ev": [
     {
@@ -130,6 +99,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Andrés García"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Orel Mangala"
     }
    ]
   },
@@ -143,7 +120,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 57,
+   "minute": 67,
    "time": "2026-11-30T20:15:00+00:00",
    "ev": [
     {
@@ -182,7 +159,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-11-30T20:15:00+00:00",
    "ev": [
     {
@@ -203,19 +180,19 @@
     },
     {
      "m": 45,
-     "x": 2,
-     "s": "a",
-     "t": "Var",
-     "d": "Original decision changed",
-     "p": "João Moutinho"
-    },
-    {
-     "m": 45,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
      "p": "Diogo Martins Travassos"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "a",
+     "t": "Var",
+     "d": "Original decision changed",
+     "p": "João Moutinho"
     },
     {
      "m": 52,
@@ -224,6 +201,14 @@
      "t": "Goal",
      "d": "Missed Penalty",
      "p": "Ricardo Horta"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Domingos José Gabriel Bandeira"
     }
    ]
   },
@@ -237,7 +222,7 @@
    "gh": 3,
    "ga": 5,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-11-30T19:45:00+00:00",
    "ev": [
     {
@@ -294,7 +279,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "L. Edwards"
     },
     {
      "m": 83,
@@ -302,7 +287,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Sablier"
     }
    ]
   },
@@ -313,10 +298,10 @@
    "away": "Ostia Mare",
    "hl": "https://media.api-sports.io/football/teams/880.png",
    "al": "https://media.api-sports.io/football/teams/9530.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 87,
+   "minute": 90,
    "time": "2026-11-30T19:45:00+00:00",
    "ev": [
     {
@@ -358,6 +343,69 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "E. Cavaliere"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Carbone"
+    },
+    {
+     "m": 90,
+     "x": 7,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "N. Girma"
+    },
+    {
+     "m": 90,
+     "x": 2,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Jonsson"
+    }
+   ]
+  },
+  {
+   "id": 1639841,
+   "league": "Ecuador - Liga Pro",
+   "home": "Mushuc Runa SC",
+   "away": "Tecnico Universitario",
+   "hl": "https://media.api-sports.io/football/teams/1162.png",
+   "al": "https://media.api-sports.io/football/teams/1151.png",
+   "gh": 0,
+   "ga": 3,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-11-30T20:30:00+00:00",
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Cesar Castano"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Bagner Delgado"
+    },
+    {
+     "m": 47,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Julián Anaya"
     }
    ]
   },
@@ -371,7 +419,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-11-30T20:00:00+00:00",
    "ev": [
     {
@@ -413,37 +461,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Soufyan Ahannach"
-    }
-   ]
-  },
-  {
-   "id": 1639841,
-   "league": "Ecuador - Liga Pro",
-   "home": "Mushuc Runa SC",
-   "away": "Tecnico Universitario",
-   "hl": "https://media.api-sports.io/football/teams/1162.png",
-   "al": "https://media.api-sports.io/football/teams/1151.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-30T20:30:00+00:00",
-   "ev": [
-    {
-     "m": 21,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Cesar Castano"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Bagner Delgado"
     }
    ]
   }
