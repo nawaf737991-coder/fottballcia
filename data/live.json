@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T22:50:12+03:00",
- "ts": 1796068212,
+ "updated": "2026-11-30T23:00:18+03:00",
+ "ts": 1796068818,
  "matches": [
   {
    "id": 1550208,
@@ -10,11 +10,28 @@
    "hl": "https://media.api-sports.io/football/teams/490.png",
    "al": "https://media.api-sports.io/football/teams/489.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 4,
+   "minute": 14,
    "time": "2026-11-30T19:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Adrien Rabiot"
+    },
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Daniel Maldini"
+    }
+   ]
   },
   {
    "id": 1570045,
@@ -23,12 +40,21 @@
    "away": "Celta de Vigo II",
    "hl": "https://media.api-sports.io/football/teams/718.png",
    "al": "https://media.api-sports.io/football/teams/9571.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-11-30T19:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Alexandru Mihai Isfan"
+    }
+   ]
   },
   {
    "id": 1571906,
@@ -40,7 +66,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 34,
+   "minute": 44,
    "time": "2026-11-30T19:15:00+00:00",
    "ev": [
     {
@@ -57,7 +83,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "A. Bolyki"
     }
    ]
   },
@@ -68,12 +94,21 @@
    "away": "Whyteleafe",
    "hl": "https://media.api-sports.io/football/teams/7707.png",
    "al": "https://media.api-sports.io/football/teams/7262.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 3,
+   "minute": 13,
    "time": "2026-11-30T19:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1601626,
@@ -85,7 +120,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-11-30T19:30:00+00:00",
    "ev": []
   },
@@ -99,7 +134,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-11-30T19:30:00+00:00",
    "ev": [
     {
@@ -122,32 +157,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 3,
+   "minute": 14,
    "time": "2026-11-30T19:45:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1621098,
-   "league": "England - Premier League 2 Division One",
-   "home": "Everton U21",
-   "away": "Leeds United U21",
-   "hl": "https://media.api-sports.io/football/teams/7193.png",
-   "al": "https://media.api-sports.io/football/teams/14430.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-30T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Foster"
-    }
-   ]
   },
   {
    "id": 1640092,
@@ -162,479 +174,6 @@
    "minute": null,
    "time": "2026-10-20T19:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1494815,
-   "league": "Norway - Eliteserien",
-   "home": "Lillestrom",
-   "away": "Ham-Kam",
-   "hl": "https://media.api-sports.io/football/teams/321.png",
-   "al": "https://media.api-sports.io/football/teams/2159.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-11-30T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Thomas Lehne Olsen"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Sturla Ottesen"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Stian Kristiansen"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Blerton Isufi"
-    }
-   ]
-  },
-  {
-   "id": 1549066,
-   "league": "Denmark - Superliga",
-   "home": "Odense",
-   "away": "FC Nordsjaelland",
-   "hl": "https://media.api-sports.io/football/teams/405.png",
-   "al": "https://media.api-sports.io/football/teams/398.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "Noah Markmann"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mark Brink"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ibrahim Adel"
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Topi Keskinen"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Adam Sorensen"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Topi Keskinen"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jann-Fiete Arp"
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ismahila Ouédraogo"
-    }
-   ]
-  },
-  {
-   "id": 1553238,
-   "league": "Poland - Ekstraklasa",
-   "home": "Korona Kielce",
-   "away": "Cracovia Krakow",
-   "hl": "https://media.api-sports.io/football/teams/346.png",
-   "al": "https://media.api-sports.io/football/teams/350.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Otar Kakabadze"
-    },
-    {
-     "m": 24,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Dominik Pila"
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "Nono"
-    }
-   ]
-  },
-  {
-   "id": 1555554,
-   "league": "Israel - Ligat Ha'al",
-   "home": "Maccabi Netanya",
-   "away": "Hapoel Beer Sheva",
-   "hl": "https://media.api-sports.io/football/teams/4505.png",
-   "al": "https://media.api-sports.io/football/teams/563.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 2,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Gabriel Simion"
-    },
-    {
-     "m": 4,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Miguel Vitor"
-    },
-    {
-     "m": 10,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Basam Zaarura"
-    },
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Oz Bilu"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Basam Zaarura"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jonathan Besser"
-    },
-    {
-     "m": 61,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Ronny Levy"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nadav Niddam"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Dor Hugy"
-    }
-   ]
-  },
-  {
-   "id": 1565318,
-   "league": "Romania - Liga I",
-   "home": "Universitatea Craiova",
-   "away": "Dinamo Bucuresti",
-   "hl": "https://media.api-sports.io/football/teams/632.png",
-   "al": "https://media.api-sports.io/football/teams/635.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-11-30T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 1,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Matei"
-    },
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Armstrong"
-    },
-    {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Elisor"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "O. Romanchuk"
-    },
-    {
-     "m": 47,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Matei"
-    },
-    {
-     "m": 50,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "A. Rus"
-    },
-    {
-     "m": 71,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "R. Oprut"
-    }
-   ]
-  },
-  {
-   "id": 1576539,
-   "league": "Portugal - Segunda Liga",
-   "home": "Academica",
-   "away": "Torreense",
-   "hl": "https://media.api-sports.io/football/teams/239.png",
-   "al": "https://media.api-sports.io/football/teams/4799.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Amadou Coundoul"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Dany Jean"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Xavier Grande Sánchez"
-    },
-    {
-     "m": 45,
-     "x": 3,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "João Marques"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Rui Gomes"
-    },
-    {
-     "m": 66,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ricardo Teixeira"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jean Sinisterra"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1584476,
-   "league": "Turkey - Süper Lig",
-   "home": "Beşiktaş",
-   "away": "Galatasaray",
-   "hl": "https://media.api-sports.io/football/teams/549.png",
-   "al": "https://media.api-sports.io/football/teams/645.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Baris Alper Yilmaz"
-    },
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Wilfried Singo"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Dušan Vlahović"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Salih Özcan"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Orkun Kökçü"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ismail Jakobs"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Baris Alper Yilmaz"
-    }
-   ]
   },
   {
    "id": 1611661,
@@ -678,6 +217,37 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "L. Howard"
+    }
+   ]
+  },
+  {
+   "id": 1621098,
+   "league": "England - Premier League 2 Division One",
+   "home": "Everton U21",
+   "away": "Leeds United U21",
+   "hl": "https://media.api-sports.io/football/teams/7193.png",
+   "al": "https://media.api-sports.io/football/teams/14430.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T19:00:00+00:00",
+   "ev": [
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Foster"
+    },
+    {
+     "m": 45,
+     "x": 5,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "L. Philpott"
     }
    ]
   },
