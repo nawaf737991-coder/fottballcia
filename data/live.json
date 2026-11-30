@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T19:40:20+03:00",
- "ts": 1796056820,
+ "updated": "2026-11-30T19:50:23+03:00",
+ "ts": 1796057423,
  "matches": [
   {
    "id": 1558286,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-11-30T16:15:00+00:00",
    "ev": [
     {
@@ -22,6 +22,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Cordoba"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Mazur"
     }
    ]
   },
@@ -35,22 +43,8 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T16:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1565544,
-   "league": "Ukraine - Premier League",
-   "home": "Shakhtar Donetsk",
-   "away": "Bukovyna",
-   "hl": "https://media.api-sports.io/football/teams/550.png",
-   "al": "https://media.api-sports.io/football/teams/6486.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 37,
-   "time": "2026-11-30T16:00:00+00:00",
    "ev": []
   },
   {
@@ -63,7 +57,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 38,
+   "minute": 45,
    "time": "2026-11-30T16:00:00+00:00",
    "ev": [
     {
@@ -73,6 +67,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Stefan Savić"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Alex Matos"
     }
    ]
   },
@@ -84,11 +86,20 @@
    "hl": "https://media.api-sports.io/football/teams/2911.png",
    "al": "https://media.api-sports.io/football/teams/7577.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T16:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1622670,
@@ -100,7 +111,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-11-30T16:35:00+00:00",
    "ev": []
   },
@@ -128,7 +139,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -162,6 +173,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Tcholokava"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "T. Mindiashvili"
     }
    ]
   },
@@ -175,7 +194,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -228,9 +247,9 @@
    "hl": "https://media.api-sports.io/football/teams/685.png",
    "al": "https://media.api-sports.io/football/teams/3505.png",
    "gh": 4,
-   "ga": 2,
+   "ga": 4,
    "status": "2H",
-   "minute": 85,
+   "minute": 90,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -320,6 +339,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Viktor Bliznichenko"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Givi khachidze"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "luka kekelidze"
     }
    ]
   },
@@ -333,7 +368,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -353,10 +388,10 @@
    "away": "Enisey",
    "hl": "https://media.api-sports.io/football/teams/3984.png",
    "al": "https://media.api-sports.io/football/teams/1089.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -406,69 +441,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Kirill Nikitin"
-    }
-   ]
-  },
-  {
-   "id": 1581569,
-   "league": "Armenia - Premier League",
-   "home": "Gandzasar",
-   "away": "Alashkert",
-   "hl": "https://media.api-sports.io/football/teams/688.png",
-   "al": "https://media.api-sports.io/football/teams/582.png",
-   "gh": 0,
-   "ga": 5,
-   "status": "2H",
-   "minute": 85,
-   "time": "2026-11-30T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Terteryan"
     },
     {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 50,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Ejike"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Terteryan"
-    },
-    {
-     "m": 70,
+     "m": 81,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "P. Ejike"
+     "p": "Nikolay Ishchenko"
     }
    ]
   },
@@ -479,10 +459,10 @@
    "away": "Famalicão U23",
    "hl": "https://media.api-sports.io/football/teams/15460.png",
    "al": "https://media.api-sports.io/football/teams/15464.png",
-   "gh": 1,
-   "ga": 1,
+   "gh": 2,
+   "ga": 2,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -508,6 +488,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -521,7 +517,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -626,7 +622,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "F. Gaspar"
     }
    ]
   },
@@ -640,7 +636,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-11-30T15:15:00+00:00",
    "ev": [
     {
@@ -679,7 +675,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -700,9 +696,9 @@
    "hl": "https://media.api-sports.io/football/teams/25551.png",
    "al": "https://media.api-sports.io/football/teams/12500.png",
    "gh": 1,
-   "ga": 3,
+   "ga": 4,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -776,6 +772,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Simón Escobar"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Penalty cancelled",
+     "p": "Álvaro Velázquez Oregel"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tobias Goytia"
     }
    ]
   },
@@ -789,7 +801,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -884,7 +896,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -944,6 +956,20 @@
      "p": "Ebrima Tunkara"
     }
    ]
+  },
+  {
+   "id": 1565544,
+   "league": "Ukraine - Premier League",
+   "home": "Shakhtar Donetsk",
+   "away": "Bukovyna",
+   "hl": "https://media.api-sports.io/football/teams/550.png",
+   "al": "https://media.api-sports.io/football/teams/6486.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T16:00:00+00:00",
+   "ev": []
   }
  ]
 }
