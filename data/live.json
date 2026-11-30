@@ -1,38 +1,7 @@
 {
- "updated": "2026-11-30T13:10:18+03:00",
- "ts": 1796033418,
+ "updated": "2026-11-30T13:20:26+03:00",
+ "ts": 1796034026,
  "matches": [
-  {
-   "id": 1507266,
-   "league": "Georgia - Erovnuli Liga 2",
-   "home": "Odishi 1919",
-   "away": "Aragvi Dusheti",
-   "hl": "https://media.api-sports.io/football/teams/13856.png",
-   "al": "https://media.api-sports.io/football/teams/10015.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-30T09:30:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Bregvadze"
-    },
-    {
-     "m": 10,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Antia"
-    }
-   ]
-  },
   {
    "id": 1581985,
    "league": "Ukraine - Persha Liga",
@@ -43,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 17,
    "time": "2026-11-30T10:00:00+00:00",
    "ev": []
   },
@@ -57,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-11-30T10:00:00+00:00",
    "ev": []
   },
@@ -91,10 +60,10 @@
    "away": "Yadanarbon",
    "hl": "https://media.api-sports.io/football/teams/24091.png",
    "al": "https://media.api-sports.io/football/teams/8017.png",
-   "gh": 0,
-   "ga": 2,
+   "gh": 1,
+   "ga": 3,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-11-30T09:00:00+00:00",
    "ev": [
     {
@@ -112,6 +81,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. S. Aung"
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. S. Aung"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Aung Shine Wanna"
     }
    ]
   },
@@ -122,10 +107,10 @@
    "away": "Ngada",
    "hl": "https://media.api-sports.io/football/teams/28711.png",
    "al": "https://media.api-sports.io/football/teams/28710.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 2,
    "status": "2H",
-   "minute": 78,
+   "minute": 88,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -167,6 +152,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -180,7 +173,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -190,6 +183,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Escobar"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
   },
@@ -203,7 +204,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -239,10 +240,10 @@
    "away": "Persiba Bantul",
    "hl": "https://media.api-sports.io/football/teams/15810.png",
    "al": "https://media.api-sports.io/football/teams/15809.png",
-   "gh": 0,
-   "ga": 2,
+   "gh": 1,
+   "ga": 3,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
@@ -260,6 +261,61 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Samosir"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1507266,
+   "league": "Georgia - Erovnuli Liga 2",
+   "home": "Odishi 1919",
+   "away": "Aragvi Dusheti",
+   "hl": "https://media.api-sports.io/football/teams/13856.png",
+   "al": "https://media.api-sports.io/football/teams/10015.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T09:30:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Bregvadze"
+    },
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Antia"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   }
