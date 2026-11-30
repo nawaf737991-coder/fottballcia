@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T13:40:15+03:00",
- "ts": 1796035215,
+ "updated": "2026-11-30T13:50:18+03:00",
+ "ts": 1796035818,
  "matches": [
   {
    "id": 1581985,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-11-30T10:00:00+00:00",
    "ev": [
     {
@@ -42,61 +42,33 @@
    ]
   },
   {
-   "id": 1581986,
-   "league": "Ukraine - Persha Liga",
-   "home": "Chernihiv",
-   "away": "Probiy Horodenka",
-   "hl": "https://media.api-sports.io/football/teams/14433.png",
-   "al": "https://media.api-sports.io/football/teams/24568.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 37,
-   "time": "2026-11-30T10:00:00+00:00",
-   "ev": []
-  },
-  {
    "id": 1629147,
    "league": "Kenya - FKF Premier League",
    "home": "Kenya Police",
    "away": "Murang'a SEAL",
    "hl": "https://media.api-sports.io/football/teams/2485.png",
    "al": "https://media.api-sports.io/football/teams/19486.png",
-   "gh": 0,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T10:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1637729,
-   "league": "Indonesia - Liga 2",
-   "home": "Persiku Kudus",
-   "away": "PSMS Medan",
-   "hl": "https://media.api-sports.io/football/teams/24997.png",
-   "al": "https://media.api-sports.io/football/teams/2447.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-11-30T08:30:00+00:00",
    "ev": [
     {
      "m": 12,
      "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "B. Arrahim"
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Chonjo"
     },
     {
-     "m": 29,
+     "m": 16,
      "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Rangga"
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Y. Koutiama"
     }
    ]
   },
@@ -110,7 +82,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T10:30:00+00:00",
    "ev": []
   },
@@ -147,7 +119,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-11-30T09:30:00+00:00",
    "ev": [
     {
@@ -173,6 +145,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "T. Bregvadze"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Kitia"
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -186,7 +174,7 @@
    "gh": 2,
    "ga": 4,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-30T09:00:00+00:00",
    "ev": [
     {
@@ -234,8 +222,70 @@
      "x": null,
      "s": "h",
      "t": "Goal",
+     "d": "Penalty",
+     "p": "Oo Min Maw"
+    }
+   ]
+  },
+  {
+   "id": 1581986,
+   "league": "Ukraine - Persha Liga",
+   "home": "Chernihiv",
+   "away": "Probiy Horodenka",
+   "hl": "https://media.api-sports.io/football/teams/14433.png",
+   "al": "https://media.api-sports.io/football/teams/24568.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1637729,
+   "league": "Indonesia - Liga 2",
+   "home": "Persiku Kudus",
+   "away": "PSMS Medan",
+   "hl": "https://media.api-sports.io/football/teams/24997.png",
+   "al": "https://media.api-sports.io/football/teams/2447.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T08:30:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Arrahim"
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Rangga"
     }
    ]
   }
