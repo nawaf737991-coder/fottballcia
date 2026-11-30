@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T19:50:23+03:00",
- "ts": 1796057423,
+ "updated": "2026-11-30T20:00:27+03:00",
+ "ts": 1796058027,
  "matches": [
   {
    "id": 1558286,
@@ -9,10 +9,10 @@
    "away": "Polonia Bytom",
    "hl": "https://media.api-sports.io/football/teams/335.png",
    "al": "https://media.api-sports.io/football/teams/12835.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-11-30T16:15:00+00:00",
    "ev": [
     {
@@ -30,6 +30,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "M. Mazur"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Bochnak"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Labojko"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "D. Rumin"
     }
    ]
   },
@@ -43,40 +67,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-11-30T16:30:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1584481,
-   "league": "Turkey - Süper Lig",
-   "home": "Göztepe",
-   "away": "Trabzonspor",
-   "hl": "https://media.api-sports.io/football/teams/994.png",
-   "al": "https://media.api-sports.io/football/teams/998.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-11-30T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Stefan Savić"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Alex Matos"
-    }
-   ]
   },
   {
    "id": 1606567,
@@ -88,7 +81,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-11-30T16:30:00+00:00",
    "ev": [
     {
@@ -108,12 +101,21 @@
    "away": "Al Fahaheel",
    "hl": "https://media.api-sports.io/football/teams/3540.png",
    "al": "https://media.api-sports.io/football/teams/3533.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-11-30T16:35:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1640092,
@@ -139,7 +141,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 87,
+   "minute": 90,
    "time": "2026-11-30T15:00:00+00:00",
    "ev": [
     {
@@ -185,180 +187,6 @@
    ]
   },
   {
-   "id": 1509226,
-   "league": "Georgia - Erovnuli Liga",
-   "home": "Rustavi",
-   "away": "Spaeri",
-   "hl": "https://media.api-sports.io/football/teams/3501.png",
-   "al": "https://media.api-sports.io/football/teams/14864.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-11-30T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 23,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "d giorgi tsetskhladze"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "nikoloz kentchadze"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kakhaber Kakashvili"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Luka·Parkadze"
-    },
-    {
-     "m": 75,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Giorgi Bunturi"
-    }
-   ]
-  },
-  {
-   "id": 1509227,
-   "league": "Georgia - Erovnuli Liga",
-   "home": "Torpedo Kutaisi",
-   "away": "Gagra",
-   "hl": "https://media.api-sports.io/football/teams/685.png",
-   "al": "https://media.api-sports.io/football/teams/3505.png",
-   "gh": 4,
-   "ga": 4,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "diego deisadze"
-    },
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Viktor Bliznichenko"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Matej Simic"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "luka kuprava"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Matej Simic"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Guram Goshteliani"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Luka Gurchiani"
-    },
-    {
-     "m": 61,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "wanderson"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Yazly Nazarov"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Komnen Andrić"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Viktor Bliznichenko"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Givi khachidze"
-    },
-    {
-     "m": 90,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "luka kekelidze"
-    }
-   ]
-  },
-  {
    "id": 1577603,
    "league": "Russia - First League",
    "home": "Arsenal Tula",
@@ -368,7 +196,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -377,78 +205,15 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Aleksandr Alekhin"
-    }
-   ]
-  },
-  {
-   "id": 1577609,
-   "league": "Russia - First League",
-   "home": "Tekstilshchik",
-   "away": "Enisey",
-   "hl": "https://media.api-sports.io/football/teams/3984.png",
-   "al": "https://media.api-sports.io/football/teams/1089.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T15:00:00+00:00",
-   "ev": [
+     "p": "Nikita Razdorskikh"
+    },
     {
-     "m": 29,
+     "m": 61,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Artem Gyurdzhan"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Amir Batyrev"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Luka Ratković"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Egor Guziev"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Aleksandr Nadolskiy"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kirill Nikitin"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Nikolay Ishchenko"
+     "p": "Aleksandr Osipov"
     }
    ]
   },
@@ -459,10 +224,10 @@
    "away": "Famalicão U23",
    "hl": "https://media.api-sports.io/football/teams/15460.png",
    "al": "https://media.api-sports.io/football/teams/15464.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 2,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -504,125 +269,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1602564,
-   "league": "Romania - Liga II",
-   "home": "Chindia Targoviste",
-   "away": "CSM Ramnicu Valcea",
-   "hl": "https://media.api-sports.io/football/teams/2586.png",
-   "al": "https://media.api-sports.io/football/teams/2616.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-11-30T15:00:00+00:00",
-   "ev": [
+    },
     {
-     "m": 4,
+     "m": 65,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "R. Mihai"
-    },
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "V. Achim"
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "V. Constantin"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "V. Constantin"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "V. Constantin"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Dandea"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "K. Doukoure"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Briceag"
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "V. Georgescu"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Gogor"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "D. Celea"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "F. Gaspar"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Gaspar"
+     "p": null
     }
    ]
   },
@@ -636,7 +290,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-11-30T15:15:00+00:00",
    "ev": [
     {
@@ -666,132 +320,6 @@
    ]
   },
   {
-   "id": 1641363,
-   "league": "Ethiopia - Premier League",
-   "home": "Sheger Ketema",
-   "away": "Gamo Chencha",
-   "hl": "https://media.api-sports.io/football/teams/26880.png",
-   "al": "https://media.api-sports.io/football/teams/28447.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1653246,
-   "league": "World - World Cup - U17",
-   "home": "Mexico U17",
-   "away": "Argentina U17",
-   "hl": "https://media.api-sports.io/football/teams/25551.png",
-   "al": "https://media.api-sports.io/football/teams/12500.png",
-   "gh": 1,
-   "ga": 4,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Giovanni Baroni"
-    },
-    {
-     "m": 9,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty confirmed",
-     "p": "Adán Sánchez Muzquiz"
-    },
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "Adán Sánchez Muzquiz"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Adán Sánchez Muzquiz"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Goal confirmed",
-     "p": "Adán Sánchez Muzquiz"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jonathan De La Fuente Trancoso"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Alan Hernández"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Alan Alcaraz"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Simón Escobar"
-    },
-    {
-     "m": 82,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty cancelled",
-     "p": "Álvaro Velázquez Oregel"
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Tobias Goytia"
-    }
-   ]
-  },
-  {
    "id": 1653247,
    "league": "World - World Cup - U17",
    "home": "Chile U17",
@@ -799,9 +327,9 @@
    "hl": "https://media.api-sports.io/football/teams/12505.png",
    "al": "https://media.api-sports.io/football/teams/21302.png",
    "gh": 1,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -856,16 +384,16 @@
      "m": 37,
      "x": null,
      "s": "h",
-     "t": "Var",
-     "d": "Card upgrade confirmed",
+     "t": "Card",
+     "d": "Red Card",
      "p": "Esteban Paez"
     },
     {
      "m": 37,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Red Card",
+     "t": "Var",
+     "d": "Card upgrade confirmed",
      "p": "Esteban Paez"
     },
     {
@@ -883,6 +411,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Ilian Hadidi"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ibrahim Rabbaj"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Goal confirmed",
+     "p": "Ismail El Aoud"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ismail El Aoud"
     }
    ]
   },
@@ -896,7 +448,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-11-30T15:30:00+00:00",
    "ev": [
     {
@@ -928,7 +480,7 @@
      "x": null,
      "s": "a",
      "t": "Goal",
-     "d": "Missed Penalty",
+     "d": "Normal Goal",
      "p": "Mukhammad Khakimov"
     },
     {
@@ -936,7 +488,7 @@
      "x": null,
      "s": "a",
      "t": "Goal",
-     "d": "Normal Goal",
+     "d": "Missed Penalty",
      "p": "Mukhammad Khakimov"
     },
     {
@@ -954,6 +506,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Ebrima Tunkara"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Mukhammadjon Mamatov"
     }
    ]
   },
@@ -970,6 +530,37 @@
    "minute": 45,
    "time": "2026-11-30T16:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1584481,
+   "league": "Turkey - Süper Lig",
+   "home": "Göztepe",
+   "away": "Trabzonspor",
+   "hl": "https://media.api-sports.io/football/teams/994.png",
+   "al": "https://media.api-sports.io/football/teams/998.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Stefan Savić"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Alex Matos"
+    }
+   ]
   }
  ]
 }
