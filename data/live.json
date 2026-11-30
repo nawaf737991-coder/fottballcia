@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T15:10:09+03:00",
- "ts": 1796040609,
+ "updated": "2026-11-30T15:20:16+03:00",
+ "ts": 1796041216,
  "matches": [
   {
    "id": 1558567,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 19,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": [
     {
@@ -35,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": [
     {
@@ -58,7 +58,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-11-30T12:05:00+00:00",
    "ev": [
     {
@@ -78,12 +78,21 @@
    "away": "Homeboyz",
    "hl": "https://media.api-sports.io/football/teams/19483.png",
    "al": "https://media.api-sports.io/football/teams/2462.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 16,
    "time": "2026-11-30T12:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1629146,
@@ -95,7 +104,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": []
   },
@@ -109,7 +118,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 21,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": []
   },
@@ -120,12 +129,37 @@
    "away": "Semen Padang",
    "hl": "https://media.api-sports.io/football/teams/11133.png",
    "al": "https://media.api-sports.io/football/teams/2456.png",
-   "gh": 0,
-   "ga": 0,
+   "gh": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T12:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Rahmat"
+    },
+    {
+     "m": 16,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Spasojevic"
+    },
+    {
+     "m": 19,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1641365,
@@ -137,7 +171,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": []
   },
@@ -151,32 +185,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 38,
+   "minute": 45,
    "time": "2026-11-30T11:30:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1648454,
-   "league": "Iran - Azadegan League",
-   "home": "Havadar",
-   "away": "Shahin Bandar Ameri",
-   "hl": "https://media.api-sports.io/football/teams/15541.png",
-   "al": "https://media.api-sports.io/football/teams/16468.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 38,
-   "time": "2026-11-30T11:30:00+00:00",
-   "ev": [
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
   },
   {
    "id": 1650509,
@@ -188,7 +199,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 16,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": []
   },
@@ -202,7 +213,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": []
   },
@@ -216,7 +227,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T12:00:00+00:00",
    "ev": []
   },
@@ -230,36 +241,8 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-11-30T12:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1651436,
-   "league": "Singapore - Premier League 2",
-   "home": "FC Jurong II",
-   "away": "Lion City II",
-   "hl": "https://media.api-sports.io/football/teams/28724.png",
-   "al": "https://media.api-sports.io/football/teams/28727.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-11-30T11:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1651437,
-   "league": "Singapore - Premier League 2",
-   "home": "Young Lions II",
-   "away": "Tampines II",
-   "hl": "https://media.api-sports.io/football/teams/28730.png",
-   "al": "https://media.api-sports.io/football/teams/28728.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 42,
-   "time": "2026-11-30T11:30:00+00:00",
    "ev": []
   },
   {
@@ -269,10 +252,10 @@
    "away": "FC Kharkiv",
    "hl": "https://media.api-sports.io/football/teams/21953.png",
    "al": "https://media.api-sports.io/football/teams/3628.png",
-   "gh": 0,
-   "ga": 0,
+   "gh": 1,
+   "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": [
     {
@@ -298,6 +281,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Valeriy Dubko"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Carlos Paraco"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Mykola Vechurko"
     }
    ]
   },
@@ -311,7 +310,7 @@
    "gh": 0,
    "ga": 3,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": [
     {
@@ -368,62 +367,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1581986,
-   "league": "Ukraine - Persha Liga",
-   "home": "Chernihiv",
-   "away": "Probiy Horodenka",
-   "hl": "https://media.api-sports.io/football/teams/14433.png",
-   "al": "https://media.api-sports.io/football/teams/24568.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 85,
-   "time": "2026-11-30T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "valentyn napuda"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "orest lepskyi"
-    },
-    {
-     "m": 66,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "orest lepskyi"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yegor Shalfieiev"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
+     "p": "Z. Banjaqui"
     }
    ]
   },
@@ -437,7 +381,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-11-30T10:30:00+00:00",
    "ev": [
     {
@@ -468,7 +412,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-11-30T10:30:00+00:00",
    "ev": [
     {
@@ -507,7 +451,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 65,
    "time": "2026-11-30T11:00:00+00:00",
    "ev": []
   },
@@ -519,10 +463,69 @@
    "hl": "https://media.api-sports.io/football/teams/28563.png",
    "al": "https://media.api-sports.io/football/teams/26663.png",
    "gh": 0,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-11-30T11:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1648454,
+   "league": "Iran - Azadegan League",
+   "home": "Havadar",
+   "away": "Shahin Bandar Ameri",
+   "hl": "https://media.api-sports.io/football/teams/15541.png",
+   "al": "https://media.api-sports.io/football/teams/16468.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T11:30:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Shahrokhabadi"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1651436,
+   "league": "Singapore - Premier League 2",
+   "home": "FC Jurong II",
+   "away": "Lion City II",
+   "hl": "https://media.api-sports.io/football/teams/28724.png",
+   "al": "https://media.api-sports.io/football/teams/28727.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T11:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1651437,
+   "league": "Singapore - Premier League 2",
+   "home": "Young Lions II",
+   "away": "Tampines II",
+   "hl": "https://media.api-sports.io/football/teams/28730.png",
+   "al": "https://media.api-sports.io/football/teams/28728.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T11:30:00+00:00",
    "ev": []
   }
  ]
