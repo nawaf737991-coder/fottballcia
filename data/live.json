@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T19:20:40+03:00",
- "ts": 1796142040,
+ "updated": "2026-12-01T19:30:19+03:00",
+ "ts": 1796142619,
  "matches": [
   {
    "id": 1611459,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 28,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 27,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -49,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": []
   },
@@ -61,15 +61,23 @@
    "hl": "https://media.api-sports.io/football/teams/4134.png",
    "al": "https://media.api-sports.io/football/teams/656.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 19,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
      "m": 9,
      "x": null,
      "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Kuzma"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -86,7 +94,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 72,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -112,6 +120,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Shota Shekiladze"
+    },
+    {
+     "m": 68,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Tornike·Gaprindashvili"
     }
    ]
   },
@@ -125,7 +141,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 60,
+   "minute": 69,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -151,6 +167,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Luka Lakvekheliani"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Amiran Dzagania"
     }
    ]
   },
@@ -162,9 +186,9 @@
    "hl": "https://media.api-sports.io/football/teams/15465.png",
    "al": "https://media.api-sports.io/football/teams/28014.png",
    "gh": 2,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -190,6 +214,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 71,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -203,7 +235,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -217,85 +249,6 @@
    ]
   },
   {
-   "id": 1604080,
-   "league": "Saudi-Arabia - Division 1",
-   "home": "Al-Adalah",
-   "away": "Al-Raed",
-   "hl": "https://media.api-sports.io/football/teams/2950.png",
-   "al": "https://media.api-sports.io/football/teams/2935.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T14:30:00+00:00",
-   "ev": [
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Al Dawsari"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Narey"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Al Muwallad"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Narey"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Al Basha"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "K. Narey"
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Avornyo"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Idris"
-    }
-   ]
-  },
-  {
    "id": 1632279,
    "league": "Romania - Cupa României",
    "home": "Concordia",
@@ -305,7 +258,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -338,7 +291,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Balasa"
     }
    ]
   },
@@ -352,7 +305,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 59,
+   "minute": 68,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -399,7 +352,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 58,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -433,77 +386,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "D. Cyril"
-    }
-   ]
-  },
-  {
-   "id": 1648045,
-   "league": "Italy - Coppa Italia Primavera",
-   "home": "Genoa U20",
-   "away": "Empoli U20",
-   "hl": "https://media.api-sports.io/football/teams/24732.png",
-   "al": "https://media.api-sports.io/football/teams/24730.png",
-   "gh": 3,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T14:30:00+00:00",
-   "ev": [
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Angiolini"
     },
     {
-     "m": 31,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "V. Murolo"
-    },
-    {
-     "m": 46,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Angiolini"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Mendolia"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Parodi"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "V. Damiano"
-    },
-    {
-     "m": 85,
+     "m": 50,
      "x": null,
      "s": "a",
      "t": "Card",
-     "d": "Red Card",
-     "p": null
+     "d": "Yellow Card",
+     "p": "K. Mohamed"
     }
    ]
   },
@@ -517,7 +407,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -546,9 +436,9 @@
    "hl": "https://media.api-sports.io/football/teams/6523.png",
    "al": "https://media.api-sports.io/football/teams/996.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 59,
+   "minute": 69,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -558,69 +448,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "K. Uzun"
-    }
-   ]
-  },
-  {
-   "id": 1653253,
-   "league": "World - World Cup - U17",
-   "home": "Greece U17",
-   "away": "Ecuador U17",
-   "hl": "https://media.api-sports.io/football/teams/17956.png",
-   "al": "https://media.api-sports.io/football/teams/12506.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T14:30:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Sergio Gonzalez"
     },
     {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Nikolaos Chaldezos"
-    },
-    {
-     "m": 63,
+     "m": 61,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Carlos Medina"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Goal confirmed",
-     "p": "Carlos Medina"
-    },
-    {
-     "m": 71,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jhon Guerrero"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Card upgrade cancelled",
-     "p": "Nixon Ayovi"
+     "p": "P. Fernandes"
     }
    ]
   },
@@ -631,10 +466,10 @@
    "away": "Colombia U17",
    "hl": "https://media.api-sports.io/football/teams/25819.png",
    "al": "https://media.api-sports.io/football/teams/20527.png",
-   "gh": 2,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 55,
+   "minute": 74,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -654,7 +489,7 @@
      "p": "Daniel Tamer"
     },
     {
-     "m": 59,
+     "m": 55,
      "x": null,
      "s": "h",
      "t": "Card",
@@ -668,6 +503,14 @@
      "t": "Var",
      "d": "Goal cancelled",
      "p": "Adham Hasseib"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Anderson Murillo"
     }
    ]
   },
@@ -729,6 +572,220 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Ramy Benkhiat"
+    }
+   ]
+  },
+  {
+   "id": 1648045,
+   "league": "Italy - Coppa Italia Primavera",
+   "home": "Genoa U20",
+   "away": "Empoli U20",
+   "hl": "https://media.api-sports.io/football/teams/24732.png",
+   "al": "https://media.api-sports.io/football/teams/24730.png",
+   "gh": 3,
+   "ga": 3,
+   "status": "P",
+   "minute": null,
+   "time": "2026-12-01T14:30:00+00:00",
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Angiolini"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "V. Murolo"
+    },
+    {
+     "m": 46,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Angiolini"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Mendolia"
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "L. Parodi"
+    },
+    {
+     "m": 78,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "V. Damiano"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 3,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 3,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1653253,
+   "league": "World - World Cup - U17",
+   "home": "Greece U17",
+   "away": "Ecuador U17",
+   "hl": "https://media.api-sports.io/football/teams/17956.png",
+   "al": "https://media.api-sports.io/football/teams/12506.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "P",
+   "minute": null,
+   "time": "2026-12-01T14:30:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Sergio Gonzalez"
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Nikolaos Chaldezos"
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Carlos Medina"
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Goal confirmed",
+     "p": "Carlos Medina"
+    },
+    {
+     "m": 71,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jhon Guerrero"
+    },
+    {
+     "m": 72,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Card upgrade cancelled",
+     "p": "Nixon Ayovi"
+    },
+    {
+     "m": 92,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Panagiotis Biniaris"
+    },
+    {
+     "m": 93,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Brayson Zamora"
+    },
+    {
+     "m": 93,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Giannis-Christos Kostoglou"
+    },
+    {
+     "m": 95,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Jandry Calle"
     }
    ]
   }
