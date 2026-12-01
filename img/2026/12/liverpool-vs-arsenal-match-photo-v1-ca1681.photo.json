@@ -1,0 +1,74 @@
+{
+  "policy": "photo-v1",
+  "kind": "photo",
+  "subject_kind": "venue",
+  "subject": "Stadium",
+  "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+  "credit": "A Cricket Premi",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Narendra_Modi_Stadium_view_from_the_gallery.jpg/1280px-Narendra_Modi_Stadium_view_from_the_gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "attempts": [
+    {
+      "provider": "wikipedia-commons",
+      "kind": "club",
+      "subject": "Liverpool",
+      "basis": "fixture-team",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Liverpool",
+          "kind": "club",
+          "status": "miss",
+          "reason": "unverified-subject-type-or-gender"
+        }
+      ],
+      "status": "miss",
+      "reason": "unverified-subject-type-or-gender"
+    },
+    {
+      "provider": "wikipedia-commons",
+      "kind": "club",
+      "subject": "Arsenal",
+      "basis": "fixture-team",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Arsenal",
+          "kind": "club",
+          "status": "miss",
+          "reason": "unverified-subject-type-or-gender"
+        }
+      ],
+      "status": "miss",
+      "reason": "unverified-subject-type-or-gender"
+    },
+    {
+      "provider": "wikipedia-commons",
+      "kind": "venue",
+      "subject": "Stadium",
+      "basis": "fixture-venue",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Stadium",
+          "kind": "venue",
+          "files": [
+            {
+              "file": "Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+              "license": "CC BY-SA 4.0",
+              "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Narendra_Modi_Stadium_view_from_the_gallery.jpg/1280px-Narendra_Modi_Stadium_view_from_the_gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Stadium",
+          "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "status": "selected"
+    }
+  ]
+}
