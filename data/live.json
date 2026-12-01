@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T17:00:31+03:00",
- "ts": 1796133631,
+ "updated": "2026-12-01T17:10:13+03:00",
+ "ts": 1796134213,
  "matches": [
   {
    "id": 1651125,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 2,
    "status": "1H",
-   "minute": 23,
+   "minute": 33,
    "time": "2026-12-01T13:30:00+00:00",
    "ev": [
     {
@@ -34,6 +34,20 @@
    ]
   },
   {
+   "id": 1651126,
+   "league": "South-Africa - Cup",
+   "home": "Hungry Lions",
+   "away": "Casric Stars",
+   "hl": "https://media.api-sports.io/football/teams/10561.png",
+   "al": "https://media.api-sports.io/football/teams/19997.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 36,
+   "time": "2026-12-01T13:30:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1651128,
    "league": "South-Africa - Cup",
    "home": "Midlands Wanderers",
@@ -43,7 +57,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 32,
+   "minute": 41,
    "time": "2026-12-01T13:30:00+00:00",
    "ev": [
     {
@@ -74,7 +88,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T13:30:00+00:00",
    "ev": [
     {
@@ -94,12 +108,21 @@
    "away": "Highbury",
    "hl": "https://media.api-sports.io/football/teams/17357.png",
    "al": "https://media.api-sports.io/football/teams/24758.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 39,
    "time": "2026-12-01T13:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Makgetlwa"
+    }
+   ]
   },
   {
    "id": 1653252,
@@ -108,10 +131,10 @@
    "away": "China PR U17",
    "hl": "https://media.api-sports.io/football/teams/17977.png",
    "al": "https://media.api-sports.io/football/teams/21449.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T13:30:00+00:00",
    "ev": [
     {
@@ -129,6 +152,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Dragan Anokic"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tadija Cojic"
     }
    ]
   },
@@ -142,7 +173,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 74,
+   "minute": 84,
    "time": "2026-12-01T12:25:00+00:00",
    "ev": [
     {
@@ -197,7 +228,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 78,
+   "minute": 87,
    "time": "2026-12-01T12:20:00+00:00",
    "ev": [
     {
@@ -207,6 +238,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Al Dohaim"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "I. Success"
     }
    ]
   },
@@ -217,10 +256,10 @@
    "away": "Al Jabalain",
    "hl": "https://media.api-sports.io/football/teams/2942.png",
    "al": "https://media.api-sports.io/football/teams/2958.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-12-01T12:20:00+00:00",
    "ev": [
     {
@@ -262,350 +301,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "I. Al Nakhli"
-    }
-   ]
-  },
-  {
-   "id": 1629994,
-   "league": "World - AFC Champions League Elite",
-   "home": "Beijing Guoan",
-   "away": "Ratchaburi",
-   "hl": "https://media.api-sports.io/football/teams/830.png",
-   "al": "https://media.api-sports.io/football/teams/2776.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-12-01T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Phongsakon Sangkasopha"
     },
     {
-     "m": 52,
+     "m": 78,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Guilherme Ramos"
+     "p": "N. Al Zaaqi"
     },
     {
      "m": 79,
      "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Tarek Aggoun"
-    }
-   ]
-  },
-  {
-   "id": 1629995,
-   "league": "World - AFC Champions League Elite",
-   "home": "Buriram United",
-   "away": "Kyoto Sanga",
-   "hl": "https://media.api-sports.io/football/teams/2780.png",
-   "al": "https://media.api-sports.io/football/teams/302.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-12-01T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 63,
-     "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Alexandru Tudorie"
-    },
-    {
-     "m": 75,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ryuma Nakano"
-    }
-   ]
-  },
-  {
-   "id": 1629996,
-   "league": "World - AFC Champions League Elite",
-   "home": "Johor Darul Takzim FC",
-   "away": "Daejeon Citizen",
-   "hl": "https://media.api-sports.io/football/teams/2523.png",
-   "al": "https://media.api-sports.io/football/teams/2750.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 86,
-   "time": "2026-12-01T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 3,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Oscar Arribas"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Kevin Medina"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "João Victor"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Park Kyu-Hyun"
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Lee Soon-min"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Stoichkov"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Marcos Guilherme"
-    }
-   ]
-  },
-  {
-   "id": 1645683,
-   "league": "Syria - Premier League",
-   "home": "Wathba",
-   "away": "Damascus Al-Ahli",
-   "hl": "https://media.api-sports.io/football/teams/9118.png",
-   "al": "https://media.api-sports.io/football/teams/27269.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 55,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 90,
-     "x": 2,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1649095,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Gaziantep FK",
-   "away": "Aliağa FAŞ",
-   "hl": "https://media.api-sports.io/football/teams/3573.png",
-   "al": "https://media.api-sports.io/football/teams/21993.png",
-   "gh": 4,
-   "ga": 0,
-   "status": "2H",
-   "minute": 74,
-   "time": "2026-12-01T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Kozlowski"
-    },
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Kozlowski"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Hansen"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Gassama"
-    }
-   ]
-  },
-  {
-   "id": 1653249,
-   "league": "World - World Cup - U17",
-   "home": "Australia U17",
-   "away": "Senegal U17",
-   "hl": "https://media.api-sports.io/football/teams/12501.png",
-   "al": "https://media.api-sports.io/football/teams/12518.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 74,
-   "time": "2026-12-01T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 69,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Sega Mbodji"
-    }
-   ]
-  },
-  {
-   "id": 1653250,
-   "league": "World - World Cup - U17",
-   "home": "Mali U17",
-   "away": "Dominican Republic U17",
-   "hl": "https://media.api-sports.io/football/teams/21298.png",
-   "al": "https://media.api-sports.io/football/teams/20993.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 72,
-   "time": "2026-12-01T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Djigui Koita"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Edward Arturo Acevedo Cruz"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Makan Sacko"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Isslaka Kone"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kamil Efraim Castillo Reynoso"
-    }
-   ]
-  },
-  {
-   "id": 1648466,
-   "league": "Azerbaijan - Cup",
-   "home": "Sabah FA",
-   "away": "Imisli FK",
-   "hl": "https://media.api-sports.io/football/teams/13976.png",
-   "al": "https://media.api-sports.io/football/teams/5570.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "BT",
-   "minute": null,
-   "time": "2026-12-01T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Goal Disallowed - offside",
-     "p": "C. Nwachukwu"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "R. Mirzammadov"
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Ronaldo"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "U. Rakhmonaliyev"
+     "p": "Eduardo Henrique"
     }
    ]
   },
@@ -618,8 +329,8 @@
    "al": "https://media.api-sports.io/football/teams/10715.png",
    "gh": 0,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
@@ -649,8 +360,8 @@
    "al": "https://media.api-sports.io/football/teams/20085.png",
    "gh": 1,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 50,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
@@ -662,12 +373,12 @@
      "p": "E. Thomas"
     },
     {
-     "m": 30,
+     "m": 31,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "E. Sutton"
     }
    ]
   },
@@ -680,8 +391,8 @@
    "al": "https://media.api-sports.io/football/teams/20080.png",
    "gh": 1,
    "ga": 2,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 54,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
@@ -719,8 +430,8 @@
    "al": "https://media.api-sports.io/football/teams/22173.png",
    "gh": 1,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 53,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
@@ -750,8 +461,8 @@
    "al": "https://media.api-sports.io/football/teams/20086.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 50,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
@@ -773,8 +484,8 @@
    "al": "https://media.api-sports.io/football/teams/28320.png",
    "gh": 2,
    "ga": 2,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 52,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
@@ -820,8 +531,8 @@
    "al": "https://media.api-sports.io/football/teams/12459.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 48,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
@@ -843,12 +554,12 @@
    "al": "https://media.api-sports.io/football/teams/12454.png",
    "gh": 3,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 54,
    "time": "2026-12-01T13:00:00+00:00",
    "ev": [
     {
-     "m": 7,
+     "m": 10,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -874,6 +585,231 @@
    ]
   },
   {
+   "id": 1648042,
+   "league": "Italy - Coppa Italia Primavera",
+   "home": "Monza U20",
+   "away": "Virtus Entella U19",
+   "hl": "https://media.api-sports.io/football/teams/24738.png",
+   "al": "https://media.api-sports.io/football/teams/15688.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-12-01T13:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1649095,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Gaziantep FK",
+   "away": "Aliağa FAŞ",
+   "hl": "https://media.api-sports.io/football/teams/3573.png",
+   "al": "https://media.api-sports.io/football/teams/21993.png",
+   "gh": 5,
+   "ga": 0,
+   "status": "2H",
+   "minute": 83,
+   "time": "2026-12-01T12:30:00+00:00",
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "K. Kozlowski"
+    },
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "K. Kozlowski"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Hansen"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "K. Gassama"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1653249,
+   "league": "World - World Cup - U17",
+   "home": "Australia U17",
+   "away": "Senegal U17",
+   "hl": "https://media.api-sports.io/football/teams/12501.png",
+   "al": "https://media.api-sports.io/football/teams/12518.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 83,
+   "time": "2026-12-01T12:30:00+00:00",
+   "ev": [
+    {
+     "m": 69,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Sega Mbodji"
+    },
+    {
+     "m": 75,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ibrahima Dione"
+    }
+   ]
+  },
+  {
+   "id": 1653250,
+   "league": "World - World Cup - U17",
+   "home": "Mali U17",
+   "away": "Dominican Republic U17",
+   "hl": "https://media.api-sports.io/football/teams/21298.png",
+   "al": "https://media.api-sports.io/football/teams/20993.png",
+   "gh": 3,
+   "ga": 1,
+   "status": "2H",
+   "minute": 82,
+   "time": "2026-12-01T12:30:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Djigui Koita"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Edward Arturo Acevedo Cruz"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Makan Sacko"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Isslaka Kone"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kamil Efraim Castillo Reynoso"
+    }
+   ]
+  },
+  {
+   "id": 1653251,
+   "league": "World - World Cup - U17",
+   "home": "Korea Republic U17",
+   "away": "Japan U17",
+   "hl": "https://media.api-sports.io/football/teams/12512.png",
+   "al": "https://media.api-sports.io/football/teams/12511.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-01T13:00:00+00:00",
+   "ev": [
+    {
+     "m": 25,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kakeru Saito"
+    }
+   ]
+  },
+  {
+   "id": 1648466,
+   "league": "Azerbaijan - Cup",
+   "home": "Sabah FA",
+   "away": "Imisli FK",
+   "hl": "https://media.api-sports.io/football/teams/13976.png",
+   "al": "https://media.api-sports.io/football/teams/5570.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "ET",
+   "minute": 100,
+   "time": "2026-12-01T12:00:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Goal Disallowed - offside",
+     "p": "C. Nwachukwu"
+    },
+    {
+     "m": 25,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "R. Mirzammadov"
+    },
+    {
+     "m": 62,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Ronaldo"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "U. Rakhmonaliyev"
+    }
+   ]
+  },
+  {
    "id": 1643937,
    "league": "Algeria - Ligue 2",
    "home": "RC Arba",
@@ -895,20 +831,6 @@
      "p": null
     }
    ]
-  },
-  {
-   "id": 1648042,
-   "league": "Italy - Coppa Italia Primavera",
-   "home": "Monza U20",
-   "away": "Virtus Entella U19",
-   "hl": "https://media.api-sports.io/football/teams/24738.png",
-   "al": "https://media.api-sports.io/football/teams/15688.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T13:00:00+00:00",
-   "ev": []
   },
   {
    "id": 1648459,
@@ -961,29 +883,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "H. Zamehran"
-    }
-   ]
-  },
-  {
-   "id": 1653251,
-   "league": "World - World Cup - U17",
-   "home": "Korea Republic U17",
-   "away": "Japan U17",
-   "hl": "https://media.api-sports.io/football/teams/12512.png",
-   "al": "https://media.api-sports.io/football/teams/12511.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kakeru Saito"
     }
    ]
   }
