@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T20:50:11+03:00",
- "ts": 1796147411,
+ "updated": "2026-12-01T21:00:25+03:00",
+ "ts": 1796148025,
  "matches": [
   {
    "id": 1555556,
@@ -9,12 +9,21 @@
    "away": "Hapoel Haifa",
    "hl": "https://media.api-sports.io/football/teams/4486.png",
    "al": "https://media.api-sports.io/football/teams/2253.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 4,
+   "minute": 15,
    "time": "2026-12-01T17:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Zuberu Sharani"
+    }
+   ]
   },
   {
    "id": 1555559,
@@ -26,9 +35,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 30,
    "time": "2026-12-01T17:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Christopher Boniface"
+    }
+   ]
   },
   {
    "id": 1555562,
@@ -40,32 +58,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-01T17:45:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1635347,
-   "league": "Uganda - Premier League",
-   "home": "UPDF",
-   "away": "Vipers",
-   "hl": "https://media.api-sports.io/football/teams/12466.png",
-   "al": "https://media.api-sports.io/football/teams/8114.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-01T17:00:00+00:00",
-   "ev": [
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
   },
   {
    "id": 1648201,
@@ -74,57 +69,19 @@
    "away": "Cambuur",
    "hl": "https://media.api-sports.io/football/teams/417.png",
    "al": "https://media.api-sports.io/football/teams/420.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 4,
+   "minute": 14,
    "time": "2026-12-01T17:45:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1648356,
-   "league": "Germany - DFB Pokal",
-   "home": "Holstein Kiel",
-   "away": "1. FC Köln",
-   "hl": "https://media.api-sports.io/football/teams/191.png",
-   "al": "https://media.api-sports.io/football/teams/192.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
-     "m": 7,
+     "m": 11,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Gyan de Regt"
-    },
-    {
-     "m": 9,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jonas Torrissen Therkelsen"
-    },
-    {
-     "m": 15,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Penalty confirmed",
-     "p": "Said El Mala"
-    },
-    {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Said El Mala"
+     "p": "Y. van der Veen"
     }
    ]
   },
@@ -138,7 +95,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-12-01T17:30:00+00:00",
    "ev": [
     {
@@ -159,9 +116,9 @@
    "hl": "https://media.api-sports.io/football/teams/2901.png",
    "al": "https://media.api-sports.io/football/teams/2902.png",
    "gh": 1,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 59,
+   "minute": 69,
    "time": "2026-12-01T16:30:00+00:00",
    "ev": [
     {
@@ -187,37 +144,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1611459,
-   "league": "Algeria - Ligue 1",
-   "home": "Ben Aknoun",
-   "away": "MC Oran",
-   "hl": "https://media.api-sports.io/football/teams/10792.png",
-   "al": "https://media.api-sports.io/football/teams/907.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 86,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mouad Hadded"
     },
     {
-     "m": 43,
+     "m": 62,
      "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Aziz benabdi"
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -228,10 +162,10 @@
    "away": "JS Kabylie",
    "hl": "https://media.api-sports.io/football/teams/914.png",
    "al": "https://media.api-sports.io/football/teams/918.png",
-   "gh": 1,
+   "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 88,
+   "minute": 90,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -241,53 +175,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Taoufik cherifi"
-    },
-    {
-     "m": 82,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ojo Ashiraf"
-    }
-   ]
-  },
-  {
-   "id": 1621639,
-   "league": "Israel - Liga Alef",
-   "home": "Hapoel Azor",
-   "away": "Dimona",
-   "hl": "https://media.api-sports.io/football/teams/6146.png",
-   "al": "https://media.api-sports.io/football/teams/6142.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Abuhatzira"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
     }
    ]
   },
@@ -298,10 +185,10 @@
    "away": "Al Salmiyah",
    "hl": "https://media.api-sports.io/football/teams/3535.png",
    "al": "https://media.api-sports.io/football/teams/3538.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 64,
    "time": "2026-12-01T16:35:00+00:00",
    "ev": [
     {
@@ -311,6 +198,22 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Y. Nasser"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
   },
@@ -506,6 +409,76 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Ghorzi"
+    }
+   ]
+  },
+  {
+   "id": 1635347,
+   "league": "Uganda - Premier League",
+   "home": "UPDF",
+   "away": "Vipers",
+   "hl": "https://media.api-sports.io/football/teams/12466.png",
+   "al": "https://media.api-sports.io/football/teams/8114.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1648356,
+   "league": "Germany - DFB Pokal",
+   "home": "Holstein Kiel",
+   "away": "1. FC Köln",
+   "hl": "https://media.api-sports.io/football/teams/191.png",
+   "al": "https://media.api-sports.io/football/teams/192.png",
+   "gh": 2,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Gyan de Regt"
+    },
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jonas Torrissen Therkelsen"
+    },
+    {
+     "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Said El Mala"
+    },
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Said El Mala"
     }
    ]
   },
