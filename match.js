@@ -24,6 +24,9 @@
   var embedded = !!root.getAttribute("data-id");
   var id = (root.getAttribute("data-id") || new URLSearchParams(location.search).get("id") || "").replace(/\D/g, "");
   var names = {}, data = null, tab = "sum", timer = null, lastOk = 0;
+  var centerGoalTracker = createGoalTracker({durationMs: 20000, maxGapMs: 120000});
+  var goalTimer = null, goalSeenExpiry = 0, goalAnnounced = 0, goalTeamText = "", pendingGoal = null, goalAnnouncer = null;
+  var clockAnchor = null, inFlight = null, lastAttempt = 0;
 
   var css = "" +
     "#mc-root{direction:rtl;font-family:inherit;color:#142a43;max-width:820px;margin:0 auto;line-height:1.6}" +
@@ -42,6 +45,9 @@
     ".mc-st{display:inline-block;font-size:12.5px;font-weight:800;border-radius:20px;padding:2px 12px;background:rgba(255,255,255,.16)}" +
     ".mc-st.live{background:#e5253b;animation:mcp 1.4s infinite}" +
     "@keyframes mcp{50%{opacity:.55}}" +
+    ".mc-head.mc-new-goal{box-shadow:inset 0 0 0 3px #58d99b}.mc-goal-alert{max-width:100px;margin:8px auto 0;border-radius:16px;padding:4px 9px;background:#187c48;color:#fff;font-size:14px;font-weight:900;white-space:normal;overflow-wrap:anywhere;animation:mcg .55s ease-in-out 3}" +
+    ".mc-goal-alert[hidden],.mc-pending-goal[hidden]{display:none!important}.mc-pending-goal{font-size:11px;line-height:1.5;color:#d5fce6;margin-top:8px;overflow-wrap:anywhere}" +
+    ".mc-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@keyframes mcg{50%{transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){.mc-goal-alert{animation:none}}" +
     ".mc-sc{font-size:12.5px;opacity:.9;margin-top:6px;text-align:center}" +
     ".mc-sc div{margin:1px 0}" +
     "#mc-root .mc-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}" +
@@ -114,7 +120,7 @@
     return "•";
   }
   function evText(e) {
-    var t = e.type, dt = e.detail || "", p = ar(e.p), a = e.a ? ar(e.a) : "";
+    var t = e.type, dt = e.detail || "", p = e.p && String(e.p).trim() ? ar(e.p) : (t === "Goal" ? "بانتظار تأكيد اسم المسجل" : "بانتظار تأكيد اسم اللاعب"), a = e.a ? ar(e.a) : "";
     if (t === "Goal") return "<b>" + p + "</b>" + (dt === "Own Goal" ? " <small>(هدف عكسي)</small>" : dt === "Penalty" ? " <small>(ركلة جزاء)</small>" : dt === "Missed Penalty" ? " <small>(ركلة جزاء ضائعة)</small>" : (a ? "<small>تمريرة: " + a + "</small>" : ""));
     if (t === "Card") return "<b>" + p + "</b><small>" + (dt.indexOf("Red") >= 0 ? "بطاقة حمراء" : dt === "Second Yellow card" ? "إنذار ثانٍ وطرد" : "بطاقة صفراء") + "</small>";
     if (t === "subst") return "<b>" + a + "</b> <small>يدخل بدلًا من " + p + "</small>";
@@ -137,7 +143,7 @@
       var note = e.detail === "Own Goal" ? "هدف عكسي" : e.detail === "Penalty" ? "ركلة جزاء" : "";
       var label = e.type === "Card" ? (icon(e) === "🟥" ? "بطاقة حمراء" : "بطاقة صفراء") : (note || "هدف");
       return "<div class='mc-team-event' title='" + esc(label) + "'><span class='mc-event-icon' role='img' aria-label='" + esc(label) + "'>" + icon(e) + "</span>" +
-        "<span class='mc-event-player'>" + (e.p ? ar(e.p) : "لاعب غير محدد") + (note ? "<small>" + note + "</small>" : "") + "</span><bdi class='mc-event-minute'>" + esc(min(e)) + "</bdi></div>";
+        "<span class='mc-event-player'>" + (e.p && String(e.p).trim() ? ar(e.p) : (e.type === "Goal" ? "بانتظار تأكيد اسم المسجل" : "بانتظار تأكيد اسم اللاعب")) + (note ? "<small>" + note + "</small>" : "") + "</span><bdi class='mc-event-minute'>" + esc(min(e)) + "</bdi></div>";
     }).join("") + "</div>";
   }
 
@@ -147,9 +153,9 @@
     var pen = p && p.home != null && p.away != null ? "<div class='mc-date'>ركلات الترجيح: <span class='mc-pen-score' dir='rtl'><span data-penalty-side='home'>" + esc(p.home) + "</span><span>-</span><span data-penalty-side='away'>" + esc(p.away) + "</span></span></div>" : "";
     return "<div class='mc-head'><div class='mc-lg'><img src='" + esc(d.league.logo) + "' alt=''><span>" + esc(lgName(d)) + (d.league.round ? " · " + esc(String(d.league.round).replace("Regular Season - ", "الجولة ")) : "") + "</span></div>" +
       "<div class='mc-date'>" + esc(fmtDate(d.kickoff)) + "</div>" +
-      "<div class='mc-row'><div class='mc-team' data-team-side='home'><img src='" + esc(d.home.logo) + "' alt=''><b>" + ar(d.home.name) + "</b>" + teamEvents(d, "home") + "</div>" +
-      "<div><div class='mc-score' dir='rtl'>" + (show ? "<span data-score-side='home'>" + esc(g.home) + "</span><span>-</span><span data-score-side='away'>" + esc(g.away) + "</span>" : "<span class='mc-vs'>VS</span>") + "</div><span class='mc-st " + s[1] + "'>" + esc(s[0]) + "</span></div>" +
-      "<div class='mc-team' data-team-side='away'><img src='" + esc(d.away.logo) + "' alt=''><b>" + ar(d.away.name) + "</b>" + teamEvents(d, "away") + "</div></div>" + pen + "</div>";
+      "<div class='mc-row'><div class='mc-team' data-team-side='home'><img src='" + esc(d.home.logo) + "' alt=''><b>" + ar(d.home.name) + "</b>" + teamEvents(d, "home") + "<div class='mc-pending-goal' data-pending-side='home' hidden>⚽ هدف؛ بانتظار اسم المسجل والدقيقة</div></div>" +
+      "<div><div class='mc-score' dir='rtl'>" + (show ? "<span data-score-side='home'>" + esc(g.home) + "</span><span>-</span><span data-score-side='away'>" + esc(g.away) + "</span>" : "<span class='mc-vs'>VS</span>") + "</div><span class='mc-st " + s[1] + "' data-match-status>" + esc(s[0]) + "</span><div class='mc-goal-alert' aria-hidden='true' hidden></div></div>" +
+      "<div class='mc-team' data-team-side='away'><img src='" + esc(d.away.logo) + "' alt=''><b>" + ar(d.away.name) + "</b>" + teamEvents(d, "away") + "<div class='mc-pending-goal' data-pending-side='away' hidden>⚽ هدف؛ بانتظار اسم المسجل والدقيقة</div></div></div>" + pen + "</div>";
   }
 
   function summary(d) {
@@ -272,6 +278,7 @@
     root.innerHTML = head(d) + "<div class='mc-tabs'>" + tabs.map(function (t) { return "<button data-t='" + t[0] + "' class='" + (t[0] === tab ? "on" : "") + "'>" + t[1] + "</button>"; }).join("") + "</div>" + body + links(d) +
       discuss();
     root.querySelectorAll(".mc-tabs button").forEach(function (b) { b.onclick = function () { tab = b.getAttribute("data-t"); render(); }; });
+    syncGoalAlert(); updateMatchClock();
     if (tab === "sum" && tweets.length) {
       if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(root);
       else if (!window.TW_LOADING) { window.TW_LOADING = 1; var ws = document.createElement("script"); ws.async = true; ws.src = "https://platform.twitter.com/widgets.js"; document.body.appendChild(ws); }
@@ -283,21 +290,217 @@
     }
   }
 
+  // BEGIN SHARED GOAL TRACKER — tools/goal_alert_tracker.js
+  /* Pure score-change state for the homepage's existing polling batches. */
+  function createGoalTracker(options) {
+      "use strict";
+
+      options = options || {};
+      var durationMs = validDelay(options.durationMs, 20000);
+      var maxGapMs = validDelay(options.maxGapMs, 120000);
+      var retentionMs = 6 * 60 * 60 * 1000;
+      var entries = Object.create(null);
+      var liveStates = { "1H": true, "2H": true, "HT": true, "ET": true,
+          "BT": true, "LIVE": true, "INT": true };
+      var own = Object.prototype.hasOwnProperty;
+
+      function validDelay(value, fallback) {
+          return typeof value === "number" && isFinite(value) && value >= 0 ? value : fallback;
+      }
+
+      function timestamp(value) {
+          return typeof value === "number" && isFinite(value) ? value : Date.now();
+      }
+
+      function fixtureKey(id) {
+          if (typeof id === "number" && isFinite(id)) {
+              return String(id);
+          }
+          if (typeof id === "string" && id.replace(/^\s+|\s+$/g, "") !== "") {
+              return id;
+          }
+          return null;
+      }
+
+      function validGoal(value) {
+          return typeof value === "number" && isFinite(value) && value >= 0 &&
+              Math.floor(value) === value;
+      }
+
+      function isLive(status) {
+          return typeof status === "string" && own.call(liveStates, status);
+      }
+
+      function observe(matches, nowMillis) {
+          var now = timestamp(nowMillis);
+          var seen = Object.create(null);
+          var id, i, match, previous, valid, continuous, decreased, increased;
+
+          /* Reads never prune or consume an alert; only authoritative batches write. */
+          for (id in entries) {
+              if (own.call(entries, id) && now - entries[id].lastSeen > retentionMs) {
+                  delete entries[id];
+              }
+          }
+          if (!Array.isArray(matches)) {
+              return;
+          }
+          for (i = 0; i < matches.length; i += 1) {
+              match = matches[i];
+              if (!match || typeof match !== "object") {
+                  continue;
+              }
+              id = fixtureKey(match.id);
+              if (id === null || own.call(seen, id)) {
+                  continue;
+              }
+              /* First occurrence wins even when its score is invalid. */
+              seen[id] = true;
+              previous = entries[id];
+              valid = validGoal(match.gh) && validGoal(match.ga);
+              continuous = previous && now >= previous.lastSeen &&
+                  now - previous.lastSeen <= maxGapMs;
+
+              if (!previous || !continuous || !previous.valid || !valid) {
+                  entries[id] = {
+                      gh: valid ? match.gh : null,
+                      ga: valid ? match.ga : null,
+                      status: match.status,
+                      valid: valid,
+                      lastSeen: now,
+                      until: 0
+                  };
+                  continue;
+              }
+
+              decreased = match.gh < previous.gh || match.ga < previous.ga;
+              increased = match.gh > previous.gh || match.ga > previous.ga;
+              if (decreased) {
+                  /* VAR/corrections, including redistribution, are never goals. */
+                  previous.until = 0;
+              } else if (increased && isLive(previous.status) &&
+                      (isLive(match.status) || match.status === "FT" || match.status === "AET")) {
+                  previous.until = now + durationMs;
+              }
+              /* An unchanged score (including a status change) never extends expiry. */
+              previous.gh = match.gh;
+              previous.ga = match.ga;
+              previous.status = match.status;
+              previous.valid = true;
+              previous.lastSeen = now;
+          }
+      }
+
+      function active(id, nowMillis) {
+          var key = fixtureKey(id);
+          var entry = key === null ? null : entries[key];
+          return !!entry && entry.until > 0 && timestamp(nowMillis) < entry.until;
+      }
+
+      function expires(id) {
+          var key = fixtureKey(id);
+          var entry = key === null ? null : entries[key];
+          /* The absolute deadline is stable even after expiry; absent/cancelled = 0. */
+          return entry ? entry.until : 0;
+      }
+
+      return { observe: observe, active: active, expires: expires };
+  }
+  // END SHARED GOAL TRACKER
+
+  function completedGoalCount(d) {
+    return ((d && d.events) || []).filter(function (e) { return e.type === "Goal" && e.detail !== "Missed Penalty" && e.p && String(e.p).trim() && e.m != null; }).length;
+  }
+  function observeCenter(d, now) {
+    var g = d.goals || {}, old = data && data.goals || {};
+    centerGoalTracker.observe([{id: id, gh: g.home, ga: g.away, status: d.status}], now);
+    var expiry = centerGoalTracker.expires(id);
+    if (centerGoalTracker.active(id, now) && expiry !== goalSeenExpiry) {
+      goalSeenExpiry = expiry;
+      var h = g.home > old.home, a = g.away > old.away;
+      goalTeamText = h && !a ? (names[d.home.name] || d.home.name) : a && !h ? (names[d.away.name] || d.away.name) : "";
+      pendingGoal = {home: h || !!(pendingGoal && pendingGoal.home), away: a || !!(pendingGoal && pendingGoal.away), expected: Math.max(completedGoalCount(data), pendingGoal ? pendingGoal.expected : 0) + (g.home - old.home) + (g.away - old.away)};
+    }
+    if ((data && (g.home < old.home || g.away < old.away)) || ["NS", "TBD", "P", "PEN"].indexOf(d.status) >= 0) pendingGoal = null;
+    if (pendingGoal && completedGoalCount(d) >= pendingGoal.expected) pendingGoal = null;
+    syncClockAnchor(d, now);
+  }
+  function syncGoalAlert() {
+    clearTimeout(goalTimer); goalTimer = null;
+    var now = Date.now(), active = !document.hidden && centerGoalTracker.active(id, now);
+    var badge = root.querySelector(".mc-goal-alert"), header = root.querySelector(".mc-head");
+    var text = "⚽ GOAL!" + (goalTeamText ? " " + goalTeamText : "");
+    if (badge) { badge.hidden = !active; if (active && badge.textContent !== text) badge.textContent = text; }
+    if (header) header.classList.toggle("mc-new-goal", active);
+    root.querySelectorAll(".mc-pending-goal").forEach(function (node) { node.hidden = document.hidden || !pendingGoal || !pendingGoal[node.getAttribute("data-pending-side")]; });
+    if (active) {
+      var expiry = centerGoalTracker.expires(id);
+      if (goalAnnouncer && expiry !== goalAnnounced) { goalAnnounced = expiry; goalAnnouncer.textContent = text; }
+      goalTimer = setTimeout(syncGoalAlert, Math.max(1, expiry - now));
+    }
+  }
+  function resetCenterGoalAlert() {
+    centerGoalTracker = createGoalTracker({durationMs: 20000, maxGapMs: 120000});
+    goalSeenExpiry = 0; goalAnnounced = 0; goalTeamText = ""; pendingGoal = null;
+    if (goalAnnouncer) goalAnnouncer.textContent = "";
+    syncGoalAlert();
+  }
+  function syncClockAnchor(d, now) {
+    var key = [d.status, d.elapsed, d.extra].join("|");
+    if (!clockAnchor || clockAnchor.key !== key) clockAnchor = {key: key, at: now, elapsed: d.elapsed, extra: d.extra, status: d.status};
+  }
+  function updateMatchClock() {
+    if (document.hidden || !data || !clockAnchor) return;
+    var node = root.querySelector("[data-match-status]"); if (!node) return;
+    var shown = data, elapsed = Number(clockAnchor.elapsed), extra = Number(clockAnchor.extra) || 0, advanced = 0;
+    if (["1H", "2H", "ET", "LIVE"].indexOf(data.status) >= 0 && clockAnchor.elapsed != null && isFinite(elapsed) && elapsed >= 0) {
+      var step = Math.min(2, Math.floor(Math.max(0, Date.now() - clockAnchor.at) / 60000));
+      var limit = data.status === "1H" ? 45 : data.status === "2H" ? 90 : elapsed <= 105 && data.status === "ET" ? 105 : data.status === "ET" ? 120 : elapsed < 45 ? 45 : elapsed < 90 ? 90 : elapsed < 105 ? 105 : 120;
+      shown = Object.assign({}, data);
+      if (extra > 0) { shown.extra = extra + step; advanced = step; }
+      else { shown.elapsed = Math.max(elapsed, Math.min(limit, elapsed + step)); advanced = shown.elapsed - elapsed; }
+    }
+    node.textContent = statusOf(shown)[0];
+    node.title = advanced ? "دقيقة تقديرية بين تحديثات المصدر" : "";
+    node.setAttribute("data-clock-estimated", advanced ? "true" : "false");
+  }
+  function startCenterRetry() {
+    if (!timer) timer = setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 60000);
+  }
+  function resumeCenter() {
+    if (document.hidden) return;
+    updateMatchClock();
+    var interval = data && data.status === "NS" ? 300000 : 60000;
+    if (Date.now() - Math.max(lastOk, lastAttempt) >= interval || (!lastOk && !lastAttempt)) load().catch(startCenterRetry);
+  }
+
   function load() {
-    return fetch(SERVER + "/match.json?id=" + id, {cache: "no-store"}).then(function (r) {
+    if (inFlight) return inFlight;
+    lastAttempt = Date.now();
+    inFlight = fetch(SERVER + "/match.json?id=" + id, {cache: "no-store"}).then(function (r) {
       if (r.status === 404) throw new Error("nf");
       if (!r.ok) throw new Error("err");
       return r.json();
     }).then(function (d) {
       var k = JSON.stringify(d, function (kk, v) { return kk === "generated" ? 0 : v; });
+      observeCenter(d, Date.now());
       data = d; lastOk = Date.now();
       if (k !== lastKey) { lastKey = k; render(); }
+      else { syncGoalAlert(); updateMatchClock(); }
       clearInterval(timer);
       if (isLive(d)) timer = setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 60000);
       else if (d.status === "NS") timer = setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 300000);
-    });
+      else timer = null;
+    }).then(function () { inFlight = null; }, function (e) { inFlight = null; throw e; });
+    return inFlight;
   }
   if (!id) { root.innerHTML = "<div class='mc-err'>اختر مباراة من <a href='" + SITE + "/p/matches-today.html'>صفحة مباريات اليوم</a> لعرض تفاصيلها.</div>"; return; }
+  goalAnnouncer = document.createElement("div"); goalAnnouncer.className = "mc-sr-only";
+  goalAnnouncer.setAttribute("role", "status"); goalAnnouncer.setAttribute("aria-live", "polite"); document.body.appendChild(goalAnnouncer);
+  setInterval(updateMatchClock, 1000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) resetCenterGoalAlert(); else resumeCenter(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) resetCenterGoalAlert(); resumeCenter(); });
+  window.addEventListener("online", resumeCenter);
   root.innerHTML = "<div class='mc-err'>جاري تحميل تفاصيل المباراة...</div>";
   var J = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
   Promise.all([J(NAMES_URL), J("https://nawaf737991-coder.github.io/fottballcia/names_ar.json"), J(TW_URL + "?t=" + Math.floor(Date.now() / 60000)), J(VID_URL + "?t=" + Math.floor(Date.now() / 60000))]).then(function (a) {
@@ -306,5 +509,5 @@
     tweets = ((tw[id] || []).map(function (x) { return typeof x === "string" ? {u: x} : x; })).filter(function (t) { return t && TW_RE.test(t.u || ""); }).slice(0, 12);
     var st2 = (a[1] && a[1].teams) || {}, ct = (a[1] && a[1].countries) || {};
     names = Object.assign({}, ct, st2, a[0] || {}); return load(); })
-    .catch(function (e) { root.innerHTML = "<div class='mc-err'>" + (e.message === "nf" ? "هذه المباراة غير متاحة." : "تعذر تحميل المباراة الآن، حاول بعد قليل.") + "<br><a href='" + SITE + "/p/matches-today.html'>العودة لمباريات اليوم</a></div>"; });
+    .catch(function (e) { root.innerHTML = "<div class='mc-err'>" + (e.message === "nf" ? "هذه المباراة غير متاحة." : "تعذر تحميل المباراة الآن، ستتم إعادة المحاولة تلقائيًا.") + "<br><a href='" + SITE + "/p/matches-today.html'>العودة لمباريات اليوم</a></div>"; if (e.message !== "nf") startCenterRetry(); });
 })();

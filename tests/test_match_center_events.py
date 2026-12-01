@@ -118,6 +118,8 @@ var SITE = "https://example.invalid", DISQUS = "", embedded = true;
 var data = null, tab = "sum", id = "9001";
 var root = {innerHTML: "", querySelectorAll: function () { return []; }};
 var window = {}, document = {title: ""};
+function syncGoalAlert() {} // Live-update integration is tested separately.
+function updateMatchClock() {}
 globalThis.fetch = function () { throw new Error("Network access is forbidden in these tests"); };
 '''
 
