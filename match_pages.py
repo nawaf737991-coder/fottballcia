@@ -85,7 +85,21 @@ def widget_html(fid):
 
 def hide_cover(body):
     """الودجت يعرض الفريقين أصلًا؛ نُبقي صورة الصفحة الجديدة للمشاركة والمصغّرات فقط"""
-    return re.sub(r'<div class="post-cover"[^>]*>', '<div class="post-cover" data-ph="1" style="display:none">', body, count=1)
+    def hide(match):
+        tag = match.group(0)
+        if not re.search(r"\bdata-ph\s*=", tag):
+            tag = tag[:-1] + ' data-ph="1">'
+        style = re.search(r"\bstyle\s*=\s*([\"'])(.*?)\1", tag, re.S)
+        if style:
+            value = style.group(2).rstrip("; ")
+            value = re.sub(r"(?:^|;)\s*display\s*:[^;]*", "", value, flags=re.I).strip("; ")
+            value = (value + ";" if value else "") + "display:none"
+            tag = tag[:style.start(2)] + value + tag[style.end(2):]
+        else:
+            tag = tag[:-1] + ' style="display:none">'
+        return tag
+
+    return re.sub(r'<div class="post-cover"[^>]*>', hide, body, count=1)
 
 
 def links_html(pg):
@@ -233,10 +247,11 @@ def create_page(f, tbl, ps, st, n_today):
           "kickoff": ko.isoformat(timespec="minutes"), "venue": facts["venue"], "city": facts["city"],
           "description": d["description"], "slug": slug, "style": si, "title": title, "final": False,
           "created": datetime.now(RUH).isoformat(timespec="minutes")}
-    name = sp.image_name(slug, f"pg{fid}")
-    img = sp.make_cover("teams", name, title=title, kicker=facts["league"],
-                        date_text=f"{pv.DAYS[ko.weekday()]} {ko.day} {pv.MONTHS[ko.month - 1]}",
-                        home_name=H, away_name=A, home_logo=f["teams"]["home"].get("logo"), away_logo=f["teams"]["away"].get("logo"))
+    name = sp.article_image_name(slug, f"pg{fid}")
+    img = sp.make_cover("teams", name, title=title, competition=facts["league"],
+                        category="متابعة مباراة", date_text=datetime.now(RUH).strftime("%Y-%m-%d"))
+    if not img:
+        raise RuntimeError("تعذر إنشاء غلاف صفحة المباراة؛ أُلغي النشر")
     pg["img"] = img
     body = (widget_html(fid)
             + f"<h2>أهمية المباراة</h2><p>{esc(d['paragraph'])}</p>"

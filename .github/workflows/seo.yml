@@ -51,6 +51,8 @@ jobs:
           python-version: "3.12"
       - name: Install image tools
         run: pip install -q pillow arabic-reshaper python-bidi
+      - name: Install article cover runtime
+        run: bash tools/install_cover_runtime.sh
       - name: Verify reporting and language gates
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Publish

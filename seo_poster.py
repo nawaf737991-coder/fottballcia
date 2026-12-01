@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -155,28 +156,128 @@ SITE_NAME = "عالم المستديرة"
 SITE_URL = "https://www.fottballcia.com/"
 
 
+def cover_version():
+    """Read the renderer's version without importing any browser at startup."""
+    import article_cover
+    return article_cover.TEMPLATE_VERSION
+
+
+def publication_date():
+    return datetime.now(sb.TZ).strftime("%Y-%m-%d")
+
+
 def image_name(slug, key):
+    """Legacy shared naming, also used by unchanged TikTok video artifacts."""
     base = "-".join((slug or "").split())[:70] or "post"
-    return datetime.now(sb.TZ).strftime("%Y/%m/") + f"{base}-{hashlib.md5(key.encode()).hexdigest()[:6]}.jpg"
+    digest = hashlib.md5(key.encode()).hexdigest()[:6]
+    return datetime.now(sb.TZ).strftime("%Y/%m/") + f"{base}-{digest}.jpg"
+
+
+def article_image_name(slug, key):
+    """Only article covers carry the new template version in their filenames."""
+    directory, filename = os.path.split(image_name(slug, key))
+    base, digest = filename.rsplit("-", 1)
+    return os.path.join(directory, f"{base}-{cover_version()}-{digest}")
+
+
+def is_article_cover_url(url):
+    """Only a versioned filename identifies a protected article cover."""
+    filename = os.path.basename(urllib.parse.urlsplit(url or "").path)
+    return bool(re.search(rf"(?:^|[-_.]){re.escape(cover_version())}(?:[-_.]|$)", filename))
+
+
+def cover_competition(candidates, title=""):
+    """Prefer tournament labels, never an arbitrary first tag or player name."""
+    prefix = re.compile(
+        r"^(?:الدوري\b|دوري\b|كأس\b|كاس\b|تصفيات\b|البطولة\b|بطولة\b|كوبا\b|السوبر\b|يورو\b|"
+        r"ليغا\b|البريميرليغ\b|البريميرليج\b|Premier League\b|La Liga\b|"
+        r"Serie A\b|Bundesliga\b|Ligue 1\b|(?:UEFA |AFC |CAF )?Champions League\b|"
+        r"Europa League\b|World Cup\b|FA Cup\b|King'?s Cup\b)", re.I
+    )
+    for value in candidates:
+        if isinstance(value, dict):
+            value = LEAGUES.get(value.get("id")) or value.get("name")
+        if not isinstance(value, str):
+            continue
+        label = re.sub(r"\s+", " ", value).strip()
+        english_tournament = re.search(r"\b(?:league|cup|championship|ligue|liga|bundesliga)\b", label, re.I)
+        generic_news = re.match(r"^(?:أخبار|اخبار|news)\b", label, re.I)
+        if not generic_news and (prefix.search(label) or english_tournament) and len(label) <= 80:
+            return label
+    known = set(LEAGUES.values()) | {
+        "الدوري الإنجليزي", "الدوري الإسباني", "الدوري السعودي", "الدوري الإيطالي",
+        "الدوري الألماني", "الدوري الفرنسي", "دوري أبطال آسيا", "كأس أمم أفريقيا",
+        "كأس أمم أوروبا", "كأس آسيا", "كأس الملك", "كوبا أمريكا",
+    }
+    for label in sorted(known, key=len, reverse=True):
+        if label in title:
+            return label
+    return "كرة القدم"
+
+
+def cover_category(title, labels=(), category=""):
+    """Conservative editorial labels; importance alone is never breaking news."""
+    if category in ("نتيجة مباراة", "متابعة مباراة"):
+        return category
+    labels = [label for label in labels if isinstance(label, str)]
+    text = " ".join([title or "", *labels, str(category or "")])
+    if re.search(r"(?<!\w)(?:عاجل|خبر عاجل|breaking|urgent)(?!\w)", text, re.I):
+        return "خبر عاجل"
+    if re.search(
+        r"(?<!\w)(?:ال)?(?:انتقال(?:ات)?|صفق(?:ة|ات)|تعاقد|يتعاقد|التعاقد|"
+        r"ضم|يضم|إعارة|اعارة|إعارته|تجديد عقد)(?!\w)", text
+    ):
+        return "انتقالات"
+    if (re.search(r"[؟?]", title or "")
+            or re.search(r"(?<!\w)(?:تحليل|تحليلي|قراءة فنية|تكتيكي|بالأرقام|كيف|لماذا)(?!\w)", text)):
+        return "تحليل"
+    return "خبر"
 
 
 def make_cover(kind, name, **kw):
-    """يولد صورة الغلاف ويحفظها في img/ (تنشرها GitHub Pages). يرجع الرابط أو "" عند الفشل"""
+    """Route every legacy kind to the approved cover; failures abort publication.
+
+    Legacy photo/logo kwargs are deliberately ignored. Render into a fresh private
+    directory so an old file can never pass validation after a failed/no-op render.
+    """
+    import article_cover
+    from PIL import Image
+
+    version = article_cover.TEMPLATE_VERSION
+    if not is_article_cover_url(name):
+        name = os.path.splitext(name)[0] + f"-{version}.jpg"
+    path = os.path.join(ROOT, "img", name)
+    title = str(kw.get("title") or "").strip()
+    competition = cover_competition(
+        [kw.get("competition"), kw.get("league"), kw.get("kicker")], title
+    )
+    category = cover_category(
+        title, [kw.get("kicker") or ""], kw.get("category") or ""
+    )
+    if kind == "match":
+        category = "نتيجة مباراة"
+    # Old callers supplied fixture/source dates (or no year); the approved
+    # production cover always shows the publication day in Riyadh instead.
+    date_text = publication_date()
     try:
-        import cover
-        path = os.path.join(ROOT, "img", name)
-        if kind == "match":
-            cover.match_cover(path, **kw)
-        elif kind == "photo":
-            cover.photo_cover(path, **kw)
-        elif kind == "teams":
-            cover.teams_cover(path, **kw)
-        else:
-            cover.news_cover(path, **kw)
-        return IMG_BASE + name
-    except Exception as e:
-        print("تعذر إنشاء الصورة:", e, flush=True)
-        return ""
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".article-cover-", dir=os.path.dirname(path)) as directory:
+            rendered = os.path.join(directory, "cover.jpg")
+            article_cover.render_cover(
+                rendered, title, competition=competition, category=category, date_text=date_text
+            )
+            with Image.open(rendered) as image:
+                if image.format != "JPEG" or image.size != (1200, 675):
+                    raise article_cover.CoverError("الغلاف يجب أن يكون JPEG بحجم 1200×675")
+                image.verify()
+            with Image.open(rendered) as image:
+                image.load()
+            os.replace(rendered, path)
+    except article_cover.CoverError:
+        raise
+    except Exception as error:
+        raise article_cover.CoverError("تعذر إنشاء غلاف المقال؛ أُلغي النشر") from error
+    return IMG_BASE + name
 
 
 def related_links(label, limit=3):
@@ -209,8 +310,9 @@ def wrap_article(title, description, image_url, body, label, credit_html=""):
     esc = html.escape
     parts = []
     if image_url:
+        marker = f' data-cover="{esc(cover_version())}"' if is_article_cover_url(image_url) else ""
         parts.append(
-            f'<div class="post-cover" style="margin:0 0 16px"><img src="{esc(image_url)}" alt="{esc(title)}" '
+            f'<div class="post-cover"{marker} style="margin:0 0 16px"><img src="{esc(image_url)}" alt="{esc(title)}" '
             f'title="{esc(title)}" width="1200" height="675" style="width:100%;height:auto;border-radius:12px"/>'
             + (f'<div style="font-size:12px;color:#7a8a82;margin-top:4px">{credit_html}</div>' if credit_html else "")
             + "</div>"
@@ -755,30 +857,15 @@ def _pages():
 
 
 def match_image(data, slug, fid, title, league_ar, full, home_ar, away_ar):
-    """صورة نجم المباراة -> صورة الملعب -> شعارا الفريقين، مع النتيجة والشعارين على الصورة"""
-    import photos
-    esc = html.escape
-    t = full.get("teams", {})
-    g = full.get("goals", {})
-    th, ta = t.get("home", {}), t.get("away", {})
-    name = image_name(slug, str(fid))
-    score = dict(home_logo=th.get("logo"), away_logo=ta.get("logo"), home_goals=g.get("home"), away_goals=g.get("away"))
-    venue = (data.get("venue_en") or "").strip() or ((full.get("fixture") or {}).get("venue") or {}).get("name") or ""
-    for subj in ((data.get("star_en") or "").strip(), venue):
-        ph = photos.wiki_photo(subj) if subj else None
-        if not ph:
-            continue
-        img = make_cover("photo", name, title=title, kicker=league_ar, date_text="", photo_bytes=ph["bytes"],
-                         credit=f'Photo: {ph["credit"]} / {ph["license"]}', score=score)
-        if img:
-            return img, (f'الصورة: {esc(ph["credit"])} عبر <a href="{esc(ph["page"])}" rel="nofollow noopener" '
-                         f'target="_blank">ويكيميديا كومنز</a> ({esc(ph["license"])})')
-    img = make_cover("match", name, title=title, league=league_ar,
-                     date_text=(full.get("fixture", {}).get("date") or "")[:10],
-                     home_name=home_ar, away_name=away_ar,
-                     home_logo=th.get("logo"), away_logo=ta.get("logo"),
-                     home_goals=g.get("home"), away_goals=g.get("away"))
+    """غلاف التقرير المعتمد، بلا طلب صور لاعبين أو ملاعب أو شعارات."""
+    name = article_image_name(slug, str(fid))
+    img = make_cover("match", name, title=title, competition=league_ar,
+                     category="نتيجة مباراة", date_text=publication_date())
+    if not img:
+        raise RuntimeError("تعذر إنشاء غلاف التقرير؛ أُلغي النشر")
     return img, ""
+
+
 def _reports_loop(st, cands, limit, pages=None):
     """سياسة 28 نوفمبر: كل تقرير مقال جديد، ولا يُعدَّل أي مقال قديم أبدًا"""
     made = 0
@@ -933,36 +1020,21 @@ def _reports_loop(st, cands, limit, pages=None):
 # ---------- الأخبار ----------
 LAST_IMAGE_KIND = ""
 def news_image(data, slug, key, ar_title, tags):
-    """الأولوية: صورة حرة حقيقية للاعب/المدرب -> شعارا الفريقين -> تصميم الموقع"""
+    """غلاف الأخبار المعتمد دون البحث عن صور أو شعارات خارجية."""
     global LAST_IMAGE_KIND
-    import photos
-    esc = html.escape
-    LAST_IMAGE_KIND = "news"
-    kicker = tags[0] if tags else "أخبار كرة القدم"
-    date_text = datetime.now(sb.TZ).strftime("%Y-%m-%d")
-    name = image_name(slug, key)
-    subj = (data.get("photo_subject_en") or "").strip()
-    ph = photos.wiki_photo(subj) if subj else None
-    if ph:
-        img = make_cover("photo", name, title=ar_title, kicker=kicker, date_text=date_text,
-                         photo_bytes=ph["bytes"], credit=f'Photo: {ph["credit"]} / {ph["license"]}')
-        if img:
-            LAST_IMAGE_KIND = "photo"
-            credit = (f'الصورة: {esc(ph["credit"])} عبر <a href="{esc(ph["page"])}" rel="nofollow noopener" '
-                      f'target="_blank">ويكيميديا كومنز</a> ({esc(ph["license"])})')
-            return img, credit
-    teams = [t for t in (data.get("teams_en") or []) if isinstance(t, str) and t.strip()][:2]
-    teams_ar = [t for t in (data.get("teams_ar") or []) if isinstance(t, str)]
-    if len(teams) == 2:
-        logos = [photos.team_logo(t, sb.football) for t in teams]
-        if all(logos):
-            ar_n = teams_ar if len(teams_ar) == 2 else teams
-            img = make_cover("teams", name, title=ar_title, kicker=kicker, date_text=date_text,
-                             home_name=ar_n[0], away_name=ar_n[1], home_logo=logos[0], away_logo=logos[1])
-            if img:
-                LAST_IMAGE_KIND = "teams"
-                return img, ""
-    return make_cover("news", name, title=ar_title, kicker=kicker, date_text=date_text), ""
+    LAST_IMAGE_KIND = cover_version()
+    competition = cover_competition(
+        [data.get("competition"), data.get("league"), data.get("tournament"), *(tags or [])], ar_title
+    )
+    category = cover_category(ar_title, tags or [], data.get("category") or "")
+    name = article_image_name(slug, key)
+    img = make_cover("news", name, title=ar_title, competition=competition,
+                     category=category, date_text=publication_date())
+    if not img:
+        raise RuntimeError("تعذر إنشاء غلاف الخبر؛ أُلغي النشر")
+    return img, ""
+
+
 def run_news():
     st = load()
     seen = set(st["news"])
