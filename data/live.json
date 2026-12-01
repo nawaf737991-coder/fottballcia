@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T18:20:29+03:00",
- "ts": 1796138429,
+ "updated": "2026-12-01T18:30:31+03:00",
+ "ts": 1796139031,
  "matches": [
   {
    "id": 1509223,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -21,7 +21,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Lynden Edhart"
     }
    ]
   },
@@ -35,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": []
   },
@@ -46,12 +46,21 @@
    "away": "Moreirense U23",
    "hl": "https://media.api-sports.io/football/teams/15465.png",
    "al": "https://media.api-sports.io/football/teams/28014.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-01T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 24,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1598762,
@@ -63,7 +72,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": []
   },
@@ -77,9 +86,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-01T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1632286,
@@ -91,7 +109,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -114,7 +132,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -126,7 +144,7 @@
      "p": "Anderson Ceara"
     },
     {
-     "m": 13,
+     "m": 29,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -145,7 +163,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -168,7 +186,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": []
   },
@@ -182,7 +200,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -205,7 +223,7 @@
    "gh": 1,
    "ga": 3,
    "status": "2H",
-   "minute": 46,
+   "minute": 56,
    "time": "2026-12-01T14:15:00+00:00",
    "ev": [
     {
@@ -243,16 +261,30 @@
    ]
   },
   {
+   "id": 1622669,
+   "league": "Kuwait - Premier League",
+   "home": "Al Tadhamon",
+   "away": "Al Arabi",
+   "hl": "https://media.api-sports.io/football/teams/3539.png",
+   "al": "https://media.api-sports.io/football/teams/3532.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 50,
+   "time": "2026-12-01T14:20:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1651125,
    "league": "South-Africa - Cup",
    "home": "Gomora United FC",
    "away": "NWU FC",
    "hl": "https://media.api-sports.io/football/teams/26396.png",
    "al": "https://media.api-sports.io/football/teams/28236.png",
-   "gh": 2,
-   "ga": 3,
+   "gh": 3,
+   "ga": 4,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-01T13:30:00+00:00",
    "ev": [
     {
@@ -294,6 +326,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -307,189 +355,9 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-01T13:30:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1651128,
-   "league": "South-Africa - Cup",
-   "home": "Midlands Wanderers",
-   "away": "Lerumo Lions",
-   "hl": "https://media.api-sports.io/football/teams/26397.png",
-   "al": "https://media.api-sports.io/football/teams/25526.png",
-   "gh": 3,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 5,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Musonda"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Lehubi"
-    },
-    {
-     "m": 45,
-     "x": 5,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Miyeni"
-    },
-    {
-     "m": 68,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 71,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Gazu"
-    }
-   ]
-  },
-  {
-   "id": 1651129,
-   "league": "South-Africa - Cup",
-   "home": "Orbit College",
-   "away": "Cape Town City",
-   "hl": "https://media.api-sports.io/football/teams/10582.png",
-   "al": "https://media.api-sports.io/football/teams/2697.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Rantasi"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Motebang"
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "C. Philander"
-    }
-   ]
-  },
-  {
-   "id": 1651132,
-   "league": "South-Africa - Cup",
-   "home": "Venda FC",
-   "away": "Highbury",
-   "hl": "https://media.api-sports.io/football/teams/17357.png",
-   "al": "https://media.api-sports.io/football/teams/24758.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Makgetlwa"
-    }
-   ]
-  },
-  {
-   "id": 1653252,
-   "league": "World - World Cup - U17",
-   "home": "Serbia U17",
-   "away": "China PR U17",
-   "hl": "https://media.api-sports.io/football/teams/17977.png",
-   "al": "https://media.api-sports.io/football/teams/21449.png",
-   "gh": 4,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Tadija Cojic"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Dragan Anokic"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Tadija Cojic"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kuang Zhaolei"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "David Vajagic"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Wan Xiang"
-    }
-   ]
   },
   {
    "id": 1604080,
@@ -553,20 +421,6 @@
      "p": "K. Narey"
     }
    ]
-  },
-  {
-   "id": 1622669,
-   "league": "Kuwait - Premier League",
-   "home": "Al Tadhamon",
-   "away": "Al Arabi",
-   "hl": "https://media.api-sports.io/football/teams/3539.png",
-   "al": "https://media.api-sports.io/football/teams/3532.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T14:20:00+00:00",
-   "ev": []
   },
   {
    "id": 1648045,
