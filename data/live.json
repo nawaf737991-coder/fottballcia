@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T04:40:27+03:00",
- "ts": 1796089227,
+ "updated": "2026-12-01T04:50:13+03:00",
+ "ts": 1796089813,
  "matches": [
   {
    "id": 1640092,
@@ -23,10 +23,10 @@
    "away": "Chapelton",
    "hl": "https://media.api-sports.io/football/teams/3436.png",
    "al": "https://media.api-sports.io/football/teams/20597.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-01T01:00:00+00:00",
    "ev": [
     {
@@ -36,6 +36,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "R. Kelson"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -174,14 +182,6 @@
     },
     {
      "m": 120,
-     "x": 1,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "F. Caiuby"
-    },
-    {
-     "m": 120,
      "x": 2,
      "s": "a",
      "t": "Goal",
@@ -231,10 +231,10 @@
     {
      "m": 120,
      "x": 1,
-     "s": "a",
+     "s": "h",
      "t": "Goal",
      "d": "Penalty",
-     "p": "Canhoto"
+     "p": "F. Caiuby"
     },
     {
      "m": 120,
@@ -403,6 +403,14 @@
      "t": "Goal",
      "d": "Missed Penalty",
      "p": "F. Caiuby"
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Canhoto"
     },
     {
      "m": 120,
