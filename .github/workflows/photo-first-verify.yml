@@ -1,0 +1,49 @@
+name: photo-first-verify
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Completed photo restoration run to verify, without changing posts'
+        required: true
+        default: '46769842553'
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ inputs.source_run }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Validate numeric source run
+        shell: bash
+        run: '[[ "$SOURCE_RUN" =~ ^[0-9]+$ ]] || exit 1'
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download completed restoration journal and exact expected content
+        run: gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "photo-first-run-$SOURCE_RUN" --dir /tmp/photo-first-verify
+      - name: Verify collection plus exact-ID GET for missing or differing records (never PATCH)
+        run: python3 -u photo_first_restore.py verify --out /tmp/photo-first-verify
+      - name: Preserve verification and original journal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-first-run-${{ github.run_id }}
+          path: /tmp/photo-first-verify
+          if-no-files-found: warn
+          retention-days: 30

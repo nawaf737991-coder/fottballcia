@@ -600,9 +600,16 @@ def verify_run(out, public=False):
     baseline = {str(p['id']): p for p in load(out / 'before' / 'all-live-posts.json')}
     complete = {r['id'] for r in nb.journal_rows(out) if r.get('status') in ('applied', 'idempotent')}
     rows, verified_items = [], []
+    direct_rechecks = []
     for item in plan['items']:
         post = current.get(item['id'])
         expected = item['desired_sha256'] if item['id'] in complete or item['already_restored'] else item['navy_sha256']
+        # A new concurrent LIVE post can shift collection pagination. Confirm an
+        # absent/mismatched record by its exact ID; this is GET only, never repair.
+        if not post or metadata(post) != item['metadata'] or digest(post.get('content') or '') != expected:
+            post = api('/posts/' + item['id'])
+            current[item['id']] = post
+            direct_rechecks.append(item['id'])
         ok = bool(post and metadata(post) == item['metadata'] and digest(post.get('content') or '') == expected)
         rows.append(dict(id=item['id'], ok=ok, restored=expected == item['desired_sha256']))
         if ok and expected == item['desired_sha256']:
@@ -612,11 +619,15 @@ def verify_run(out, public=False):
         if ident in candidate_ids:
             continue
         post = current.get(ident)
+        if not post or metadata(post) != metadata(before) or digest(post.get('content') or '') != digest(before.get('content') or ''):
+            post = api('/posts/' + ident)
+            current[ident] = post
+            direct_rechecks.append(ident)
         ok = bool(post and metadata(post) == metadata(before) and
                   digest(post.get('content') or '') == digest(before.get('content') or ''))
         rows.append(dict(id=ident, ok=ok, restored=False, untouched_fallback=True))
     result = dict(api_verified=all(r['ok'] for r in rows), checked=len(rows), live_count=len(current),
-                  restored=len(verified_items), records=rows, public_examples=[])
+                  restored=len(verified_items), records=rows, public_examples=[], direct_rechecks=direct_rechecks)
     # Persist authoritative API verification BEFORE optional public HTTP requests.
     dump(out / 'verification.json', result)
     if not result['api_verified']:

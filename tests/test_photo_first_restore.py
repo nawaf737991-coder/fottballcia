@@ -239,6 +239,18 @@ class RestoreTests(unittest.TestCase):
         self.assertTrue(result['api_verified'])
         self.assertTrue(result['public_examples'][0]['deferred'])
 
+    def test_missing_collection_post_is_verified_by_exact_id_get_only(self):
+        self.ready()
+        html, _, _ = p.restore_content(self.before, self.after)
+        post = dict(self.after, content=html)
+        p.journal(self.out, id='123', status='applied')
+        with patch.object(p, 'all_live', return_value=[]), patch.object(p, 'api', return_value=post) as api:
+            result = p.verify_run(self.out)
+        api.assert_called_once_with('/posts/123')
+        self.assertTrue(result['api_verified'])
+        self.assertEqual(result['restored'], 1)
+        self.assertEqual(result['direct_rechecks'], ['123'])
+
     def override(self, ident='123', **updates):
         return dict(dict(url=p.OVERRIDE_BASE + ident + '.jpg', kind='photo-v1',
                     caption='Archive stadium photo, not a current event.', asset_sha256='a' * 64,
