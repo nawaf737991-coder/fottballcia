@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T03:30:18+03:00",
- "ts": 1796085018,
+ "updated": "2026-12-01T03:40:14+03:00",
+ "ts": 1796085614,
  "matches": [
   {
    "id": 1640092,
@@ -17,6 +17,45 @@
    "ev": []
   },
   {
+   "id": 1649971,
+   "league": "Uruguay - Copa Uruguay",
+   "home": "Danubio",
+   "away": "Juventud",
+   "hl": "https://media.api-sports.io/football/teams/2352.png",
+   "al": "https://media.api-sports.io/football/teams/2353.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "2H",
+   "minute": 50,
+   "time": "2026-11-30T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "S. Fernandez"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Pereiro"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Diaz"
+    }
+   ]
+  },
+  {
    "id": 1650221,
    "league": "Brazil - Paulista - U20",
    "home": "Palmeiras U20",
@@ -26,7 +65,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-11-30T23:00:00+00:00",
    "ev": [
     {
@@ -51,45 +90,6 @@
      "s": "h",
      "t": "Card",
      "d": "Red Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1649971,
-   "league": "Uruguay - Copa Uruguay",
-   "home": "Danubio",
-   "away": "Juventud",
-   "hl": "https://media.api-sports.io/football/teams/2352.png",
-   "al": "https://media.api-sports.io/football/teams/2353.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-11-30T23:30:00+00:00",
-   "ev": [
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "S. Fernandez"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Pereiro"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -230,26 +230,18 @@
     {
      "m": 120,
      "x": 4,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Helber Junior"
+    },
+    {
+     "m": 120,
+     "x": 4,
      "s": "a",
      "t": "Goal",
      "d": "Missed Penalty",
      "p": "V. Melequinha"
-    },
-    {
-     "m": 120,
-     "x": 3,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Christian Santos"
-    },
-    {
-     "m": 120,
-     "x": 5,
-     "s": "a",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "R. Tuco"
     },
     {
      "m": 120,
@@ -421,6 +413,22 @@
     },
     {
      "m": 120,
+     "x": 3,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "F. Caiuby"
+    },
+    {
+     "m": 120,
+     "x": 3,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Christian Santos"
+    },
+    {
+     "m": 120,
      "x": 2,
      "s": "h",
      "t": "Goal",
@@ -453,19 +461,11 @@
     },
     {
      "m": 120,
-     "x": 3,
-     "s": "h",
+     "x": 5,
+     "s": "a",
      "t": "Goal",
      "d": "Missed Penalty",
-     "p": "F. Caiuby"
-    },
-    {
-     "m": 120,
-     "x": 4,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "Helber Junior"
+     "p": "R. Tuco"
     }
    ]
   }
