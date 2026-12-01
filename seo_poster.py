@@ -577,6 +577,17 @@ def _page_fids():
             return set(json.load(f).get("pages", {}))
     except Exception:
         return set()
+
+
+def confirmed_finished(f):
+    """النهاية من حالة المصدر، لا من عدد الدقائق؛ لا ننشر نتيجة ناقصة."""
+    if ((f.get("fixture") or {}).get("status") or {}).get("short") not in FINISHED:
+        return False
+    goals = f.get("goals") or {}
+    return all(isinstance(goals.get(side), int) and not isinstance(goals[side], bool)
+               and goals[side] >= 0 for side in ("home", "away"))
+
+
 def run_reports():
     st = load()
     done = set(st["reports"])
@@ -597,15 +608,16 @@ def run_reports():
         except Exception as e:
             print("تعذر جلب المباريات:", e)
     cands = [f for f in cands
-             if f["fixture"]["status"]["short"] in FINISHED
+             if confirmed_finished(f)
              and f["league"]["id"] in LEAGUES
              and f["fixture"]["id"] not in done
              and not Q.is_women(f["teams"]["home"]["name"], f["teams"]["away"]["name"], f["league"].get("name"))
              and (Q.team_big(f) >= 1 or f["league"]["id"] in (2, 12, 17, 1))]
-    # الأهم أولًا: مباريات صفحات المباريات الكبيرة، ثم حسب ترتيب الدوريات في القائمة
+    # الأحدث أولًا حتى لا يؤخر تراكم الأمس تقارير المباريات التي انتهت للتو.
     order = list(LEAGUES)
     pf = _page_fids()
-    cands.sort(key=lambda f: (str(f["fixture"]["id"]) not in pf, -Q.team_big(f), order.index(f["league"]["id"])))
+    cands.sort(key=lambda f: (-datetime.fromisoformat(f["fixture"]["date"]).timestamp(),
+                             str(f["fixture"]["id"]) not in pf, -Q.team_big(f), order.index(f["league"]["id"])))
     print("مباريات مرشحة:", len(cands), flush=True)
     try:
         _reports_loop(st, cands, limit, pages=_pages())
@@ -650,7 +662,6 @@ def _reports_loop(st, cands, limit, pages=None):
     """سياسة 28 نوفمبر: كل تقرير مقال جديد، ولا يُعدَّل أي مقال قديم أبدًا"""
     made = 0
     fails = 0
-    now = datetime.now(sb.TZ)
     for f in cands:
         if made >= limit or fails >= 3:
             break
@@ -658,12 +669,10 @@ def _reports_loop(st, cands, limit, pages=None):
         if fid in st["reports"]:
             continue
         try:
-            ko = datetime.fromisoformat(f["fixture"]["date"])
-            if now < ko + timedelta(minutes=125):
-                continue  # ننتظر قليلًا بعد صافرة النهاية حتى تستقر النتيجة والإحصائيات
+            # لا انتظار حتى الدقيقة 125: نتحقق مباشرة من النهاية الرسمية والنتيجة.
             full = sb.football("fixtures", id=fid)[0]
-            if full["fixture"]["status"]["short"] not in FINISHED:
-                print("لم تنتهِ رسميًا بعد:", fid, full["fixture"]["status"]["short"], flush=True)
+            if not confirmed_finished(full):
+                print("لم تنتهِ رسميًا أو النتيجة ناقصة:", fid, full["fixture"]["status"]["short"], flush=True)
                 continue
             pg = (pages or {}).get(str(fid))
             if pg and pg.get("final"):
@@ -778,7 +787,7 @@ def _reports_loop(st, cands, limit, pages=None):
                 continue
             big = th.get("name") in Q.BIG_TEAMS_API and ta.get("name") in Q.BIG_TEAMS_API
             publish(title, body, ["تقارير المباريات", league_ar] + (["أخبار مهمة"] if big else [])
-                    + clean_tags([home_ar, away_ar]), slug=slug)
+                    + clean_tags([home_ar, away_ar]), slug=slug, draft=False)
             st["reports"].append(fid)
             print("نُشر تقرير جديد:", title, (_last.get("post") or {}).get("url"), flush=True)
             if pg:

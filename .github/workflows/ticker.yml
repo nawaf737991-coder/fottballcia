@@ -23,7 +23,9 @@ jobs:
         run: |
           end=$(( $(date +%s) + 345*60 ))
           last=""
-          fire() { echo "$(date -u +%H:%M) -> $1"; gh workflow run "$1" >/dev/null 2>&1 || echo "  failed $1"; }
+          fire() { echo "$(date -u +%H:%M) -> $*"; gh workflow run "$@" >/dev/null 2>&1 || echo "  failed $1"; }
+          # فحص فوري عند بدء المجدول، ثم كل 5 دقائق. لا أخبار إضافية في هذه التشغيلات.
+          fire seo.yml -f mode=reports
           while [ "$(date +%s)" -lt "$end" ]; do
             now=$(date -u +%H:%M)
             if [ "$now" != "$last" ]; then
@@ -32,7 +34,8 @@ jobs:
               [ $((m % 10)) -eq 0 ] && fire site.yml
               { [ $m -eq 7 ] || [ $m -eq 37 ]; } && fire matches-page.yml
               { [ $m -eq 47 ] || [ $m -eq 17 ]; } && fire previews.yml
-              { [ $m -eq 17 ] && [ $((h % 2)) -eq 0 ]; } && fire seo.yml
+              [ $m -eq 17 ] && fire seo.yml
+              [ $((m % 5)) -eq 0 ] && fire seo.yml -f mode=reports
               { [ $m -eq 27 ] || [ $m -eq 57 ]; } && fire match-pages.yml
             fi
             sleep 20

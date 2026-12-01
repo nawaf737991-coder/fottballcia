@@ -36,7 +36,7 @@ jobs:
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       SEO_DRAFT: ${{ vars.SEO_DRAFT || '0' }}
-      MAX_REPORTS: '2'
+      MAX_REPORTS: '6'
       DAILY_REPORTS: '10'
       DAILY_LIVE_TOTAL: '60'
       DAILY_NEWS: '3'
@@ -51,6 +51,8 @@ jobs:
           python-version: "3.12"
       - name: Install image tools
         run: pip install -q pillow arabic-reshaper python-bidi
+      - name: Verify final-result gates
+        run: python3 -m unittest discover -s tests -p 'test_report_timing.py'
       - name: Publish
         run: python3 -u seo_poster.py ${{ inputs.mode || 'all' }}
       - name: Dry output
