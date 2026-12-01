@@ -92,6 +92,9 @@ function fmtStamp(value) { return value; }
 function fmtTime(value) { return value; }
 function renderTabs() {}
 function refreshOpenModal() {}
+function decorateGoalCard(card) { return card; }
+function observeGoalScores() {}
+function paintGoalAlerts() {}
 function renderMatchStrip() { return h("div"); }
 function fmtDay(value) { return value; }
 function newsGrid() { return h("div"); }

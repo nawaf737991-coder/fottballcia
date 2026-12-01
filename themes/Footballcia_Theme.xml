@@ -3817,6 +3817,12 @@ body { background: #f1f5f9 !important; color: #172a40; }
 #fb-home #sec-live.is-compact .home-panel-link:hover{text-decoration:underline}
 @media(max-width:380px){#fb-home #sec-live.is-compact .tname{font-size:11.5px}#fb-home #sec-live.is-compact .match{padding:5px 6px;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}}
 /* HOME_MATCH_FALLBACK_CSS_V1_END */
+/* FOOTBALLCIA_GOAL_ALERT_CSS_V1_START */
+#fb-home .match.has-goal,#fb-home .strip-match.has-goal{position:relative;background:#eafff1!important;box-shadow:inset 0 0 0 2px #16864c;padding-top:36px!important}
+#fb-home .fb-goal-badge{position:absolute;top:5px;left:50%;transform:translateX(-50%);z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;pointer-events:none;border-radius:999px;background:#08743d;color:#fff;padding:2px 13px;line-height:1.5;font-size:16px;font-weight:900;box-shadow:0 2px 7px rgba(8,116,61,.16)}
+#fb-home .fb-goal-ball{font-size:18px;line-height:1}
+#fb-home .fb-goal-announcer{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* FOOTBALLCIA_GOAL_ALERT_CSS_V1_END */
 /*]]>*/</style>
 <div id='fb-home'>
   <h1 class='fc-sr-only'>أخبار كرة القدم - عالم المستديرة</h1>
@@ -5474,7 +5480,197 @@ body { background: #f1f5f9 !important; color: #172a40; }
       });
     }
 
-    var lastScore = {};
+    // FOOTBALLCIA_GOAL_ALERT_V1_START
+    /* Pure score-change state for the homepage's existing polling batches. */
+    function createGoalTracker(options) {
+        "use strict";
+
+        options = options || {};
+        var durationMs = validDelay(options.durationMs, 20000);
+        var maxGapMs = validDelay(options.maxGapMs, 120000);
+        var retentionMs = 6 * 60 * 60 * 1000;
+        var entries = Object.create(null);
+        var liveStates = { "1H": true, "2H": true, "HT": true, "ET": true,
+            "BT": true, "LIVE": true, "INT": true };
+        var own = Object.prototype.hasOwnProperty;
+
+        function validDelay(value, fallback) {
+            return typeof value === "number" && isFinite(value) && value >= 0 ? value : fallback;
+        }
+
+        function timestamp(value) {
+            return typeof value === "number" && isFinite(value) ? value : Date.now();
+        }
+
+        function fixtureKey(id) {
+            if (typeof id === "number" && isFinite(id)) {
+                return String(id);
+            }
+            if (typeof id === "string" && id.replace(/^\s+|\s+$/g, "") !== "") {
+                return id;
+            }
+            return null;
+        }
+
+        function validGoal(value) {
+            return typeof value === "number" && isFinite(value) && value >= 0 &&
+                Math.floor(value) === value;
+        }
+
+        function isLive(status) {
+            return typeof status === "string" && own.call(liveStates, status);
+        }
+
+        function observe(matches, nowMillis) {
+            var now = timestamp(nowMillis);
+            var seen = Object.create(null);
+            var id, i, match, previous, valid, continuous, decreased, increased;
+
+            /* Reads never prune or consume an alert; only authoritative batches write. */
+            for (id in entries) {
+                if (own.call(entries, id) && now - entries[id].lastSeen > retentionMs) {
+                    delete entries[id];
+                }
+            }
+            if (!Array.isArray(matches)) {
+                return;
+            }
+            for (i = 0; i < matches.length; i += 1) {
+                match = matches[i];
+                if (!match || typeof match !== "object") {
+                    continue;
+                }
+                id = fixtureKey(match.id);
+                if (id === null || own.call(seen, id)) {
+                    continue;
+                }
+                /* First occurrence wins even when its score is invalid. */
+                seen[id] = true;
+                previous = entries[id];
+                valid = validGoal(match.gh) && validGoal(match.ga);
+                continuous = previous && now >= previous.lastSeen &&
+                    now - previous.lastSeen <= maxGapMs;
+
+                if (!previous || !continuous || !previous.valid || !valid) {
+                    entries[id] = {
+                        gh: valid ? match.gh : null,
+                        ga: valid ? match.ga : null,
+                        status: match.status,
+                        valid: valid,
+                        lastSeen: now,
+                        until: 0
+                    };
+                    continue;
+                }
+
+                decreased = match.gh < previous.gh || match.ga < previous.ga;
+                increased = match.gh > previous.gh || match.ga > previous.ga;
+                if (decreased) {
+                    /* VAR/corrections, including redistribution, are never goals. */
+                    previous.until = 0;
+                } else if (increased && isLive(previous.status) &&
+                        (isLive(match.status) || match.status === "FT" || match.status === "AET")) {
+                    previous.until = now + durationMs;
+                }
+                /* An unchanged score (including a status change) never extends expiry. */
+                previous.gh = match.gh;
+                previous.ga = match.ga;
+                previous.status = match.status;
+                previous.valid = true;
+                previous.lastSeen = now;
+            }
+        }
+
+        function active(id, nowMillis) {
+            var key = fixtureKey(id);
+            var entry = key === null ? null : entries[key];
+            return !!entry && entry.until > 0 && timestamp(nowMillis) < entry.until;
+        }
+
+        function expires(id) {
+            var key = fixtureKey(id);
+            var entry = key === null ? null : entries[key];
+            /* The absolute deadline is stable even after expiry; absent/cancelled = 0. */
+            return entry ? entry.until : 0;
+        }
+
+        return { observe: observe, active: active, expires: expires };
+    }
+    var goalTracker = createGoalTracker({ durationMs: 20000, maxGapMs: 120000 });
+    var goalExpiryTimer = null, goalAnnounced = Object.create(null), goalLastStamp = 0, goalFeedFresh = false;
+    function goalBadge() {
+      return h("span", { class: "fb-goal-badge", "aria-hidden": "true" }, [
+        h("span", { class: "fb-goal-ball", text: "⚽" }), h("strong", { text: "قووول!" })
+      ]);
+    }
+    function decorateGoalCard(card, key) {
+      if (key && goalFeedFresh && goalTracker.active(key, Date.now())) {
+        card.classList.toggle("has-goal", true);
+        card.appendChild(goalBadge());
+      }
+      return card;
+    }
+    function paintGoalAlerts() {
+      if (goalExpiryTimer !== null) clearTimeout(goalExpiryTimer);
+      goalExpiryTimer = null;
+      var now = Date.now(), next = 0, announced = Object.create(null), messages = [];
+      var nodes = box.querySelectorAll(".match[data-match-id],.strip-match[data-match-id]");
+      for (var i = 0; i < nodes.length; i++) {
+        var card = nodes[i], key = card.getAttribute("data-match-id");
+        var active = goalFeedFresh && !document.hidden && goalTracker.active(key, now);
+        card.classList.toggle("has-goal", active);
+        var badge = card.querySelector(".fb-goal-badge");
+        if (active) {
+          if (!badge) card.appendChild(goalBadge());
+          var expiry = goalTracker.expires(key);
+          if (!next || expiry < next) next = expiry;
+          if (!announced[key] && goalAnnounced[key] !== expiry) {
+            var m = matchStore[key];
+            messages.push("قووول!" + (m ? " في مباراة " + tn(m.home) + " و" + tn(m.away) : ""));
+          }
+          announced[key] = expiry;
+        } else if (badge && badge.parentNode) {
+          badge.parentNode.removeChild(badge);
+        }
+      }
+      goalAnnounced = announced;
+      var status = document.getElementById("fb-goal-status");
+      if (!status) {
+        status = h("div", { id: "fb-goal-status", class: "fb-goal-announcer", role: "status", "aria-live": "polite", "aria-atomic": "true" });
+        box.appendChild(status);
+      }
+      if (messages.length) status.textContent = messages.join(". ");
+      if (next > now) goalExpiryTimer = setTimeout(paintGoalAlerts, next - now + 25);
+    }
+    function resetGoalAlerts() {
+      goalTracker = createGoalTracker({ durationMs: 20000, maxGapMs: 120000 });
+      goalLastStamp = 0;
+      goalFeedFresh = false;
+      paintGoalAlerts();
+    }
+    function observeGoalScores(liveData, todayData) {
+      var now = Date.now();
+      var stamp = liveData && Date.parse(liveData.updated || "");
+      // Ignore stale fallback files, unknown timestamps, background catch-up and clock-skewed payloads.
+      if (document.hidden || !isFinite(stamp) || stamp > now + 30000 || now - stamp > 120000) {
+        resetGoalAlerts();
+        return;
+      }
+      goalFeedFresh = false;
+      if (stamp < goalLastStamp) return;
+      goalLastStamp = stamp;
+      goalFeedFresh = true;
+      var matches = ((liveData && liveData.matches) || []).filter(isEligibleMatch);
+      var todayStamp = todayData && Date.parse(todayData.updated || "");
+      // Live is first/authoritative. A fresh today feed can also contain a just-finished last-minute goal.
+      if (isFinite(todayStamp) && todayStamp <= now + 30000 && now - todayStamp <= 120000) {
+        matches = matches.concat((todayData.matches || []).filter(isEligibleMatch));
+      }
+      goalTracker.observe(matches, now);
+    }
+    document.addEventListener("visibilitychange", function () { if (document.hidden) resetGoalAlerts(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) resetGoalAlerts(); });
+    // FOOTBALLCIA_GOAL_ALERT_V1_END
     var matchStore = Object.create(null);
 
     function h(tag, attrs, children) {
@@ -5636,16 +5832,13 @@ body { background: #f1f5f9 !important; color: #172a40; }
       if (tvl) mid.push(h("small", { class: "tv", text: "📺 " + tvl[0] }));
       var key = m.id != null ? String(m.id) : null;
       if (key) matchStore[key] = m;
-      var sc = (m.gh == null ? "-" : m.gh) + ":" + (m.ga == null ? "-" : m.ga);
-      var changed = live && key && lastScore[key] != null && lastScore[key] !== sc;
-      if (key) lastScore[key] = sc;
       var kids = [
         h("div", { class: "team home" }, [h("span", { class: "tname", text: tn(m.home) }), logoImg(m.hl)]),
         h("div", { class: "mid" }, mid),
         h("div", { class: "team away" }, [logoImg(m.al), h("span", { class: "tname", text: tn(m.away) })])
       ];
       var label = tn(m.home) + " " + (m.gh == null ? "" : m.gh) + " - " + (m.ga == null ? "" : m.ga) + " " + tn(m.away) + ". اضغط لعرض التفاصيل";
-      return h("div", { class: "match" + (live ? " is-live" : "") + (changed ? " flash" : ""), role: "button", tabindex: "0", "data-match-id": key, "aria-label": label }, kids);
+      return decorateGoalCard(h("div", { class: "match" + (live ? " is-live" : ""), role: "button", tabindex: "0", "data-match-id": key, "aria-label": label }, kids), key);
     }
     function leagues(matches) {
       var groups = {}, order = [];
@@ -5679,7 +5872,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
         ? h("div", { class: "strip-score", text: (m.gh == null ? "-" : m.gh) + " - " + (m.ga == null ? "-" : m.ga) })
         : h("div", { class: "strip-score", text: m.time ? fmtTime(m.time) : "—" });
       var status = played ? statusLabel(m) : (LABEL[m.status] || "لم تبدأ");
-      return h("div", { class: "strip-match", role: "button", tabindex: "0", "data-match-id": key, "aria-label": tn(m.home) + " " + (m.gh == null ? "" : m.gh) + " - " + (m.ga == null ? "" : m.ga) + " " + tn(m.away) + ". اضغط لعرض التفاصيل" }, [
+      return decorateGoalCard(h("div", { class: "strip-match", role: "button", tabindex: "0", "data-match-id": key, "aria-label": tn(m.home) + " " + (m.gh == null ? "" : m.gh) + " - " + (m.ga == null ? "" : m.ga) + " " + tn(m.away) + ". اضغط لعرض التفاصيل" }, [
         h("div", { class: "strip-league", text: leagueAr(m.league || "") }),
         h("div", { class: "strip-teams" }, [
           h("div", { class: "strip-side" }, [logoImg(m.hl), h("span", { class: "strip-team-name", text: tn(m.home) })]),
@@ -5687,7 +5880,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
           h("div", { class: "strip-side" }, [logoImg(m.al), h("span", { class: "strip-team-name", text: tn(m.away) })])
         ]),
         h("small", { class: "strip-status" + (live ? " live" : ""), "data-lm": live && key ? key : null, text: status })
-      ]);
+      ]), key);
     }
 
     function renderMatchStrip(matches) {
@@ -6210,6 +6403,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
         today = today.map(function (m) { return liveMap[m.id] || m; });
         var upcoming = today.filter(function (m) { return !LIVE[m.status] && !FIN[m.status]; });
 
+        observeGoalScores(r[0], r[1]);
         renderHomeMatches(live, today, days);
         fill("fb-today", upcoming.length ? leagues(upcoming) : empty("لا توجد مباريات قادمة في البطولات المختارة اليوم."));
 
@@ -6244,6 +6438,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
 
         fill("fb-news", news.length ? newsGrid(news.slice(0, 6)) : empty("لا توجد أخبار بعد."));
         applySearch();
+        paintGoalAlerts();
         refreshOpenModal();
       }).catch(function (e) {
         rendering = false;
