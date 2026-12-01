@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-01T12:30:34+03:00",
- "ts": 1796117434,
+ "updated": "2026-12-01T12:40:14+03:00",
+ "ts": 1796118014,
  "matches": [
+  {
+   "id": 1648047,
+   "league": "Italy - Coppa Italia Primavera",
+   "home": "Lecce U20",
+   "away": "Cagliari U20",
+   "hl": "https://media.api-sports.io/football/teams/24736.png",
+   "al": "https://media.api-sports.io/football/teams/24727.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T09:30:00+00:00",
+   "ev": []
+  },
   {
    "id": 1635025,
    "league": "Vietnam - V.League 2",
@@ -10,11 +24,20 @@
    "hl": "https://media.api-sports.io/football/teams/9162.png",
    "al": "https://media.api-sports.io/football/teams/9166.png",
    "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "ga": 1,
+   "status": "2H",
+   "minute": 52,
    "time": "2026-12-01T08:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 48,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1635026,
@@ -24,9 +47,9 @@
    "hl": "https://media.api-sports.io/football/teams/9165.png",
    "al": "https://media.api-sports.io/football/teams/28215.png",
    "gh": 1,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "ga": 3,
+   "status": "2H",
+   "minute": 54,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -43,6 +66,22 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "Cu Nguyen Khanh"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -56,8 +95,8 @@
    "al": "https://media.api-sports.io/football/teams/5014.png",
    "gh": 0,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 47,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -79,8 +118,8 @@
    "al": "https://media.api-sports.io/football/teams/5011.png",
    "gh": 0,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 52,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": []
   },
