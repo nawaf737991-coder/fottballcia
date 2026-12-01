@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T21:10:29+03:00",
- "ts": 1796148629,
+ "updated": "2026-12-01T21:20:19+03:00",
+ "ts": 1796149219,
  "matches": [
   {
    "id": 1555556,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-01T17:45:00+00:00",
    "ev": [
     {
@@ -26,37 +26,6 @@
    ]
   },
   {
-   "id": 1555559,
-   "league": "Israel - Ligat Ha'al",
-   "home": "Ironi Tiberias",
-   "away": "Hapoel Ramat Gan",
-   "hl": "https://media.api-sports.io/football/teams/6181.png",
-   "al": "https://media.api-sports.io/football/teams/4489.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-01T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Christopher Boniface"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ghanam Case"
-    }
-   ]
-  },
-  {
    "id": 1555560,
    "league": "Israel - Ligat Ha'al",
    "home": "Ironi Kiryat Shmona",
@@ -66,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T18:00:00+00:00",
    "ev": []
   },
@@ -80,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-01T17:45:00+00:00",
    "ev": []
   },
@@ -94,7 +63,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-01T18:00:00+00:00",
    "ev": []
   },
@@ -105,14 +74,30 @@
    "away": "Csikszereda",
    "hl": "https://media.api-sports.io/football/teams/559.png",
    "al": "https://media.api-sports.io/football/teams/6230.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 20,
    "time": "2026-12-01T18:00:00+00:00",
    "ev": [
     {
      "m": 2,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Garita"
+    },
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 17,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -131,9 +116,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 18,
    "time": "2026-12-01T18:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Yehia"
+    },
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1646668,
@@ -145,7 +147,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 20,
    "time": "2026-12-01T18:00:00+00:00",
    "ev": []
   },
@@ -159,7 +161,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 24,
+   "minute": 34,
    "time": "2026-12-01T17:45:00+00:00",
    "ev": [
     {
@@ -169,29 +171,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Y. van der Veen"
-    }
-   ]
-  },
-  {
-   "id": 1649099,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Karabük İdman Yurdu",
-   "away": "Konyaspor",
-   "hl": "https://media.api-sports.io/football/teams/20294.png",
-   "al": "https://media.api-sports.io/football/teams/607.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 38,
-   "time": "2026-12-01T17:30:00+00:00",
-   "ev": [
+    },
     {
-     "m": 17,
+     "m": 30,
      "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "I. Baouf"
     }
    ]
   },
@@ -205,7 +192,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T18:00:00+00:00",
    "ev": []
   },
@@ -219,9 +206,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 20,
    "time": "2026-12-01T18:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Xavi Jaime"
+    },
+    {
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Benito"
+    }
+   ]
   },
   {
    "id": 1598760,
@@ -233,7 +237,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -256,7 +260,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -290,6 +294,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Tavares"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "R. Oudin"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "G. Ekpolo"
     }
    ]
   },
@@ -300,10 +320,10 @@
    "away": "Muaither SC",
    "hl": "https://media.api-sports.io/football/teams/2901.png",
    "al": "https://media.api-sports.io/football/teams/2902.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 4,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-01T16:30:00+00:00",
    "ev": [
     {
@@ -345,6 +365,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -355,10 +383,10 @@
    "away": "Colchester United U21",
    "hl": "https://media.api-sports.io/football/teams/20016.png",
    "al": "https://media.api-sports.io/football/teams/20083.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -391,7 +419,15 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "C. O'Brien"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Ola"
     }
    ]
   },
@@ -405,7 +441,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 84,
    "time": "2026-12-01T16:35:00+00:00",
    "ev": [
     {
@@ -444,7 +480,7 @@
    "gh": 0,
    "ga": 5,
    "status": "2H",
-   "minute": 52,
+   "minute": 63,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -485,6 +521,14 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "O. Mendy"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": null
     }
    ]
@@ -499,7 +543,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 53,
+   "minute": 64,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -546,16 +590,24 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
-     "m": 38,
+     "m": 51,
      "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Kasozi"
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kasozi"
     }
    ]
   },
@@ -567,9 +619,9 @@
    "hl": "https://media.api-sports.io/football/teams/191.png",
    "al": "https://media.api-sports.io/football/teams/192.png",
    "gh": 2,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -603,6 +655,22 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Said El Mala"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Linton Maina"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Tom Krauß"
     }
    ]
   },
@@ -613,10 +681,10 @@
    "away": "Dynamo Dresden",
    "hl": "https://media.api-sports.io/football/teams/172.png",
    "al": "https://media.api-sports.io/football/teams/183.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -642,6 +710,76 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Thomas Keller"
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Bilal El Khannouss"
+    },
+    {
+     "m": 58,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Thomas Keller"
+    }
+   ]
+  },
+  {
+   "id": 1555559,
+   "league": "Israel - Ligat Ha'al",
+   "home": "Ironi Tiberias",
+   "away": "Hapoel Ramat Gan",
+   "hl": "https://media.api-sports.io/football/teams/6181.png",
+   "al": "https://media.api-sports.io/football/teams/4489.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Christopher Boniface"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ghanam Case"
+    }
+   ]
+  },
+  {
+   "id": 1649099,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Karabük İdman Yurdu",
+   "away": "Konyaspor",
+   "hl": "https://media.api-sports.io/football/teams/20294.png",
+   "al": "https://media.api-sports.io/football/teams/607.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
