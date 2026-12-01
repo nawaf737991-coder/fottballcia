@@ -35,9 +35,10 @@ class FixtureNewsGate:
     """Fetch today's fixtures at most once per run; fail closed for fixture coverage."""
 
     def __init__(self, now=None, fetch=None):
-        self.now = now or datetime.now(RUH)
+        self.now = now  # None uses a fresh clock on each check, including before publication.
         self.fetch = fetch or sb.football
         self._fixtures = None
+        self._fixture_day = None
 
     def required(self, data, source_title="", source_description=""):
         cat = str(data.get("category") or "").strip().lower()
@@ -52,10 +53,13 @@ class FixtureNewsGate:
         teams = {norm(x) for x in (data.get("teams_en") or []) if norm(x)}
         if len(teams) != 2:
             return False
-        if self._fixtures is None:
+        now = self.now or datetime.now(RUH)
+        day = now.astimezone(RUH).strftime("%Y-%m-%d")
+        if self._fixtures is None or self._fixture_day != day:
+            self._fixture_day = day
             try:
                 self._fixtures = self.fetch(
-                    "fixtures", date=self.now.astimezone(RUH).strftime("%Y-%m-%d"),
+                    "fixtures", date=day,
                     timezone="Asia/Riyadh") or []
             except Exception as exc:
                 print("تعذر التحقق من مباراة الخبر؛ لن تُنشر التغطية:", str(exc)[:150], flush=True)
@@ -69,7 +73,7 @@ class FixtureNewsGate:
         for f in self._fixtures:
             pair = {norm((f.get("teams", {}).get(side) or {}).get("name"))
                     for side in ("home", "away")}
-            if pair != teams or not match_policy.is_today_fixture(f, self.now):
+            if pair != teams or not match_policy.is_today_fixture(f, now):
                 continue
             if not match_policy.is_major_match(f):
                 continue

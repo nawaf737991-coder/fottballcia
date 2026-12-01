@@ -1157,6 +1157,7 @@ def _news_loop(seen, st):
                 if str(data.get("confirmed", "")).strip().startswith("لا") and not re.search(r"تقارير|تقرير|أنباء|مصادر", data["title"]):
                     data["title"] = "تقارير: " + data["title"].strip()
                 important = sc >= 3 or str(data.get("important", "")).strip().startswith("نعم")
+                fixture_meta = {k: data.get(k) for k in ("category", "article_type", "teams_en")}
                 for k in ("talk_today", "category", "confirmed", "important", "article_type"):
                     data.pop(k, None)
                 data = Q.proofread(data)
@@ -1200,6 +1201,9 @@ def _news_loop(seen, st):
                 if LAST_IMAGE_KIND in ("photo", "teams"):
                     body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
                 labels = ["أخبار كرة القدم"] + (["أخبار مهمة"] if important else []) + tags
+                if not fixture_gate.allow(fixture_meta, title, desc):
+                    print("تخطي خبر مباراة لم يعد مؤهلًا عند النشر:", ar_title, flush=True)
+                    continue
                 publish(ar_title, body, labels, slug=slug, draft=want_draft)
                 seen.add(key)
                 dc["draft" if want_draft else "pub"] += 1

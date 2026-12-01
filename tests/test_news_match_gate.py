@@ -4,7 +4,7 @@ import sys
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -43,6 +43,17 @@ class NewsMatchGateTests(unittest.TestCase):
 
     def test_tomorrow_major_preview_rejected_even_if_api_returns_it(self):
         self.assertFalse(FixtureNewsGate(NOW, Mock(return_value=[fixture(day=2)])).allow(article()))
+
+    def test_live_clock_and_fixture_cache_refresh_across_midnight(self):
+        api = Mock(return_value=[fixture()])
+        gate = FixtureNewsGate(fetch=api)
+        with patch("news_match_gate.datetime") as clock:
+            clock.now.return_value = NOW
+            self.assertTrue(gate.allow(article()))
+            clock.now.return_value = NOW + timedelta(days=1)
+            self.assertFalse(gate.allow(article()))
+        self.assertEqual(api.call_count, 2)
+        self.assertEqual(api.call_args.kwargs["date"], "2026-12-02")
 
     def test_one_big_team_or_no_big_teams_not_enough(self):
         for home, away in (("Brentford", "Arsenal"), ("Bournemouth", "Brighton")):
