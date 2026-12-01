@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T15:10:26+03:00",
- "ts": 1796127026,
+ "updated": "2026-12-01T15:20:13+03:00",
+ "ts": 1796127613,
  "matches": [
   {
    "id": 1551500,
@@ -10,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/4333.png",
    "al": "https://media.api-sports.io/football/teams/4331.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 9,
+   "minute": 18,
    "time": "2026-12-01T12:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1619200,
@@ -23,12 +32,72 @@
    "away": "Barnsley U21",
    "hl": "https://media.api-sports.io/football/teams/20096.png",
    "al": "https://media.api-sports.io/football/teams/20091.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 18,
+   "time": "2026-12-01T12:00:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1629994,
+   "league": "World - AFC Champions League Elite",
+   "home": "Beijing Guoan",
+   "away": "Ratchaburi",
+   "hl": "https://media.api-sports.io/football/teams/830.png",
+   "al": "https://media.api-sports.io/football/teams/2776.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
-   "time": "2026-12-01T12:00:00+00:00",
+   "minute": 5,
+   "time": "2026-12-01T12:15:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1629995,
+   "league": "World - AFC Champions League Elite",
+   "home": "Buriram United",
+   "away": "Kyoto Sanga",
+   "hl": "https://media.api-sports.io/football/teams/2780.png",
+   "al": "https://media.api-sports.io/football/teams/302.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-12-01T12:15:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1629996,
+   "league": "World - AFC Champions League Elite",
+   "home": "Johor Darul Takzim FC",
+   "away": "Daejeon Citizen",
+   "hl": "https://media.api-sports.io/football/teams/2523.png",
+   "al": "https://media.api-sports.io/football/teams/2750.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-12-01T12:15:00+00:00",
+   "ev": [
+    {
+     "m": 3,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Oscar Arribas"
+    }
+   ]
   },
   {
    "id": 1645683,
@@ -40,7 +109,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T12:00:00+00:00",
    "ev": []
   },
@@ -52,9 +121,9 @@
    "hl": "https://media.api-sports.io/football/teams/11132.png",
    "al": "https://media.api-sports.io/football/teams/2444.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
    "time": "2026-12-01T12:00:00+00:00",
    "ev": [
     {
@@ -72,6 +141,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Santacruz"
+    },
+    {
+     "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Mendonca"
     }
    ]
   },
@@ -85,7 +162,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T12:00:00+00:00",
    "ev": []
   },
@@ -99,7 +176,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
+   "minute": 45,
    "time": "2026-12-01T11:30:00+00:00",
    "ev": []
   },
@@ -110,10 +187,10 @@
    "away": "Fard Alborz",
    "hl": "https://media.api-sports.io/football/teams/2706.png",
    "al": "https://media.api-sports.io/football/teams/25364.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 40,
+   "minute": 45,
    "time": "2026-12-01T11:30:00+00:00",
    "ev": [
     {
@@ -130,7 +207,15 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "A. Bayat"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Saberipour"
     }
    ]
   },
@@ -144,7 +229,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 4,
+   "minute": 14,
    "time": "2026-12-01T12:00:00+00:00",
    "ev": []
   },
@@ -158,7 +243,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 12,
+   "minute": 21,
    "time": "2026-12-01T12:00:00+00:00",
    "ev": []
   },
@@ -172,7 +257,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 53,
+   "minute": 62,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -211,9 +296,32 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1598756,
+   "league": "Portugal - Liga Revelação U23",
+   "home": "Gil Vicente U23",
+   "away": "Torreense U23",
+   "hl": "https://media.api-sports.io/football/teams/19825.png",
+   "al": "https://media.api-sports.io/football/teams/21720.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-12-01T11:00:00+00:00",
+   "ev": [
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1598759,
@@ -225,7 +333,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -264,7 +372,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 58,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -285,9 +393,9 @@
    "hl": "https://media.api-sports.io/football/teams/28216.png",
    "al": "https://media.api-sports.io/football/teams/26745.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 53,
+   "minute": 62,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -297,6 +405,14 @@
      "t": "Goal",
      "d": "Own Goal",
      "p": "V. Dung"
+    },
+    {
+     "m": 62,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -307,10 +423,10 @@
    "away": "Samaleswari SC",
    "hl": "https://media.api-sports.io/football/teams/3469.png",
    "al": "https://media.api-sports.io/football/teams/28560.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-01T10:30:00+00:00",
    "ev": [
     {
@@ -344,6 +460,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "F. Fayaz"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Joseph"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Joseph"
     }
    ]
   },
@@ -357,7 +489,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-12-01T10:30:00+00:00",
    "ev": [
     {
@@ -410,9 +542,9 @@
    "hl": "https://media.api-sports.io/football/teams/3597.png",
    "al": "https://media.api-sports.io/football/teams/22010.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 2,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-01T10:30:00+00:00",
    "ev": [
     {
@@ -462,6 +594,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "O. Kaynak"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Tibukoglu"
+    },
+    {
+     "m": 88,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Guventurk"
+    },
+    {
+     "m": 90,
+     "x": 2,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -473,9 +629,9 @@
    "hl": "https://media.api-sports.io/football/teams/3613.png",
    "al": "https://media.api-sports.io/football/teams/3577.png",
    "gh": 0,
-   "ga": 6,
+   "ga": 7,
    "status": "2H",
-   "minute": 80,
+   "minute": 89,
    "time": "2026-12-01T10:30:00+00:00",
    "ev": [
     {
@@ -525,29 +681,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "B. Oksuz"
-    }
-   ]
-  },
-  {
-   "id": 1598756,
-   "league": "Portugal - Liga Revelação U23",
-   "home": "Gil Vicente U23",
-   "away": "Torreense U23",
-   "hl": "https://media.api-sports.io/football/teams/19825.png",
-   "al": "https://media.api-sports.io/football/teams/21720.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T11:00:00+00:00",
-   "ev": [
+    },
     {
-     "m": 24,
+     "m": 80,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Y. D. Sas"
     }
    ]
   }
