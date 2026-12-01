@@ -51,8 +51,8 @@ jobs:
           python-version: "3.12"
       - name: Install image tools
         run: pip install -q pillow arabic-reshaper python-bidi
-      - name: Verify final-result gates
-        run: python3 -m unittest discover -s tests -p 'test_report_timing.py'
+      - name: Verify reporting and language gates
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Publish
         run: python3 -u seo_poster.py ${{ inputs.mode || 'all' }}
       - name: Dry output
