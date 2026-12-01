@@ -1,38 +1,7 @@
 {
- "updated": "2026-12-01T23:50:16+03:00",
- "ts": 1796158216,
+ "updated": "2026-12-02T00:00:28+03:00",
+ "ts": 1796158828,
  "matches": [
-  {
-   "id": 1648124,
-   "league": "San-Marino - Campionato",
-   "home": "Faetano",
-   "away": "Folgore",
-   "hl": "https://media.api-sports.io/football/teams/5300.png",
-   "al": "https://media.api-sports.io/football/teams/672.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "1H",
-   "minute": 36,
-   "time": "2026-12-01T20:15:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Sapucci"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Malaponti"
-    }
-   ]
-  },
   {
    "id": 1648125,
    "league": "San-Marino - Campionato",
@@ -40,12 +9,21 @@
    "away": "Fiorentino",
    "hl": "https://media.api-sports.io/football/teams/5305.png",
    "al": "https://media.api-sports.io/football/teams/5301.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-12-01T20:15:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1648126,
@@ -57,72 +35,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 32,
+   "minute": 43,
    "time": "2026-12-01T20:15:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1651668,
-   "league": "Spain - Copa del Rey",
-   "home": "FC Cartagena",
-   "away": "Elche",
-   "hl": "https://media.api-sports.io/football/teams/5262.png",
-   "al": "https://media.api-sports.io/football/teams/797.png",
-   "gh": 1,
-   "ga": 3,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-01T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 2,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "P. Bigas"
-    },
-    {
-     "m": 9,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Tete Morente"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "E. Ponce"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Diangana"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ribeiro"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ribeiro"
-    }
-   ]
   },
   {
    "id": 1556897,
@@ -134,11 +49,11 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
-     "m": 15,
+     "m": 14,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -157,7 +72,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 47,
+   "minute": 58,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -175,6 +90,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Joseph Anderson"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Tyler Walton"
     }
    ]
   },
@@ -185,10 +108,10 @@
    "away": "Rotherham",
    "hl": "https://media.api-sports.io/football/teams/1369.png",
    "al": "https://media.api-sports.io/football/teams/73.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 58,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -214,6 +137,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Jayce Fitzgerald"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "kian spence"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J Maskell"
     }
    ]
   },
@@ -224,10 +163,10 @@
    "away": "Rochdale",
    "hl": "https://media.api-sports.io/football/teams/1372.png",
    "al": "https://media.api-sports.io/football/teams/1339.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 46,
+   "minute": 56,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -253,6 +192,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Luke Hannant"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jake Evans"
     }
    ]
   },
@@ -263,12 +210,68 @@
    "away": "Exeter City",
    "hl": "https://media.api-sports.io/football/teams/1345.png",
    "al": "https://media.api-sports.io/football/teams/1364.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 46,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Liam Mandeville"
+    }
+   ]
+  },
+  {
+   "id": 1563891,
+   "league": "England - League Two",
+   "home": "Crawley Town",
+   "away": "Port Vale",
+   "hl": "https://media.api-sports.io/football/teams/1362.png",
+   "al": "https://media.api-sports.io/football/teams/1351.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 56,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jaheim·Headley"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ayman Benarous"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jaheim·Headley"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kyle Dempsey"
+    }
+   ]
   },
   {
    "id": 1563892,
@@ -280,7 +283,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -306,6 +309,45 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Matthew Virtue-Thick"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "James Brophy"
+    }
+   ]
+  },
+  {
+   "id": 1563893,
+   "league": "England - League Two",
+   "home": "Grimsby",
+   "away": "Colchester",
+   "hl": "https://media.api-sports.io/football/teams/1365.png",
+   "al": "https://media.api-sports.io/football/teams/1361.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ellis Iandolo"
+    },
+    {
+     "m": 16,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ellis Iandolo"
     }
    ]
   },
@@ -319,7 +361,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 46,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -380,9 +422,9 @@
    "hl": "https://media.api-sports.io/football/teams/1337.png",
    "al": "https://media.api-sports.io/football/teams/1336.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -392,6 +434,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Finley Potter"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Bennett"
     }
    ]
   },
@@ -405,7 +455,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -415,6 +465,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Clinton Mola"
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Tom Pett"
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ryan Woods"
     }
    ]
   },
@@ -428,7 +494,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -446,6 +512,53 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Stones"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Luca Hoole"
+    }
+   ]
+  },
+  {
+   "id": 1564439,
+   "league": "England - League One",
+   "home": "Barnsley",
+   "away": "Wycombe",
+   "hl": "https://media.api-sports.io/football/teams/747.png",
+   "al": "https://media.api-sports.io/football/teams/1358.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 56,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jack Shepherd"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "L. Alker"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Fred Onyedinma"
     }
    ]
   },
@@ -459,7 +572,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -490,7 +603,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": []
   },
@@ -504,7 +617,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -543,7 +656,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -565,93 +678,6 @@
    ]
   },
   {
-   "id": 1564445,
-   "league": "England - League One",
-   "home": "Leyton Orient",
-   "away": "Peterborough",
-   "hl": "https://media.api-sports.io/football/teams/1373.png",
-   "al": "https://media.api-sports.io/football/teams/1350.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Idris El Mizouni"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Dane Scarlett"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Harley Mills"
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Armando Dobra"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Aaron Connolly"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Joshua Feeney"
-    },
-    {
-     "m": 57,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Carl Johnston"
-    },
-    {
-     "m": 79,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Harry Leonard"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Yusuf Akhamrich"
-    }
-   ]
-  },
-  {
    "id": 1564446,
    "league": "England - League One",
    "home": "Mansfield Town",
@@ -661,9 +687,18 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-12-01T19:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 52,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Mamadou Jobe"
+    }
+   ]
   },
   {
    "id": 1564447,
@@ -675,7 +710,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -693,6 +728,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Martin Andrew Paterson"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Johnnie Jackson"
     }
    ]
   },
@@ -706,7 +749,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 46,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -740,6 +783,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Louie Sibley"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Liam Palmer"
     }
    ]
   },
@@ -753,7 +804,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 58,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -805,10 +856,10 @@
    "away": "Ruthin Town",
    "hl": "https://media.api-sports.io/football/teams/7581.png",
    "al": "https://media.api-sports.io/football/teams/5624.png",
-   "gh": 4,
+   "gh": 5,
    "ga": 0,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-01T19:30:00+00:00",
    "ev": [
     {
@@ -842,6 +893,45 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "I. Godwin"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Smith"
+    }
+   ]
+  },
+  {
+   "id": 1587889,
+   "league": "England - National League - North",
+   "home": "Harborough Town",
+   "away": "Radcliffe",
+   "hl": "https://media.api-sports.io/football/teams/8812.png",
+   "al": "https://media.api-sports.io/football/teams/7740.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 56,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Assombalonga"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Assombalonga"
     }
    ]
   },
@@ -853,11 +943,66 @@
    "hl": "https://media.api-sports.io/football/teams/7656.png",
    "al": "https://media.api-sports.io/football/teams/7616.png",
    "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 56,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1596047,
+   "league": "England - Non League Premier - Isthmian",
+   "home": "Chatham Town",
+   "away": "St Albans City",
+   "hl": "https://media.api-sports.io/football/teams/8737.png",
+   "al": "https://media.api-sports.io/football/teams/4708.png",
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 46,
+   "minute": 55,
    "time": "2026-12-01T19:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Lyons"
+    }
+   ]
+  },
+  {
+   "id": 1596070,
+   "league": "England - Non League Premier - Isthmian",
+   "home": "Cheshunt",
+   "away": "Dartford",
+   "hl": "https://media.api-sports.io/football/teams/7708.png",
+   "al": "https://media.api-sports.io/football/teams/4690.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Mcintosh"
+    }
+   ]
   },
   {
    "id": 1596516,
@@ -866,10 +1011,10 @@
    "away": "Bury",
    "hl": "https://media.api-sports.io/football/teams/7756.png",
    "al": "https://media.api-sports.io/football/teams/1344.png",
-   "gh": 1,
-   "ga": 1,
+   "gh": 2,
+   "ga": 2,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -887,6 +1032,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "R. Daly"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Robinson"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Goodwin"
     }
    ]
   },
@@ -900,7 +1061,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -922,6 +1083,37 @@
    ]
   },
   {
+   "id": 1597004,
+   "league": "England - Non League Premier - Southern Central",
+   "home": "Bishop's Stortford",
+   "away": "Stourbridge",
+   "hl": "https://media.api-sports.io/football/teams/7701.png",
+   "al": "https://media.api-sports.io/football/teams/4710.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 56,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Baker"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Baker"
+    }
+   ]
+  },
+  {
    "id": 1597398,
    "league": "England - Non League Premier - Southern South",
    "home": "Berkhamsted",
@@ -931,7 +1123,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-01T19:45:00+00:00",
    "ev": [
     {
@@ -945,84 +1137,6 @@
    ]
   },
   {
-   "id": 1623289,
-   "league": "World - Premier League International Cup",
-   "home": "Manchester City U21",
-   "away": "Dinamo Zagreb U21",
-   "hl": "https://media.api-sports.io/football/teams/7197.png",
-   "al": "https://media.api-sports.io/football/teams/22416.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 22,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Sivalec"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Lamb"
-    },
-    {
-     "m": 47,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Midwood"
-    }
-   ]
-  },
-  {
-   "id": 1627157,
-   "league": "England - Premier League Cup",
-   "home": "Wycombe U21",
-   "away": "Derby County U21",
-   "hl": "https://media.api-sports.io/football/teams/28225.png",
-   "al": "https://media.api-sports.io/football/teams/19745.png",
-   "gh": 0,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Z. Marsh"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Corry"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "J. Oguntolu"
-    }
-   ]
-  },
-  {
    "id": 1635116,
    "league": "Bosnia - Premijer Liga",
    "home": "Zeljeznicar Sarajevo",
@@ -1032,7 +1146,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-01T19:30:00+00:00",
    "ev": [
     {
@@ -1078,206 +1192,16 @@
    ]
   },
   {
-   "id": 1640794,
-   "league": "World - CAF Confederation Cup",
-   "home": "CR Belouizdad",
-   "away": "AC Douane",
-   "hl": "https://media.api-sports.io/football/teams/904.png",
-   "al": "https://media.api-sports.io/football/teams/17924.png",
-   "gh": 6,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 2,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 79,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 82,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1645558,
-   "league": "Bolivia - Primera División",
-   "home": "Real Oruro",
-   "away": "ABB",
-   "hl": "https://media.api-sports.io/football/teams/20252.png",
-   "al": "https://media.api-sports.io/football/teams/17743.png",
-   "gh": 1,
-   "ga": 4,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "pablo vaca"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jhámil Rodrigo Ari Cruz"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "E. Rivera"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gary Rea Mendieta"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Juan Pablo Gómez Perez"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Layonel Figueroa"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Layonel Figueroa"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Chore"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Omar Preciado"
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Espinoza"
-    }
-   ]
-  },
-  {
    "id": 1646669,
    "league": "Switzerland - Schweizer Cup",
    "home": "Lausanne",
    "away": "Grasshoppers",
    "hl": "https://media.api-sports.io/football/teams/1014.png",
    "al": "https://media.api-sports.io/football/teams/1013.png",
-   "gh": 3,
-   "ga": 0,
+   "gh": 4,
+   "ga": 1,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-12-01T19:30:00+00:00",
    "ev": [
     {
@@ -1311,6 +1235,116 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1648352,
+   "league": "Germany - DFB Pokal",
+   "home": "Bayern München",
+   "away": "Hertha BSC",
+   "hl": "https://media.api-sports.io/football/teams/157.png",
+   "al": "https://media.api-sports.io/football/teams/159.png",
+   "gh": 3,
+   "ga": 1,
+   "status": "2H",
+   "minute": 57,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 2,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Michael Olise"
+    },
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Noah Codjo-Evora"
+    },
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Joshua Kimmich"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Aleksandar Pavlović"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kevin Sessa"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Gustaf Nilsson"
+    }
+   ]
+  },
+  {
+   "id": 1648353,
+   "league": "Germany - DFB Pokal",
+   "home": "Borussia Mönchengladbach",
+   "away": "SV Darmstadt 98",
+   "hl": "https://media.api-sports.io/football/teams/163.png",
+   "al": "https://media.api-sports.io/football/teams/181.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 57,
+   "time": "2026-12-01T19:45:00+00:00",
+   "ev": [
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nicolas Kühn"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Milan Smit"
     }
    ]
   },
@@ -1323,8 +1357,8 @@
    "al": "https://media.api-sports.io/football/teams/196.png",
    "gh": 1,
    "ga": 1,
-   "status": "2H",
-   "minute": 89,
+   "status": "ET",
+   "minute": 144,
    "time": "2026-12-01T19:00:00+00:00",
    "ev": [
     {
@@ -1370,8 +1404,8 @@
    "al": "https://media.api-sports.io/football/teams/3920.png",
    "gh": 2,
    "ga": 2,
-   "status": "2H",
-   "minute": 89,
+   "status": "ET",
+   "minute": 144,
    "time": "2026-12-01T19:00:00+00:00",
    "ev": [
     {
@@ -1437,345 +1471,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Nsingi"
-    }
-   ]
-  },
-  {
-   "id": 1648190,
-   "league": "Netherlands - KNVB Beker",
-   "home": "Almere City FC",
-   "away": "Vvsb",
-   "hl": "https://media.api-sports.io/football/teams/419.png",
-   "al": "https://media.api-sports.io/football/teams/1251.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 20,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. van Breukelen"
     },
     {
-     "m": 21,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Hoedemakers"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Ossendrijver"
-    },
-    {
-     "m": 46,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Druijf"
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Ritmeester van de Kamp"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "T. Timmermans"
-    }
-   ]
-  },
-  {
-   "id": 1648197,
-   "league": "Netherlands - KNVB Beker",
-   "home": "NAC Breda",
-   "away": "SC Genemuiden",
-   "hl": "https://media.api-sports.io/football/teams/203.png",
-   "al": "https://media.api-sports.io/football/teams/1273.png",
-   "gh": 4,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "P. Gladon"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "B. J. Brouwer"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Nassoh"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Egbers"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Gladon"
-    },
-    {
-     "m": 64,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Gladon"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Tuinman"
-    },
-    {
-     "m": 76,
-     "x": null,
+     "m": 90,
+     "x": 3,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "B. Lucassen"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Candelaria"
-    }
-   ]
-  },
-  {
-   "id": 1648352,
-   "league": "Germany - DFB Pokal",
-   "home": "Bayern München",
-   "away": "Hertha BSC",
-   "hl": "https://media.api-sports.io/football/teams/157.png",
-   "al": "https://media.api-sports.io/football/teams/159.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 46,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 2,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Michael Olise"
-    },
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Noah Codjo-Evora"
-    },
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Joshua Kimmich"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Aleksandar Pavlović"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kevin Sessa"
-    }
-   ]
-  },
-  {
-   "id": 1648353,
-   "league": "Germany - DFB Pokal",
-   "home": "Borussia Mönchengladbach",
-   "away": "SV Darmstadt 98",
-   "hl": "https://media.api-sports.io/football/teams/163.png",
-   "al": "https://media.api-sports.io/football/teams/181.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 47,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nicolas Kühn"
-    }
-   ]
-  },
-  {
-   "id": 1651656,
-   "league": "Spain - Copa del Rey",
-   "home": "Albacete",
-   "away": "Las Palmas",
-   "hl": "https://media.api-sports.io/football/teams/722.png",
-   "al": "https://media.api-sports.io/football/teams/534.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-12-01T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Bonfanti"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Albarracin"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Albarracin"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Rodriguez"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Rubio"
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Bernabeu"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "D. Bernabeu"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Betancor"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Herzog"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Velilla"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Ruiz"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
+     "p": "R. Fonseca"
     }
    ]
   },
@@ -1787,9 +1490,9 @@
    "hl": "https://media.api-sports.io/football/teams/4907.png",
    "al": "https://media.api-sports.io/football/teams/8157.png",
    "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
+   "ga": 1,
+   "status": "ET",
+   "minute": 98,
    "time": "2026-12-01T19:00:00+00:00",
    "ev": [
     {
@@ -1831,6 +1534,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. L. Aranda"
+    },
+    {
+     "m": 90,
+     "x": 3,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Lopez"
+    },
+    {
+     "m": 91,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Sidibe"
     }
    ]
   },
@@ -1854,107 +1573,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Brandon Thomas-Asante"
-    }
-   ]
-  },
-  {
-   "id": 1563891,
-   "league": "England - League Two",
-   "home": "Crawley Town",
-   "away": "Port Vale",
-   "hl": "https://media.api-sports.io/football/teams/1362.png",
-   "al": "https://media.api-sports.io/football/teams/1351.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jaheim·Headley"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ayman Benarous"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jaheim·Headley"
-    }
-   ]
-  },
-  {
-   "id": 1563893,
-   "league": "England - League Two",
-   "home": "Grimsby",
-   "away": "Colchester",
-   "hl": "https://media.api-sports.io/football/teams/1365.png",
-   "al": "https://media.api-sports.io/football/teams/1361.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ellis Iandolo"
-    },
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ellis Iandolo"
-    }
-   ]
-  },
-  {
-   "id": 1564439,
-   "league": "England - League One",
-   "home": "Barnsley",
-   "away": "Wycombe",
-   "hl": "https://media.api-sports.io/football/teams/747.png",
-   "al": "https://media.api-sports.io/football/teams/1358.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jack Shepherd"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Alker"
     }
    ]
   },
@@ -2029,106 +1647,6 @@
    ]
   },
   {
-   "id": 1587889,
-   "league": "England - National League - North",
-   "home": "Harborough Town",
-   "away": "Radcliffe",
-   "hl": "https://media.api-sports.io/football/teams/8812.png",
-   "al": "https://media.api-sports.io/football/teams/7740.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Assombalonga"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Assombalonga"
-    }
-   ]
-  },
-  {
-   "id": 1596047,
-   "league": "England - Non League Premier - Isthmian",
-   "home": "Chatham Town",
-   "away": "St Albans City",
-   "hl": "https://media.api-sports.io/football/teams/8737.png",
-   "al": "https://media.api-sports.io/football/teams/4708.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 27,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Lyons"
-    }
-   ]
-  },
-  {
-   "id": 1596070,
-   "league": "England - Non League Premier - Isthmian",
-   "home": "Cheshunt",
-   "away": "Dartford",
-   "hl": "https://media.api-sports.io/football/teams/7708.png",
-   "al": "https://media.api-sports.io/football/teams/4690.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Mcintosh"
-    }
-   ]
-  },
-  {
-   "id": 1597004,
-   "league": "England - Non League Premier - Southern Central",
-   "home": "Bishop's Stortford",
-   "away": "Stourbridge",
-   "hl": "https://media.api-sports.io/football/teams/7701.png",
-   "al": "https://media.api-sports.io/football/teams/4710.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Baker"
-    }
-   ]
-  },
-  {
    "id": 1639884,
    "league": "Italy - Coppa Italia",
    "home": "Inter",
@@ -2148,6 +1666,37 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Benjamin Pavard"
+    }
+   ]
+  },
+  {
+   "id": 1648124,
+   "league": "San-Marino - Campionato",
+   "home": "Faetano",
+   "away": "Folgore",
+   "hl": "https://media.api-sports.io/football/teams/5300.png",
+   "al": "https://media.api-sports.io/football/teams/672.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T20:15:00+00:00",
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Sapucci"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Malaponti"
     }
    ]
   },
@@ -2273,6 +1822,69 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "O. Valentin"
+    }
+   ]
+  },
+  {
+   "id": 1651668,
+   "league": "Spain - Copa del Rey",
+   "home": "FC Cartagena",
+   "away": "Elche",
+   "hl": "https://media.api-sports.io/football/teams/5262.png",
+   "al": "https://media.api-sports.io/football/teams/797.png",
+   "gh": 1,
+   "ga": 3,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T20:00:00+00:00",
+   "ev": [
+    {
+     "m": 2,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "P. Bigas"
+    },
+    {
+     "m": 9,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tete Morente"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "E. Ponce"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Diangana"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ribeiro"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ribeiro"
     }
    ]
   },
