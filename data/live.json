@@ -1,7 +1,121 @@
 {
- "updated": "2026-12-01T13:40:25+03:00",
- "ts": 1796121625,
+ "updated": "2026-12-01T13:50:27+03:00",
+ "ts": 1796122227,
  "matches": [
+  {
+   "id": 1646641,
+   "league": "India - I-League",
+   "home": "Real Kashmir",
+   "away": "Samaleswari SC",
+   "hl": "https://media.api-sports.io/football/teams/3469.png",
+   "al": "https://media.api-sports.io/football/teams/28560.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 20,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1649089,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Bandırmaspor",
+   "away": "Ankaraspor",
+   "hl": "https://media.api-sports.io/football/teams/3584.png",
+   "al": "https://media.api-sports.io/football/teams/780.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 21,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Yilmaz"
+    }
+   ]
+  },
+  {
+   "id": 1649104,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Manisa F.K.",
+   "away": "Sebat Gençlikspor",
+   "hl": "https://media.api-sports.io/football/teams/3597.png",
+   "al": "https://media.api-sports.io/football/teams/22010.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 22,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "E. Yuce"
+    },
+    {
+     "m": 17,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "E. Yuce"
+    }
+   ]
+  },
+  {
+   "id": 1649106,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Şanlıurfaspor",
+   "away": "Ümraniyespor",
+   "hl": "https://media.api-sports.io/football/teams/3613.png",
+   "al": "https://media.api-sports.io/football/teams/3577.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 20,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Ozdemir"
+    }
+   ]
+  },
+  {
+   "id": 1648047,
+   "league": "Italy - Coppa Italia Primavera",
+   "home": "Lecce U20",
+   "away": "Cagliari U20",
+   "hl": "https://media.api-sports.io/football/teams/24736.png",
+   "al": "https://media.api-sports.io/football/teams/24727.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 67,
+   "time": "2026-12-01T09:30:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
   {
    "id": 1629991,
    "league": "World - AFC Champions League Elite",
@@ -9,10 +123,10 @@
    "away": "Công An Nhân Dân",
    "hl": "https://media.api-sports.io/football/teams/281.png",
    "al": "https://media.api-sports.io/football/teams/16400.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -30,6 +144,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Yusuke Segawa"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Yusei Yamanouchi"
     }
    ]
   },
@@ -42,8 +164,8 @@
    "al": "https://media.api-sports.io/football/teams/836.png",
    "gh": 2,
    "ga": 0,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -77,6 +199,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "An Jae-Joon"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Li Shuai"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Óscar Melendo"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ki Sung-Yueng"
     }
    ]
   },
@@ -87,26 +233,29 @@
    "away": "Newcastle Jets",
    "hl": "https://media.api-sports.io/football/teams/289.png",
    "al": "https://media.api-sports.io/football/teams/946.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-01T10:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1646641,
-   "league": "India - I-League",
-   "home": "Real Kashmir",
-   "away": "Samaleswari SC",
-   "hl": "https://media.api-sports.io/football/teams/3469.png",
-   "al": "https://media.api-sports.io/football/teams/28560.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 10,
-   "time": "2026-12-01T10:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Patrick Wood"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Yuta Goke"
+    }
+   ]
   },
   {
    "id": 1648046,
@@ -117,8 +266,8 @@
    "al": "https://media.api-sports.io/football/teams/15662.png",
    "gh": 1,
    "ga": 0,
-   "status": "1H",
-   "minute": 38,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -127,7 +276,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Morelli"
     }
    ]
   },
@@ -140,8 +289,8 @@
    "al": "https://media.api-sports.io/football/teams/648.png",
    "gh": 0,
    "ga": 1,
-   "status": "1H",
-   "minute": 41,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -155,20 +304,6 @@
    ]
   },
   {
-   "id": 1649089,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Bandırmaspor",
-   "away": "Ankaraspor",
-   "hl": "https://media.api-sports.io/football/teams/3584.png",
-   "al": "https://media.api-sports.io/football/teams/780.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 11,
-   "time": "2026-12-01T10:30:00+00:00",
-   "ev": []
-  },
-  {
    "id": 1649096,
    "league": "Turkey - Türkiye Kupası",
    "home": "Nilüfer Belediye",
@@ -176,9 +311,9 @@
    "hl": "https://media.api-sports.io/football/teams/24602.png",
    "al": "https://media.api-sports.io/football/teams/1007.png",
    "gh": 0,
-   "ga": 2,
-   "status": "1H",
-   "minute": 40,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -196,74 +331,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Y. Ayan"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1649104,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Manisa F.K.",
-   "away": "Sebat Gençlikspor",
-   "hl": "https://media.api-sports.io/football/teams/3597.png",
-   "al": "https://media.api-sports.io/football/teams/22010.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 11,
-   "time": "2026-12-01T10:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1649106,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Şanlıurfaspor",
-   "away": "Ümraniyespor",
-   "hl": "https://media.api-sports.io/football/teams/3613.png",
-   "al": "https://media.api-sports.io/football/teams/3577.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 10,
-   "time": "2026-12-01T10:30:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Ozdemir"
-    }
-   ]
-  },
-  {
-   "id": 1648047,
-   "league": "Italy - Coppa Italia Primavera",
-   "home": "Lecce U20",
-   "away": "Cagliari U20",
-   "hl": "https://media.api-sports.io/football/teams/24736.png",
-   "al": "https://media.api-sports.io/football/teams/24727.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 56,
-   "time": "2026-12-01T09:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
     }
    ]
   }
