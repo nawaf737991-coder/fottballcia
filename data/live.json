@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T19:40:30+03:00",
- "ts": 1796143230,
+ "updated": "2026-12-01T19:50:17+03:00",
+ "ts": 1796143817,
  "matches": [
   {
    "id": 1606568,
@@ -12,78 +12,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T16:30:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1611459,
-   "league": "Algeria - Ligue 1",
-   "home": "Ben Aknoun",
-   "away": "MC Oran",
-   "hl": "https://media.api-sports.io/football/teams/10792.png",
-   "al": "https://media.api-sports.io/football/teams/907.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 38,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mouad Hadded"
-    }
-   ]
-  },
-  {
-   "id": 1611465,
-   "league": "Algeria - Ligue 1",
-   "home": "JS Saoura",
-   "away": "JS Kabylie",
-   "hl": "https://media.api-sports.io/football/teams/914.png",
-   "al": "https://media.api-sports.io/football/teams/918.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 37,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Taoufik cherifi"
-    }
-   ]
-  },
-  {
-   "id": 1621639,
-   "league": "Israel - Liga Alef",
-   "home": "Hapoel Azor",
-   "away": "Dimona",
-   "hl": "https://media.api-sports.io/football/teams/6146.png",
-   "al": "https://media.api-sports.io/football/teams/6142.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Abuhatzira"
-    }
-   ]
   },
   {
    "id": 1622667,
@@ -95,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 3,
+   "minute": 13,
    "time": "2026-12-01T16:35:00+00:00",
    "ev": []
   },
@@ -109,7 +40,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -151,6 +82,22 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Otar Parulava"
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Omar patarkatsishvili"
+    },
+    {
+     "m": 88,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Cebolinha claudio"
     }
    ]
   },
@@ -164,7 +111,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -198,6 +145,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Amiran Dzagania"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Bakar Kardava"
     }
    ]
   },
@@ -211,7 +166,7 @@
    "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -258,7 +213,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -289,7 +244,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -331,6 +286,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "F. Barrios"
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -341,10 +320,10 @@
    "away": "Sepsi OSK Sfantu Gheorghe",
    "hl": "https://media.api-sports.io/football/teams/2598.png",
    "al": "https://media.api-sports.io/football/teams/2585.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 78,
+   "minute": 88,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -369,14 +348,14 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "L. Rose"
     },
     {
      "m": 43,
      "x": null,
      "s": "h",
      "t": "Goal",
-     "d": "Normal Goal",
+     "d": "Penalty",
      "p": "D. N'Lundulu"
     },
     {
@@ -385,6 +364,22 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "H. Batzula"
+    },
+    {
+     "m": 79,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Ionita"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": null
     }
    ]
@@ -399,7 +394,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -448,7 +443,7 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "C. Niyigena"
     }
    ]
   },
@@ -462,7 +457,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -493,7 +488,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -519,6 +514,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "E. Keskin"
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Cakir"
     }
    ]
   },
@@ -532,7 +535,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -606,6 +609,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Samuel Martinez"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Goal confirmed",
+     "p": "Samuel Martinez"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Hussein Abdel-Latif Abouelwafa Abdelradi"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Eider Carrillo"
     }
    ]
   },
@@ -619,9 +646,18 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-12-01T15:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 53,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Loan Merrifield"
+    }
+   ]
   },
   {
    "id": 1653256,
@@ -633,7 +669,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 64,
    "time": "2026-12-01T15:30:00+00:00",
    "ev": [
     {
@@ -667,6 +703,91 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Ramy Benkhiat"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Angel Lopez"
+    }
+   ]
+  },
+  {
+   "id": 1611459,
+   "league": "Algeria - Ligue 1",
+   "home": "Ben Aknoun",
+   "away": "MC Oran",
+   "hl": "https://media.api-sports.io/football/teams/10792.png",
+   "al": "https://media.api-sports.io/football/teams/907.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Mouad Hadded"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Aziz benabdi"
+    }
+   ]
+  },
+  {
+   "id": 1611465,
+   "league": "Algeria - Ligue 1",
+   "home": "JS Saoura",
+   "away": "JS Kabylie",
+   "hl": "https://media.api-sports.io/football/teams/914.png",
+   "al": "https://media.api-sports.io/football/teams/918.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Taoufik cherifi"
+    }
+   ]
+  },
+  {
+   "id": 1621639,
+   "league": "Israel - Liga Alef",
+   "home": "Hapoel Azor",
+   "away": "Dimona",
+   "hl": "https://media.api-sports.io/football/teams/6146.png",
+   "al": "https://media.api-sports.io/football/teams/6142.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Y. Abuhatzira"
     }
    ]
   }
