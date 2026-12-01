@@ -429,13 +429,11 @@ def publish_preview(f, tbl, st):
         raise ValueError(f"المقال قصير ({words} كلمة)")
     ko = datetime.fromisoformat(facts["kickoff"]).astimezone(ZoneInfo("Asia/Riyadh"))
     slug = sp.slug_words(f'{facts["home"]} vs {facts["away"]} preview lineup prediction', 10)
-    name = sp.image_name(slug, f"pre{facts['fid']}")
-    img = sp.make_cover("teams", name, title=f"{H} × {A}: الموعد والقنوات والتشكيلة المتوقعة",
-                        kicker=facts["league"], date_text=f"{DAYS[ko.weekday()]} {ko.day} {MONTHS[ko.month - 1]} - {hm(ko)}",
-                        home_name=H, away_name=A, home_logo=facts["home_logo"], away_logo=facts["away_logo"])
+    img, credit = sp.match_image({}, slug, f"pre{facts['fid']}", title, facts["league"], f, H, A,
+                                 category="متابعة مباراة")
     desc = data.get("description") or data["intro"]
-    full = sp.wrap_article(title, desc, img, body, "ما قبل المباريات")
-    if img:
+    full = sp.wrap_article(title, desc, img, body, "ما قبل المباريات", credit)
+    if img and 'data-ph="1"' not in full.split("</div>", 1)[0]:
         full = full.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
     labels = ["ما قبل المباريات", facts["league"]] + sp.clean_tags([H, A])
     if DRY:

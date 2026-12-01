@@ -247,16 +247,15 @@ def create_page(f, tbl, ps, st, n_today):
           "kickoff": ko.isoformat(timespec="minutes"), "venue": facts["venue"], "city": facts["city"],
           "description": d["description"], "slug": slug, "style": si, "title": title, "final": False,
           "created": datetime.now(RUH).isoformat(timespec="minutes")}
-    name = sp.article_image_name(slug, f"pg{fid}")
-    img = sp.make_cover("teams", name, title=title, competition=facts["league"],
-                        category="متابعة مباراة", date_text=datetime.now(RUH).strftime("%Y-%m-%d"))
+    img, credit = sp.match_image({}, slug, f"pg{fid}", title, facts["league"], f, H, A,
+                                 category="متابعة مباراة")
     if not img:
         raise RuntimeError("تعذر إنشاء غلاف صفحة المباراة؛ أُلغي النشر")
     pg["img"] = img
     body = (widget_html(fid)
             + f"<h2>أهمية المباراة</h2><p>{esc(d['paragraph'])}</p>"
             + links_html(pg) + schema_ld.event_ld(f, H, A, facts["league"], img, pg["kickoff"]))
-    full = sp.wrap_article(title, d["description"], img, body, "صفحات المباريات")
+    full = sp.wrap_article(title, d["description"], img, body, "صفحات المباريات", credit)
     full = hide_cover(full)
     pg["hc2"] = True
     labels = ["صفحات المباريات", facts["league"]] + sp.clean_tags([H, A])

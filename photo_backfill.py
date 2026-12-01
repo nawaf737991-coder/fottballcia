@@ -102,7 +102,7 @@ def main():
         labels = p.get("labels") or []
         content = p.get("content") or ""
         # This guard precedes FORCE_REPORTS and every historical special case.
-        marker = re.search(r'\bdata-cover\s*=\s*([\"\'])' + re.escape(sp.cover_version()) + r'\1', content, re.I)
+        marker = re.search(r'\bdata-cover\s*=\s*([\"\'])(?:' + re.escape(sp.cover_version()) + r'|photo-v1)\1', content, re.I)
         sources = re.findall(r'<img\b[^>]*\bsrc\s*=\s*[\"\']([^\"\']+)', content, re.I)
         if marker or any(sp.is_article_cover_url(html.unescape(source)) for source in sources):
             continue

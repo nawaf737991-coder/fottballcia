@@ -186,6 +186,20 @@ def is_article_cover_url(url):
     return bool(re.search(rf"(?:^|[-_.]){re.escape(cover_version())}(?:[-_.]|$)", filename))
 
 
+def photo_image_name(slug, key):
+    """Photo files never share a navy renderer filename (or TikTok artifacts)."""
+    from article_photo import POLICY_VERSION
+    directory, filename = os.path.split(image_name(slug, str(key)))
+    base, digest = filename.rsplit("-", 1)
+    return os.path.join(directory, f"{base}-{POLICY_VERSION}-{digest}")
+
+
+def is_photo_image_url(url):
+    from article_photo import POLICY_VERSION
+    filename = os.path.basename(urllib.parse.urlsplit(url or "").path)
+    return bool(re.search(rf"(?:^|[-_.]){re.escape(POLICY_VERSION)}(?:[-_.]|$)", filename))
+
+
 def cover_competition(candidates, title=""):
     """Prefer tournament labels, never an arbitrary first tag or player name."""
     prefix = re.compile(
@@ -235,7 +249,7 @@ def cover_category(title, labels=(), category=""):
 
 
 def make_cover(kind, name, **kw):
-    """Route every legacy kind to the approved cover; failures abort publication.
+    """Approved navy fallback only; news_image/match_image choose real photos first.
 
     Legacy photo/logo kwargs are deliberately ignored. Render into a fresh private
     directory so an old file can never pass validation after a failed/no-op render.
@@ -243,6 +257,8 @@ def make_cover(kind, name, **kw):
     import article_cover
     from PIL import Image
 
+    if is_photo_image_url(name):
+        raise article_cover.CoverError("لا يُعاد رسم مسار photo-v1 بالقالب الكحلي؛ استخدم news_image أو match_image")
     version = article_cover.TEMPLATE_VERSION
     if not is_article_cover_url(name):
         name = os.path.splitext(name)[0] + f"-{version}.jpg"
@@ -308,11 +324,25 @@ def clean_tags(tags, limit=3):
 def wrap_article(title, description, image_url, body, label, credit_html=""):
     """صورة بارزة في البداية + المحتوى + روابط داخلية + بيانات منظمة NewsArticle"""
     esc = html.escape
+    credit_html = credit_html or getattr(image_url, "photo_credit", "")
     parts = []
     if image_url:
-        marker = f' data-cover="{esc(cover_version())}"' if is_article_cover_url(image_url) else ""
+        from article_photo import POLICY_VERSION
+        version = POLICY_VERSION if is_photo_image_url(image_url) else (cover_version() if is_article_cover_url(image_url) else "")
+        marker = f' data-cover="{esc(version)}"' if version else ""
+        metadata = getattr(image_url, "photo_metadata", {})
+        image_alt = title
+        if metadata.get("policy") == POLICY_VERSION:
+            marker += (f' data-photo-policy="{POLICY_VERSION}" data-image-kind="{esc(metadata["kind"])}"'
+                       f' data-photo-attempts="{esc(json.dumps(metadata.get("attempts", []), ensure_ascii=False))}"')
+            if metadata.get("kind") in ("photo", "teams"):
+                marker += ' data-ph="1"'
+            if metadata.get("kind") == "photo":
+                image_alt = "صورة توضيحية: " + metadata.get("subject", title)
+            elif metadata.get("kind") == "teams":
+                image_alt = "شعارات: " + "، ".join(x["subject"] for x in metadata.get("subjects", []))
         parts.append(
-            f'<div class="post-cover"{marker} style="margin:0 0 16px"><img src="{esc(image_url)}" alt="{esc(title)}" '
+            f'<div class="post-cover"{marker} style="margin:0 0 16px"><img src="{esc(image_url)}" alt="{esc(image_alt)}" '
             f'title="{esc(title)}" width="1200" height="675" style="width:100%;height:auto;border-radius:12px"/>'
             + (f'<div style="font-size:12px;color:#7a8a82;margin-top:4px">{credit_html}</div>' if credit_html else "")
             + "</div>"
@@ -364,6 +394,16 @@ def parse_json(text):
     if not m:
         raise ValueError("رد غير JSON: " + (text or "")[:150].replace("\n", " "))
     return json.loads(m.group(0))
+
+
+def proofread_article(data):
+    """Language editing cannot translate or invent photo lookup identities."""
+    content = dict(data)
+    metadata = {k: content.pop(k) for k in ("star_en", "venue_en", "photo_subject_en", "teams_en", "competition_en")
+                if k in content}
+    checked = Q.proofread(content)
+    checked.update(metadata)
+    return checked
 
 
 # ---------- تقارير المباريات ----------
@@ -856,14 +896,20 @@ def _pages():
         return {}
 
 
-def match_image(data, slug, fid, title, league_ar, full, home_ar, away_ar):
-    """غلاف التقرير المعتمد، بلا طلب صور لاعبين أو ملاعب أو شعارات."""
-    name = article_image_name(slug, str(fid))
-    img = make_cover("match", name, title=title, competition=league_ar,
-                     category="نتيجة مباراة", date_text=publication_date())
-    if not img:
-        raise RuntimeError("تعذر إنشاء غلاف التقرير؛ أُلغي النشر")
-    return img, ""
+def match_image(data, slug, fid, title, league_ar, full, home_ar, away_ar, *, category="نتيجة مباراة"):
+    """A source-grounded fixture photo, then real logos, then the navy fallback.
+
+    New prematch pages use this same gateway with category="متابعة مباراة".
+    The fixture's teams/events/venue are authoritative, not generated star names.
+    No extra API-Football call is made for images.
+    """
+    from article_photo import select_image
+    return select_image(data, photo_image_name(slug, str(fid)), root=ROOT, image_base=IMG_BASE,
+                        fixture=full,
+                        navy_fallback=lambda: make_cover(
+                            "news" if category == "متابعة مباراة" else "match",
+                            article_image_name(slug, str(fid)), title=title, competition=league_ar,
+                            category=category, date_text=publication_date()))
 
 
 def _reports_loop(st, cands, limit, pages=None):
@@ -956,7 +1002,7 @@ def _reports_loop(st, cands, limit, pages=None):
                     print("تم تدقيق الحقائق", flush=True)
             except Exception as e:
                 print("تعذر تدقيق الحقائق، نكمل بالنسخة الأولى:", why(e), flush=True)
-            data = Q.proofread(data)
+            data = proofread_article(data)
             prose = " ".join([data.get("intro", ""), data.get("conclusion", ""), data.get("standings_text", ""),
                               data.get("star_reason", "")]
                              + [x for k in ("first_half", "second_half", "players", "paragraphs", "analysis", "highlights")
@@ -988,7 +1034,7 @@ def _reports_loop(st, cands, limit, pages=None):
             body = wrap_article(title, data.get("description") or data.get("intro"), img,
                                 report_html(facts, data, league_ar)
                                 + schema_ld.event_ld(full, home_ar, away_ar, league_ar, img), league_ar, credit)
-            if credit:
+            if credit and 'data-ph="1"' not in body.split("</div>", 1)[0]:
                 body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
             if os.environ.get("REPORT_DRY") == "1":
                 with open("/tmp/report_dry.html", "w", encoding="utf-8") as fh:
@@ -1020,19 +1066,20 @@ def _reports_loop(st, cands, limit, pages=None):
 # ---------- الأخبار ----------
 LAST_IMAGE_KIND = ""
 def news_image(data, slug, key, ar_title, tags):
-    """غلاف الأخبار المعتمد دون البحث عن صور أو شعارات خارجية."""
+    """Person -> explicit club/venue/competition -> known logos -> navy, for all drafts/live."""
     global LAST_IMAGE_KIND
-    LAST_IMAGE_KIND = cover_version()
+    from article_photo import select_image
+    LAST_IMAGE_KIND = ""  # compatibility only; credits/schema use the returned URL's metadata.
     competition = cover_competition(
         [data.get("competition"), data.get("league"), data.get("tournament"), *(tags or [])], ar_title
     )
     category = cover_category(ar_title, tags or [], data.get("category") or "")
-    name = article_image_name(slug, key)
-    img = make_cover("news", name, title=ar_title, competition=competition,
-                     category=category, date_text=publication_date())
-    if not img:
-        raise RuntimeError("تعذر إنشاء غلاف الخبر؛ أُلغي النشر")
-    return img, ""
+    image, credit = select_image(data, photo_image_name(slug, key), root=ROOT, image_base=IMG_BASE,
+                                navy_fallback=lambda: make_cover(
+                                    "news", article_image_name(slug, key), title=ar_title,
+                                    competition=competition, category=category, date_text=publication_date()))
+    LAST_IMAGE_KIND = image.photo_metadata["kind"]
+    return image, credit
 
 
 def run_news():
@@ -1208,7 +1255,9 @@ def _news_loop(seen, st):
                     ' "takeaways": ["3 نقاط مختصرة لأهم ما في الخبر"],'
                     ' "tags": ["حتى 3 أسماء أندية أو منتخبات أو بطولات بالعربي"],'
                     ' "photo_subject_en": "عنوان صفحة ويكيبيديا الإنجليزية للاعب أو المدرب الأبرز في الخبر بالضبط مثل Erling Haaland أو فارغ",'
-                    ' "teams_en": ["الاسم الإنجليزي للناديين أو المنتخبين إذا كان الخبر عن مواجهة بينهما، وإلا نادٍ واحد أو قائمة فارغة"],'
+                    ' "teams_en": ["الاسم الإنجليزي الدقيق لنادٍ أو ناديين أو منتخبين مذكورين فعلًا في المصدر، حتى إذا لم يكن الخبر عن مواجهة، وإلا قائمة فارغة"],'
+                    ' "venue_en": "اسم ملعب مذكور صراحة في المصدر بالإنجليزية، أو فارغ بلا تخمين ملعب الفريق",'
+                    ' "competition_en": "اسم بطولة مذكورة صراحة في المصدر بالإنجليزية، أو فارغ",'
                     ' "teams_ar": ["نفس الفرق بالعربي وبنفس الترتيب"]}\n\n'
                     f"العنوان: {title}\nالوصف: {desc}\nنص المصدر:\n{src or desc}",
                     max_tokens=3000,
@@ -1232,7 +1281,7 @@ def _news_loop(seen, st):
                 fixture_meta = {k: data.get(k) for k in ("category", "article_type", "teams_en")}
                 for k in ("talk_today", "category", "confirmed", "important", "article_type"):
                     data.pop(k, None)
-                data = Q.proofread(data)
+                data = proofread_article(data)
                 esc = html.escape
                 ar_title = Q.clean_title(data["title"].strip())
                 data["title"] = ar_title
@@ -1270,7 +1319,7 @@ def _news_loop(seen, st):
                 img, credit = news_image(data, slug, key, ar_title, tags)
                 body = wrap_article(ar_title, data.get("description") or data.get("intro"), img, body,
                                     "أخبار كرة القدم", credit)
-                if LAST_IMAGE_KIND in ("photo", "teams"):
+                if LAST_IMAGE_KIND in ("photo", "teams") and 'data-ph="1"' not in body.split("</div>", 1)[0]:
                     body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
                 labels = ["أخبار كرة القدم"] + (["أخبار مهمة"] if important else []) + tags
                 if not fixture_gate.allow(fixture_meta, title, desc):

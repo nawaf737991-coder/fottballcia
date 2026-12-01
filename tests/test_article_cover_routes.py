@@ -189,17 +189,22 @@ class GatewayTests(LocalOnlyTests):
 
 
 class EditorialRoutingTests(LocalOnlyTests):
-    def test_news_ignores_player_and_team_photo_metadata(self):
+    def test_news_attempts_player_and_teams_before_navy_fallback(self):
         data = {
             "photo_subject_en": "Mohamed Salah", "teams_en": ["Liverpool", "Arsenal"],
             "teams_ar": ["ليفربول", "أرسنال"], "important": "نعم",
         }
-        with patch.object(sp, "make_cover", return_value="mock-image.jpg") as make:
+        with patch.object(sp, "make_cover", return_value="mock-image.jpg") as make, \
+                patch.object(photos, "wiki_photo", return_value=None) as wiki, \
+                patch.object(photos, "team_logo", return_value=None) as logos:
             image, credit = sp.news_image(
                 data, "headline", "key", "صلاح يوضح موقفه", ["أخبار مهمة", "محمد صلاح", "الدوري الإنجليزي"]
             )
         self.assertEqual((image, credit), ("mock-image.jpg", ""))
-        self.assertEqual(sp.LAST_IMAGE_KIND, VERSION)
+        self.assertEqual(sp.LAST_IMAGE_KIND, "navy")
+        self.assertEqual([call.args[0] for call in wiki.call_args_list], ["Mohamed Salah", "Liverpool", "Arsenal"])
+        self.assertEqual([call.args[0] for call in logos.call_args_list], ["Liverpool", "Arsenal"])
+        self.assertEqual(image.photo_metadata["policy"], "photo-v1")
         self.assertEqual(make.call_args.kwargs, {
             "title": "صلاح يوضح موقفه", "competition": "الدوري الإنجليزي",
             "category": "خبر", "date_text": "2026-12-02",
@@ -335,7 +340,7 @@ class PublisherBoundaryTests(LocalOnlyTests):
         self.stack.enter_context(patch.object(mp.schema_ld, "event_ld", return_value=""))
         return {"pages": {}, "styles": {}}, {"reports": [], "news": []}
 
-    def test_pending_page_has_followup_category_no_logos_and_keeps_hidden_marker(self):
+    def test_pending_page_tries_grounded_photos_then_keeps_hidden_navy_fallback(self):
         pages, state = self.prepare_page()
         match = fixture()
 
@@ -345,14 +350,19 @@ class PublisherBoundaryTests(LocalOnlyTests):
         with patch.object(article_cover, "render_cover", side_effect=local_jpeg) as render, \
                 patch.object(sp.sb, "football", return_value=[copy.deepcopy(match)]) as api, \
                 patch.object(sp, "publish", side_effect=published) as publish, \
+                patch.object(photos, "wiki_photo", return_value=None) as wiki, \
+                patch.object(photos, "team_logo", return_value=None), \
                 patch.object(sp, "_last", {}):
             self.assertTrue(mp.create_page(match, {}, pages, state, 0))
         self.assertEqual(render.call_args.kwargs, {
             "competition": "الدوري الإنجليزي", "category": "متابعة مباراة", "date_text": "2026-12-02",
         })
+        self.assertEqual([call.args[0] for call in wiki.call_args_list],
+                         ["Liverpool", "Arsenal", "Stadium", "Premier League"])
         api.assert_called_once_with("fixtures", id=match["fixture"]["id"])
         body = publish.call_args.args[1]
         self.assertIn('data-cover="navy-v1"', body)
+        self.assertIn('data-photo-policy="photo-v1"', body)
         self.assertIn("display:none", body)
         self.assertIn('data-ph="1"', body)
         self.assertNotIn("forbidden.invalid", body)

@@ -1,0 +1,127 @@
+name: photo-first-restore
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '1 = read-only plan/full LIVE backup; 0 = restore proven original covers'
+        type: choice
+        required: true
+        default: '1'
+        options: ['1', '0']
+      source_backup_run:
+        description: 'Numeric completed navy run ID; fixed artifact naming, no arbitrary API path'
+        type: string
+        required: true
+        default: '46764116445'
+      public_sample:
+        description: 'Optional final public sample, maximum 3; API verification is authoritative'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ inputs.source_backup_run }}
+      DRY_RUN: ${{ inputs.dry }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Validate manual inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]] || { echo 'Numeric run ID required' >&2; exit 1; }
+          [[ "$DRY_RUN" == '1' || "$DRY_RUN" == '0' ]] || exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline targeted safety tests
+        run: python3 -m unittest discover -s tests -p 'test_photo_first_restore.py' -v
+      - name: Download original completed run artifact with scoped GitHub token
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name "navy-backfill-run-$SOURCE_RUN" --dir /tmp/original-navyrun
+          test -f /tmp/original-navyrun/plan.json
+          test -f /tmp/original-navyrun/apply-summary.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('/tmp/original-navyrun')
+          summary = json.loads((p / 'apply-summary.json').read_text())
+          if summary.get('remaining') != 0:
+              raise SystemExit('Source run must be complete')
+          PY
+      - name: Read-only plan and fresh complete LIVE backup
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -f data/photo-first-restore-plan.json ]]; then
+            args+=(--candidate-manifest data/photo-first-restore-plan.json)
+          fi
+          if [[ -f data/photo-first-overrides.json ]]; then
+            args+=(--overrides data/photo-first-overrides.json)
+          fi
+          python3 -u photo_first_restore.py plan --source /tmp/original-navyrun \
+            --out /tmp/photo-first-restore "${args[@]}"
+      # A failed upload prevents ALL mutation steps. Full live HTML stays private.
+      - name: Upload full LIVE backup BEFORE any PATCH
+        id: backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-first-before-${{ github.run_id }}
+          path: /tmp/photo-first-restore
+          retention-days: 30
+          if-no-files-found: error
+      - name: Bind successful backup upload receipt to exact plan
+        if: success() && inputs.dry == '0'
+        env:
+          BACKUP_ARTIFACT_ID: ${{ steps.backup.outputs.artifact-id }}
+        run: python3 photo_first_restore.py backup-uploaded --out /tmp/photo-first-restore --artifact-id "$BACKUP_ARTIFACT_ID"
+      - name: Bounded HTTPS image GET readiness (missing images retain navy)
+        if: success() && inputs.dry == '0'
+        run: python3 -u photo_first_restore.py assets --out /tmp/photo-first-restore
+      - name: Apply at most three canaries, content-only with fresh ETag
+        if: success() && inputs.dry == '0'
+        run: python3 -u photo_first_restore.py apply --out /tmp/photo-first-restore --max 3
+      - name: Verify canaries by Blogger API only
+        if: success() && inputs.dry == '0'
+        run: python3 -u photo_first_restore.py verify --out /tmp/photo-first-restore
+      - name: Apply remaining originals with pacing and concurrent-edit guards
+        if: success() && inputs.dry == '0'
+        run: python3 -u photo_first_restore.py apply --out /tmp/photo-first-restore
+      - name: Verify all API records and persist verification first
+        if: success() && inputs.dry == '0'
+        run: python3 -u photo_first_restore.py verify --out /tmp/photo-first-restore
+      - name: Optional maximum three public pages (429 deferred, never erase API verification)
+        if: success() && inputs.dry == '0' && inputs.public_sample
+        run: python3 -u photo_first_restore.py verify --out /tmp/photo-first-restore --public
+      - name: Retain full backup, plan, after records, journal and verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-first-run-${{ github.run_id }}
+          path: /tmp/photo-first-restore
+          retention-days: 30
+          if-no-files-found: warn
