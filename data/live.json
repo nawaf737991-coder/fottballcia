@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T21:00:25+03:00",
- "ts": 1796148025,
+ "updated": "2026-12-01T21:10:29+03:00",
+ "ts": 1796148629,
  "matches": [
   {
    "id": 1555556,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-12-01T17:45:00+00:00",
    "ev": [
     {
@@ -32,10 +32,10 @@
    "away": "Hapoel Ramat Gan",
    "hl": "https://media.api-sports.io/football/teams/6181.png",
    "al": "https://media.api-sports.io/football/teams/4489.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T17:30:00+00:00",
    "ev": [
     {
@@ -45,8 +45,30 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Christopher Boniface"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ghanam Case"
     }
    ]
+  },
+  {
+   "id": 1555560,
+   "league": "Israel - Ligat Ha'al",
+   "home": "Ironi Kiryat Shmona",
+   "away": "Maccabi Tel Aviv",
+   "hl": "https://media.api-sports.io/football/teams/4510.png",
+   "al": "https://media.api-sports.io/football/teams/604.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T18:00:00+00:00",
+   "ev": []
   },
   {
    "id": 1555562,
@@ -58,8 +80,73 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-12-01T17:45:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1632282,
+   "league": "Romania - Cupa României",
+   "home": "Bihor Oradea",
+   "away": "Arges Pitesti",
+   "hl": "https://media.api-sports.io/football/teams/20033.png",
+   "al": "https://media.api-sports.io/football/teams/2592.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-12-01T18:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1632284,
+   "league": "Romania - Cupa României",
+   "home": "FCSB",
+   "away": "Csikszereda",
+   "hl": "https://media.api-sports.io/football/teams/559.png",
+   "al": "https://media.api-sports.io/football/teams/6230.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-01T18:00:00+00:00",
+   "ev": [
+    {
+     "m": 2,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1640305,
+   "league": "Egypt - League Cup",
+   "home": "Pyramids FC",
+   "away": "Future FC",
+   "hl": "https://media.api-sports.io/football/teams/1036.png",
+   "al": "https://media.api-sports.io/football/teams/16431.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 7,
+   "time": "2026-12-01T18:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1646668,
+   "league": "Switzerland - Schweizer Cup",
+   "home": "Brühl",
+   "away": "FC Aarau",
+   "hl": "https://media.api-sports.io/football/teams/10587.png",
+   "al": "https://media.api-sports.io/football/teams/2177.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-01T18:00:00+00:00",
    "ev": []
   },
   {
@@ -72,7 +159,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 14,
+   "minute": 24,
    "time": "2026-12-01T17:45:00+00:00",
    "ev": [
     {
@@ -95,7 +182,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-12-01T17:30:00+00:00",
    "ev": [
     {
@@ -109,113 +196,32 @@
    ]
   },
   {
-   "id": 1606568,
-   "league": "Qatar - Second Division",
-   "home": "Al-Khor",
-   "away": "Muaither SC",
-   "hl": "https://media.api-sports.io/football/teams/2901.png",
-   "al": "https://media.api-sports.io/football/teams/2902.png",
-   "gh": 1,
-   "ga": 3,
-   "status": "2H",
-   "minute": 69,
-   "time": "2026-12-01T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 20,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1611465,
-   "league": "Algeria - Ligue 1",
-   "home": "JS Saoura",
-   "away": "JS Kabylie",
-   "hl": "https://media.api-sports.io/football/teams/914.png",
-   "al": "https://media.api-sports.io/football/teams/918.png",
+   "id": 1651659,
+   "league": "Spain - Copa del Rey",
+   "home": "Antequera",
+   "away": "Levante",
+   "hl": "https://media.api-sports.io/football/teams/9742.png",
+   "al": "https://media.api-sports.io/football/teams/539.png",
    "gh": 0,
    "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Taoufik cherifi"
-    }
-   ]
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T18:00:00+00:00",
+   "ev": []
   },
   {
-   "id": 1622667,
-   "league": "Kuwait - Premier League",
-   "home": "Al Kuwait",
-   "away": "Al Salmiyah",
-   "hl": "https://media.api-sports.io/football/teams/3535.png",
-   "al": "https://media.api-sports.io/football/teams/3538.png",
-   "gh": 2,
+   "id": 1651677,
+   "league": "Spain - Copa del Rey",
+   "home": "Reddis",
+   "away": "Racing Santander",
+   "hl": "https://media.api-sports.io/football/teams/22136.png",
+   "al": "https://media.api-sports.io/football/teams/4665.png",
+   "gh": 0,
    "ga": 0,
-   "status": "2H",
-   "minute": 64,
-   "time": "2026-12-01T16:35:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Y. Nasser"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    }
-   ]
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-01T18:00:00+00:00",
+   "ev": []
   },
   {
    "id": 1598760,
@@ -226,8 +232,8 @@
    "al": "https://media.api-sports.io/football/teams/15463.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 51,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -249,8 +255,8 @@
    "al": "https://media.api-sports.io/football/teams/3396.png",
    "gh": 1,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 51,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -288,16 +294,71 @@
    ]
   },
   {
+   "id": 1606568,
+   "league": "Qatar - Second Division",
+   "home": "Al-Khor",
+   "away": "Muaither SC",
+   "hl": "https://media.api-sports.io/football/teams/2901.png",
+   "al": "https://media.api-sports.io/football/teams/2902.png",
+   "gh": 1,
+   "ga": 4,
+   "status": "2H",
+   "minute": 79,
+   "time": "2026-12-01T16:30:00+00:00",
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 62,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
    "id": 1619206,
    "league": "England - Professional Development League",
    "home": "Cardiff City U21",
    "away": "Colchester United U21",
    "hl": "https://media.api-sports.io/football/teams/20016.png",
    "al": "https://media.api-sports.io/football/teams/20083.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -323,6 +384,53 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "D. Ola"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1622667,
+   "league": "Kuwait - Premier League",
+   "home": "Al Kuwait",
+   "away": "Al Salmiyah",
+   "hl": "https://media.api-sports.io/football/teams/3535.png",
+   "al": "https://media.api-sports.io/football/teams/3538.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 73,
+   "time": "2026-12-01T16:35:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Y. Nasser"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
   },
@@ -334,9 +442,9 @@
    "hl": "https://media.api-sports.io/football/teams/6892.png",
    "al": "https://media.api-sports.io/football/teams/2599.png",
    "gh": 0,
-   "ga": 4,
-   "status": "HT",
-   "minute": 45,
+   "ga": 5,
+   "status": "2H",
+   "minute": 52,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -370,6 +478,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Stefanescu"
+    },
+    {
+     "m": 48,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -381,9 +497,9 @@
    "hl": "https://media.api-sports.io/football/teams/3359.png",
    "al": "https://media.api-sports.io/football/teams/3363.png",
    "gh": 3,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "ga": 1,
+   "status": "2H",
+   "minute": 53,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -409,6 +525,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Ghorzi"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Sarkic"
     }
    ]
   },
@@ -421,8 +545,8 @@
    "al": "https://media.api-sports.io/football/teams/8114.png",
    "gh": 0,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -444,8 +568,8 @@
    "al": "https://media.api-sports.io/football/teams/192.png",
    "gh": 2,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -491,8 +615,8 @@
    "al": "https://media.api-sports.io/football/teams/183.png",
    "gh": 1,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
