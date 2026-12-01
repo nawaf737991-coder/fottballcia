@@ -31,7 +31,6 @@ jobs:
       SEO_DRAFT: ${{ vars.SEO_DRAFT || '0' }}
       DRY_RUN: ${{ inputs.dry || '0' }}
       PAGES_MAX_DAY: '5'
-      PAGES_MIN_DAY: '3'
       PAGES_PER_RUN: '2'
       MAX_REPORTS: '2'
       DAILY_REPORTS: '4'
@@ -45,6 +44,8 @@ jobs:
           python-version: "3.12"
       - name: Install image tools
         run: pip install -q pillow arabic-reshaper python-bidi hijridate
+      - name: Verify match policy, reporting and language gates
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Publish
         run: python3 -u match_pages.py
       - name: Commit data

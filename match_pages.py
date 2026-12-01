@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-صفحات المباريات الكبيرة (سياسة 27 نوفمبر - تعديل المساء):
-- بدل مقالات المواعيد: صفحة واحدة لكل مباراة كبيرة (3-5 يوميًا) فيها ودجت مركز المباراة + فقرة فريدة + SportsEvent JSON-LD.
-- بعد نهاية المباراة تُحدَّث نفس الصفحة (نفس الرابط) إلى تقرير كامل بأسلوب كووورة وعنوان بصيغة النتيجة.
+صفحات المباريات الكبيرة فقط، في يوم المباراة بتوقيت السعودية:
+- لا حد أدنى ولا حشو: حتى خمس صفحات يوميًا وفق أسباب الأهلية الصريحة.
+- صفحة ما قبل المباراة: مركز المباراة + فقرة واقعية + SportsEvent JSON-LD.
+- بعد النهاية الرسمية يُنشر تقرير جديد؛ لا تُعدَّل الصفحات أو المقالات القديمة.
 - لا تُحسب من حد الـ10 مقالات يوميًا.
-python match_pages.py        (DRY_RUN=1 للتجربة بدون نشر)
+python match_pages.py        (DRY_RUN=1 للمعاينة بلا نشر أو تغيير الحالة)
 """
 import html
 import json
 import os
 import re
 import sys
-import time
 import unicodedata
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import sports_bot as sb
@@ -21,6 +21,7 @@ import schema_ld
 import seo_poster as sp
 import quality as Q
 import previews as pv
+from match_policy import major_reasons, is_today_fixture
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, "data", "match_pages_state.json")
@@ -29,24 +30,24 @@ SITE = "https://www.fottballcia.com"
 esc = html.escape
 RUH = ZoneInfo("Asia/Riyadh")
 
-# بطولات المنتخبات (معرفات API-Football) + منتخبات كبيرة
 NAT_LEAGUES = {1: "كأس العالم", 4: "كأس أمم أوروبا", 5: "دوري الأمم الأوروبية", 6: "كأس أمم أفريقيا", 7: "كأس آسيا",
                9: "كوبا أمريكا", 32: "تصفيات كأس العالم - أوروبا", 34: "تصفيات كأس العالم - أمريكا الجنوبية",
                29: "تصفيات كأس العالم - أفريقيا", 30: "تصفيات كأس العالم - آسيا"}
-NAT_BIG = {"Saudi Arabia", "Egypt", "Morocco", "Algeria", "Tunisia", "Brazil", "Argentina", "France", "Spain", "England",
-           "Germany", "Portugal", "Italy", "Netherlands", "Belgium", "Croatia", "Uruguay", "Japan", "South Korea"}
-KNOCKOUT_LEAGUES = (2, 12, 17, 3)
 
-# صيغ العناوين (ممنوع: موعد، بث مباشر، مشاهدة، رابط)
+# عناوين واقعية قبل المباراة؛ لا توحي بنتيجة أو تغطية حية أو رهانات مختلقة.
 TITLES = [
-    "مباراة {H} و{A} مباشر | {L}",
-    "نتيجة مباراة {H} و{A} لحظة بلحظة",
-    "{H} ضد {A}: الأهداف والأحداث مباشرة",
-    "متابعة مباراة {H} و{A} أولاً بأول",
-    "{H} و{A}: النتيجة وأبرز الأحداث لحظة بلحظة | {L}",
-    "تابع مباراة {H} و{A} أولاً بأول | {L}",
+    "{H} و{A} في {L}",
+    "{L}: مواجهة {H} و{A}",
+    "{H} يواجه {A} ضمن {L}",
+    "مباراة {H} و{A} في {L}",
+    "{H} أمام {A} في {L}",
+    "لقاء {H} و{A} ضمن {L}",
 ]
 BAN = re.compile(r"بث مباشر|مشاهدة|روابط|رابط|مواعيد|موعد|(?<![\u0621-\u064A])بث(?![\u0621-\u064A])")
+UNSAFE_TITLE = re.compile(
+    r"نتيجة|ملخص|مباشر|لحظة\s+بلحظة|أول[اًا]*\s+بأول|موعد|مشاهدة|بث|رابط|"
+    r"لن تصدق|ناري|مصيري|حاسم|تاريخي|حسم|صراع|\d+\s*[-:–]\s*\d+"
+)
 
 
 def clean(s):
@@ -70,6 +71,8 @@ def load():
 
 
 def save(d):
+    if DRY:
+        return
     d["styles"] = dict(sorted(d["styles"].items())[-6:])
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
@@ -81,25 +84,8 @@ def widget_html(fid):
 
 
 def hide_cover(body):
-    """الودجت يعرض الفريقين أصلًا؛ نُبقي الصورة في الكود للمشاركة والمصغّرات فقط"""
+    """الودجت يعرض الفريقين أصلًا؛ نُبقي صورة الصفحة الجديدة للمشاركة والمصغّرات فقط"""
     return re.sub(r'<div class="post-cover"[^>]*>', '<div class="post-cover" data-ph="1" style="display:none">', body, count=1)
-
-
-def fix_covers(ps):
-    if os.environ.get("EDIT_OLD_POSTS") != "1":
-        return  # سياسة 28 نوفمبر: لا يُعدَّل أي مقال منشور
-    for fid, pg in ps["pages"].items():
-        if pg.get("final") or pg.get("hc2") or not pg.get("post_id"):
-            continue
-        try:
-            post = sb.blogger(f"/posts/{pg['post_id']}")
-            body = hide_cover(post.get("content", ""))
-            if body != post.get("content", "") and not DRY:
-                sb.blogger(f"/posts/{pg['post_id']}", "PATCH", {"content": body})
-            pg["hc2"] = True
-            print("أُخفيت الصورة المكررة:", fid, flush=True)
-        except Exception as e:
-            print("تعذر تعديل الصفحة", fid, sp.why(e), flush=True)
 
 
 def links_html(pg):
@@ -112,19 +98,30 @@ def links_html(pg):
 
 
 # ---------- اختيار المباريات الكبيرة ----------
-def score(f, tbl):
-    lid = f["league"]["id"]
-    h, a = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
-    if lid in NAT_LEAGUES:
-        s = 55 + 20 * ((h in NAT_BIG) + (a in NAT_BIG)) + (15 if h in NAT_BIG and a in NAT_BIG else 0)
-        return s
-    if lid not in pv.WEIGHT:
-        return 0
-    s = pv.importance(f, tbl)
-    rnd = (f["league"].get("round") or "").lower()
-    if lid in KNOCKOUT_LEAGUES and rnd and not any(k in rnd for k in ("league stage", "group", "regular")):
-        s += 25
-    return s
+def page_reasons(f, now=None):
+    """Only genuine major fixtures still ahead on today's Saudi calendar."""
+    now = datetime.now(RUH) if now is None else now
+    if not is_today_fixture(f, now=now):
+        return []
+    fixture = f.get("fixture") or {}
+    if (fixture.get("status") or {}).get("short") not in ("NS", "TBD"):
+        return []
+    if datetime.fromisoformat(fixture["date"]).astimezone(RUH) <= now.astimezone(RUH):
+        return []
+    return major_reasons(f)
+
+
+def fixture_signature(f):
+    """Fail closed if fresh source data invalidates the already rendered page."""
+    return (datetime.fromisoformat(f["fixture"]["date"]), f["teams"], f["league"],
+            f["fixture"].get("venue"))
+
+
+def daily_slots(ps, now):
+    cap = max(0, min(5, int(os.environ.get("PAGES_MAX_DAY", "5"))))
+    have = sum(1 for p in ps["pages"].values()
+               if is_today_fixture({"fixture": {"date": p.get("kickoff")}}, now=now))
+    return max(0, cap - have)
 
 
 def eng(n):
@@ -136,14 +133,13 @@ def eng(n):
 
 
 def pick_style(ps, today, n_used_today):
-    used_today = ps["styles"].setdefault(today, [])
+    # Commit style history only after successful publication, never in DRY.
+    used_today = ps["styles"].get(today, [])
     prev = [k for k in sorted(ps["styles"]) if k < today]
     yest = set(ps["styles"][prev[-1]]) if prev else set()
     pool = [i for i in range(len(TITLES)) if i not in yest and i not in used_today] \
         or [i for i in range(len(TITLES)) if i not in used_today] or list(range(len(TITLES)))
-    i = pool[n_used_today % len(pool)]
-    used_today.append(i)
-    return i
+    return pool[n_used_today % len(pool)]
 
 
 def facts_for(f, tbl):
@@ -152,9 +148,10 @@ def facts_for(f, tbl):
     rows = tbl.get(lid, {})
     sc = []
     try:
-        for l in json.load(open(os.path.join(ROOT, "data", "tables.json"), encoding="utf-8"))["leagues"]:
-            if l["id"] == lid:
-                sc = l.get("scorers") or []
+        with open(os.path.join(ROOT, "data", "tables.json"), encoding="utf-8") as src:
+            for l in json.load(src)["leagues"]:
+                if l["id"] == lid:
+                    sc = l.get("scorers") or []
     except Exception:
         pass
     star = lambda t: next(({"name": x["n"], "goals": x["g"], "assists": x["a"]} for x in sc if x["t"] == t), None)
@@ -182,9 +179,10 @@ def write_paragraph(facts):
     for attempt in range(3):
         raw = sb.claude(
             "أنت محرر رياضي عربي في موقع عالم المستديرة. اكتب فقرة واحدة فريدة بالعربي الفصيح المبسط عن مباراة كبيرة، "
-            "طولها من 170 إلى 230 كلمة بالضبط تقريبًا، تتناول: أهمية المباراة، وترتيب الفريقين في الجدول (إن وُجد في البيانات)، "
-            "وآخر مواجهة بينهما (إن وُجدت)، واللاعب المنتظر (من هداف الفريق في البيانات فقط). "
-            "اعتمد فقط على البيانات أدناه، وممنوع اختراع أي معلومة أو رقم أو تاريخ أو تشكيلة أو توقع للنتيجة. "
+            "طولها من 170 إلى 230 كلمة بالضبط تقريبًا، تتناول: سياق المباراة في البطولة، وترتيب الفريقين في الجدول (إن وُجد في البيانات)، "
+            "وآخر مواجهة بينهما (إن وُجدت)، وهداف الفريق (من البيانات فقط). "
+            "اعتمد فقط على البيانات أدناه، وممنوع اختراع أهمية أو رهانات أو معلومة أو رقم أو تاريخ أو تشكيلة أو توقع للنتيجة. "
+            "المباراة لم تنتهِ: لا توحِ بنتيجة نهائية أو ملخص أو تغطية حية. "
             "ممنوع منعًا باتًا استخدام الكلمات: موعد، مواعيد، بث، مشاهدة، رابط، قناة. لا تذكر القنوات الناقلة.\n"
             "أعد JSON فقط: {\"home_ar\": \"اسم المضيف بالعربي\", \"away_ar\": \"اسم الضيف بالعربي\", "
             "\"description\": \"وصف للبحث بحدود 150 حرفًا\", \"paragraph\": \"الفقرة\"}\n"
@@ -206,7 +204,15 @@ def write_paragraph(facts):
 
 
 def create_page(f, tbl, ps, st, n_today):
+    if not page_reasons(f) or not daily_slots(ps, datetime.now(RUH)):
+        return False
     fid = f["fixture"]["id"]
+    if str(fid) in ps["pages"]:
+        return False
+    if DRY:
+        print("=== DRY ===", f["teams"]["home"]["name"], f["teams"]["away"]["name"],
+              major_reasons(f), flush=True)
+        return False
     facts = facts_for(f, tbl)
     d = write_paragraph(facts)
     nm = pv.names()
@@ -216,7 +222,9 @@ def create_page(f, tbl, ps, st, n_today):
     today = datetime.now(RUH).strftime("%Y-%m-%d")
     si = pick_style(ps, today, n_today)
     title = clean(TITLES[si].format(H=H, A=A, L=facts["league"]))
-    slug = f'{eng(facts["home"])} vs {eng(facts["away"])} live'
+    if UNSAFE_TITLE.search(title):
+        raise ValueError("عنوان غير مناسب لصفحة ما قبل المباراة")
+    slug = f'{eng(facts["home"])} vs {eng(facts["away"])} match'
     used = {p.get("slug") for p in ps["pages"].values()}
     if slug in used:
         slug += " " + datetime.fromisoformat(f["fixture"]["date"]).astimezone(RUH).strftime("%m%d")
@@ -237,61 +245,57 @@ def create_page(f, tbl, ps, st, n_today):
     full = hide_cover(full)
     pg["hc2"] = True
     labels = ["صفحات المباريات", facts["league"]] + sp.clean_tags([H, A])
-    if DRY:
-        print("=== DRY ===", title, "|", slug, "|", len(d["paragraph"].split()), "كلمة")
-        print(d["paragraph"])
-        return
+    # Rendering can cross midnight; schedules can change. Refresh only after
+    # rendering and fail closed immediately before the publishing boundary.
+    latest = sb.football("fixtures", id=fid)
+    if len(latest) != 1 or latest[0].get("fixture", {}).get("id") != fid:
+        return False
+    latest = latest[0]
+    if not page_reasons(latest) or fixture_signature(latest) != fixture_signature(f):
+        print("تخطي صفحة تغيّرت أهليتها أو بياناتها:", fid, flush=True)
+        return False
+    if not page_reasons(latest, now=datetime.now(RUH)) or not daily_slots(ps, datetime.now(RUH)):
+        return False
     sp.publish(title, full, labels, slug=slug, draft=False)
     post = sp._last["post"]
     pg["post_id"], pg["url"] = post["id"], post.get("url", "")
     ps["pages"][str(fid)] = pg
+    ps["styles"].setdefault(today, []).append(si)
     st.setdefault("report_posts", {})[str(fid)] = post["id"]  # لإضافة التغريدات والفيديو لاحقًا
     print("صفحة مباراة:", title, pg["url"], flush=True)
+    return True
 
 
 def create_pages(ps, st):
     now = datetime.now(RUH)
     tbl = pv.tables()
-    fx = []
-    for d in (now, now + timedelta(days=1)):
-        try:
-            fx += sb.football("fixtures", date=d.strftime("%Y-%m-%d"), timezone="Asia/Riyadh")
-        except Exception as e:
-            print("تعذر جلب المباريات:", sp.why(e), flush=True)
-    by_day = {}
-    for f in fx:
-        if f["fixture"]["status"]["short"] not in ("NS", "TBD") or str(f["fixture"]["id"]) in ps["pages"]:
-            continue
-        if Q.is_women(f["teams"]["home"]["name"], f["teams"]["away"]["name"], f["league"].get("name")):
-            continue
-        ko = datetime.fromisoformat(f["fixture"]["date"]).astimezone(RUH)
-        hrs = (ko - now).total_seconds() / 3600
-        if not (0.5 <= hrs <= 30):
-            continue
-        s = score(f, tbl)
-        if s >= 80:
-            by_day.setdefault(ko.strftime("%Y-%m-%d"), []).append((s, f))
-    cap = int(os.environ.get("PAGES_MAX_DAY", "5"))
-    want_min = int(os.environ.get("PAGES_MIN_DAY", "3"))
-    thr = int(os.environ.get("MIN_PAGE", "95"))
-    todo = []
-    for day, lst in sorted(by_day.items()):
-        lst.sort(key=lambda x: -x[0])
-        have = sum(1 for p in ps["pages"].values() if p["kickoff"][:10] == day)
-        strong = [x for x in lst if x[0] >= thr]
-        pick = strong[:max(0, cap - have)]
-        if have + len(pick) < want_min:
-            pick += [x for x in lst if x not in pick][:want_min - have - len(pick)]
-        todo += pick
-    print("صفحات مرشحة:", [(s, f["teams"]["home"]["name"], f["teams"]["away"]["name"]) for s, f in todo], flush=True)
-    made = 0
     today = now.strftime("%Y-%m-%d")
-    for s, f in todo:
+    try:
+        fx = sb.football("fixtures", date=today, timezone="Asia/Riyadh")
+    except Exception as e:
+        print("تعذر جلب المباريات:", sp.why(e), flush=True)
+        return
+    eligible = []
+    seen = set(ps["pages"])
+    for f in fx:
+        reasons = page_reasons(f, now=now)
+        if not reasons or str(f["fixture"]["id"]) in seen:
+            continue
+        seen.add(str(f["fixture"]["id"]))
+        eligible.append((reasons, f))
+    # Reasons establish eligibility; neither standings nor a numeric score can
+    # admit filler. Multiple reasons only order already-eligible fixtures.
+    eligible.sort(key=lambda x: (-len(x[0]), datetime.fromisoformat(x[1]["fixture"]["date"]),
+                                 x[1]["fixture"]["id"]))
+    todo = eligible[:daily_slots(ps, now)]
+    print("صفحات مرشحة:", [(why, f["teams"]["home"]["name"], f["teams"]["away"]["name"]) for why, f in todo], flush=True)
+    made = 0
+    for reasons, f in todo:
         if made >= int(os.environ.get("PAGES_PER_RUN", "2")):
             break
         try:
-            create_page(f, tbl, ps, st, len(ps["styles"].get(today, [])))
-            made += 1
+            if create_page(f, tbl, ps, st, len(ps["styles"].get(today, []))):
+                made += 1
         except Exception as e:
             sp.check_billing(e)
             print("فشل إنشاء صفحة", f["fixture"]["id"], sp.why(e), flush=True)
@@ -299,14 +303,13 @@ def create_pages(ps, st):
 
 
 def finish_pages(ps, st):
-    """بعد نهاية المباراة: تحديث نفس الصفحة إلى تقرير كامل"""
-    now = datetime.now(RUH)
+    """تقرير جديد عند النهاية الرسمية، بلا انتظار زمني أو تعديل مقال قديم."""
+    if DRY:
+        print("=== DRY === لا نشر تقارير ولا تغيير حالة الصفحات", flush=True)
+        return
     cands = []
     for fid, pg in ps["pages"].items():
         if pg.get("final") or pg.get("dead"):
-            continue
-        ko = datetime.fromisoformat(pg["kickoff"])
-        if now < ko + timedelta(minutes=105):
             continue
         try:
             full = sb.football("fixtures", id=int(fid))[0]
@@ -314,29 +317,30 @@ def finish_pages(ps, st):
             print("تعذر جلب المباراة", fid, sp.why(e), flush=True)
             continue
         s = full["fixture"]["status"]["short"]
-        if s in sp.FINISHED:
+        if sp.confirmed_finished(full):
             cands.append(full)
-        elif s in ("PST", "CANC", "ABD", "AWD", "WO") or now > ko + timedelta(hours=8):
+        elif s in ("PST", "CANC", "ABD", "AWD", "WO"):
             pg["dead"] = True
             print("مباراة مؤجلة/ملغاة:", fid, s, flush=True)
-    print("صفحات جاهزة للتحويل إلى تقرير:", len(cands), flush=True)
+    print("مباريات جاهزة لتقرير جديد:", len(cands), flush=True)
     if cands:
-        # سياسة 28 نوفمبر: تقرير في مقال جديد، والصفحة الأصلية تبقى كما هي بلا تعديل
+        # التقارير مقالات جديدة، والصفحات الأصلية تبقى كما هي بلا تعديل.
+        # The report worker independently rechecks its own major-match policy.
         dc = sp.Q.day_counts(st)
         lim = min(3, int(os.environ.get("DAILY_REPORTS", "4")) - dc["rep"],
                   int(os.environ.get("DAILY_LIVE_TOTAL", "7")) - dc["rep"] - dc["pub"])
         if lim > 0:
             sp._reports_loop(st, cands, lim, pages=ps["pages"])
         for full in cands:
-            if full["fixture"]["id"] in st["reports"]:
+            if full["fixture"]["id"] in st.get("reports", []):
                 ps["pages"][str(full["fixture"]["id"])]["final"] = True
 
 
 def main():
     ps, st = load(), sp.load()
     try:
-        sb.blogger_token()
-        fix_covers(ps)
+        if not DRY:
+            sb.blogger_token()
         create_pages(ps, st)
         finish_pages(ps, st)
     except sp.BillingStop as e:

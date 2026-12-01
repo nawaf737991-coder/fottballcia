@@ -30,6 +30,8 @@ from datetime import datetime, timedelta
 import time
 import sports_bot as sb
 import quality as Q
+from match_policy import major_reasons, is_major_match, is_today_fixture
+from match_titles import report_title
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, "data", "seo_state.json")
@@ -350,18 +352,135 @@ def prematch_link(fid):
     return ""
 
 
-def report_exists(home_ar, away_ar, score):
-    """فحص Blogger قبل النشر: هل يوجد تقرير لنفس المباراة بنفس النتيجة خلال الأيام الأخيرة؟"""
-    try:
-        res = sb.blogger("/posts/search", q=f"{home_ar} {away_ar}", fetchBodies="false")
-    except Exception as e:
-        print("تعذر فحص التكرار في بلوجر:", why(e), flush=True)
+def _report_text(value):
+    """نص قابل للمقارنة، لا أسماء الصور والروابط ولا بيانات JSON-LD."""
+    text = re.sub(r"<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<!--.*?-->",
+                  " ", value or "", flags=re.I | re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = text.replace("ـ", "").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹أإآى", "01234567890123456789اااي"))
+    text = re.sub(r"[\u064b-\u065f\u0670]", "", text)
+    return re.sub(r"\s+", " ", text).strip().casefold()
+
+
+def _has_report_score(text, score):
+    digits = re.findall(r"\d+", _report_text(str(score)))
+    if len(digits) != 2:
         return False
-    s1, s2 = score, "-".join(reversed(score.split("-")))
-    for p in res.get("items") or []:
-        t = p.get("title", "")
-        if home_ar in t and away_ar in t and (s1 in t or s2 in t):
-            return p.get("url") or True
+    a, b = map(re.escape, digits)
+    return bool(re.search(rf"(?<!\d)(?:{a}\s*[-–—:]\s*{b}|{b}\s*[-–—:]\s*{a})(?!\d)", text))
+
+
+def _same_match_report(post, home_ar, away_ar, score, fixture=None):
+    """هوية صريحة أولًا، ثم فحص تاريخ/فريقين/تقرير فعلي للتدوينات القديمة."""
+    body = post.get("content") or ""
+    fid = str((fixture or {}).get("fixture", {}).get("id") or "")
+    markers = re.findall(r"<!--\s*match-report:fixture=(\d+)\s*-->", body)
+    if fid and markers:
+        return fid in markers  # هوية مباراة أخرى لا تتطابق ولو تكررت الأسماء والنتيجة.
+
+    title = _report_text(post.get("title") or "")
+    home, away = _report_text(home_ar), _report_text(away_ar)
+    # لا نستدل من مقالات «اقرأ أيضًا» أو المباريات القادمة على هوية التقرير.
+    core = re.split(r"<h2\b[^>]*>\s*(?:المباريات القادمة|اقرأ أيضًا)", body, maxsplit=1, flags=re.I)[0]
+    text = _report_text(core)
+    if not home or not away or not all(n in f"{title} {text}" for n in (home, away)):
+        return False
+
+    try:
+        kickoff = datetime.fromisoformat(fixture["fixture"]["date"]).astimezone(sb.TZ)
+    except (KeyError, TypeError, ValueError):
+        kickoff = None
+    if kickoff:
+        # هوية التاريخ في SportsEvent تمنع الخلط مع مواجهة سابقة بنفس النتيجة.
+        for raw in re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', body, re.I | re.S):
+            try:
+                event = json.loads(raw)
+                if isinstance(event, dict) and event.get("@type") == "SportsEvent" and event.get("startDate"):
+                    event_date = datetime.fromisoformat(event["startDate"]).astimezone(sb.TZ).date()
+                    if event_date != kickoff.date():
+                        return False
+            except (TypeError, ValueError):
+                continue
+        if post.get("published"):
+            try:
+                published = datetime.fromisoformat(post["published"]).astimezone(sb.TZ)
+                if abs((published.date() - kickoff.date()).days) > 4:
+                    return False
+            except (TypeError, ValueError):
+                pass
+
+    # التوافق التاريخي: صيغة العنوان الرقمية القديمة بأي ترتيب للنتيجة.
+    if home in title and away in title and _has_report_score(title, score):
+        return True
+    # العناوين الجديدة غير رقمية: نطابق نتيجة المتن وأسماء الفريقين ودليل أنه تقرير، لا معاينة.
+    report_cues = re.search(r"أهداف المباراة|مجريات المباراة|ماذا تعني النتيجة|نتيجة وملخص|تقرير المباراة", core)
+    report_label = "تقارير المباريات" in (post.get("labels") or [])
+    return bool((report_cues or report_label) and home in text and away in text and _has_report_score(text, score))
+
+
+def report_exists(home_ar, away_ar, score, fixture=None, state=None):
+    """قراءة فقط؛ الاستدعاء القديم بثلاثة معاملات باقٍ، والعناوين غير الرقمية مدعومة.
+
+    reports هو سجل التقارير التاريخي؛ report_posts وحده ليس دليلًا لأن بعض
+    عناصره تشير إلى صفحات ما قبل المباراة. نقرأ تلك الصفحة قبل الحكم عليها.
+    """
+    fid = str((fixture or {}).get("fixture", {}).get("id") or "")
+    if fid and fid in {str(x) for x in (state or {}).get("reports", [])}:
+        return True
+    checked = set()
+
+    def inspect(post):
+        pid = post.get("id")
+        if pid and str(pid) in checked:
+            return False
+        if pid:
+            checked.add(str(pid))
+        if "content" not in post and pid:
+            post = sb.blogger(f"/posts/{pid}")
+        return (post.get("url") or True) if _same_match_report(post, home_ar, away_ar, score, fixture) else False
+
+    pid = ((state or {}).get("report_posts") or {}).get(fid) if fid else None
+    if pid:
+        try:
+            found = inspect(sb.blogger(f"/posts/{pid}"))
+            if found:
+                return found
+        except Exception as e:
+            print("تعذر قراءة رابط التقرير المحفوظ، نتابع البحث:", why(e), flush=True)
+    try:
+        res = sb.blogger("/posts/search", q=f"{home_ar} {away_ar}", fetchBodies="true")
+        for post in res.get("items") or []:
+            found = inspect(post)
+            if found:
+                return found
+        try:
+            kickoff = datetime.fromisoformat(fixture["fixture"]["date"]).astimezone(sb.TZ)
+        except (KeyError, TypeError, ValueError):
+            kickoff = None
+        if kickoff:
+            # posts.search لا يدعم pageToken/maxResults في واجهته الموثقة.
+            # posts.list يعالج تأخر الفهرسة واختلاف كتابة أسماء الفريقين أيضًا.
+            # https://developers.google.com/blogger/docs/3.0/reference/posts/list
+            params = {"fetchBodies": "true", "maxResults": 100, "status": "live", "orderBy": "published",
+                      "startDate": (kickoff - timedelta(days=4)).isoformat(timespec="seconds"),
+                      "endDate": (kickoff + timedelta(days=5)).isoformat(timespec="seconds")}
+            seen_tokens = set()
+            while True:
+                res = sb.blogger("/posts", **params)
+                for post in res.get("items") or []:
+                    found = inspect(post)
+                    if found:
+                        return found
+                token = res.get("nextPageToken")
+                if not token:
+                    break
+                if token in seen_tokens:
+                    raise ValueError("تكررت صفحة البحث عن التقرير")
+                seen_tokens.add(token)
+                params["pageToken"] = token
+    except Exception as e:
+        # لا ننشر عند تعذر التحقق، كيلا يتحول عطل البحث إلى تقرير مكرر.
+        raise RuntimeError("تعذر فحص تكرار التقرير في بلوجر؛ نؤجل النشر: " + why(e)) from e
     return False
 
 
@@ -472,7 +591,9 @@ def extras_html(facts, data, league_ar):
     return "\n".join(out)
 def report_html(facts, data, league_ar):
     esc = html.escape
-    parts = [f'<p style="font-size:13px;color:#5b6b7c;margin:0 0 8px">بقلم: <strong>فريق عالم المستديرة</strong> · '
+    # هوية خاصة بالتقرير، لا تختلط بروابط الصفحات أو المباريات القادمة.
+    parts = [f'<!-- match-report:fixture={int(facts["fid"])} -->',
+             f'<p style="font-size:13px;color:#5b6b7c;margin:0 0 8px">بقلم: <strong>فريق عالم المستديرة</strong> · '
              f'آخر تحديث: {datetime.now(sb.TZ).strftime("%Y-%m-%d %H:%M")} بتوقيت السعودية</p>',
              f"<p><strong>{esc(data['intro'])}</strong></p>"]
     if facts.get("score"):
@@ -590,7 +711,7 @@ def confirmed_finished(f):
 
 def run_reports():
     st = load()
-    done = set(st["reports"])
+    done = {str(fid) for fid in st["reports"]}
     dc = Q.day_counts(st)
     cap = int(os.environ.get("DAILY_REPORTS", "2"))
     limit = min(int(os.environ.get("MAX_REPORTS", "1")), cap - dc["rep"],
@@ -609,15 +730,15 @@ def run_reports():
             print("تعذر جلب المباريات:", e)
     cands = [f for f in cands
              if confirmed_finished(f)
-             and f["league"]["id"] in LEAGUES
-             and f["fixture"]["id"] not in done
+             and str(f["fixture"]["id"]) not in done
              and not Q.is_women(f["teams"]["home"]["name"], f["teams"]["away"]["name"], f["league"].get("name"))
-             and (Q.team_big(f) >= 1 or f["league"]["id"] in (2, 12, 17, 1))]
+             and major_reasons(f)]
     # الأحدث أولًا حتى لا يؤخر تراكم الأمس تقارير المباريات التي انتهت للتو.
     order = list(LEAGUES)
     pf = _page_fids()
     cands.sort(key=lambda f: (-datetime.fromisoformat(f["fixture"]["date"]).timestamp(),
-                             str(f["fixture"]["id"]) not in pf, -Q.team_big(f), order.index(f["league"]["id"])))
+                             str(f["fixture"]["id"]) not in pf, -len(major_reasons(f)),
+                             order.index(f["league"]["id"]) if f["league"]["id"] in order else len(order)))
     print("مباريات مرشحة:", len(cands), flush=True)
     try:
         _reports_loop(st, cands, limit, pages=_pages())
@@ -666,7 +787,7 @@ def _reports_loop(st, cands, limit, pages=None):
         if made >= limit or fails >= 3:
             break
         fid = f["fixture"]["id"]
-        if fid in st["reports"]:
+        if str(fid) in {str(done) for done in st["reports"]}:
             continue
         try:
             # لا انتظار حتى الدقيقة 125: نتحقق مباشرة من النهاية الرسمية والنتيجة.
@@ -674,16 +795,19 @@ def _reports_loop(st, cands, limit, pages=None):
             if not confirmed_finished(full):
                 print("لم تنتهِ رسميًا أو النتيجة ناقصة:", fid, full["fixture"]["status"]["short"], flush=True)
                 continue
+            # إعادة تطبيق سياسة الكبار على بيانات المصدر، حتى لو وُجدت صفحة سابقة.
+            teams, league = full.get("teams") or {}, full.get("league") or {}
+            women = Q.is_women((teams.get("home") or {}).get("name"),
+                               (teams.get("away") or {}).get("name"), league.get("name"))
+            why_ = major_reasons(full)
+            if women or not why_:
+                print("تخطي مباراة خارج سياسة التقارير الكبرى:", fid, flush=True)
+                continue  # التخطي ليس نشرًا: لا نضيفها إلى reports.
             pg = (pages or {}).get(str(fid))
             if pg and pg.get("final"):
                 st["reports"].append(fid)  # صفحة تحولت سابقًا إلى تقرير (قبل 28 نوفمبر): لا تقرير ثانٍ
                 continue
-            why_ = Q.report_notable(full, full.get("events")) or (["مباراة كبيرة"] if pg else [])
-            if not why_:
-                st["reports"].append(fid)  # مباراة عادية بلا شيء مميز: لا نكتب عنها (سياسة 27 نوفمبر)
-                print("تخطي مباراة عادية:", f["teams"]["home"]["name"], "-", f["teams"]["away"]["name"], flush=True)
-                continue
-            print("مباراة مميزة:", f["teams"]["home"]["name"], "-", f["teams"]["away"]["name"], why_, flush=True)
+            print("مباراة كبرى:", teams["home"]["name"], "-", teams["away"]["name"], why_, flush=True)
             facts = match_facts(full)
             facts["why_notable"] = why_
             facts["stats"] = match_stats(fid)
@@ -692,7 +816,7 @@ def _reports_loop(st, cands, limit, pages=None):
                                  + f" ({e['detail']}) - {e['player']} - {e['team']}" for e in facts["events"]]
             facts["standings"] = match_standings(full)
             facts["prematch_url"] = prematch_link(fid)
-            league_ar = LEAGUES[f["league"]["id"]]
+            league_ar = LEAGUES.get(league.get("id")) or _ar_name(league.get("name") or "كرة القدم")
             raw = sb.claude(
                 "أنت محرر رياضي عربي محترف في موقع أخبار كرة قدم. اكتب تقرير ما بعد المباراة على طريقة موقع كووورة "
                 "(النتيجة، ومجرى المباراة شوطًا بشوط، والأهداف ودقائقها، والبطاقات الحمراء، وأبرز اللاعبين، والإحصائيات، "
@@ -765,9 +889,9 @@ def _reports_loop(st, cands, limit, pages=None):
             if pg:
                 home_ar, away_ar = pg.get("home_ar") or home_ar, pg.get("away_ar") or away_ar
                 data["home_ar"], data["away_ar"] = home_ar, away_ar
-            # صيغة العنوان المطلوبة (28 نوفمبر)
-            title = f"نتيجة وملخص مباراة {home_ar} و{away_ar} {g.get('home')}-{g.get('away')} | {league_ar}"
-            dup = report_exists(home_ar, away_ar, f"{g.get('home')}-{g.get('away')}")
+            # عنوان حتمي متنوع من الوقائع الرسمية فقط، بلا نتيجة رقمية أو تهويل.
+            title = report_title(full, home_ar, away_ar, league_ar, st)
+            dup = report_exists(home_ar, away_ar, f"{g.get('home')}-{g.get('away')}", fixture=full, state=st)
             if dup:
                 st["reports"].append(fid)
                 print("التقرير موجود مسبقًا، لا ننشر مرة ثانية:", dup, flush=True)
@@ -920,17 +1044,17 @@ def _forced(urls):
         out.append((9, u, hashlib.md5(Q.norm_link(u).encode()).hexdigest(), title, desc))
     return out
 def _pending_important(st):
-    """عدد المباريات المهمة اليوم (فريق كبير أو صفحة مباراة) التي لم يُكتب تقريرها بعد ولم تنتهِ منذ زمن"""
+    """حجز التقارير للمباريات الكبرى اليوم فقط، لا لمجرد وجود صفحة أو فريق كبير."""
     try:
         today = datetime.now(sb.TZ).strftime("%Y-%m-%d")
         with open(os.path.join(ROOT, "data", "days", f"{today}.json"), encoding="utf-8") as f:
             ms = json.load(f).get("matches", [])
     except Exception:
         return 2  # احتياط إذا تعذرت القراءة
-    pf, done, n = _page_fids(), set(st.get("reports", [])), 0
+    done, n = {str(fid) for fid in st.get("reports", [])}, 0
     now = datetime.now(sb.TZ)
     for m in ms:
-        if m.get("id") in done or m.get("status") in ("PST", "CANC", "ABD", "AWD", "WO"):
+        if str(m.get("id")) in done or m.get("status") in ("PST", "CANC", "ABD", "AWD", "WO"):
             continue
         if Q.is_women(m.get("home", ""), m.get("away", ""), m.get("league", "")):
             continue
@@ -938,13 +1062,17 @@ def _pending_important(st):
             ko = datetime.fromisoformat(m["time"])
         except Exception:
             continue
-        if now > ko + timedelta(hours=5):
+        if ko.utcoffset() is None or now > ko + timedelta(hours=5):
             continue
-        if str(m.get("id")) in pf or m.get("home") in Q.BIG_TEAMS_API or m.get("away") in Q.BIG_TEAMS_API:
+        fixture = {"fixture": {"id": m.get("id"), "date": m.get("time")},
+                   "teams": {"home": {"name": m.get("home")}, "away": {"name": m.get("away")}},
+                   "league": {"id": m.get("league_id"), "name": m.get("league"), "round": m.get("round")}}
+        if is_today_fixture(fixture, now=now) and is_major_match(fixture):
             n += 1
-    # ليست كل مباراة لفريق كبير تستحق تقريرًا، فنحجز نصفها تقريبًا
-    return (n + 1) // 2
+    return n
 def _news_loop(seen, st):
+    from news_match_gate import FixtureNewsGate, score_in_title
+    fixture_gate = FixtureNewsGate()
     made = 0
     dc = Q.day_counts(st)
     cap_draft = int(os.environ.get("DAILY_DRAFTS", "3"))
@@ -986,12 +1114,15 @@ def _news_loop(seen, st):
                     "وممنوع إضافة أي معلومة أو رقم أو تصريح أو تاريخ غير موجود في المصدر. "
                     "استخدم الأسماء العربية المعروفة للأندية واللاعبين.\n"
                     "العنوان جذاب وصادق ومتوافق مع البحث، بلا مبالغة ولا تضليل، وممنوع فيه كلمات: موعد، مواعيد، بث مباشر، مشاهدة، رابط. "
-                    "إذا كان الخبر عن مباراة قادمة (توقيت أو قنوات أو تشكيلة متوقعة) فنوّع الصياغة مثل: "
-                    "«الهلال ضد النصر: التوقيت والقنوات والتشكيل المتوقع» أو «كل ما تريد معرفته قبل قمة ليفربول وأرسنال» "
-                    "أو «ليفربول وأرسنال: متى تنطلق القمة وأين تتابعها؟»، واكتب الأوقات بتوقيت السعودية. إذا كان الخبر شائعة أو تقارير غير مؤكدة "
+                    "نوّع العناوين حسب موضوع الخبر واجعلها باسم الفريق أو اللاعب أو الحدث؛ لا تستخدم صيغة نتيجة وملخص ولا النتيجة الرقمية في العنوان. "
+                    "تغطية المباريات لا تُقبل إلا للمباريات الكبرى في يومها بتوقيت السعودية، ولا معاينات لمباريات الغد أو الأيام التالية. "
+                    "لا تعتبر مجرد وجود فريق مشهور أو أهداف كثيرة سببًا كافيًا لكتابة تقرير مباراة عادية. "
+                    "ميّز تغطية المباراة عن خبر انتقال أو إصابة أو تصريح أو قصة لاعب مستقلة، ولا تحول الأخبار كلها إلى تقارير نتائج. "
+                    "إذا كان الخبر شائعة أو تقارير غير مؤكدة "
                     "فاكتبه صراحة كتقارير (مثل: تقارير: ...) ولا تقدمه كخبر مؤكد.\n"
                     "أعد JSON فقط بهذا الشكل:\n"
                     '{"talk_today": "نعم أو لا: هل سيتكلم عنه جمهور كرة القدم العربي اليوم؟ (هدف عالمي، تألق نجم، رقم قياسي، مباراة مثيرة، انتقال كبير، إقالة، تصريح مثير، إصابة مؤثرة، قصة لاعب لافتة)",'
+                    ' "article_type": "news لخبر مستقل، match_preview لتغطية مواجهة قادمة، match_report لتقرير نتيجة أو أحداث مباراة منتهية",'
                     ' "category": "واحد من: transfer, sacking, statement, record, star, goal, injury, story, match, schedule, lineup, tv, women, other",'
                     ' "confirmed": "نعم إذا كان الخبر مؤكدًا رسميًا أو من مصدر موثوق، لا إذا كان شائعة",'
                     ' "important": "نعم فقط إذا كان خبرًا كبيرًا أو عاجلًا مؤكدًا (انتقال كبير رسمي، إقالة مدرب كبير، إصابة نجم كبير، رقم قياسي تاريخي، خبر منتخب مهم)، وإلا لا",'
@@ -1019,16 +1150,20 @@ def _news_loop(seen, st):
                     seen.add(key)
                     print("تخطي خبر غير لافت أو ممنوع:", cat, title, flush=True)
                     continue
+                if not fixture_gate.allow(data, title, desc):
+                    # لا نعلّم الخبر كمستهلك: قد يصبح مؤهلًا في يوم المباراة نفسه.
+                    print("تخطي تغطية لا تطابق مباراة كبرى مؤكدة اليوم:", title, flush=True)
+                    continue
                 if str(data.get("confirmed", "")).strip().startswith("لا") and not re.search(r"تقارير|تقرير|أنباء|مصادر", data["title"]):
                     data["title"] = "تقارير: " + data["title"].strip()
                 important = sc >= 3 or str(data.get("important", "")).strip().startswith("نعم")
-                for k in ("talk_today", "category", "confirmed", "important"):
+                for k in ("talk_today", "category", "confirmed", "important", "article_type"):
                     data.pop(k, None)
                 data = Q.proofread(data)
                 esc = html.escape
                 ar_title = Q.clean_title(data["title"].strip())
                 data["title"] = ar_title
-                if Q.bad_title(ar_title) or len(ar_title) < 15:
+                if Q.bad_title(ar_title) or score_in_title(ar_title) or len(ar_title) < 15:
                     seen.add(key)
                     print("تخطي: عنوان فيه كلمة ممنوعة:", ar_title, flush=True)
                     continue
