@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T19:10:32+03:00",
- "ts": 1796141432,
+ "updated": "2026-12-01T19:20:40+03:00",
+ "ts": 1796142040,
  "matches": [
   {
    "id": 1611459,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 19,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": []
   },
@@ -26,9 +26,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 18,
    "time": "2026-12-01T16:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Taoufik cherifi"
+    }
+   ]
   },
   {
    "id": 1621639,
@@ -40,60 +49,30 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 21,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": []
   },
   {
-   "id": 1653255,
-   "league": "World - World Cup - U17",
-   "home": "France U17",
-   "away": "Uganda U17",
-   "hl": "https://media.api-sports.io/football/teams/12507.png",
-   "al": "https://media.api-sports.io/football/teams/25821.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-01T15:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1653256,
-   "league": "World - World Cup - U17",
-   "home": "Venezuela U17",
-   "away": "Algeria U17",
-   "hl": "https://media.api-sports.io/football/teams/21213.png",
-   "al": "https://media.api-sports.io/football/teams/21295.png",
+   "id": 1646053,
+   "league": "Slovakia - Cup",
+   "home": "Pohronie",
+   "away": "Slovan Bratislava",
+   "hl": "https://media.api-sports.io/football/teams/4134.png",
+   "al": "https://media.api-sports.io/football/teams/656.png",
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 41,
-   "time": "2026-12-01T15:30:00+00:00",
+   "minute": 10,
+   "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Andy Saavedra"
-    },
-    {
-     "m": 15,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Yacine Abed"
-    },
-    {
-     "m": 37,
+     "m": 9,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Santiago Sanchez"
+     "p": null
     }
    ]
   },
@@ -107,7 +86,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 63,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -125,6 +104,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "rodrigues gean"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Shota Shekiladze"
     }
    ]
   },
@@ -138,7 +125,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 60,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -175,9 +162,9 @@
    "hl": "https://media.api-sports.io/football/teams/15465.png",
    "al": "https://media.api-sports.io/football/teams/28014.png",
    "gh": 2,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -195,6 +182,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -208,7 +203,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -231,7 +226,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-12-01T14:30:00+00:00",
    "ev": [
     {
@@ -301,94 +296,16 @@
    ]
   },
   {
-   "id": 1607227,
-   "league": "Qatar - Second Division",
-   "home": "Al Shamal II",
-   "away": "UMM Salal",
-   "hl": "https://media.api-sports.io/football/teams/11909.png",
-   "al": "https://media.api-sports.io/football/teams/2899.png",
-   "gh": 1,
-   "ga": 4,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T14:15:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1622669,
-   "league": "Kuwait - Premier League",
-   "home": "Al Tadhamon",
-   "away": "Al Arabi",
-   "hl": "https://media.api-sports.io/football/teams/3539.png",
-   "al": "https://media.api-sports.io/football/teams/3532.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T14:20:00+00:00",
-   "ev": [
-    {
-     "m": 82,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1632279,
    "league": "Romania - Cupa României",
    "home": "Concordia",
    "away": "CFR 1907 Cluj",
    "hl": "https://media.api-sports.io/football/teams/2580.png",
    "al": "https://media.api-sports.io/football/teams/2246.png",
-   "gh": 0,
-   "ga": 0,
+   "gh": 1,
+   "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -397,6 +314,30 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Omrani"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -411,7 +352,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -449,6 +390,53 @@
    ]
   },
   {
+   "id": 1640304,
+   "league": "Egypt - League Cup",
+   "home": "National Bank of Egypt",
+   "away": "Smouha SC",
+   "hl": "https://media.api-sports.io/football/teams/15570.png",
+   "al": "https://media.api-sports.io/football/teams/1044.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 49,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 5,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Anderson Ceara"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Farid"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Hamdi"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "D. Cyril"
+    }
+   ]
+  },
+  {
    "id": 1648045,
    "league": "Italy - Coppa Italia Primavera",
    "home": "Genoa U20",
@@ -458,7 +446,7 @@
    "gh": 3,
    "ga": 3,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-01T14:30:00+00:00",
    "ev": [
     {
@@ -502,11 +490,19 @@
      "p": "L. Parodi"
     },
     {
-     "m": 79,
+     "m": 78,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "V. Damiano"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
      "p": null
     }
    ]
@@ -521,7 +517,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -552,7 +548,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -575,7 +571,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-01T14:30:00+00:00",
    "ev": [
     {
@@ -635,10 +631,10 @@
    "away": "Colombia U17",
    "hl": "https://media.api-sports.io/football/teams/25819.png",
    "al": "https://media.api-sports.io/football/teams/20527.png",
-   "gh": 0,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 54,
+   "minute": 55,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
@@ -648,53 +644,91 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Adrian Mosquera"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Daniel Tamer"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Adham Hasseib"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Goal cancelled",
+     "p": "Adham Hasseib"
     }
    ]
   },
   {
-   "id": 1640304,
-   "league": "Egypt - League Cup",
-   "home": "National Bank of Egypt",
-   "away": "Smouha SC",
-   "hl": "https://media.api-sports.io/football/teams/15570.png",
-   "al": "https://media.api-sports.io/football/teams/1044.png",
-   "gh": 1,
-   "ga": 1,
+   "id": 1653255,
+   "league": "World - World Cup - U17",
+   "home": "France U17",
+   "away": "Uganda U17",
+   "hl": "https://media.api-sports.io/football/teams/12507.png",
+   "al": "https://media.api-sports.io/football/teams/25821.png",
+   "gh": 0,
+   "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
+   "time": "2026-12-01T15:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1653256,
+   "league": "World - World Cup - U17",
+   "home": "Venezuela U17",
+   "away": "Algeria U17",
+   "hl": "https://media.api-sports.io/football/teams/21213.png",
+   "al": "https://media.api-sports.io/football/teams/21295.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T15:30:00+00:00",
    "ev": [
     {
-     "m": 5,
+     "m": 14,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Anderson Ceara"
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Andy Saavedra"
     },
     {
-     "m": 29,
+     "m": 15,
      "x": null,
      "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Yacine Abed"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "F. Farid"
+     "p": "Santiago Sanchez"
     },
     {
-     "m": 31,
+     "m": 44,
      "x": null,
-     "s": "h",
+     "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "A. Hamdi"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Cyril"
+     "p": "Ramy Benkhiat"
     }
    ]
   }
