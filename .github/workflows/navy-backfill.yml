@@ -1,0 +1,177 @@
+name: navy-backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = read-only plan and backup; 0 = replace approved old-post covers"
+        type: choice
+        required: true
+        default: "1"
+        options:
+          - "1"
+          - "0"
+      limit:
+        description: "Maximum old posts to inspect (0 = all)"
+        type: string
+        required: true
+        default: "0"
+
+permissions:
+  contents: write
+
+# Share the SEO writer's lock, including during backup, image upload and checks.
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      DRY_RUN: ${{ inputs.dry }}
+      LIMIT: ${{ inputs.limit }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Initialize run artifacts and validate manual inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/navy-backfill
+          printf 'run_id=%s\ndry=%s\nlimit=%s\n' \
+            "$GITHUB_RUN_ID" "$DRY_RUN" "$LIMIT" \
+            > /tmp/navy-backfill/workflow-context.txt
+          [[ "$DRY_RUN" == '1' || "$DRY_RUN" == '0' ]] || {
+            echo 'dry must be 1 or 0' >&2
+            exit 1
+          }
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] || {
+            echo 'limit must be a non-negative integer' >&2
+            exit 1
+          }
+
+      - name: Check out committed main scripts
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install cover runtime
+        run: bash tools/install_cover_runtime.sh
+
+      - name: Install HTML parser
+        run: python3 -m pip install -q beautifulsoup4
+
+      - name: Run offline unit tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'
+
+      # Planning only reads the live Blogger API, takes a full before-backup,
+      # and writes migration plans under /tmp; it does not change any post.
+      - name: Plan and take full live backup (read-only)
+        run: python3 -u navy_backfill.py plan --out /tmp/navy-backfill --limit "${LIMIT}" --priority 875953558999640789
+
+      # A failed backup upload blocks every following mutation. Nothing from
+      # the private before-backup or post HTML is ever staged in the worktree.
+      - name: Upload before-backup before any mutation
+        uses: actions/upload-artifact@v4
+        with:
+          name: navy-backfill-before-${{ github.run_id }}
+          path: /tmp/navy-backfill
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Render approved navy-v1 covers
+        if: success() && inputs.dry != '1'
+        run: python3 -u navy_backfill.py render --out /tmp/navy-backfill --workers 3
+
+      - name: Push only generated cover JPEGs before changing posts
+        if: success() && inputs.dry != '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          images=(img/navy-backfill-v1/*.jpg)
+          if (( ${#images[@]} == 0 )); then
+            echo 'No cover JPEGs to push.'
+            exit 0
+          fi
+
+          # Keep only this run's cover source outside the worktree so retries
+          # cannot resurrect an old copy of the entire img directory.
+          image_source="$(mktemp -d /tmp/navy-backfill-image-source.XXXXXX)"
+          for image in "${images[@]}"; do
+            [[ -f "$image" && ! -L "$image" ]] || {
+              echo 'Expected a regular generated JPEG, not a symlink.' >&2
+              exit 1
+            }
+            cp -- "$image" "$image_source/"
+          done
+
+          git config user.name "fottballcia-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            # Both migration scripts must already be committed on main.
+            # Rebase this run's JPGs, never scripts, backups or other images.
+            git reset -q --hard origin/main
+            mkdir -p img/navy-backfill-v1
+            cp -- "$image_source"/*.jpg img/navy-backfill-v1/
+            git add -- img/navy-backfill-v1/*.jpg
+            while IFS= read -r -d '' staged_path; do
+              [[ "$staged_path" =~ ^img/navy-backfill-v1/[^/]+\.jpg$ ]] || {
+                echo 'Refusing an out-of-scope staged path.' >&2
+                exit 1
+              }
+            done < <(git diff --cached --name-only -z)
+            if git diff --cached --quiet; then
+              echo 'Generated covers already match main.'
+              exit 0
+            fi
+            git commit -q -m "navy-v1 covers for existing Blogger posts"
+            if git push -q origin HEAD:main; then
+              exit 0
+            fi
+            echo "Cover push attempt ${attempt}/4 failed; retrying from main." >&2
+            sleep 5
+          done
+          echo 'Could not push cover JPEGs; no posts will be changed.' >&2
+          exit 1
+
+      - name: Verify remote assets are ready with matching hashes
+        if: success() && inputs.dry != '1'
+        run: python3 -u navy_backfill.py wait-assets --out /tmp/navy-backfill --timeout 900
+
+      - name: Apply canary to at most three old posts
+        if: success() && inputs.dry != '1'
+        run: python3 -u navy_backfill.py apply --out /tmp/navy-backfill --max 3
+
+      - name: Verify canary through API and public pages
+        if: success() && inputs.dry != '1'
+        run: python3 -u navy_backfill.py verify --out /tmp/navy-backfill --public
+
+      - name: Apply remaining planned cover replacements
+        if: success() && inputs.dry != '1'
+        run: python3 -u navy_backfill.py apply --out /tmp/navy-backfill
+
+      - name: Verify final API state and public pages
+        if: success() && inputs.dry != '1'
+        run: python3 -u navy_backfill.py verify --out /tmp/navy-backfill --public
+
+      - name: Always retain full run backup, journal and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navy-backfill-run-${{ github.run_id }}
+          path: /tmp/navy-backfill
+          retention-days: 30
+          if-no-files-found: error

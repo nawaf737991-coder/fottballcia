@@ -9,9 +9,11 @@ import hashlib
 import html
 import json
 import os
+import re
 import time
 from datetime import datetime, timedelta
 
+import navy_cover_migrate
 import sports_bot as sb
 import seo_poster as sp
 from matches_page import CACHE, NAMES, SITE, load, save
@@ -189,6 +191,14 @@ def build(tid, nxt, last, cache, now, links):
     return title, body
 
 
+def preserve_migrated_cover(post_id, title, body):
+    post = sb.blogger(f"/posts/{post_id}", fields="content")
+    src = navy_cover_migrate.first_cover(post["content"]).get("src", "")
+    if re.fullmatch(r"https://nawaf737991-coder\.github\.io/fottballcia/img/navy-backfill-v1/[0-9]+\.jpg", src):
+        body, _ = navy_cover_migrate.migrate_cover(body, src, title)
+    return body
+
+
 def main():
     st = load(STATE, {})
     cache = load(CACHE, {})
@@ -225,6 +235,7 @@ def main():
                 rec["sig"] = sig
                 print("أُنشئت صفحة:", name, rec["url"], flush=True)
             elif rec.get("sig") != sig or rec.get("day") != now.strftime("%Y-%m-%d"):
+                body = preserve_migrated_cover(rec["id"], title, body)
                 sb.update(rec["id"], title, body)
                 rec["sig"] = sig
                 print("تحدّثت صفحة:", name, flush=True)
