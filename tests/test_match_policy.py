@@ -100,6 +100,20 @@ class MajorMatchTests(unittest.TestCase):
         self.assertFalse(policy.is_major_match(fixture("Arsenal", "Small City", lid=45,
                                                       league="FA Cup", rnd="Semi-finals")))
 
+    def test_ambiguous_cup_names_never_grant_major_status(self):
+        for name in ("Kings Cup", "King's Cup", "FA Cup"):
+            with self.subTest(name=name):
+                f = fixture("Dendele", "Funkbol", lid=99999, league=name, rnd="Final")
+                f["league"]["country"] = "Brazil"
+                self.assertFalse(policy.is_major_match(f))
+                f["league"].pop("country")
+                self.assertFalse(policy.is_major_match(f))
+        f = fixture("Dendele", "Funkbol", lid=504, league="Kings Cup", rnd="Final")
+        f["league"]["country"] = "Brazil"
+        self.assertFalse(policy.is_major_match(f))
+        f["league"]["country"] = "Saudi-Arabia"
+        self.assertTrue(policy.is_major_match(f))
+
     def test_women_youth_and_reserve_teams_are_excluded_even_in_finals(self):
         cases = [
             fixture("Arsenal Women", "Chelsea Women"),

@@ -107,11 +107,12 @@ _CONTINENTAL_NAMES = frozenset(_key(n) for n in (
     "CONCACAF Champions Cup", "CONCACAF Champions League",
 ))
 _DOMESTIC_CUP_IDS = frozenset({45, 48, 66, 81, 137, 143, 504})
-_DOMESTIC_CUP_NAMES = frozenset(_key(n) for n in (
-    "FA Cup", "League Cup", "EFL Cup", "Copa del Rey", "Coppa Italia", "DFB Pokal",
-    "Coupe de France", "King's Cup", "Kings Cup", "King Cup of Champions",
-    "Saudi King's Cup",
-))
+_DOMESTIC_CUP_COUNTRIES = {
+    45: "england", 48: "england", 66: "france", 81: "germany",
+    137: "italy", 143: "spain", 504: "saudi arabia",
+}
+# Names such as "Kings Cup" are shared by unrelated competitions. A domestic
+# final needs its curated provider ID; a conflicting country rejects that ID.
 _EXCLUDED = re.compile(
     r"\b(?:women(?:s|'s)?|ladies|female|girls|feminin\w*|femenin\w*|frauen|femmes|"
     r"wsl|nwsl|youth|juniors?|academy|reserves?|olympic|u[\s-]?\d{1,2}|"
@@ -154,8 +155,11 @@ def major_reasons(f) -> list[str]:
         continental = lid in _CONTINENTAL_IDS or name in _CONTINENTAL_NAMES
         if rnd and continental and (h in _MAJOR or a in _MAJOR):
             reasons.append("دور إقصائي صريح في بطولة قارية أو عالمية بمشاركة فريق كبير")
+        country = _key(league.get("country"))
+        domestic = lid in _DOMESTIC_CUP_IDS and (
+            not country or country == _DOMESTIC_CUP_COUNTRIES[lid])
         if rnd and rnd.group("stage").casefold() == "final" and (
-            continental or lid in _DOMESTIC_CUP_IDS or name in _DOMESTIC_CUP_NAMES
+            continental or domestic
         ):
             reasons.append("نهائي كأس كبرى معتمدة")
         return reasons
