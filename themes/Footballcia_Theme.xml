@@ -3416,9 +3416,11 @@ body { background: #f1f5f9 !important; color: #172a40; }
     </b:if>
   </b:includable>
                       <b:includable id='description'>
-    <p>
-      <data:this.description/>
-    </p>
+    <b:if cond='data:view.isHomepage'>
+      <p>أخبار كرة القدم ونتائج البطولات الكبرى.</p>
+    <b:else/>
+      <p><data:this.description/></p>
+    </b:if>
   </b:includable>
                       <b:includable id='image'>
           <!-- Authoritative site logo: blue F; no legacy widget-image fallback. -->
@@ -3771,25 +3773,60 @@ body { background: #f1f5f9 !important; color: #172a40; }
 @media(max-width:900px){#fb-home .articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#fb-home .articles-grid{grid-template-columns:1fr}#fb-home .article-card.lead{grid-column:auto;grid-row:auto}#fb-home .ticker-item{font-size:14px}#fb-home .news-ticker{height:42px}}
 #fb-home .imp-list{list-style:none;margin:10px 0 0;padding:0}#fb-home .imp-list li{border-top:1px solid rgba(0,0,0,.08);padding:9px 2px}#fb-home .imp-list a{color:inherit;font-weight:700;font-size:15px;line-height:1.6;text-decoration:none}#fb-home .imp-list a:hover{color:#e53935}
+
+/* Footballcia homepage layout v20 */
+/* Only this homepage style adjusts the identity card; logo/name/buttons stay untouched. */
+#header{margin-bottom:10px;padding-top:7px;padding-bottom:7px}
+#header .header-widget p{flex:1 1 240px;font-size:12px;line-height:1.45}
+#fb-home .fc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#fb-home #sec-articles{margin:0 0 10px;padding:0;border:0;background:transparent;box-shadow:none}
+#fb-home .lead-story{display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:inherit;text-decoration:none;box-shadow:0 7px 22px rgba(17,38,64,.09)}
+#fb-home .lead-photo{display:block;width:100%;height:100%;min-height:265px;max-height:360px;object-fit:cover;background:#112640}
+#fb-home .lead-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px;min-width:0;gap:12px}
+#fb-home .lead-kicker{font-size:12px;font-weight:800;color:#246399}
+#fb-home .lead-story h2{margin:0;font-size:clamp(22px,2.3vw,31px);font-weight:900;line-height:1.5;color:inherit;overflow-wrap:anywhere}
+#fb-home .lead-story .read{font-size:13px;font-weight:800;color:#246399}
+#fb-home .lead-story:hover h2{color:#246399}
+#fb-home .news-ticker{margin:0 0 14px}
+@media(max-width:700px){
+ #header .header-widget p{flex-basis:100%;font-size:11px;line-height:1.45}
+ #fb-home .lead-story{display:flex;flex-direction:column}
+ #fb-home .lead-photo{height:auto;min-height:0;max-height:none;aspect-ratio:16/9}
+ #fb-home .lead-body{padding:13px 15px 15px;gap:7px}
+ #fb-home .lead-story h2{font-size:21px;line-height:1.5}
+}
+/* End Footballcia homepage layout v20 */
+/* HOME_MATCH_FALLBACK_CSS_V1_START */
+#fb-home #sec-live.is-compact{margin-top:14px;min-height:0}
+#fb-home #sec-live.is-compact .sec-head{margin-bottom:7px}
+#fb-home #sec-live.is-compact .sec-head h2{font-size:17px}
+#fb-home #sec-live.is-compact .league{margin-top:0}
+#fb-home #sec-live.is-compact .home-result-list>.league+.league{border-top:1px solid var(--line)}
+#fb-home #sec-live.is-compact .match{padding:5px 9px;gap:2px 6px;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)}
+#fb-home #sec-live.is-compact .tname{font-size:13px}
+#fb-home #sec-live.is-compact .logo,#fb-home #sec-live.is-compact .logo-ph{width:22px;height:22px}
+#fb-home #sec-live.is-compact .score{font-size:18px}
+#fb-home #sec-live.is-compact .mid small{font-size:10px;margin-top:1px}
+#fb-home #sec-live.is-compact .tv,#fb-home #sec-live.is-compact .evs{display:none}
+#fb-home #sec-live.is-compact .home-result-meta{grid-column:1/-1;text-align:center;color:var(--muted);font-size:10px;line-height:1.3}
+#fb-home #sec-live.is-compact .home-mini-table{padding:5px 10px}
+#fb-home #sec-live.is-compact .st-table caption{text-align:right;font-weight:800;font-size:12px;color:var(--muted);padding:2px 0 5px}
+#fb-home #sec-live.is-compact .st-table td{padding:4px}
+#fb-home #sec-live.is-compact .home-panel-link{display:block;padding:7px 3px;font-size:12px;font-weight:700;color:var(--text)}
+#fb-home #sec-live.is-compact .home-schedule-link{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#fb-home #sec-live.is-compact .home-panel-link:hover{text-decoration:underline}
+@media(max-width:380px){#fb-home #sec-live.is-compact .tname{font-size:11.5px}#fb-home #sec-live.is-compact .match{padding:5px 6px;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}}
+/* HOME_MATCH_FALLBACK_CSS_V1_END */
 /*]]>*/</style>
 <div id='fb-home'>
+  <h1 class='fc-sr-only'>أخبار كرة القدم - عالم المستديرة</h1>
+  <section class='sec' id='sec-articles' aria-label='الخبر الرئيسي'>
+    <div id='fb-featured'><div class='empty'>جارٍ تحميل الخبر الرئيسي...</div></div>
+  </section>
   <div class='news-ticker' id='fb-ticker' role='region' aria-label='شريط آخر الأخبار'>
     <span class='ticker-label'><i></i>أهم الأخبار</span>
     <div class='ticker-viewport'><div class='ticker-track' id='fb-ticker-track'><span class='ticker-item'>جاري تحميل آخر الأخبار...</span></div></div>
   </div>
-  <div class='hero hero-compact'>
-    <div class='hero-kicker'>FOTTBALLCIA • عالم المستديرة</div>
-    <h1>المباريات والأخبار الرياضية</h1>
-    <p>تابع مباريات البطولات الكبرى والمنتخبات، مع النتائج والأحداث والأخبار في مكان واحد.</p>
-    <div class='hero-meta'>
-      <span class='pill' id='fb-pill'>جاري تحميل المباريات...</span>
-      <span class='update-copy'>تحديث النتائج تلقائيًا</span>
-    </div>
-  </div>
-  <section class='sec' id='sec-articles' aria-label='آخر المقالات'>
-    <div class='sec-head'><h2>أهم الأخبار</h2><a class='more' href='https://www.fottballcia.com/search/label/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D9%85%D9%87%D9%85%D8%A9'>كل الأخبار المهمة ←</a></div>
-    <div id='fb-featured'><div class='empty'>جاري تحميل المقال...</div></div>
-  </section>
   <section class='match-strip-section sec' id='sec-matches' aria-label='مباريات اليوم والنتائج'>
     <div class='sec-head strip-head'><h2>مباريات اليوم والنتائج</h2><span class='strip-hint'>اسحب لمشاهدة المزيد</span></div>
     <div class='match-strip' id='fb-match-strip' aria-live='polite'></div>
@@ -5942,7 +5979,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
       var c = (e.content && e.content.$t) || (e.summary && e.summary.$t) || "";
       var m = c.match(/<img[^>]+src=["']([^"']+)["']/i);
       var u = m ? m[1] : (e.media$thumbnail && e.media$thumbnail.url) || "";
-      if (/blogger\.googleusercontent|bp\.blogspot/.test(u)) u = u.replace(/\/s\d+(-c)?\//, "/w640-h360-c/").replace(/=s\d+(-c)?$/, "=w640-h360-c");
+      if (/blogger\.googleusercontent|bp\.blogspot/.test(u)) u = u.replace(/\/s\d+(-c)?\//, "/w1200-h675-c/").replace(/=s\d+(-c)?$/, "=w1200-h675-c");
       return safeUrl(u);
     }
     function postSnip(e) {
@@ -5957,10 +5994,13 @@ body { background: #f1f5f9 !important; color: #172a40; }
       return l ? l.href : null;
     }
     function renderFeatured(p) {
-      return h("a", { class: "featured-title", href: p.url }, [
-        h("h3", { text: p.title }),
-        h("span", { class: "read", text: "اقرأ المقال كاملًا ←" })
+      var image = p.img ? h("img", { class: "lead-photo", src: p.img, alt: p.title, width: "1200", height: "675", loading: "eager", fetchpriority: "high", decoding: "async" }) : null;
+      var body = h("div", { class: "lead-body" }, [
+        h("span", { class: "lead-kicker", text: "الخبر الرئيسي" }),
+        h("h2", { text: p.title }),
+        h("span", { class: "read", text: "اقرأ الخبر كاملًا ←" })
       ]);
+      return h("a", { class: "lead-story", href: p.url }, image ? [image, body] : [body]);
     }
     function renderArticles(posts) {
       return h("div", { class: "articles-grid" }, posts.map(function (p, i) {
@@ -5985,6 +6025,97 @@ body { background: #f1f5f9 !important; color: #172a40; }
       track.replaceChildren.apply(track, nodes);
       track.style.setProperty("--ticker-dur", Math.max(30, items.length * 9) + "s");
     }
+    // HOME_MATCH_FALLBACK_V1_START
+    var homeMatchState = null;
+    function homeInteger(value) {
+      return typeof value === "number" && isFinite(value) && Math.floor(value) === value;
+    }
+    function latestHomeResults(today, days, now) {
+      var candidates = Array.isArray(today) ? today.slice() : [];
+      (Array.isArray(days) ? days : []).forEach(function (day) {
+        if (day && Array.isArray(day.matches)) candidates = candidates.concat(day.matches);
+      });
+      var seen = Object.create(null), recent = [];
+      now = typeof now === "number" ? now : Date.now();
+      candidates.forEach(function (m) {
+        if (!m || !isEligibleMatch(m) || !Object.prototype.hasOwnProperty.call(FIN, m.status)) return;
+        if (m.id == null || String(m.id).trim() === "") return;
+        if (!homeInteger(m.gh) || !homeInteger(m.ga) || m.gh < 0 || m.ga < 0) return;
+        var kickoff = typeof m.time === "string" ? Date.parse(m.time) : NaN;
+        if (!isFinite(kickoff) || kickoff > now) return;
+        var key = String(m.id);
+        if (seen[key]) return;
+        seen[key] = true;
+        recent.push({ match: m, kickoff: kickoff, key: key });
+      });
+      recent.sort(function (a, b) { return b.kickoff - a.kickoff || a.key.localeCompare(b.key); });
+      return recent.slice(0, 5).map(function (item) { return item.match; });
+    }
+    function homeStandings() {
+      var lg = TABLES && Array.isArray(TABLES.leagues) && TABLES.leagues[curLg || 0];
+      if (!lg || !Array.isArray(lg.table)) return null;
+      var rows = lg.table.filter(function (r) {
+        return r && typeof r.t === "string" && r.t.trim() && homeInteger(r.r) && r.r > 0 &&
+          homeInteger(r.p) && r.p >= 0 && homeInteger(r.pts);
+      }).slice().sort(function (a, b) { return a.r - b.r; }).slice(0, 5);
+      return rows.length ? { league: lg, rows: rows } : null;
+    }
+    function homeResultsList(matches) {
+      return h("div", { class: "card home-result-list" }, matches.map(function (m) {
+        var row = matchRow(m);
+        row.appendChild(h("small", { class: "home-result-meta", text: leagueAr(m.league || "") + " • " + fmtStamp(m.time) }));
+        // Keep one searchable league per result without regrouping the kickoff order.
+        return h("div", { class: "league" }, [row]);
+      }));
+    }
+    function homeStandingsTable(data) {
+      var head = h("tr", null, ["#", "الفريق", "لعب", "نقاط"].map(function (text, i) {
+        return h("th", { class: i === 1 ? "tm" : null, scope: "col", text: text });
+      }));
+      return h("div", { class: "league card home-mini-table" }, [
+        h("table", { class: "st-table" }, [
+          h("caption", { text: data.league.name || "ترتيب الدوري" }),
+          h("thead", null, [head]),
+          h("tbody", null, data.rows.map(function (r) {
+            return h("tr", null, [
+              h("td", { text: String(r.r) }),
+              h("td", { class: "tm" }, [h("span", null, [logoImg(r.l), h("span", { text: tn(r.t) })])]),
+              h("td", { text: String(r.p) }), h("td", { class: "pts", text: String(r.pts) })
+            ]);
+          }))
+        ]),
+        h("a", { class: "home-panel-link", href: "#sec-standings", text: "عرض ترتيب الدوريات كاملًا ←" })
+      ]);
+    }
+    function paintHomeMatches() {
+      if (!homeMatchState) return;
+      var live = homeMatchState.live, recent = homeMatchState.recent;
+      var standings = !live.length && !recent.length ? homeStandings() : null;
+      var title = live.length ? "مباشر الآن" : (recent.length ? "آخر النتائج" : (standings ? "ترتيب الدوريات" : "جدول مباريات اليوم"));
+      var section = document.getElementById("sec-live");
+      if (section) {
+        section.classList.toggle("is-compact", !live.length);
+        var heading = section.querySelector("h2");
+        if (heading) heading.textContent = title;
+      }
+      var pill = document.getElementById("fb-pill");
+      if (pill) {
+        pill.replaceChildren();
+        pill.className = "pill" + (live.length ? " live" : "");
+        if (live.length) pill.appendChild(h("i", { class: "dot" }));
+        pill.appendChild(document.createTextNode(live.length ? live.length + " مباراة جارية الآن" : title));
+      }
+      fill("fb-live", live.length ? leagues(live) : (recent.length ? homeResultsList(recent) :
+        (standings ? homeStandingsTable(standings) : h("a", {
+          class: "home-panel-link home-schedule-link", href: "https://www.fottballcia.com/p/matches-today.html",
+          text: "تابع مواعيد المباريات ونتائجها في جدول اليوم ←"
+        }))));
+    }
+    function renderHomeMatches(live, today, days) {
+      homeMatchState = { live: live, recent: latestHomeResults(today, days) };
+      paintHomeMatches();
+    }
+    // HOME_MATCH_FALLBACK_V1_END
     var TABLES = null, curLg = 0, stFull = false;
     function renderTabs() {
       var box = document.getElementById("fb-lg-tabs");
@@ -5997,6 +6128,8 @@ body { background: #f1f5f9 !important; color: #172a40; }
     }
     function renderTables() {
       if (!TABLES || !TABLES.leagues.length) return;
+      // Repaint from cached fixtures when standings arrive or the active league changes.
+      if (homeMatchState && !homeMatchState.live.length) { paintHomeMatches(); applySearch(); }
       renderTabs();
       var lg = TABLES.leagues[curLg], n = lg.table.length;
       var rows = stFull ? lg.table : lg.table.slice(0, 10);
@@ -6050,11 +6183,9 @@ body { background: #f1f5f9 !important; color: #172a40; }
           var top = imp.length ? imp : posts;
           renderTicker(top);
           if (!top.length) { fill("fb-featured", empty("لا توجد مقالات بعد.")); return; }
-          var box = h("div", { class: "imp-box" }, [renderFeatured(top[0])]);
-          if (top.length > 1) box.appendChild(h("ul", { class: "imp-list" }, top.slice(1, 5).map(function (p) {
-            return h("li", null, [h("a", { href: p.url, text: p.title })]);
-          })));
-          fill("fb-featured", box);
+          // Prefer a real photo for the lead; never invent or generate a news image.
+          var lead = top.filter(function (p) { return !!p.img; })[0] || posts.filter(function (p) { return !!p.img; })[0] || top[0];
+          fill("fb-featured", renderFeatured(lead));
         });
       }).catch(function () {
         fill("fb-featured", empty("تعذر تحميل المقال الآن."));
@@ -6069,7 +6200,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
       rendering = true;
       Promise.all([getLive(), getToday(), safe("data/results.json"), Promise.resolve(null)]).then(function (r) {
         rendering = false;
-        var live = ((r[0] && r[0].matches) || []).filter(isEligibleMatch);
+        var live = ((r[0] && r[0].matches) || []).filter(function (m) { return m && isEligibleMatch(m) && Object.prototype.hasOwnProperty.call(LIVE, m.status); });
         live.forEach(anchorClock);
         var today = ((r[1] && r[1].matches) || []).filter(isEligibleMatch);
         var days = (r[2] && r[2].days) || [];
@@ -6079,15 +6210,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
         today = today.map(function (m) { return liveMap[m.id] || m; });
         var upcoming = today.filter(function (m) { return !LIVE[m.status] && !FIN[m.status]; });
 
-        var pill = document.getElementById("fb-pill");
-        if (pill) {
-          pill.replaceChildren();
-          pill.className = "pill" + (live.length ? " live" : "");
-          if (live.length) pill.appendChild(h("i", { class: "dot" }));
-          pill.appendChild(document.createTextNode(live.length ? live.length + " مباراة جارية الآن" : "لا توجد مباريات جارية الآن"));
-        }
-
-        fill("fb-live", live.length ? leagues(live) : empty("لا توجد مباريات جارية في البطولات التي تتابعها الآن."));
+        renderHomeMatches(live, today, days);
         fill("fb-today", upcoming.length ? leagues(upcoming) : empty("لا توجد مباريات قادمة في البطولات المختارة اليوم."));
 
         var recent = [];
