@@ -5196,13 +5196,13 @@ body { background: #f1f5f9 !important; color: #172a40; }
         </b:widget>
         <b:widget id='Image1' locked='false' title='عالم المستديرة' type='Image' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='displayUrl'/>
-            <b:widget-setting name='displayHeight'>0</b:widget-setting>
+            <b:widget-setting name='displayUrl'>https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Chelsea_on_Tour_-_Barcelona_311006.jpg/500px-Chelsea_on_Tour_-_Barcelona_311006.jpg</b:widget-setting>
+            <b:widget-setting name='displayHeight'>233</b:widget-setting>
             <b:widget-setting name='sectionWidth'>311</b:widget-setting>
-            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
-            <b:widget-setting name='displayWidth'>0</b:widget-setting>
-            <b:widget-setting name='link'>https://www.fottballcia.com/p/matches-today.html</b:widget-setting>
-            <b:widget-setting name='caption'>الأخبار والنتائج في مكان واحد</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+            <b:widget-setting name='displayWidth'>311</b:widget-setting>
+            <b:widget-setting name='link'><![CDATA[https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1600&q=80&utm_source=chatgpt.com]]></b:widget-setting>
+            <b:widget-setting name='caption'>متعة كرة القدم</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
   <b:include name='widget-title'/>
