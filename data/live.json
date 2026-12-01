@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T03:10:21+03:00",
- "ts": 1796083821,
+ "updated": "2026-12-01T03:20:27+03:00",
+ "ts": 1796084427,
  "matches": [
   {
    "id": 1640092,
@@ -17,29 +17,6 @@
    "ev": []
   },
   {
-   "id": 1649971,
-   "league": "Uruguay - Copa Uruguay",
-   "home": "Danubio",
-   "away": "Juventud",
-   "hl": "https://media.api-sports.io/football/teams/2352.png",
-   "al": "https://media.api-sports.io/football/teams/2353.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 37,
-   "time": "2026-11-30T23:30:00+00:00",
-   "ev": [
-    {
-     "m": 35,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1650221,
    "league": "Brazil - Paulista - U20",
    "home": "Palmeiras U20",
@@ -49,7 +26,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-11-30T23:00:00+00:00",
    "ev": [
     {
@@ -62,6 +39,45 @@
     },
     {
      "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1649971,
+   "league": "Uruguay - Copa Uruguay",
+   "home": "Danubio",
+   "away": "Juventud",
+   "hl": "https://media.api-sports.io/football/teams/2352.png",
+   "al": "https://media.api-sports.io/football/teams/2353.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-11-30T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "S. Fernandez"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Pereiro"
+    },
+    {
+     "m": 45,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -205,27 +221,11 @@
     },
     {
      "m": 120,
-     "x": 2,
+     "x": 3,
      "s": "h",
      "t": "Goal",
      "d": "Missed Penalty",
-     "p": "Felipe Viana"
-    },
-    {
-     "m": 120,
-     "x": 3,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Christian Santos"
-    },
-    {
-     "m": 120,
-     "x": 2,
-     "s": "a",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "Gabriel Repulho"
+     "p": "F. Caiuby"
     },
     {
      "m": 120,
@@ -237,11 +237,11 @@
     },
     {
      "m": 120,
-     "x": 4,
-     "s": "h",
+     "x": 3,
+     "s": "a",
      "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "Helber Junior"
+     "d": "Penalty",
+     "p": "Christian Santos"
     },
     {
      "m": 120,
@@ -337,7 +337,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Penalty",
-     "p": null
+     "p": "F. Caiuby"
     },
     {
      "m": 120,
@@ -381,6 +381,62 @@
     },
     {
      "m": 120,
+     "x": 13,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Romarinho"
+    },
+    {
+     "m": 120,
+     "x": 14,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Nicollas Nascimento"
+    },
+    {
+     "m": 120,
+     "x": 14,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "F. Caiuby"
+    },
+    {
+     "m": 120,
+     "x": 15,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Christian Santos"
+    },
+    {
+     "m": 120,
+     "x": 15,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "F. Caiuby"
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Felipe Viana"
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Gabriel Repulho"
+    },
+    {
+     "m": 120,
      "x": 1,
      "s": "h",
      "t": "Goal",
@@ -397,11 +453,11 @@
     },
     {
      "m": 120,
-     "x": 3,
+     "x": 4,
      "s": "h",
      "t": "Goal",
      "d": "Missed Penalty",
-     "p": null
+     "p": "Helber Junior"
     }
    ]
   }
