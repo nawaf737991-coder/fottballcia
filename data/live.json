@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T13:10:28+03:00",
- "ts": 1796119828,
+ "updated": "2026-12-01T13:20:15+03:00",
+ "ts": 1796120415,
  "matches": [
   {
    "id": 1629991,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": []
   },
@@ -23,10 +23,10 @@
    "away": "SHANGHAI SIPG",
    "hl": "https://media.api-sports.io/football/teams/2764.png",
    "al": "https://media.api-sports.io/football/teams/836.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -36,6 +36,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Kim Ho-Jin"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "An Jae-Joon"
     }
    ]
   },
@@ -49,7 +57,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": []
   },
@@ -63,32 +71,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 17,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1648047,
-   "league": "Italy - Coppa Italia Primavera",
-   "home": "Lecce U20",
-   "away": "Cagliari U20",
-   "hl": "https://media.api-sports.io/football/teams/24736.png",
-   "al": "https://media.api-sports.io/football/teams/24727.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-01T09:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
   },
   {
    "id": 1648464,
@@ -98,11 +83,20 @@
    "hl": "https://media.api-sports.io/football/teams/11239.png",
    "al": "https://media.api-sports.io/football/teams/648.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-01T10:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1649096,
@@ -112,11 +106,20 @@
    "hl": "https://media.api-sports.io/football/teams/24602.png",
    "al": "https://media.api-sports.io/football/teams/1007.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T10:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1635025,
@@ -126,9 +129,9 @@
    "hl": "https://media.api-sports.io/football/teams/9162.png",
    "al": "https://media.api-sports.io/football/teams/9166.png",
    "gh": 0,
-   "ga": 3,
+   "ga": 5,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -137,7 +140,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "G. Fomari"
+     "p": "Gonzalo Fornari"
     },
     {
      "m": 58,
@@ -145,11 +148,27 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "G. Fomari"
+     "p": "Gonzalo Fornari"
     },
     {
-     "m": 77,
+     "m": 76,
      "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tran Minh Vuong"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Gonzalo Fornari"
+    },
+    {
+     "m": 90,
+     "x": 1,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
@@ -164,10 +183,10 @@
    "away": "Lam Dong",
    "hl": "https://media.api-sports.io/football/teams/9165.png",
    "al": "https://media.api-sports.io/football/teams/28215.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 3,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -201,6 +220,14 @@
      "t": "Goal",
      "d": "Own Goal",
      "p": "C. D. Quach"
+    },
+    {
+     "m": 90,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -211,10 +238,10 @@
    "away": "Mohammedan Dhaka",
    "hl": "https://media.api-sports.io/football/teams/10106.png",
    "al": "https://media.api-sports.io/football/teams/5014.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 3,
    "status": "2H",
-   "minute": 78,
+   "minute": 87,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -248,6 +275,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Fahim"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -261,7 +296,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": []
   },
@@ -275,7 +310,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 75,
+   "minute": 84,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -301,6 +336,37 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Ritchil"
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "A. Ali"
+    }
+   ]
+  },
+  {
+   "id": 1648047,
+   "league": "Italy - Coppa Italia Primavera",
+   "home": "Lecce U20",
+   "away": "Cagliari U20",
+   "hl": "https://media.api-sports.io/football/teams/24736.png",
+   "al": "https://media.api-sports.io/football/teams/24727.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T09:30:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
