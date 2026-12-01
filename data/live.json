@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T02:50:17+03:00",
- "ts": 1796082617,
+ "updated": "2026-12-01T03:00:22+03:00",
+ "ts": 1796083222,
  "matches": [
   {
    "id": 1640092,
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-11-30T23:30:00+00:00",
    "ev": []
   },
@@ -39,7 +39,7 @@
    "al": "https://media.api-sports.io/football/teams/12998.png",
    "gh": 1,
    "ga": 1,
-   "status": "1H",
+   "status": "HT",
    "minute": 45,
    "time": "2026-11-30T23:00:00+00:00",
    "ev": [
@@ -60,34 +60,6 @@
      "p": null
     }
    ]
-  },
-  {
-   "id": 1652984,
-   "league": "Brazil - Copa Fares Lopes",
-   "home": "Vila Real",
-   "away": "Tirol/CEFAT",
-   "hl": "https://media.api-sports.io/football/teams/26142.png",
-   "al": "https://media.api-sports.io/football/teams/18799.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-11-30T22:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1653345,
-   "league": "Jamaica - Premier League",
-   "home": "Waterhouse",
-   "away": "Molynes United",
-   "hl": "https://media.api-sports.io/football/teams/3447.png",
-   "al": "https://media.api-sports.io/football/teams/6407.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 85,
-   "time": "2026-11-30T22:05:00+00:00",
-   "ev": []
   },
   {
    "id": 1651685,
@@ -224,11 +196,91 @@
     },
     {
      "m": 120,
-     "x": 1,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Felipe Viana"
+    },
+    {
+     "m": 120,
+     "x": 3,
      "s": "a",
      "t": "Goal",
      "d": "Penalty",
-     "p": "Canhoto"
+     "p": "Christian Santos"
+    },
+    {
+     "m": 120,
+     "x": 3,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 4,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "V. Melequinha"
+    },
+    {
+     "m": 120,
+     "x": 4,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Helber Junior"
+    },
+    {
+     "m": 120,
+     "x": 5,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "R. Tuco"
+    },
+    {
+     "m": 120,
+     "x": 5,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "M. Henrique Silva Santos"
+    },
+    {
+     "m": 120,
+     "x": 6,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "J. Carvalho"
+    },
+    {
+     "m": 120,
+     "x": 6,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Esau Nascimento"
+    },
+    {
+     "m": 120,
+     "x": 7,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Ryan Soares"
+    },
+    {
+     "m": 120,
+     "x": 7,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
     },
     {
      "m": 120,
@@ -236,9 +288,39 @@
      "s": "h",
      "t": "Goal",
      "d": "Penalty",
-     "p": null
+     "p": "F. Caiuby"
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Gabriel Repulho"
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Canhoto"
     }
    ]
+  },
+  {
+   "id": 1652984,
+   "league": "Brazil - Copa Fares Lopes",
+   "home": "Vila Real",
+   "away": "Tirol/CEFAT",
+   "hl": "https://media.api-sports.io/football/teams/26142.png",
+   "al": "https://media.api-sports.io/football/teams/18799.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "P",
+   "minute": null,
+   "time": "2026-11-30T22:00:00+00:00",
+   "ev": []
   }
  ]
 }
