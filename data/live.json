@@ -1,7 +1,49 @@
 {
- "updated": "2026-12-01T19:00:27+03:00",
- "ts": 1796140827,
+ "updated": "2026-12-01T19:10:32+03:00",
+ "ts": 1796141432,
  "matches": [
+  {
+   "id": 1611459,
+   "league": "Algeria - Ligue 1",
+   "home": "Ben Aknoun",
+   "away": "MC Oran",
+   "hl": "https://media.api-sports.io/football/teams/10792.png",
+   "al": "https://media.api-sports.io/football/teams/907.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1611465,
+   "league": "Algeria - Ligue 1",
+   "home": "JS Saoura",
+   "away": "JS Kabylie",
+   "hl": "https://media.api-sports.io/football/teams/914.png",
+   "al": "https://media.api-sports.io/football/teams/918.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 7,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1621639,
+   "league": "Israel - Liga Alef",
+   "home": "Hapoel Azor",
+   "away": "Dimona",
+   "hl": "https://media.api-sports.io/football/teams/6146.png",
+   "al": "https://media.api-sports.io/football/teams/6142.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": []
+  },
   {
    "id": 1653255,
    "league": "World - World Cup - U17",
@@ -12,7 +54,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-01T15:30:00+00:00",
    "ev": []
   },
@@ -23,10 +65,10 @@
    "away": "Algeria U17",
    "hl": "https://media.api-sports.io/football/teams/21213.png",
    "al": "https://media.api-sports.io/football/teams/21295.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-01T15:30:00+00:00",
    "ev": [
     {
@@ -44,6 +86,138 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Yacine Abed"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Santiago Sanchez"
+    }
+   ]
+  },
+  {
+   "id": 1509223,
+   "league": "Georgia - Erovnuli Liga",
+   "home": "Dila",
+   "away": "Samgurali",
+   "hl": "https://media.api-sports.io/football/teams/3499.png",
+   "al": "https://media.api-sports.io/football/teams/10017.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Lynden Edhart"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "rodrigues gean"
+    }
+   ]
+  },
+  {
+   "id": 1509224,
+   "league": "Georgia - Erovnuli Liga",
+   "home": "FC Iberia 1999",
+   "away": "Dinamo Batumi",
+   "hl": "https://media.api-sports.io/football/teams/3502.png",
+   "al": "https://media.api-sports.io/football/teams/705.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 49,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Vahid Selimović"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Luka Lakvekheliani"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Luka Lakvekheliani"
+    }
+   ]
+  },
+  {
+   "id": 1598758,
+   "league": "Portugal - Liga Revelação U23",
+   "home": "Leixões U23",
+   "away": "Moreirense U23",
+   "hl": "https://media.api-sports.io/football/teams/15465.png",
+   "al": "https://media.api-sports.io/football/teams/28014.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 24,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1598762,
+   "league": "Portugal - Liga Revelação U23",
+   "home": "Vizela U23",
+   "away": "Sporting Braga U23",
+   "hl": "https://media.api-sports.io/football/teams/17475.png",
+   "al": "https://media.api-sports.io/football/teams/15469.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 47,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -57,7 +231,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-12-01T14:30:00+00:00",
    "ev": [
     {
@@ -134,9 +308,9 @@
    "hl": "https://media.api-sports.io/football/teams/11909.png",
    "al": "https://media.api-sports.io/football/teams/2899.png",
    "gh": 1,
-   "ga": 3,
+   "ga": 4,
    "status": "2H",
-   "minute": 86,
+   "minute": 90,
    "time": "2026-12-01T14:15:00+00:00",
    "ev": [
     {
@@ -170,6 +344,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -180,19 +362,89 @@
    "away": "Al Arabi",
    "hl": "https://media.api-sports.io/football/teams/3539.png",
    "al": "https://media.api-sports.io/football/teams/3532.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-01T14:20:00+00:00",
    "ev": [
     {
-     "m": 51,
+     "m": 82,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1632279,
+   "league": "Romania - Cupa României",
+   "home": "Concordia",
+   "away": "CFR 1907 Cluj",
+   "hl": "https://media.api-sports.io/football/teams/2580.png",
+   "al": "https://media.api-sports.io/football/teams/2246.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 50,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1632286,
+   "league": "Romania - Cupa României",
+   "home": "Petrolul Ploiesti",
+   "away": "Sepsi OSK Sfantu Gheorghe",
+   "hl": "https://media.api-sports.io/football/teams/2598.png",
+   "al": "https://media.api-sports.io/football/teams/2585.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 48,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. N'Lundulu"
     }
    ]
   },
@@ -203,10 +455,10 @@
    "away": "Empoli U20",
    "hl": "https://media.api-sports.io/football/teams/24732.png",
    "al": "https://media.api-sports.io/football/teams/24730.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 3,
    "status": "2H",
-   "minute": 74,
+   "minute": 84,
    "time": "2026-12-01T14:30:00+00:00",
    "ev": [
     {
@@ -234,20 +486,82 @@
      "p": "G. Angiolini"
     },
     {
-     "m": 71,
+     "m": 70,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Mendolia"
     },
     {
-     "m": 74,
+     "m": 73,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "L. Parodi"
+    },
+    {
+     "m": 79,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1648468,
+   "league": "Azerbaijan - Cup",
+   "home": "Turan",
+   "away": "Kapaz",
+   "hl": "https://media.api-sports.io/football/teams/5499.png",
+   "al": "https://media.api-sports.io/football/teams/5490.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Tavares"
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jo Batista"
+    }
+   ]
+  },
+  {
+   "id": 1649098,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Isparta 32 Spor",
+   "away": "Alanyaspor",
+   "hl": "https://media.api-sports.io/football/teams/6523.png",
+   "al": "https://media.api-sports.io/football/teams/996.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 49,
+   "time": "2026-12-01T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Uzun"
     }
    ]
   },
@@ -261,7 +575,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 75,
+   "minute": 82,
    "time": "2026-12-01T14:30:00+00:00",
    "ev": [
     {
@@ -309,193 +623,31 @@
      "x": null,
      "s": "a",
      "t": "Var",
-     "d": "",
+     "d": "Card upgrade cancelled",
      "p": "Nixon Ayovi"
     }
    ]
   },
   {
-   "id": 1509223,
-   "league": "Georgia - Erovnuli Liga",
-   "home": "Dila",
-   "away": "Samgurali",
-   "hl": "https://media.api-sports.io/football/teams/3499.png",
-   "al": "https://media.api-sports.io/football/teams/10017.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Lynden Edhart"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "rodrigues gean"
-    }
-   ]
-  },
-  {
-   "id": 1509224,
-   "league": "Georgia - Erovnuli Liga",
-   "home": "FC Iberia 1999",
-   "away": "Dinamo Batumi",
-   "hl": "https://media.api-sports.io/football/teams/3502.png",
-   "al": "https://media.api-sports.io/football/teams/705.png",
+   "id": 1653254,
+   "league": "World - World Cup - U17",
+   "home": "Egypt U17",
+   "away": "Colombia U17",
+   "hl": "https://media.api-sports.io/football/teams/25819.png",
+   "al": "https://media.api-sports.io/football/teams/20527.png",
    "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "ga": 1,
+   "status": "2H",
+   "minute": 54,
    "time": "2026-12-01T15:00:00+00:00",
    "ev": [
     {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Vahid Selimović"
-    },
-    {
-     "m": 38,
+     "m": 6,
      "x": null,
      "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Luka Lakvekheliani"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Luka Lakvekheliani"
-    }
-   ]
-  },
-  {
-   "id": 1598758,
-   "league": "Portugal - Liga Revelação U23",
-   "home": "Leixões U23",
-   "away": "Moreirense U23",
-   "hl": "https://media.api-sports.io/football/teams/15465.png",
-   "al": "https://media.api-sports.io/football/teams/28014.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 24,
-     "x": null,
-     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1598762,
-   "league": "Portugal - Liga Revelação U23",
-   "home": "Vizela U23",
-   "away": "Sporting Braga U23",
-   "hl": "https://media.api-sports.io/football/teams/17475.png",
-   "al": "https://media.api-sports.io/football/teams/15469.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1632279,
-   "league": "Romania - Cupa României",
-   "home": "Concordia",
-   "away": "CFR 1907 Cluj",
-   "hl": "https://media.api-sports.io/football/teams/2580.png",
-   "al": "https://media.api-sports.io/football/teams/2246.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 19,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1632286,
-   "league": "Romania - Cupa României",
-   "home": "Petrolul Ploiesti",
-   "away": "Sepsi OSK Sfantu Gheorghe",
-   "hl": "https://media.api-sports.io/football/teams/2598.png",
-   "al": "https://media.api-sports.io/football/teams/2585.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "p": "Adrian Mosquera"
     }
    ]
   },
@@ -543,83 +695,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "D. Cyril"
-    }
-   ]
-  },
-  {
-   "id": 1648468,
-   "league": "Azerbaijan - Cup",
-   "home": "Turan",
-   "away": "Kapaz",
-   "hl": "https://media.api-sports.io/football/teams/5499.png",
-   "al": "https://media.api-sports.io/football/teams/5490.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Tavares"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jo Batista"
-    }
-   ]
-  },
-  {
-   "id": 1649098,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Isparta 32 Spor",
-   "away": "Alanyaspor",
-   "hl": "https://media.api-sports.io/football/teams/6523.png",
-   "al": "https://media.api-sports.io/football/teams/996.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "K. Uzun"
-    }
-   ]
-  },
-  {
-   "id": 1653254,
-   "league": "World - World Cup - U17",
-   "home": "Egypt U17",
-   "away": "Colombia U17",
-   "hl": "https://media.api-sports.io/football/teams/25819.png",
-   "al": "https://media.api-sports.io/football/teams/20527.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Adrian Mosquera"
     }
    ]
   }
