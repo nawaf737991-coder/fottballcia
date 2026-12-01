@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-01T20:30:18+03:00",
- "ts": 1796146218,
+ "updated": "2026-12-01T20:40:26+03:00",
+ "ts": 1796146826,
  "matches": [
+  {
+   "id": 1555559,
+   "league": "Israel - Ligat Ha'al",
+   "home": "Ironi Tiberias",
+   "away": "Hapoel Ramat Gan",
+   "hl": "https://media.api-sports.io/football/teams/6181.png",
+   "al": "https://media.api-sports.io/football/teams/4489.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T17:30:00+00:00",
+   "ev": []
+  },
   {
    "id": 1598760,
    "league": "Portugal - Liga Revelação U23",
@@ -9,12 +23,21 @@
    "away": "Estoril U23",
    "hl": "https://media.api-sports.io/football/teams/28015.png",
    "al": "https://media.api-sports.io/football/teams/15463.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1603620,
@@ -26,7 +49,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -51,7 +74,15 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "J. Tavares"
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Tavares"
     }
    ]
   },
@@ -62,16 +93,32 @@
    "away": "Colchester United U21",
    "hl": "https://media.api-sports.io/football/teams/20016.png",
    "al": "https://media.api-sports.io/football/teams/20083.png",
-   "gh": 0,
+   "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
      "m": 6,
      "x": null,
      "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": null
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "C. Robinson"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -86,9 +133,9 @@
    "hl": "https://media.api-sports.io/football/teams/6892.png",
    "al": "https://media.api-sports.io/football/teams/2599.png",
    "gh": 0,
-   "ga": 3,
+   "ga": 4,
    "status": "1H",
-   "minute": 29,
+   "minute": 40,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -114,6 +161,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Gheorghita"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -124,10 +179,10 @@
    "away": "Čelik",
    "hl": "https://media.api-sports.io/football/teams/3359.png",
    "al": "https://media.api-sports.io/football/teams/3363.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 40,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -145,6 +200,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "O. Klenpic"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Ghorzi"
     }
    ]
   },
@@ -158,9 +221,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1648356,
@@ -172,7 +244,7 @@
    "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -219,7 +291,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -233,6 +305,59 @@
    ]
   },
   {
+   "id": 1649099,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Karabük İdman Yurdu",
+   "away": "Konyaspor",
+   "hl": "https://media.api-sports.io/football/teams/20294.png",
+   "al": "https://media.api-sports.io/football/teams/607.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-12-01T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1606568,
+   "league": "Qatar - Second Division",
+   "home": "Al-Khor",
+   "away": "Muaither SC",
+   "hl": "https://media.api-sports.io/football/teams/2901.png",
+   "al": "https://media.api-sports.io/football/teams/2902.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "2H",
+   "minute": 49,
+   "time": "2026-12-01T16:30:00+00:00",
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
    "id": 1611459,
    "league": "Algeria - Ligue 1",
    "home": "Ben Aknoun",
@@ -242,7 +367,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -273,7 +398,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -296,7 +421,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 74,
+   "minute": 84,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -306,45 +431,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Y. Abuhatzira"
-    }
-   ]
-  },
-  {
-   "id": 1606568,
-   "league": "Qatar - Second Division",
-   "home": "Al-Khor",
-   "away": "Muaither SC",
-   "hl": "https://media.api-sports.io/football/teams/2901.png",
-   "al": "https://media.api-sports.io/football/teams/2902.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 20,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
     }
    ]
   },
