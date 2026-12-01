@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T05:10:20+03:00",
- "ts": 1796091020,
+ "updated": "2026-12-01T05:20:26+03:00",
+ "ts": 1796091626,
  "matches": [
   {
    "id": 1640092,
@@ -23,10 +23,10 @@
    "away": "Chapelton",
    "hl": "https://media.api-sports.io/football/teams/3436.png",
    "al": "https://media.api-sports.io/football/teams/20597.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-01T01:00:00+00:00",
    "ev": [
     {
@@ -39,6 +39,14 @@
     },
     {
      "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Kelson"
+    },
+    {
+     "m": 59,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -183,14 +191,6 @@
     {
      "m": 120,
      "x": 2,
-     "s": "a",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "Gabriel Repulho"
-    },
-    {
-     "m": 120,
-     "x": 2,
      "s": "h",
      "t": "Goal",
      "d": "Missed Penalty",
@@ -230,19 +230,19 @@
     },
     {
      "m": 120,
-     "x": 1,
-     "s": "h",
+     "x": 5,
+     "s": "a",
      "t": "Goal",
-     "d": "Penalty",
-     "p": "F. Caiuby"
+     "d": "Missed Penalty",
+     "p": "R. Tuco"
     },
     {
      "m": 120,
-     "x": 5,
-     "s": "h",
+     "x": 2,
+     "s": "a",
      "t": "Goal",
-     "d": "Penalty",
-     "p": "M. Henrique Silva Santos"
+     "d": "Missed Penalty",
+     "p": "Gabriel Repulho"
     },
     {
      "m": 120,
@@ -407,6 +407,14 @@
     {
      "m": 120,
      "x": 1,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "F. Caiuby"
+    },
+    {
+     "m": 120,
+     "x": 1,
      "s": "a",
      "t": "Goal",
      "d": "Penalty",
@@ -415,10 +423,10 @@
     {
      "m": 120,
      "x": 5,
-     "s": "a",
+     "s": "h",
      "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "R. Tuco"
+     "d": "Penalty",
+     "p": "M. Henrique Silva Santos"
     }
    ]
   }
