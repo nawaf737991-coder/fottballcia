@@ -5,7 +5,7 @@ CONTENT = (f'<div class="separator" style="text-align:center;margin:0 0 12px"><i
            '<div id="mc-root" dir="rtl">جاري تحميل مركز المباراة...</div>\n'
            '<noscript>تابع تفاصيل أي مباراة لحظة بلحظة: التشكيلة، الأهداف، الإحصائيات والنتيجة المباشرة. اختر مباراتك من صفحة '
            '<a href="https://www.fottballcia.com/p/matches-today.html">مباريات اليوم ونتائجها مباشرة</a>.</noscript>\n'
-           '<script src="https://nawaf737991-coder.github.io/fottballcia/match.js?v=4"></script>')
+           '<script src="https://nawaf737991-coder.github.io/fottballcia/match.js?v=5"></script>')
 pages = sb.blogger("/pages", "GET", None, status="live", maxResults=50).get("items", [])
 for p in pages:
     if p.get("url", "").endswith("/p/match.html"):

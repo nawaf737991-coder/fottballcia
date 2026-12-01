@@ -371,12 +371,15 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         h.jump(1000); await h.load(fixture({goals: {home: 4, away: 0}})); assert.equal(h.visible(), true);
         ''')
 
-    def test_live_polling_is_sixty_seconds_despite_one_second_clock(self):
+    def test_live_polling_is_thirty_seconds_with_two_polls_per_minute(self):
         self.run_js(r'''
         const h = await boot(); h.queue(fixture({elapsed: 69}));
-        await h.tick(59999); assert.equal(h.requests.length, 1);
+        await h.tick(29999); assert.equal(h.requests.length, 1, "No live poll before 30 seconds");
         await h.tick(1); assert.equal(h.requests.length, 2);
-        h.queue(fixture({elapsed: 70})); await h.tick(60000); assert.equal(h.requests.length, 3);
+        h.queue(fixture({elapsed: 70}));
+        await h.tick(29999); assert.equal(h.requests.length, 2);
+        await h.tick(1); assert.equal(h.requests.length, 3, "Two live polls per 60 seconds, in addition to bootstrap");
+        assert.deepEqual(h.requests.map(r => r.at - START), [0, 30000, 60000]);
         assert(h.requests.every(r => r.options.cache === "no-store"));
         ''')
 
@@ -386,6 +389,18 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         h.queue(fixture({status: "NS", elapsed: null}));
         await h.tick(299999); assert.equal(h.requests.length, 1);
         await h.tick(1); assert.equal(h.requests.length, 2);
+        ''')
+
+    def test_final_response_stops_live_polling_and_resumes_only_after_sixty_seconds(self):
+        self.run_js(r'''
+        const h = await boot(); h.queue(fixture({status: "FT", elapsed: 90}));
+        await h.tick(30000); assert.equal(h.requests.length, 2);
+        assert.equal(h.read("data").status, "FT");
+        await h.tick(59999); assert.equal(h.requests.length, 2, "Final status must cancel the 30-second live poll");
+        await h.emit("window", "online"); assert.equal(h.requests.length, 2, "Final resume remains fresh for 60 seconds");
+        h.queue(fixture({status: "FT", elapsed: 90})); await h.tick(1);
+        assert.equal(h.requests.length, 2, "Final status must not poll periodically at 60 seconds either");
+        await h.emit("window", "online"); assert.equal(h.requests.length, 3);
         ''')
 
     def test_load_deduplicates_requests_while_one_is_in_flight(self):
@@ -406,6 +421,19 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         assert.equal(h.requests.length, 3); assert.equal(h.minute(), 69);
         ''')
 
+    def test_live_poll_ticks_do_not_burst_while_a_request_is_in_flight(self):
+        self.run_js(r'''
+        const h = await boot(); const pending = deferred(); h.queue(pending);
+        await h.tick(30000); assert.equal(h.requests.length, 2);
+        await h.tick(60000); assert.equal(h.requests.length, 2, "Pending request must absorb subsequent 30-second poll ticks");
+        await h.emit("window", "online"); await h.emit("document", "visibilitychange");
+        assert.equal(h.requests.length, 2, "Resume events must not add an in-flight burst either");
+        pending.resolve(fixture({elapsed: 69})); await settle();
+        await h.tick(29999); assert.equal(h.requests.length, 2, "Settling must not replay skipped poll ticks");
+        h.queue(fixture({elapsed: 70})); await h.tick(1);
+        assert.equal(h.requests.length, 3, "Resume the normal 30-second cadence after success");
+        ''')
+
     def test_initial_failure_recovers_on_sixty_second_retry_without_manual_reload(self):
         self.run_js(r'''
         const h = await boot(new Error("offline")); assert.equal(h.requests.length, 1);
@@ -418,20 +446,20 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
 
     def test_resume_events_do_not_fetch_while_last_response_is_fresh(self):
         self.run_js(r'''
-        for (const [status, age] of [["2H", 59999], ["NS", 299999]]) {
+        for (const [status, age] of [["2H", 29999], ["NS", 299999], ["FT", 59999], ["TBD", 59999]]) {
           const h = await boot(fixture({status})); h.jump(age);
           for (let i = 0; i < 3; i++) {
             await h.emit("document", "visibilitychange");
             await h.emit("window", "pageshow", {persisted: false}); await h.emit("window", "online");
           }
-          assert.equal(h.requests.length, 1, status + " must use its existing freshness interval");
+          assert.equal(h.requests.length, 1, status + " must use its status-specific freshness interval");
         }
         ''')
 
     def test_each_resume_event_catches_up_a_stale_response_exactly_once(self):
         self.run_js(r'''
         for (const [target, type] of [["document", "visibilitychange"], ["window", "pageshow"], ["window", "online"]]) {
-          for (const [status, age] of [["2H", 60001], ["NS", 300001]]) {
+          for (const [status, age] of [["2H", 30000], ["NS", 300000], ["FT", 60000], ["TBD", 60000]]) {
             const h = await boot(fixture({status})); h.jump(age); const pending = deferred(); h.queue(pending);
             await h.emit(target, type, {persisted: false}); assert.equal(h.requests.length, 2, type + ": catch up");
             await h.emit("window", "online"); await h.emit("window", "pageshow", {persisted: false});
@@ -451,12 +479,14 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         assert.equal(h.requests.length, 1);
         ''')
 
-    def test_local_clock_updates_header_without_fetch_or_full_rerender(self):
+    def test_one_second_local_clock_advances_only_after_a_sixty_second_minute(self):
         self.run_js(r'''
         const h = await boot(); const writes = h.writes(); const source = JSON.stringify(h.read("data"));
-        await h.tick(59000); assert.equal(h.minute(), 68);
-        // Suppress the 60s network poll by making it fail, while the local clock still ticks.
-        h.queue(new Error("offline")); await h.tick(1000);
+        // Fail both 30-second polls so only the one-second local clock can advance the header.
+        h.queue(new Error("offline at 30s"), new Error("offline at 60s"));
+        await h.tick(1000); assert.equal(h.minute(), 68); assert.equal(h.requests.length, 1);
+        await h.tick(58999); assert.equal(h.minute(), 68); assert.equal(h.requests.length, 2);
+        await h.tick(1); assert.equal(h.requests.length, 3);
         assert.equal(h.minute(), 69); assert.equal(h.writes(), writes, "Clock ticks must only patch the status node");
         assert.equal(JSON.stringify(h.read("data")), source, "Clock estimation must not change authoritative data");
         ''')
@@ -552,17 +582,17 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         h.jump(1000); await h.load(fixture({goals: {home: 4, away: 0}})); assert.equal(h.visible(), true);
         ''')
 
-    def test_failed_resume_events_are_throttled_and_retry_on_the_existing_interval(self):
+    def test_failed_live_resume_events_are_throttled_for_thirty_seconds(self):
         self.run_js(r'''
-        const h = await boot(); h.jump(60001); h.queue(new Error("offline"));
+        const h = await boot(); h.jump(30000); h.queue(new Error("offline"));
         await h.emit("window", "online"); assert.equal(h.requests.length, 2);
         for (let i = 0; i < 3; i++) {
           await h.emit("window", "online"); await h.emit("document", "visibilitychange");
           await h.emit("window", "pageshow", {persisted: false});
         }
         assert.equal(h.requests.length, 2, "Repeated events must not burst-fetch after rejection either");
-        h.jump(59999); await h.emit("window", "online"); assert.equal(h.requests.length, 2);
-        h.jump(2); h.queue(fixture({elapsed: 69})); await h.emit("window", "online");
+        h.jump(29999); await h.emit("window", "online"); assert.equal(h.requests.length, 2);
+        h.jump(1); h.queue(fixture({elapsed: 69})); await h.emit("window", "online");
         assert.equal(h.requests.length, 3); assert.equal(h.minute(), 69);
         ''')
 
@@ -572,7 +602,8 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         await h.tick(60000); assert.equal(h.requests.length, 2);
         h.queue(fixture()); await h.tick(60000); assert.equal(h.requests.length, 3);
         assert(h.status()); h.queue(fixture({elapsed: 69}));
-        await h.tick(60000); assert.equal(h.requests.length, 4);
+        await h.tick(29999); assert.equal(h.requests.length, 3);
+        await h.tick(1); assert.equal(h.requests.length, 4, "A recovered live match switches from 60-second retry to 30-second polling");
         ''')
 
     def test_changed_extra_time_resets_anchor_without_altering_source_extra(self):

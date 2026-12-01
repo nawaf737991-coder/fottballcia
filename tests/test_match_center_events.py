@@ -358,7 +358,7 @@ class MatchCenterEventTests(unittest.TestCase):
             self.assertIn("mc-tabs", rendered)
             self.assertIn("مباريات اليوم", rendered)
 
-    def test_live_and_not_started_refresh_intervals_and_load_logic_stay_intact(self):
+    def test_live_thirty_second_and_not_started_five_minute_refresh_intervals(self):
         load = function("load")
         self.assertRegex(load, r'fetch\(SERVER\s*\+\s*"/match\.json\?id="\s*\+\s*id,\s*\{cache:\s*"no-store"\}\)')
         self.assertIn("return r.json()", load)
@@ -366,7 +366,7 @@ class MatchCenterEventTests(unittest.TestCase):
         self.assertIn("lastOk = Date.now()", load)
         self.assertRegex(load, r'if\s*\(k\s*!==\s*lastKey\)\s*\{\s*lastKey\s*=\s*k;\s*render\(\);\s*\}')
         self.assertIn("clearInterval(timer)", load)
-        self.assertRegex(load, r'if\s*\(isLive\(d\)\)\s*timer\s*=\s*setInterval\(function\s*\(\)\s*\{\s*if\s*\(!document\.hidden\)\s*load\(\)\.catch\(function\s*\(\)\s*\{\}\);\s*\},\s*60000\)')
+        self.assertRegex(load, r'if\s*\(isLive\(d\)\)\s*timer\s*=\s*setInterval\(function\s*\(\)\s*\{\s*if\s*\(!document\.hidden\)\s*load\(\)\.catch\(function\s*\(\)\s*\{\}\);\s*\},\s*30000\)')
         self.assertRegex(load, r'else if\s*\(d\.status\s*===\s*"NS"\)\s*timer\s*=\s*setInterval\(function\s*\(\)\s*\{\s*if\s*\(!document\.hidden\)\s*load\(\)\.catch\(function\s*\(\)\s*\{\}\);\s*\},\s*300000\)')
         states = ["1H", "2H", "HT", "ET", "BT", "P", "LIVE", "INT", "NS", "FT"]
         actual = self.js("states.map(status => isLive({status}))", ("isLive",), "const states = " + json.dumps(states) + ";")

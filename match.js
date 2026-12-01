@@ -470,7 +470,7 @@
   function resumeCenter() {
     if (document.hidden) return;
     updateMatchClock();
-    var interval = data && data.status === "NS" ? 300000 : 60000;
+    var interval = data && data.status === "NS" ? 300000 : data && isLive(data) ? 30000 : 60000;
     if (Date.now() - Math.max(lastOk, lastAttempt) >= interval || (!lastOk && !lastAttempt)) load().catch(startCenterRetry);
   }
 
@@ -488,7 +488,7 @@
       if (k !== lastKey) { lastKey = k; render(); }
       else { syncGoalAlert(); updateMatchClock(); }
       clearInterval(timer);
-      if (isLive(d)) timer = setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 60000);
+      if (isLive(d)) timer = setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 30000);
       else if (d.status === "NS") timer = setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 300000);
       else timer = null;
     }).then(function () { inFlight = null; }, function (e) { inFlight = null; throw e; });
