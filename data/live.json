@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T12:40:14+03:00",
- "ts": 1796118014,
+ "updated": "2026-12-01T12:50:19+03:00",
+ "ts": 1796118619,
  "matches": [
   {
    "id": 1648047,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-01T09:30:00+00:00",
    "ev": []
   },
@@ -24,13 +24,21 @@
    "hl": "https://media.api-sports.io/football/teams/9162.png",
    "al": "https://media.api-sports.io/football/teams/9166.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
      "m": 48,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 58,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -49,7 +57,7 @@
    "gh": 1,
    "ga": 3,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -93,10 +101,10 @@
    "away": "Mohammedan Dhaka",
    "hl": "https://media.api-sports.io/football/teams/10106.png",
    "al": "https://media.api-sports.io/football/teams/5014.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 47,
+   "minute": 58,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -106,6 +114,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Muzaffarov"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -119,7 +135,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": []
   },
@@ -132,8 +148,8 @@
    "al": "https://media.api-sports.io/football/teams/25415.png",
    "gh": 1,
    "ga": 2,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 55,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
