@@ -1,7 +1,35 @@
 {
- "updated": "2026-12-01T20:00:28+03:00",
- "ts": 1796144428,
+ "updated": "2026-12-01T20:10:14+03:00",
+ "ts": 1796145014,
  "matches": [
+  {
+   "id": 1598760,
+   "league": "Portugal - Liga Revelação U23",
+   "home": "Penafiel U23",
+   "away": "Estoril U23",
+   "hl": "https://media.api-sports.io/football/teams/28015.png",
+   "al": "https://media.api-sports.io/football/teams/15463.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1603620,
+   "league": "Cyprus - 1. Division",
+   "home": "AEK Larnaca",
+   "away": "AEL",
+   "hl": "https://media.api-sports.io/football/teams/614.png",
+   "al": "https://media.api-sports.io/football/teams/3396.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": []
+  },
   {
    "id": 1606568,
    "league": "Qatar - Second Division",
@@ -12,7 +40,7 @@
    "gh": 1,
    "ga": 2,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T16:30:00+00:00",
    "ev": [
     {
@@ -42,6 +70,29 @@
    ]
   },
   {
+   "id": 1619206,
+   "league": "England - Professional Development League",
+   "home": "Cardiff City U21",
+   "away": "Colchester United U21",
+   "hl": "https://media.api-sports.io/football/teams/20016.png",
+   "al": "https://media.api-sports.io/football/teams/20083.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
    "id": 1622667,
    "league": "Kuwait - Premier League",
    "home": "Al Kuwait",
@@ -51,7 +102,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 23,
+   "minute": 33,
    "time": "2026-12-01T16:35:00+00:00",
    "ev": [
     {
@@ -65,73 +116,175 @@
    ]
   },
   {
-   "id": 1640304,
-   "league": "Egypt - League Cup",
-   "home": "National Bank of Egypt",
-   "away": "Smouha SC",
-   "hl": "https://media.api-sports.io/football/teams/15570.png",
-   "al": "https://media.api-sports.io/football/teams/1044.png",
-   "gh": 1,
+   "id": 1632288,
+   "league": "Romania - Cupa României",
+   "home": "Progresul Spartac",
+   "away": "Universitatea Cluj",
+   "hl": "https://media.api-sports.io/football/teams/6892.png",
+   "al": "https://media.api-sports.io/football/teams/2599.png",
+   "gh": 0,
    "ga": 1,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-12-01T15:00:00+00:00",
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
-     "m": 5,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Anderson Ceara"
-    },
-    {
-     "m": 28,
+     "m": 4,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "F. Farid"
-    },
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1635115,
+   "league": "Bosnia - Premijer Liga",
+   "home": "Radnik Bijeljina",
+   "away": "Čelik",
+   "hl": "https://media.api-sports.io/football/teams/3359.png",
+   "al": "https://media.api-sports.io/football/teams/3363.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1635347,
+   "league": "Uganda - Premier League",
+   "home": "UPDF",
+   "away": "Vipers",
+   "hl": "https://media.api-sports.io/football/teams/12466.png",
+   "al": "https://media.api-sports.io/football/teams/8114.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1648356,
+   "league": "Germany - DFB Pokal",
+   "home": "Holstein Kiel",
+   "away": "1. FC Köln",
+   "hl": "https://media.api-sports.io/football/teams/191.png",
+   "al": "https://media.api-sports.io/football/teams/192.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": [
     {
-     "m": 31,
+     "m": 7,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Hamdi"
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Gyan de Regt"
     },
     {
-     "m": 40,
+     "m": 9,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Cyril"
-    },
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jonas Torrissen Therkelsen"
+    }
+   ]
+  },
+  {
+   "id": 1648358,
+   "league": "Germany - DFB Pokal",
+   "home": "VfB Stuttgart",
+   "away": "Dynamo Dresden",
+   "hl": "https://media.api-sports.io/football/teams/172.png",
+   "al": "https://media.api-sports.io/football/teams/183.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 11,
+   "time": "2026-12-01T17:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1611459,
+   "league": "Algeria - Ligue 1",
+   "home": "Ben Aknoun",
+   "away": "MC Oran",
+   "hl": "https://media.api-sports.io/football/teams/10792.png",
+   "al": "https://media.api-sports.io/football/teams/907.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 46,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": [
     {
-     "m": 50,
+     "m": 30,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "K. Mohamed"
+     "p": "Mouad Hadded"
     },
     {
-     "m": 68,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Niyigena"
-    },
-    {
-     "m": 80,
+     "m": 43,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "K. Hamed"
+     "p": "Aziz benabdi"
+    }
+   ]
+  },
+  {
+   "id": 1611465,
+   "league": "Algeria - Ligue 1",
+   "home": "JS Saoura",
+   "away": "JS Kabylie",
+   "hl": "https://media.api-sports.io/football/teams/914.png",
+   "al": "https://media.api-sports.io/football/teams/918.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 48,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Taoufik cherifi"
+    }
+   ]
+  },
+  {
+   "id": 1621639,
+   "league": "Israel - Liga Alef",
+   "home": "Hapoel Azor",
+   "away": "Dimona",
+   "hl": "https://media.api-sports.io/football/teams/6146.png",
+   "al": "https://media.api-sports.io/football/teams/6142.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-12-01T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Y. Abuhatzira"
     }
    ]
   },
@@ -145,7 +298,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-12-01T15:30:00+00:00",
    "ev": [
     {
@@ -165,10 +318,10 @@
    "away": "Algeria U17",
    "hl": "https://media.api-sports.io/football/teams/21213.png",
    "al": "https://media.api-sports.io/football/teams/21295.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 70,
+   "minute": 84,
    "time": "2026-12-01T15:30:00+00:00",
    "ev": [
     {
@@ -210,83 +363,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Angel Lopez"
-    }
-   ]
-  },
-  {
-   "id": 1611459,
-   "league": "Algeria - Ligue 1",
-   "home": "Ben Aknoun",
-   "away": "MC Oran",
-   "hl": "https://media.api-sports.io/football/teams/10792.png",
-   "al": "https://media.api-sports.io/football/teams/907.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mouad Hadded"
     },
     {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Aziz benabdi"
-    }
-   ]
-  },
-  {
-   "id": 1611465,
-   "league": "Algeria - Ligue 1",
-   "home": "JS Saoura",
-   "away": "JS Kabylie",
-   "hl": "https://media.api-sports.io/football/teams/914.png",
-   "al": "https://media.api-sports.io/football/teams/918.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
+     "m": 78,
      "x": null,
      "s": "a",
      "t": "Card",
-     "d": "Yellow Card",
-     "p": "Taoufik cherifi"
-    }
-   ]
-  },
-  {
-   "id": 1621639,
-   "league": "Israel - Liga Alef",
-   "home": "Hapoel Azor",
-   "away": "Dimona",
-   "hl": "https://media.api-sports.io/football/teams/6146.png",
-   "al": "https://media.api-sports.io/football/teams/6142.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T16:00:00+00:00",
-   "ev": [
+     "d": "Red Card",
+     "p": "Yacine Abed"
+    },
     {
-     "m": 37,
+     "m": 82,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Y. Abuhatzira"
+     "p": "Daniel Chirinos"
     }
    ]
   }
