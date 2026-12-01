@@ -35,12 +35,24 @@
     ".mc-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;margin:14px 0 6px}" +
     ".mc-team img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}" +
     ".mc-team b{display:block;font-size:15px;margin-top:6px}" +
-    ".mc-score{font-size:38px;font-weight:900;letter-spacing:2px;direction:ltr;padding-top:10px;white-space:nowrap}" +
+    ".mc-score{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:38px;font-weight:900;direction:rtl;padding-top:10px;white-space:nowrap}" +
+    ".mc-score>span,.mc-pen-score>span{direction:ltr;unicode-bidi:isolate}.mc-score .mc-vs{grid-column:1/-1}" +
+    ".mc-pen-score{display:inline-grid;grid-template-columns:1fr auto 1fr;gap:5px;direction:rtl}" +
+    ".mc-history-score{display:inline-flex;direction:rtl;gap:5px}.mc-history-score>span{direction:ltr;unicode-bidi:isolate}" +
     ".mc-st{display:inline-block;font-size:12.5px;font-weight:800;border-radius:20px;padding:2px 12px;background:rgba(255,255,255,.16)}" +
     ".mc-st.live{background:#e5253b;animation:mcp 1.4s infinite}" +
     "@keyframes mcp{50%{opacity:.55}}" +
     ".mc-sc{font-size:12.5px;opacity:.9;margin-top:6px;text-align:center}" +
     ".mc-sc div{margin:1px 0}" +
+    "#mc-root .mc-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}" +
+    "#mc-root .mc-team{min-width:0}#mc-root .mc-team b{overflow-wrap:anywhere}" +
+    "#mc-root .mc-team-events{margin-top:8px;font-size:12px;text-align:right}" +
+    "#mc-root .mc-team-event{display:flex;align-items:baseline;justify-content:center;gap:4px;line-height:1.5;margin-top:5px}" +
+    "#mc-root .mc-event-icon{flex:none}#mc-root .mc-event-player{min-width:0;overflow-wrap:anywhere}" +
+    "#mc-root .mc-event-minute{flex:none;font-size:11px;opacity:.85}#mc-root .mc-event-player small{display:block;font-size:10px;opacity:.9}" +
+    "#mc-root .mc-events-teams{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:4px;padding:5px 0 9px;border-bottom:1px solid #e6ebf1;font-size:12px;font-weight:800;color:#153a5b}" +
+    "#mc-root .mc-events-teams .h{text-align:right}#mc-root .mc-events-teams .a{text-align:left}" +
+    "#mc-root .mc-ev>*{min-width:0;overflow-wrap:anywhere}#mc-root .mc-ev-neutral .mc-unknown-event{grid-column:1/-1;text-align:center}" +
     ".mc-tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:5;background:#f4f7fb;padding:10px 2px;margin:10px 0;-webkit-overflow-scrolling:touch}" +
     ".mc-tabs button{flex:0 0 auto;border:0;background:#fff;color:#153a5b;font:inherit;font-weight:800;font-size:14px;padding:8px 16px;border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer}" +
     ".mc-tabs button.on{background:#153a5b;color:#fff}" +
@@ -59,7 +71,7 @@
     ".mc-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:13.5px}" +
     ".mc-list div{padding:3px 0;border-bottom:1px solid #f0f3f7}.mc-list b{color:#153a5b;display:inline-block;min-width:24px}" +
     ".mc-bar{margin:10px 0}.mc-bar .t{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}" +
-    ".mc-bar .b{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#e6ebf1;margin-top:3px;direction:ltr}" +
+    ".mc-bar .b{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#e6ebf1;margin-top:3px;direction:rtl}" +
     ".mc-bar .b i{display:block;height:100%}" +
     ".mc-tb{width:100%;border-collapse:collapse;font-size:13.5px}.mc-tb td,.mc-tb th{padding:6px 3px;text-align:center;border-bottom:1px solid #eef1f5}" +
     ".mc-tb th{background:#153a5b;color:#fff}.mc-tb td:nth-child(2){text-align:right;font-weight:700}.mc-tb img{width:18px;height:18px;vertical-align:middle;margin-left:5px}" +
@@ -88,7 +100,11 @@
     return [d.label || s, ""];
   }
   function isLive(d) { return ["1H", "2H", "HT", "ET", "BT", "P", "LIVE", "INT"].indexOf(d.status) >= 0; }
-  function min(e) { return e.m + (e.x ? "+" + e.x : "") + "'"; }
+  function min(e) {
+    var m = Number(e.m), x = Number(e.x);
+    if (e.m == null || e.m === "" || !isFinite(m) || m < 0) return "—";
+    return String(m) + (isFinite(x) && x > 0 ? "+" + x : "") + "′";
+  }
   function icon(e) {
     var t = e.type, dt = e.detail || "";
     if (t === "Goal") return dt === "Own Goal" ? "⚽🔴" : dt === "Missed Penalty" ? "❌" : dt === "Penalty" ? "⚽(ج)" : "⚽";
@@ -105,35 +121,46 @@
     if (t === "Var") return "<b>" + p + "</b><small>حكم الفيديو: " + (dt === "Goal cancelled" ? "إلغاء هدف" : dt === "Penalty confirmed" ? "تأكيد ركلة جزاء" : esc(dt)) + "</small>";
     return esc(dt);
   }
-  function scorers(d, side) {
-    var tid = d[side].id, out = [];
-    (d.events || []).forEach(function (e) {
-      if (e.type !== "Goal" || e.detail === "Missed Penalty") return;
-      var own = e.detail === "Own Goal";
-      if ((e.team === tid) !== own) out.push("<div>" + ar(e.p) + " " + min(e) + (own ? " (ع)" : e.detail === "Penalty" ? " (ج)" : "") + "</div>");
-    });
-    return out.join("");
+  function eventSide(d, e) {
+    if (!e || e.team == null || String(e.team).trim() === "") return "";
+    var id = String(e.team);
+    if (d.home && d.home.id != null && String(d.home.id).trim() && id === String(d.home.id)) return "home";
+    if (d.away && d.away.id != null && String(d.away.id).trim() && id === String(d.away.id)) return "away";
+    return "";
+  }
+  function teamEvents(d, side) {
+    var events = (d.events || []).filter(function (e) {
+      return eventSide(d, e) === side && (e.type === "Card" || (e.type === "Goal" && e.detail !== "Missed Penalty"));
+    }).slice().sort(function (a, b) { return (Number(a.m) || 0) - (Number(b.m) || 0) || (Number(a.x) || 0) - (Number(b.x) || 0); });
+    if (!events.length) return "";
+    return "<div class='mc-team-events'>" + events.map(function (e) {
+      var note = e.detail === "Own Goal" ? "هدف عكسي" : e.detail === "Penalty" ? "ركلة جزاء" : "";
+      var label = e.type === "Card" ? (icon(e) === "🟥" ? "بطاقة حمراء" : "بطاقة صفراء") : (note || "هدف");
+      return "<div class='mc-team-event' title='" + esc(label) + "'><span class='mc-event-icon' role='img' aria-label='" + esc(label) + "'>" + icon(e) + "</span>" +
+        "<span class='mc-event-player'>" + (e.p ? ar(e.p) : "لاعب غير محدد") + (note ? "<small>" + note + "</small>" : "") + "</span><bdi class='mc-event-minute'>" + esc(min(e)) + "</bdi></div>";
+    }).join("") + "</div>";
   }
 
   function head(d) {
-    var s = statusOf(d), g = d.goals || {}, show = d.status !== "NS" && d.status !== "TBD" && g.home != null;
-    var pen = d.score && d.score.penalty && d.score.penalty.home != null ? "<div class='mc-date'>ركلات الترجيح: " + d.score.penalty.home + " - " + d.score.penalty.away + "</div>" : "";
+    var s = statusOf(d), g = d.goals || {}, show = d.status !== "NS" && d.status !== "TBD" && g.home != null && g.away != null;
+    var p = d.score && d.score.penalty;
+    var pen = p && p.home != null && p.away != null ? "<div class='mc-date'>ركلات الترجيح: <span class='mc-pen-score' dir='rtl'><span data-penalty-side='home'>" + esc(p.home) + "</span><span>-</span><span data-penalty-side='away'>" + esc(p.away) + "</span></span></div>" : "";
     return "<div class='mc-head'><div class='mc-lg'><img src='" + esc(d.league.logo) + "' alt=''><span>" + esc(lgName(d)) + (d.league.round ? " · " + esc(String(d.league.round).replace("Regular Season - ", "الجولة ")) : "") + "</span></div>" +
       "<div class='mc-date'>" + esc(fmtDate(d.kickoff)) + "</div>" +
-      "<div class='mc-row'><div class='mc-team'><img src='" + esc(d.home.logo) + "' alt=''><b>" + ar(d.home.name) + "</b></div>" +
-      "<div><div class='mc-score'>" + (show ? g.home + " - " + g.away : "VS") + "</div><span class='mc-st " + s[1] + "'>" + esc(s[0]) + "</span></div>" +
-      "<div class='mc-team'><img src='" + esc(d.away.logo) + "' alt=''><b>" + ar(d.away.name) + "</b></div></div>" + pen +
-      "<div class='mc-row' style='margin:2px 0 0'><div class='mc-sc'>" + scorers(d, "home") + "</div><div></div><div class='mc-sc'>" + scorers(d, "away") + "</div></div></div>";
+      "<div class='mc-row'><div class='mc-team' data-team-side='home'><img src='" + esc(d.home.logo) + "' alt=''><b>" + ar(d.home.name) + "</b>" + teamEvents(d, "home") + "</div>" +
+      "<div><div class='mc-score' dir='rtl'>" + (show ? "<span data-score-side='home'>" + esc(g.home) + "</span><span>-</span><span data-score-side='away'>" + esc(g.away) + "</span>" : "<span class='mc-vs'>VS</span>") + "</div><span class='mc-st " + s[1] + "'>" + esc(s[0]) + "</span></div>" +
+      "<div class='mc-team' data-team-side='away'><img src='" + esc(d.away.logo) + "' alt=''><b>" + ar(d.away.name) + "</b>" + teamEvents(d, "away") + "</div></div>" + pen + "</div>";
   }
 
   function summary(d) {
     var h = "";
     var ev = (d.events || []).slice().sort(function (a, b) { return (a.m + (a.x || 0) / 100) - (b.m + (b.x || 0) / 100); });
     if (ev.length) {
-      h += "<div class='mc-card'><h2>أحداث المباراة</h2>";
+      h += "<div class='mc-card'><h2>أحداث المباراة</h2><div class='mc-events-teams'><span class='h'>" + ar(d.home.name) + "</span><span></span><span class='a'>" + ar(d.away.name) + "</span></div>";
       ev.forEach(function (e) {
-        var home = e.team === d.home.id, cell = "<span>" + icon(e) + "</span> " + evText(e);
-        h += "<div class='mc-ev'><div class='h'>" + (home ? cell : "") + "</div><div class='m'>" + min(e) + "</div><div class='a'>" + (home ? "" : cell) + "</div></div>";
+        var side = eventSide(d, e), cell = "<span>" + icon(e) + "</span> " + evText(e);
+        if (!side) h += "<div class='mc-ev mc-ev-neutral'><div class='mc-unknown-event'>" + cell + " <bdi>" + esc(min(e)) + "</bdi></div></div>";
+        else h += "<div class='mc-ev'><div class='h'>" + (side === "home" ? cell : "") + "</div><div class='m'>" + esc(min(e)) + "</div><div class='a'>" + (side === "away" ? cell : "") + "</div></div>";
         tweets.forEach(function (t) { if (!t.used && t.m != null && Number(t.m) === Number(e.m)) { t.used = 1; h += twBlock(t); } });
       });
       h += "</div>";
@@ -156,9 +183,9 @@
     }
     [["form_h", d.home], ["form_a", d.away]].forEach(function (x) {
       var arr = d[x[0]]; if (!arr || !arr.length) return;
-      h += "<div class='mc-card'><h2>آخر 5 مباريات: " + ar(x[1].name) + "</h2>" + arr.map(function (m) { return "<div class='mc-mini'>" + ar(m.home) + " <b>" + m.gh + " - " + m.ga + "</b> " + ar(m.away) + "</div>"; }).join("") + "</div>";
+      h += "<div class='mc-card'><h2>آخر 5 مباريات: " + ar(x[1].name) + "</h2>" + arr.map(function (m) { return "<div class='mc-mini'><bdi>" + ar(m.home) + "</bdi> <b class='mc-history-score' dir='rtl'><span>" + esc(m.gh) + "</span><span>-</span><span>" + esc(m.ga) + "</span></b> <bdi>" + ar(m.away) + "</bdi></div>"; }).join("") + "</div>";
     });
-    if (d.h2h && d.h2h.length) h += "<div class='mc-card'><h2>المواجهات السابقة</h2>" + d.h2h.map(function (m) { return "<div class='mc-mini'>" + esc(m.date.slice(0, 10)) + " · " + ar(m.home) + " <b>" + m.gh + " - " + m.ga + "</b> " + ar(m.away) + "</div>"; }).join("") + "</div>";
+    if (d.h2h && d.h2h.length) h += "<div class='mc-card'><h2>المواجهات السابقة</h2>" + d.h2h.map(function (m) { return "<div class='mc-mini'>" + esc(m.date.slice(0, 10)) + " · <bdi>" + ar(m.home) + "</bdi> <b class='mc-history-score' dir='rtl'><span>" + esc(m.gh) + "</span><span>-</span><span>" + esc(m.ga) + "</span></b> <bdi>" + ar(m.away) + "</bdi></div>"; }).join("") + "</div>";
     var inj = d.injuries || [];
     h += "<div class='mc-card'><h2>الإصابات والإيقافات</h2>";
     [d.home, d.away].forEach(function (t) {
@@ -166,7 +193,6 @@
       h += "<div class='mc-mini'><b>" + ar(t.name) + ":</b> " + (l.length ? l.map(function (i) { return ar(i.n) + " (" + esc(i.type === "Missing Fixture" ? "غائب" : i.type === "Questionable" ? "مشكوك" : i.type || "") + (reasonAr(i.reason) ? " - " + esc(reasonAr(i.reason)) : "") + ")"; }).join("، ") : "لا توجد حالات مسجلة") + "</div>";
     });
     h += "</div>";
-    h += "<div class='mc-card'><h2>مفتاح الرموز</h2><div class='mc-note'>⚽ هدف · ⚽(ج) ركلة جزاء · ⚽🔴 هدف عكسي · ❌ ركلة جزاء ضائعة · 🟨 بطاقة صفراء · 🟥 بطاقة حمراء · 🔁 تبديل · 📺 حكم الفيديو (VAR)</div></div>";
     return h;
   }
 
@@ -244,7 +270,7 @@
     var d = data, body = tab === "sum" ? summary(d) : tab === "lu" ? lineups(d) : tab === "st" ? stats(d) : table(d);
     var tabs = [["sum", "الملخص"], ["lu", "التشكيلة"], ["st", "الإحصائيات"], ["tb", "الترتيب"]];
     root.innerHTML = head(d) + "<div class='mc-tabs'>" + tabs.map(function (t) { return "<button data-t='" + t[0] + "' class='" + (t[0] === tab ? "on" : "") + "'>" + t[1] + "</button>"; }).join("") + "</div>" + body + links(d) +
-      "<div class='mc-note'>" + (isLive(d) ? "المباراة مباشرة: تتحدث الصفحة تلقائيًا كل 60 ثانية. " : "") + "المصدر: API-Football. جميع المواعيد بتوقيت السعودية.</div>" + discuss();
+      discuss();
     root.querySelectorAll(".mc-tabs button").forEach(function (b) { b.onclick = function () { tab = b.getAttribute("data-t"); render(); }; });
     if (tab === "sum" && tweets.length) {
       if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(root);
