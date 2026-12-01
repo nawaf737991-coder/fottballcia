@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T20:20:27+03:00",
- "ts": 1796145627,
+ "updated": "2026-12-01T20:30:18+03:00",
+ "ts": 1796146218,
  "matches": [
   {
    "id": 1598760,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": []
   },
@@ -24,9 +24,9 @@
    "hl": "https://media.api-sports.io/football/teams/614.png",
    "al": "https://media.api-sports.io/football/teams/3396.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -38,11 +38,19 @@
      "p": "A. Trica"
     },
     {
-     "m": 19,
+     "m": 20,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
+     "p": "B. Almeida"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -57,7 +65,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -71,29 +79,6 @@
    ]
   },
   {
-   "id": 1622667,
-   "league": "Kuwait - Premier League",
-   "home": "Al Kuwait",
-   "away": "Al Salmiyah",
-   "hl": "https://media.api-sports.io/football/teams/3535.png",
-   "al": "https://media.api-sports.io/football/teams/3538.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 43,
-   "time": "2026-12-01T16:35:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Y. Nasser"
-    }
-   ]
-  },
-  {
    "id": 1632288,
    "league": "Romania - Cupa României",
    "home": "Progresul Spartac",
@@ -103,7 +88,7 @@
    "gh": 0,
    "ga": 3,
    "status": "1H",
-   "minute": 20,
+   "minute": 29,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -120,7 +105,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Stefanescu"
     },
     {
      "m": 19,
@@ -128,7 +113,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "A. Gheorghita"
     }
    ]
   },
@@ -142,7 +127,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 29,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -173,7 +158,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": []
   },
@@ -187,7 +172,7 @@
    "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-01T17:00:00+00:00",
    "ev": [
     {
@@ -231,12 +216,21 @@
    "away": "Dynamo Dresden",
    "hl": "https://media.api-sports.io/football/teams/172.png",
    "al": "https://media.api-sports.io/football/teams/183.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-01T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Chris Führich"
+    }
+   ]
   },
   {
    "id": 1611459,
@@ -248,7 +242,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 56,
+   "minute": 66,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -279,7 +273,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 58,
+   "minute": 68,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -302,7 +296,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-12-01T16:00:00+00:00",
    "ev": [
     {
@@ -312,100 +306,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Y. Abuhatzira"
-    }
-   ]
-  },
-  {
-   "id": 1653255,
-   "league": "World - World Cup - U17",
-   "home": "France U17",
-   "away": "Uganda U17",
-   "hl": "https://media.api-sports.io/football/teams/12507.png",
-   "al": "https://media.api-sports.io/football/teams/25821.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 53,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Loan Merrifield"
-    }
-   ]
-  },
-  {
-   "id": 1653256,
-   "league": "World - World Cup - U17",
-   "home": "Venezuela U17",
-   "away": "Algeria U17",
-   "hl": "https://media.api-sports.io/football/teams/21213.png",
-   "al": "https://media.api-sports.io/football/teams/21295.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Andy Saavedra"
-    },
-    {
-     "m": 15,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Yacine Abed"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Santiago Sanchez"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ramy Benkhiat"
-    },
-    {
-     "m": 61,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Angel Lopez"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Yacine Abed"
-    },
-    {
-     "m": 82,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Daniel Chirinos"
     }
    ]
   },
@@ -445,6 +345,29 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1622667,
+   "league": "Kuwait - Premier League",
+   "home": "Al Kuwait",
+   "away": "Al Salmiyah",
+   "hl": "https://media.api-sports.io/football/teams/3535.png",
+   "al": "https://media.api-sports.io/football/teams/3538.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T16:35:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Y. Nasser"
     }
    ]
   }
