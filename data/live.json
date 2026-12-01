@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T03:40:14+03:00",
- "ts": 1796085614,
+ "updated": "2026-12-01T03:50:24+03:00",
+ "ts": 1796086224,
  "matches": [
   {
    "id": 1640092,
@@ -26,7 +26,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-11-30T23:30:00+00:00",
    "ev": [
     {
@@ -62,10 +62,10 @@
    "away": "Corinthians U20",
    "hl": "https://media.api-sports.io/football/teams/12968.png",
    "al": "https://media.api-sports.io/football/teams/12998.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-11-30T23:00:00+00:00",
    "ev": [
     {
@@ -90,6 +90,14 @@
      "s": "h",
      "t": "Card",
      "d": "Red Card",
+     "p": null
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -229,19 +237,19 @@
     },
     {
      "m": 120,
-     "x": 4,
+     "x": 3,
      "s": "h",
      "t": "Goal",
      "d": "Missed Penalty",
-     "p": "Helber Junior"
+     "p": "F. Caiuby"
     },
     {
      "m": 120,
-     "x": 4,
+     "x": 5,
      "s": "a",
      "t": "Goal",
      "d": "Missed Penalty",
-     "p": "V. Melequinha"
+     "p": "R. Tuco"
     },
     {
      "m": 120,
@@ -414,14 +422,6 @@
     {
      "m": 120,
      "x": 3,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "F. Caiuby"
-    },
-    {
-     "m": 120,
-     "x": 3,
      "s": "a",
      "t": "Goal",
      "d": "Penalty",
@@ -461,11 +461,19 @@
     },
     {
      "m": 120,
-     "x": 5,
+     "x": 4,
      "s": "a",
      "t": "Goal",
      "d": "Missed Penalty",
-     "p": "R. Tuco"
+     "p": "V. Melequinha"
+    },
+    {
+     "m": 120,
+     "x": 4,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Helber Junior"
     }
    ]
   }
