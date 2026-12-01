@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T13:20:15+03:00",
- "ts": 1796120415,
+ "updated": "2026-12-01T13:30:26+03:00",
+ "ts": 1796121026,
  "matches": [
   {
    "id": 1629991,
@@ -9,12 +9,21 @@
    "away": "Công An Nhân Dân",
    "hl": "https://media.api-sports.io/football/teams/281.png",
    "al": "https://media.api-sports.io/football/teams/16400.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T10:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Hoang Van Toan"
+    }
+   ]
   },
   {
    "id": 1629992,
@@ -23,10 +32,10 @@
    "away": "SHANGHAI SIPG",
    "hl": "https://media.api-sports.io/football/teams/2764.png",
    "al": "https://media.api-sports.io/football/teams/836.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -39,6 +48,22 @@
     },
     {
      "m": 18,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "An Jae-Joon"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Lee Chang-Woo"
+    },
+    {
+     "m": 23,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -57,7 +82,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": []
   },
@@ -71,7 +96,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 28,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": []
   },
@@ -85,7 +110,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -94,9 +119,23 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "D. Volkovi"
     }
    ]
+  },
+  {
+   "id": 1649089,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Bandırmaspor",
+   "away": "Ankaraspor",
+   "hl": "https://media.api-sports.io/football/teams/3584.png",
+   "al": "https://media.api-sports.io/football/teams/780.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 1,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": []
   },
   {
    "id": 1649096,
@@ -108,7 +147,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -117,119 +156,23 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "E. Yilmaz"
     }
    ]
   },
   {
-   "id": 1635025,
-   "league": "Vietnam - V.League 2",
-   "home": "Bóng đá Huế",
-   "away": "Pho Hien",
-   "hl": "https://media.api-sports.io/football/teams/9162.png",
-   "al": "https://media.api-sports.io/football/teams/9166.png",
+   "id": 1649104,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Manisa F.K.",
+   "away": "Sebat Gençlikspor",
+   "hl": "https://media.api-sports.io/football/teams/3597.png",
+   "al": "https://media.api-sports.io/football/teams/22010.png",
    "gh": 0,
-   "ga": 5,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T08:30:00+00:00",
-   "ev": [
-    {
-     "m": 48,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gonzalo Fornari"
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gonzalo Fornari"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Tran Minh Vuong"
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gonzalo Fornari"
-    },
-    {
-     "m": 90,
-     "x": 1,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1635026,
-   "league": "Vietnam - V.League 2",
-   "home": "Long An",
-   "away": "Lam Dong",
-   "hl": "https://media.api-sports.io/football/teams/9165.png",
-   "al": "https://media.api-sports.io/football/teams/28215.png",
-   "gh": 2,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T08:30:00+00:00",
-   "ev": [
-    {
-     "m": 26,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Tran Hoang Phuong"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Cu Nguyen Khanh"
-    },
-    {
-     "m": 50,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. T. Le"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "C. D. Quach"
-    },
-    {
-     "m": 90,
-     "x": 2,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
+   "ga": 0,
+   "status": "1H",
+   "minute": 1,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": []
   },
   {
    "id": 1640235,
@@ -239,9 +182,9 @@
    "hl": "https://media.api-sports.io/football/teams/10106.png",
    "al": "https://media.api-sports.io/football/teams/5014.png",
    "gh": 2,
-   "ga": 3,
+   "ga": 4,
    "status": "2H",
-   "minute": 87,
+   "minute": 90,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -283,6 +226,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 90,
+     "x": 5,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -310,7 +261,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-01T08:30:00+00:00",
    "ev": [
     {
@@ -356,8 +307,8 @@
    "al": "https://media.api-sports.io/football/teams/24727.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 46,
    "time": "2026-12-01T09:30:00+00:00",
    "ev": [
     {
