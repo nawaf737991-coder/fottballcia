@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T14:30:31+03:00",
- "ts": 1796124631,
+ "updated": "2026-12-01T14:40:11+03:00",
+ "ts": 1796125211,
  "matches": [
   {
    "id": 1551501,
@@ -10,9 +10,9 @@
    "hl": "https://media.api-sports.io/football/teams/4332.png",
    "al": "https://media.api-sports.io/football/teams/24781.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -30,6 +30,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -43,7 +51,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": []
   },
@@ -55,11 +63,20 @@
    "hl": "https://media.api-sports.io/football/teams/19825.png",
    "al": "https://media.api-sports.io/football/teams/21720.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 23,
+   "minute": 33,
    "time": "2026-12-01T11:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1598759,
@@ -68,10 +85,10 @@
    "away": "Farense U23",
    "hl": "https://media.api-sports.io/football/teams/15466.png",
    "al": "https://media.api-sports.io/football/teams/17474.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 26,
+   "minute": 35,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -89,6 +106,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -102,7 +127,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -125,7 +150,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-01T11:00:00+00:00",
    "ev": [
     {
@@ -134,7 +159,44 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "L. Micheal"
+     "p": "B. Ly"
+    }
+   ]
+  },
+  {
+   "id": 1648457,
+   "league": "Iran - Azadegan League",
+   "home": "Ario Eslamshahr",
+   "away": "Niroye Zamini",
+   "hl": "https://media.api-sports.io/football/teams/20801.png",
+   "al": "https://media.api-sports.io/football/teams/7502.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-12-01T11:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1648458,
+   "league": "Iran - Azadegan League",
+   "home": "Mes Rafsanjan",
+   "away": "Fard Alborz",
+   "hl": "https://media.api-sports.io/football/teams/2706.png",
+   "al": "https://media.api-sports.io/football/teams/25364.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-01T11:30:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -148,7 +210,7 @@
    "gh": 5,
    "ga": 0,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -216,10 +278,10 @@
    "away": "SHANGHAI SIPG",
    "hl": "https://media.api-sports.io/football/teams/2764.png",
    "al": "https://media.api-sports.io/football/teams/836.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -298,7 +360,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 82,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -328,6 +390,29 @@
    ]
   },
   {
+   "id": 1646641,
+   "league": "India - I-League",
+   "home": "Real Kashmir",
+   "away": "Samaleswari SC",
+   "hl": "https://media.api-sports.io/football/teams/3469.png",
+   "al": "https://media.api-sports.io/football/teams/28560.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": [
+    {
+     "m": 37,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Harijan"
+    }
+   ]
+  },
+  {
    "id": 1648046,
    "league": "Italy - Coppa Italia Primavera",
    "home": "Lazio U20",
@@ -337,7 +422,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 71,
+   "minute": 80,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -357,12 +442,12 @@
      "p": "C. Bagordo"
     },
     {
-     "m": 54,
+     "m": 55,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Elena"
     }
    ]
   },
@@ -376,7 +461,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -390,16 +475,55 @@
    ]
   },
   {
+   "id": 1649089,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Bandırmaspor",
+   "away": "Ankaraspor",
+   "hl": "https://media.api-sports.io/football/teams/3584.png",
+   "al": "https://media.api-sports.io/football/teams/780.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 50,
+   "time": "2026-12-01T10:30:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Yilmaz"
+    },
+    {
+     "m": 23,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "E. Beytas"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "E. Ayhan"
+    }
+   ]
+  },
+  {
    "id": 1649096,
    "league": "Turkey - Türkiye Kupası",
    "home": "Nilüfer Belediye",
    "away": "Rizespor",
    "hl": "https://media.api-sports.io/football/teams/24602.png",
    "al": "https://media.api-sports.io/football/teams/1007.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 74,
+   "minute": 83,
    "time": "2026-12-01T10:00:00+00:00",
    "ev": [
     {
@@ -425,60 +549,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "D. Varesanovic"
-    }
-   ]
-  },
-  {
-   "id": 1646641,
-   "league": "India - I-League",
-   "home": "Real Kashmir",
-   "away": "Samaleswari SC",
-   "hl": "https://media.api-sports.io/football/teams/3469.png",
-   "al": "https://media.api-sports.io/football/teams/28560.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T10:30:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Harijan"
-    }
-   ]
-  },
-  {
-   "id": 1649089,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Bandırmaspor",
-   "away": "Ankaraspor",
-   "hl": "https://media.api-sports.io/football/teams/3584.png",
-   "al": "https://media.api-sports.io/football/teams/780.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-01T10:30:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "B. Yilmaz"
     },
     {
-     "m": 23,
+     "m": 81,
      "x": null,
-     "s": "a",
+     "s": "h",
      "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "E. Beytas"
+     "d": "Normal Goal",
+     "p": "A. Dogan"
     }
    ]
   },
@@ -491,8 +569,8 @@
    "al": "https://media.api-sports.io/football/teams/22010.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 52,
    "time": "2026-12-01T10:30:00+00:00",
    "ev": [
     {
@@ -530,8 +608,8 @@
    "al": "https://media.api-sports.io/football/teams/3577.png",
    "gh": 0,
    "ga": 3,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-01T10:30:00+00:00",
    "ev": [
     {
