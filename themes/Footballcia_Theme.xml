@@ -5196,13 +5196,13 @@ body { background: #f1f5f9 !important; color: #172a40; }
         </b:widget>
         <b:widget id='Image1' locked='false' title='عالم المستديرة' type='Image' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='displayUrl'>https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Chelsea_on_Tour_-_Barcelona_311006.jpg/500px-Chelsea_on_Tour_-_Barcelona_311006.jpg</b:widget-setting>
-            <b:widget-setting name='displayHeight'>233</b:widget-setting>
+            <b:widget-setting name='displayUrl'/>
+            <b:widget-setting name='displayHeight'>0</b:widget-setting>
             <b:widget-setting name='sectionWidth'>311</b:widget-setting>
-            <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
-            <b:widget-setting name='displayWidth'>311</b:widget-setting>
-            <b:widget-setting name='link'><![CDATA[https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1600&q=80&utm_source=chatgpt.com]]></b:widget-setting>
-            <b:widget-setting name='caption'>متعة كرة القدم</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            <b:widget-setting name='displayWidth'>0</b:widget-setting>
+            <b:widget-setting name='link'>https://www.fottballcia.com/p/matches-today.html</b:widget-setting>
+            <b:widget-setting name='caption'>الأخبار والنتائج في مكان واحد</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
   <b:include name='widget-title'/>
@@ -5210,24 +5210,33 @@ body { background: #f1f5f9 !important; color: #172a40; }
   <b:include cond='data:shrinkToFit' name='shrinkToFitStyle'/>
 </b:includable>
           <b:includable id='content'>
-  <div class='widget-content'>
-    <b:tag cond='data:link' expr:href='data:link' name='a'>
-      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
-        <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
-        <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
-        <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
-        <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
-      </img>
-    </b:tag>
-    <br/>
-    <b:if cond='data:caption'>
-      <span class='caption'><data:caption/></span>
-    </b:if>
+  <style type='text/css'><![CDATA[
+    #Image1 .title{color:#153a5b;font-size:18px;font-weight:800;line-height:1.5;text-align:right}
+    #Image1 .fc-sidebar-hub{box-sizing:border-box;max-width:100%;min-width:0;margin:10px 0 0;padding:12px;border:1px solid #153a5b;border-top:3px solid #e8b933;border-radius:14px;background:#0d1b2a;color:#fff;direction:rtl;text-align:right}
+    #Image1 .fc-sidebar-hub-intro{margin:0 0 10px;color:#dce5ee;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+    #Image1 .fc-sidebar-hub-links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+    #Image1 .fc-sidebar-hub-link{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #36516d;border-radius:9px;background:#153a5b;color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1.5;white-space:normal}
+    #Image1 .fc-sidebar-hub-label{min-width:0;overflow-wrap:anywhere}
+    #Image1 .fc-sidebar-hub-arrow{flex:0 0 auto;color:#e8b933}
+    #Image1 .fc-sidebar-hub-link--today{border-color:#e8b933;background:#e8b933;color:#0d1b2a}
+    #Image1 .fc-sidebar-hub-link--today .fc-sidebar-hub-arrow{color:#0d1b2a}
+    #Image1 .fc-sidebar-hub-link:hover{border-color:#e8b933;background:#fff6d9;color:#0d1b2a}
+    #Image1 .fc-sidebar-hub-link:hover .fc-sidebar-hub-arrow{color:#0d1b2a}
+    #Image1 .fc-sidebar-hub-link:focus{outline:3px solid #e8b933;outline-offset:2px}
+  ]]></style>
+  <div class='widget-content fc-sidebar-hub' dir='rtl'>
+    <p class='fc-sidebar-hub-intro'>الأخبار والنتائج في مكان واحد</p>
+    <nav aria-label='اختصارات عالم المستديرة' class='fc-sidebar-hub-links'>
+      <a class='fc-sidebar-hub-link fc-sidebar-hub-link--today' href='https://www.fottballcia.com/p/matches-today.html'><span class='fc-sidebar-hub-label'>مباريات اليوم</span><span aria-hidden='true' class='fc-sidebar-hub-arrow'>&#8592;</span></a>
+      <a class='fc-sidebar-hub-link' href='https://www.fottballcia.com/search/label/أخبار%20مهمة'><span class='fc-sidebar-hub-label'>أهم الأخبار</span><span aria-hidden='true' class='fc-sidebar-hub-arrow'>&#8592;</span></a>
+      <a class='fc-sidebar-hub-link' href='https://www.fottballcia.com/p/saudi-league-table.html'><span class='fc-sidebar-hub-label'>ترتيب الدوري السعودي</span><span aria-hidden='true' class='fc-sidebar-hub-arrow'>&#8592;</span></a>
+      <a class='fc-sidebar-hub-link' href='https://www.fottballcia.com/p/champions-league-table.html'><span class='fc-sidebar-hub-label'>ترتيب دوري الأبطال</span><span aria-hidden='true' class='fc-sidebar-hub-arrow'>&#8592;</span></a>
+    </nav>
   </div>
 </b:includable>
           <b:includable id='shrinkToFitStyle'>
   <style type='text/css'>
-    .image-widget-shrink-to-fit {
+    #Image1 .image-widget-shrink-to-fit {
       max-width: 100%;
       height: auto;
       object-fit: scale-down;

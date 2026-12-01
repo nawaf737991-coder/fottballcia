@@ -124,7 +124,7 @@ globalThis.fetch = function () { throw new Error("Network access is forbidden in
 '''
 
 FUNCTIONS = (
-    "esc", "ar", "lgName", "fmtDate", "statusOf", "isLive", "min", "icon",
+    "esc", "ar", "lgName", "fmtDate", "statusOf", "isLive", "min", "isShootoutEvent", "icon",
     "evText", "eventSide", "teamEvents", "head", "summary", "reasonAr",
     "twBlock", "links", "discuss", "render",
 )

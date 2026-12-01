@@ -252,6 +252,9 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         normalize = lambda text: "\n".join(line.strip() for line in text.splitlines() if line.strip())
         self.assertIn(normalize(canonical), normalize(source))
         self.assertEqual(len(re.findall(r"\bfunction\s+createGoalTracker\s*\(", source)), 1)
+        embedded = source.split("  // BEGIN SHARED GOAL TRACKER — tools/goal_alert_tracker.js\n", 1)[1].split("  // END SHARED GOAL TRACKER", 1)[0].rstrip("\n")
+        expected = "\n".join("  " + line if line else "" for line in tracker.split("// GOAL_TRACKER_EXPORTS", 1)[0].strip().splitlines())
+        self.assertEqual(embedded, expected, "The canonical tracker must stay byte-identical, including whitespace")
 
     def test_first_response_baselines_existing_goals_and_badge_is_hidden(self):
         self.run_js(r'''
@@ -315,7 +318,7 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
         }
         ''')
 
-    def test_shootout_score_increments_are_excluded(self):
+    def test_shootout_ignores_ordinary_goals_and_requires_its_own_baseline(self):
         self.run_js(r'''
         for (const initialStatus of ["P", "2H"]) {
           const h = await boot(fixture({status: initialStatus})); h.jump(15000);
@@ -323,8 +326,12 @@ class MatchCenterLiveUpdateTests(unittest.TestCase):
             score: {penalty: {home: 1, away: 0}}, events: [goal({detail: "Penalty"})]}));
           assert.equal(h.visible(), false);
           h.jump(15000);
-          await h.load(fixture({status: "P", goals: {home: 2, away: 0}, score: {penalty: {home: 2, away: 0}}}));
+          await h.load(fixture({status: "P", goals: {home: 2, away: 0}, score: {penalty: {home: 1, away: 0}}}));
           assert.equal(h.visible(), false);
+          h.jump(15000);
+          await h.load(fixture({status: "P", goals: {home: 2, away: 0}, score: {penalty: {home: 2, away: 0}}}));
+          assert.equal(h.visible(), true, "Only the separate, baselined shootout increase may alert");
+          assert.equal(h.read("centerGoalTracker").active(9001, h.now()), false);
         }
         ''')
 

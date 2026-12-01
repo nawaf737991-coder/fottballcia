@@ -25,7 +25,8 @@
   var id = (root.getAttribute("data-id") || new URLSearchParams(location.search).get("id") || "").replace(/\D/g, "");
   var names = {}, data = null, tab = "sum", timer = null, lastOk = 0;
   var centerGoalTracker = createGoalTracker({durationMs: 20000, maxGapMs: 120000});
-  var goalTimer = null, goalSeenExpiry = 0, goalAnnounced = 0, goalTeamText = "", pendingGoal = null, goalAnnouncer = null;
+  var centerPenaltyTracker = createCenterPenaltyTracker();
+  var goalTimer = null, goalSeenExpiry = "", goalAnnounced = "", goalTeamText = "", goalKindText = "", pendingGoal = null, goalAnnouncer = null;
   var clockAnchor = null, inFlight = null, lastAttempt = 0;
 
   var css = "" +
@@ -45,7 +46,7 @@
     ".mc-st{display:inline-block;font-size:12.5px;font-weight:800;border-radius:20px;padding:2px 12px;background:rgba(255,255,255,.16)}" +
     ".mc-st.live{background:#e5253b;animation:mcp 1.4s infinite}" +
     "@keyframes mcp{50%{opacity:.55}}" +
-    ".mc-head.mc-new-goal{box-shadow:inset 0 0 0 3px #58d99b}.mc-goal-alert{max-width:100px;margin:8px auto 0;border-radius:16px;padding:4px 9px;background:#187c48;color:#fff;font-size:14px;font-weight:900;white-space:normal;overflow-wrap:anywhere;animation:mcg .55s ease-in-out 3}" +
+    ".mc-head.mc-new-goal{box-shadow:inset 0 0 0 3px #58d99b}.mc-goal-alert{max-width:100%;margin:12px auto 0;border:2px solid #9cffca;border-radius:14px;padding:9px 14px;background:#08643b;color:#fff;font-size:19px;line-height:1.5;font-weight:900;box-shadow:0 3px 14px rgba(0,0,0,.25);white-space:normal;overflow-wrap:anywhere;animation:mcg .55s ease-in-out 3}" +
     ".mc-goal-alert[hidden],.mc-pending-goal[hidden]{display:none!important}.mc-pending-goal{font-size:11px;line-height:1.5;color:#d5fce6;margin-top:8px;overflow-wrap:anywhere}" +
     ".mc-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@keyframes mcg{50%{transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){.mc-goal-alert{animation:none}}" +
     ".mc-sc{font-size:12.5px;opacity:.9;margin-top:6px;text-align:center}" +
@@ -111,9 +112,10 @@
     if (e.m == null || e.m === "" || !isFinite(m) || m < 0) return "—";
     return String(m) + (isFinite(x) && x > 0 ? "+" + x : "") + "′";
   }
+  function isShootoutEvent(e) { return !!e && /penalty shootout/i.test(e.comments || ""); }
   function icon(e) {
     var t = e.type, dt = e.detail || "";
-    if (t === "Goal") return dt === "Own Goal" ? "⚽🔴" : dt === "Missed Penalty" ? "❌" : dt === "Penalty" ? "⚽(ج)" : "⚽";
+    if (t === "Goal") return dt === "Own Goal" ? "⚽🔴" : dt === "Missed Penalty" ? "❌" : dt === "Penalty" ? (isShootoutEvent(e) ? "⚽(ت)" : "⚽(ج)") : "⚽";
     if (t === "Card") return dt.indexOf("Red") >= 0 || dt === "Second Yellow card" ? "🟥" : "🟨";
     if (t === "subst") return "🔁";
     if (t === "Var") return "📺";
@@ -121,6 +123,7 @@
   }
   function evText(e) {
     var t = e.type, dt = e.detail || "", p = e.p && String(e.p).trim() ? ar(e.p) : (t === "Goal" ? "بانتظار تأكيد اسم المسجل" : "بانتظار تأكيد اسم اللاعب"), a = e.a ? ar(e.a) : "";
+    if (t === "Goal" && isShootoutEvent(e)) return "<b>" + p + "</b><small>" + (dt === "Missed Penalty" ? "ركلة ترجيح ضائعة" : dt === "Penalty" ? "ركلة ترجيح مسجلة" : "ركلة ترجيح") + "</small>";
     if (t === "Goal") return "<b>" + p + "</b>" + (dt === "Own Goal" ? " <small>(هدف عكسي)</small>" : dt === "Penalty" ? " <small>(ركلة جزاء)</small>" : dt === "Missed Penalty" ? " <small>(ركلة جزاء ضائعة)</small>" : (a ? "<small>تمريرة: " + a + "</small>" : ""));
     if (t === "Card") return "<b>" + p + "</b><small>" + (dt.indexOf("Red") >= 0 ? "بطاقة حمراء" : dt === "Second Yellow card" ? "إنذار ثانٍ وطرد" : "بطاقة صفراء") + "</small>";
     if (t === "subst") return "<b>" + a + "</b> <small>يدخل بدلًا من " + p + "</small>";
@@ -136,7 +139,7 @@
   }
   function teamEvents(d, side) {
     var events = (d.events || []).filter(function (e) {
-      return eventSide(d, e) === side && (e.type === "Card" || (e.type === "Goal" && e.detail !== "Missed Penalty"));
+      return eventSide(d, e) === side && (e.type === "Card" || (e.type === "Goal" && e.detail !== "Missed Penalty" && !isShootoutEvent(e)));
     }).slice().sort(function (a, b) { return (Number(a.m) || 0) - (Number(b.m) || 0) || (Number(a.x) || 0) - (Number(b.x) || 0); });
     if (!events.length) return "";
     return "<div class='mc-team-events'>" + events.map(function (e) {
@@ -154,8 +157,8 @@
     return "<div class='mc-head'><div class='mc-lg'><img src='" + esc(d.league.logo) + "' alt=''><span>" + esc(lgName(d)) + (d.league.round ? " · " + esc(String(d.league.round).replace("Regular Season - ", "الجولة ")) : "") + "</span></div>" +
       "<div class='mc-date'>" + esc(fmtDate(d.kickoff)) + "</div>" +
       "<div class='mc-row'><div class='mc-team' data-team-side='home'><img src='" + esc(d.home.logo) + "' alt=''><b>" + ar(d.home.name) + "</b>" + teamEvents(d, "home") + "<div class='mc-pending-goal' data-pending-side='home' hidden>⚽ هدف؛ بانتظار اسم المسجل والدقيقة</div></div>" +
-      "<div><div class='mc-score' dir='rtl'>" + (show ? "<span data-score-side='home'>" + esc(g.home) + "</span><span>-</span><span data-score-side='away'>" + esc(g.away) + "</span>" : "<span class='mc-vs'>VS</span>") + "</div><span class='mc-st " + s[1] + "' data-match-status>" + esc(s[0]) + "</span><div class='mc-goal-alert' aria-hidden='true' hidden></div></div>" +
-      "<div class='mc-team' data-team-side='away'><img src='" + esc(d.away.logo) + "' alt=''><b>" + ar(d.away.name) + "</b>" + teamEvents(d, "away") + "<div class='mc-pending-goal' data-pending-side='away' hidden>⚽ هدف؛ بانتظار اسم المسجل والدقيقة</div></div></div>" + pen + "</div>";
+      "<div><div class='mc-score' dir='rtl'>" + (show ? "<span data-score-side='home'>" + esc(g.home) + "</span><span>-</span><span data-score-side='away'>" + esc(g.away) + "</span>" : "<span class='mc-vs'>VS</span>") + "</div><span class='mc-st " + s[1] + "' data-match-status>" + esc(s[0]) + "</span></div>" +
+      "<div class='mc-team' data-team-side='away'><img src='" + esc(d.away.logo) + "' alt=''><b>" + ar(d.away.name) + "</b>" + teamEvents(d, "away") + "<div class='mc-pending-goal' data-pending-side='away' hidden>⚽ هدف؛ بانتظار اسم المسجل والدقيقة</div></div></div>" + pen + "<div class='mc-goal-alert' aria-hidden='true' hidden></div></div>";
   }
 
   function summary(d) {
@@ -206,7 +209,7 @@
     var s = "";
     (d.events || []).forEach(function (e) {
       if (e.p === name || (e.type === "subst" && e.a === name)) {
-        if (e.type === "Goal" && e.p === name && e.detail !== "Own Goal" && e.detail !== "Missed Penalty") s += "⚽";
+        if (e.type === "Goal" && e.p === name && e.detail !== "Own Goal" && e.detail !== "Missed Penalty" && !isShootoutEvent(e)) s += "⚽";
         if (e.type === "Card" && e.p === name) s += e.detail.indexOf("Red") >= 0 ? "🟥" : "🟨";
         if (e.type === "subst") s += e.p === name ? " <span dir='ltr'>⬇" + e.m + "′</span>" : " <span dir='ltr'>⬆" + e.m + "′</span>";
       }
@@ -214,25 +217,31 @@
     return s;
   }
   function pitch(d, l, team) {
-    var rows = {}, R = 0;
-    l.xi.forEach(function (p) { if (!p.grid) return; var a = p.grid.split(":"), r = +a[0], c = +a[1]; (rows[r] = rows[r] || []).push([c, p]); R = Math.max(R, r); });
-    var h = "<div class='mc-pitch'>";
+    var rows = {}, R = 0, unplaced = [], occupied = {};
+    (l.xi || []).forEach(function (p) {
+      var a = typeof p.grid === "string" && /^\d+:\d+$/.test(p.grid) ? p.grid.split(":") : [], r = +a[0], c = +a[1];
+      if (!(r > 0 && r <= 11 && c > 0 && c <= 11) || occupied[r + ":" + c]) { unplaced.push(p); return; }
+      occupied[r + ":" + c] = true;
+      (rows[r] = rows[r] || []).push([c, p]); R = Math.max(R, r);
+    });
+    var h = R ? "<div class='mc-pitch'>" : "";
     Object.keys(rows).forEach(function (r) {
       var arr = rows[r].sort(function (a, b) { return a[0] - b[0]; }), n = arr.length;
       arr.forEach(function (x, i) {
         var y = R > 1 ? 93 - (r - 1) / (R - 1) * 82 : 50, xx = (i + 1) / (n + 1) * 100, p = x[1];
-        h += "<div class='mc-pl' style='left:" + xx + "%;top:" + y + "%'><i>" + esc(p.num) + "</i><span>" + ar((p.n || "").split(" ").slice(-1)[0] === p.n ? p.n : p.n) + "</span></div>";
+        h += "<div class='mc-pl' style='left:" + xx + "%;top:" + y + "%'><i>" + esc(p.num) + "</i><span>" + ar(p.n) + "</span></div>";
       });
     });
-    return h + "</div>";
+    if (R) h += "</div>";
+    if (unplaced.length) h += "<div class='mc-lineup-unplaced'><div class='mc-note'>أساسيون دون مواقع مؤكدة من المصدر</div><div class='mc-list'>" + unplaced.map(function (p) { return "<div><b>" + esc(p.num) + "</b>" + ar(p.n) + "</div>"; }).join("") + "</div></div>";
+    return h;
   }
   function lineups(d) {
     if (!d.lineups || !d.lineups.length) return "<div class='mc-card'><div class='mc-note'>التشكيلة غير متاحة بعد. تُنشر عادةً قبل المباراة بنحو ساعة.</div></div>";
     var h = "";
     d.lineups.forEach(function (l) {
       var t = l.team === d.home.id ? d.home : d.away;
-      h += "<div class='mc-card'><h2>" + ar(t.name) + (l.formation ? " · " + esc(l.formation) : "") + "</h2>" + pitch(d, l, t) +
-        "<div class='mc-list'>" + l.xi.map(function (p) { return "<div><b>" + esc(p.num) + "</b>" + ar(p.n) + " " + marks(d, p.n) + (d.ratings && d.ratings[p.id] ? " <small>(" + esc(d.ratings[p.id]) + ")</small>" : "") + "</div>"; }).join("") + "</div>" +
+      h += "<div class='mc-card'><h2>" + ar(t.name) + (l.formation ? " · " + esc(l.formation) : "") + "</h2><div class='mc-note'>التشكيلة الأساسية حسب المصدر</div>" + pitch(d, l, t) +
         (l.subs && l.subs.length ? "<h2 style='margin-top:12px'>البدلاء</h2><div class='mc-list'>" + l.subs.map(function (p) { return "<div><b>" + esc(p.num) + "</b>" + ar(p.n) + " " + marks(d, p.n) + "</div>"; }).join("") + "</div>" : "") +
         (l.coach ? "<div class='mc-mini'>المدرب: <b>" + ar(l.coach) + "</b></div>" : "") + "</div>";
     });
@@ -408,40 +417,92 @@
   }
   // END SHARED GOAL TRACKER
 
+  // Center-only adapter: never feed shootout totals into the ordinary score tracker.
+  function createCenterPenaltyTracker() {
+    var tracker = createGoalTracker({durationMs: 20000, maxGapMs: 120000});
+    var previous = null, firstUntil = 0, hadAttempts = false;
+    function valid(n) { return typeof n === "number" && isFinite(n) && n >= 0 && Math.floor(n) === n; }
+    return {
+      observe: function (d, now) {
+        var p = d.score && d.score.penalty || {};
+        var continuous = previous && now >= previous.at && now - previous.at <= 120000;
+        var scoreValid = valid(p.home) && valid(p.away), shooting = d.status === "P" || d.status === "PEN", firstSide = "";
+        if (!continuous || !scoreValid || !shooting || p.home < previous.home || p.away < previous.away) firstUntil = 0;
+        // A null score is not 0:0. The narrowly scoped first-kick exception uses
+        // a new, explicitly marked source event against a prior P/no-attempt sample.
+        if (continuous && previous.status === "P" && previous.noAttempts && shooting && scoreValid &&
+            (p.home === 1 && p.away === 0 || p.home === 0 && p.away === 1) && Array.isArray(d.events)) {
+          var kicks = d.events.filter(isShootoutEvent), side = p.home === 1 ? "home" : "away";
+          if (kicks.length === 1 && kicks[0].type === "Goal" && kicks[0].detail === "Penalty" && eventSide(d, kicks[0]) === side) {
+            firstUntil = now + 20000; firstSide = side;
+          }
+        }
+        tracker.observe([{id: id, gh: p.home, ga: p.away, status: d.status === "P" ? "LIVE" : d.status === "PEN" ? "FT" : "NS"}], now);
+        if (scoreValid && (p.home > 0 || p.away > 0) || Array.isArray(d.events) && d.events.some(isShootoutEvent)) hadAttempts = true;
+        previous = {at: now, status: d.status, home: p.home, away: p.away,
+          noAttempts: !!(!hadAttempts && d.score && d.score.penalty === null && Array.isArray(d.events) && !d.events.some(isShootoutEvent))};
+        return firstSide;
+      },
+      active: function (key, now) { return String(key) === String(id) && (tracker.active(key, now) || now < firstUntil); },
+      expires: function (key) { return String(key) === String(id) ? Math.max(tracker.expires(key), firstUntil) : 0; }
+    };
+  }
+  function regularGoalEvents(d, side) {
+    return ((d && d.events) || []).filter(function (e) {
+      if (e.type !== "Goal" || e.detail === "Missed Penalty" || isShootoutEvent(e)) return false;
+      var actor = eventSide(d, e), scorer = e.detail === "Own Goal" && actor ? (actor === "home" ? "away" : "home") : actor;
+      return scorer === side;
+    });
+  }
+  function confirmedPenaltyGoal(d, previous, side) {
+    var before = regularGoalEvents(previous, side), after = regularGoalEvents(d, side);
+    var delta = d.goals[side] - previous.goals[side];
+    var penalties = function (events) { return events.filter(function (e) { return e.detail === "Penalty"; }).length; };
+    // Require a score-aligned event delta; late historical metadata cannot invent the type.
+    return before.length === previous.goals[side] && after.length === d.goals[side] && penalties(after) - penalties(before) === delta;
+  }
   function completedGoalCount(d) {
-    return ((d && d.events) || []).filter(function (e) { return e.type === "Goal" && e.detail !== "Missed Penalty" && e.p && String(e.p).trim() && e.m != null; }).length;
+    return ((d && d.events) || []).filter(function (e) { return e.type === "Goal" && e.detail !== "Missed Penalty" && !isShootoutEvent(e) && e.p && String(e.p).trim() && e.m != null; }).length;
   }
   function observeCenter(d, now) {
+    if (document.hidden) { resetCenterGoalAlert(); syncClockAnchor(d, now); return; }
     var g = d.goals || {}, old = data && data.goals || {};
     centerGoalTracker.observe([{id: id, gh: g.home, ga: g.away, status: d.status}], now);
-    var expiry = centerGoalTracker.expires(id);
-    if (centerGoalTracker.active(id, now) && expiry !== goalSeenExpiry) {
-      goalSeenExpiry = expiry;
-      var h = g.home > old.home, a = g.away > old.away;
-      goalTeamText = h && !a ? (names[d.home.name] || d.home.name) : a && !h ? (names[d.away.name] || d.away.name) : "";
-      pendingGoal = {home: h || !!(pendingGoal && pendingGoal.home), away: a || !!(pendingGoal && pendingGoal.away), expected: Math.max(completedGoalCount(data), pendingGoal ? pendingGoal.expected : 0) + (g.home - old.home) + (g.away - old.away)};
+    var firstPenaltySide = centerPenaltyTracker.observe(d, now);
+    var shootout = d.status === "P" || d.status === "PEN", tracker = shootout ? centerPenaltyTracker : centerGoalTracker;
+    var score = shootout ? (d.score && d.score.penalty || {}) : g, previous = shootout ? (data && data.score && data.score.penalty || {}) : old;
+    var allowed = data && (shootout ? data.status === "P" : isLive(data) && data.status !== "P" && (isLive(d) && d.status !== "P" || d.status === "FT" || d.status === "AET"));
+    var h = firstPenaltySide ? firstPenaltySide === "home" : score.home > previous.home, a = firstPenaltySide ? firstPenaltySide === "away" : score.away > previous.away;
+    if (allowed && tracker.active(id, now) && (h || a) && (firstPenaltySide || score.home >= previous.home && score.away >= previous.away)) {
+      goalSeenExpiry = (shootout ? "P:" : "G:") + tracker.expires(id) + ":" + score.home + ":" + score.away;
+      var sides = [h ? "home" : "", a ? "away" : ""].filter(Boolean);
+      goalTeamText = sides.map(function (side) { return names[d[side].name] || d[side].name; }).join(" و ");
+      goalKindText = shootout ? "ركلة ترجيح" : sides.every(function (side) { return confirmedPenaltyGoal(d, data, side); }) ? "ركلة جزاء" : "";
+      if (!shootout) pendingGoal = {home: h || !!(pendingGoal && pendingGoal.home), away: a || !!(pendingGoal && pendingGoal.away), expected: Math.max(completedGoalCount(data), pendingGoal ? pendingGoal.expected : 0) + (g.home - old.home) + (g.away - old.away)};
     }
-    if ((data && (g.home < old.home || g.away < old.away)) || ["NS", "TBD", "P", "PEN"].indexOf(d.status) >= 0) pendingGoal = null;
+    if ((data && (g.home < old.home || g.away < old.away)) || now - lastOk > 120000 || ["NS", "TBD", "P", "PEN"].indexOf(d.status) >= 0) pendingGoal = null;
     if (pendingGoal && completedGoalCount(d) >= pendingGoal.expected) pendingGoal = null;
     syncClockAnchor(d, now);
   }
   function syncGoalAlert() {
     clearTimeout(goalTimer); goalTimer = null;
-    var now = Date.now(), active = !document.hidden && centerGoalTracker.active(id, now);
+    var now = Date.now(), tracker = data && (data.status === "P" || data.status === "PEN") ? centerPenaltyTracker : centerGoalTracker;
+    var active = !document.hidden && tracker.active(id, now);
     var badge = root.querySelector(".mc-goal-alert"), header = root.querySelector(".mc-head");
-    var text = "⚽ GOAL!" + (goalTeamText ? " " + goalTeamText : "");
+    var text = "⚽ GOAL!" + (goalTeamText ? " " + goalTeamText : "") + (goalKindText ? " · " + goalKindText : "");
     if (badge) { badge.hidden = !active; if (active && badge.textContent !== text) badge.textContent = text; }
     if (header) header.classList.toggle("mc-new-goal", active);
     root.querySelectorAll(".mc-pending-goal").forEach(function (node) { node.hidden = document.hidden || !pendingGoal || !pendingGoal[node.getAttribute("data-pending-side")]; });
     if (active) {
-      var expiry = centerGoalTracker.expires(id);
-      if (goalAnnouncer && expiry !== goalAnnounced) { goalAnnounced = expiry; goalAnnouncer.textContent = text; }
+      var expiry = tracker.expires(id);
+      if (goalAnnouncer && goalSeenExpiry !== goalAnnounced) { goalAnnounced = goalSeenExpiry; goalAnnouncer.textContent = text; }
       goalTimer = setTimeout(syncGoalAlert, Math.max(1, expiry - now));
     }
   }
   function resetCenterGoalAlert() {
     centerGoalTracker = createGoalTracker({durationMs: 20000, maxGapMs: 120000});
-    goalSeenExpiry = 0; goalAnnounced = 0; goalTeamText = ""; pendingGoal = null;
+    centerPenaltyTracker = createCenterPenaltyTracker();
+    goalSeenExpiry = ""; goalAnnounced = ""; goalTeamText = ""; goalKindText = ""; pendingGoal = null;
     if (goalAnnouncer) goalAnnouncer.textContent = "";
     syncGoalAlert();
   }
@@ -496,7 +557,7 @@
   }
   if (!id) { root.innerHTML = "<div class='mc-err'>اختر مباراة من <a href='" + SITE + "/p/matches-today.html'>صفحة مباريات اليوم</a> لعرض تفاصيلها.</div>"; return; }
   goalAnnouncer = document.createElement("div"); goalAnnouncer.className = "mc-sr-only";
-  goalAnnouncer.setAttribute("role", "status"); goalAnnouncer.setAttribute("aria-live", "polite"); document.body.appendChild(goalAnnouncer);
+  goalAnnouncer.setAttribute("role", "status"); goalAnnouncer.setAttribute("aria-live", "polite"); goalAnnouncer.setAttribute("aria-atomic", "true"); document.body.appendChild(goalAnnouncer);
   setInterval(updateMatchClock, 1000);
   document.addEventListener("visibilitychange", function () { if (document.hidden) resetCenterGoalAlert(); else resumeCenter(); });
   window.addEventListener("pageshow", function (e) { if (e.persisted) resetCenterGoalAlert(); resumeCenter(); });
