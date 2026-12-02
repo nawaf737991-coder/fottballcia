@@ -41,6 +41,11 @@ def listing(status):
 def check_duplicates(posts, article, marker):
     own = []
     source = Q.norm_link(article['source'])
+    since = article.get('duplicate_since', '2026-11-28')
+    patterns = article.get('duplicate_patterns', [r'سمرفيل|سامرفيل|سومرفيل|summerville', r'العضلة الخلفية|عضلة الفخذ الخلفية|hamstring'])
+    if not isinstance(patterns, list) or not patterns or not all(isinstance(p, str) and p for p in patterns):
+        raise ValueError('Reviewed duplicate patterns must be a nonempty list')
+    patterns = [re.compile(p, re.I) for p in patterns]
     for post in posts:
         body, title = post.get('content', ''), post.get('title', '')
         if marker in body:
@@ -48,10 +53,9 @@ def check_duplicates(posts, article, marker):
             continue
         same_source = source in Q.norm_link(body)
         same_title = re.sub(r'\s+', ' ', title).strip() == article['title']
-        recent = (post.get('published') or post.get('updated') or '') >= '2026-11-28'
-        player = re.search(r'سمرفيل|سامرفيل|سومرفيل|summerville', title + ' ' + body, re.I)
-        injury = re.search(r'العضلة الخلفية|عضلة الفخذ الخلفية|hamstring', title + ' ' + body, re.I)
-        if same_source or same_title or (recent and player and injury):
+        recent = (post.get('published') or post.get('updated') or '') >= since
+        semantic_match = all(pattern.search(title + ' ' + body) for pattern in patterns)
+        if same_source or same_title or (recent and semantic_match):
             raise RuntimeError('Related article already exists; no old article will be modified: ' + str(post.get('id')) + ' ' + title)
     if len(own) > 1:
         raise RuntimeError('Multiple source markers already exist')
@@ -77,7 +81,8 @@ def prepare(article):
     cover = ('<div class="post-cover" data-cover="photo-v1" data-photo-policy="photo-v1" data-image-kind="photo" data-ph="1">'
              '<img src="' + esc(article['image']) + '" alt="' + esc(article.get('image_alt', article['title'])) + '" width="1200" height="675" style="width:100%;height:auto;border-radius:12px"/>'
              '<div style="font-size:12px;color:#64748b;margin-top:6px">' + article.get('credit', '') + '</div></div>')
-    source = '<p><small>المصدر: <a href="' + esc(article['source']) + '" target="_blank" rel="noopener">بيان نادي الهلال الرسمي المؤرخ 30 نوفمبر 2026</a>.</small></p>'
+    source_label = article.get('source_label', 'بيان نادي الهلال الرسمي المؤرخ 30 نوفمبر 2026')
+    source = '<p><small>المصدر: <a href="' + esc(article['source']) + '" target="_blank" rel="noopener">' + esc(source_label) + '</a>.</small></p>'
     body = marker + '\n' + cover + '\n' + article['body'] + '\n' + source + '\n<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     title, body, description = prepare_content(article['title'], body, article['description'])
     return title, body, description, marker
