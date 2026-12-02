@@ -1,0 +1,115 @@
+{
+  "policy": "photo-v1",
+  "kind": "photo",
+  "subject_kind": "competition",
+  "subject": "Premier League",
+  "source": "https://commons.wikimedia.org/wiki/File:Premier_League_medal.jpg",
+  "credit": "Damine178",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Premier_League_medal.jpg/1280px-Premier_League_medal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "attempts": [
+    {
+      "provider": "wikipedia-commons",
+      "kind": "person",
+      "subject": "Leny Yoro",
+      "basis": "article-person",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Leny Yoro",
+          "kind": "person",
+          "files": [
+            {
+              "file": "RC_Lens_-_Lille_OSC_(08-10-2023)_12_(cropped1).jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            }
+          ],
+          "status": "miss",
+          "reason": "unverified-or-nonfree-license"
+        }
+      ],
+      "status": "miss",
+      "reason": "unverified-or-nonfree-license"
+    },
+    {
+      "provider": "wikipedia-commons",
+      "kind": "club",
+      "subject": "Manchester United",
+      "basis": "article-team",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Manchester United",
+          "kind": "club",
+          "status": "miss",
+          "reason": "no-relevant-raster-on-verified-page"
+        }
+      ],
+      "status": "miss",
+      "reason": "no-relevant-raster-on-verified-page"
+    },
+    {
+      "provider": "wikipedia-commons",
+      "kind": "club",
+      "subject": "Liverpool",
+      "basis": "article-team",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Liverpool",
+          "kind": "club",
+          "status": "miss",
+          "reason": "unverified-subject-type-or-gender"
+        }
+      ],
+      "status": "miss",
+      "reason": "unverified-subject-type-or-gender"
+    },
+    {
+      "provider": "wikipedia-commons",
+      "kind": "venue",
+      "subject": "Anfield",
+      "basis": "article-explicit-venue",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Anfield",
+          "kind": "venue",
+          "status": "miss",
+          "reason": "unverified-subject-type-or-gender"
+        }
+      ],
+      "status": "miss",
+      "reason": "unverified-subject-type-or-gender"
+    },
+    {
+      "provider": "wikipedia-commons",
+      "kind": "competition",
+      "subject": "Premier League",
+      "basis": "article-explicit-competition",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Premier League",
+          "kind": "competition",
+          "files": [
+            {
+              "file": "Premier League medal.jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:Premier_League_medal.jpg",
+              "license": "CC BY-SA 4.0",
+              "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Premier_League_medal.jpg/1280px-Premier_League_medal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Premier League",
+          "source": "https://commons.wikimedia.org/wiki/File:Premier_League_medal.jpg",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "status": "selected"
+    }
+  ]
+}
