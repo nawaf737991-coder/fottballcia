@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T14:10:14+03:00",
- "ts": 1796209814,
+ "updated": "2026-12-02T14:20:25+03:00",
+ "ts": 1796210425,
  "matches": [
   {
    "id": 1516204,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-02T11:00:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-02T11:00:00+00:00",
    "ev": []
   },
@@ -40,7 +40,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-02T11:00:00+00:00",
    "ev": []
   },
@@ -54,23 +54,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-02T11:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1565435,
-   "league": "Ukraine - Premier League",
-   "home": "Dynamo Kyiv",
-   "away": "Livyi Bereh",
-   "hl": "https://media.api-sports.io/football/teams/572.png",
-   "al": "https://media.api-sports.io/football/teams/17162.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 6,
-   "time": "2026-12-02T11:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1591088,
@@ -80,9 +75,9 @@
    "hl": "https://media.api-sports.io/football/teams/6546.png",
    "al": "https://media.api-sports.io/football/teams/6526.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T11:00:00+00:00",
    "ev": [
     {
@@ -92,6 +87,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "F. Parlak"
+    },
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Akpinar"
     }
    ]
   },
@@ -102,14 +105,22 @@
    "away": "União Leiria U19",
    "hl": "https://media.api-sports.io/football/teams/7997.png",
    "al": "https://media.api-sports.io/football/teams/26302.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-02T11:00:00+00:00",
    "ev": [
     {
      "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 11,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -125,12 +136,21 @@
    "away": "Metalist 1925 U19",
    "hl": "https://media.api-sports.io/football/teams/20240.png",
    "al": "https://media.api-sports.io/football/teams/23078.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 2,
+   "minute": 12,
    "time": "2026-12-02T11:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1629145,
@@ -142,9 +162,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T11:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1635031,
@@ -156,7 +185,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T11:00:00+00:00",
    "ev": []
   },
@@ -170,9 +199,438 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T11:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1649093,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Anadolu Üniversitesi",
+   "away": "Samsunspor",
+   "hl": "https://media.api-sports.io/football/teams/21997.png",
+   "al": "https://media.api-sports.io/football/teams/3603.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 20,
+   "time": "2026-12-02T11:00:00+00:00",
+   "ev": [
+    {
+     "m": 3,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Jarju"
+    }
+   ]
+  },
+  {
+   "id": 1611784,
+   "league": "Ukraine - U19 League",
+   "home": "Dynamo Kyiv U19",
+   "away": "Obolon' Kyiv U19",
+   "hl": "https://media.api-sports.io/football/teams/7898.png",
+   "al": "https://media.api-sports.io/football/teams/23080.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 59,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1629997,
+   "league": "World - AFC Champions League Elite",
+   "home": "Jeonbuk Motors",
+   "away": "Gamba Osaka",
+   "hl": "https://media.api-sports.io/football/teams/2762.png",
+   "al": "https://media.api-sports.io/football/teams/293.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 61,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Shota Fukuoka"
+    },
+    {
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Cho Wi-Je"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Bruno Mota"
+    }
+   ]
+  },
+  {
+   "id": 1630420,
+   "league": "World - AFC Champions League Two",
+   "home": "FC Seoul",
+   "away": "Melbourne Victory",
+   "hl": "https://media.api-sports.io/football/teams/2766.png",
+   "al": "https://media.api-sports.io/football/teams/944.png",
+   "gh": 2,
+   "ga": 2,
+   "status": "2H",
+   "minute": 63,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Guillermo May"
+    },
+    {
+     "m": 21,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Yazan Al-Arab"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jeong Hyeon-Woo"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Son Jeong-Beom"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Leonardo Ruiz"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Matthew Grimaldi"
+    }
+   ]
+  },
+  {
+   "id": 1635029,
+   "league": "Vietnam - V.League 2",
+   "home": "Dong Thap",
+   "away": "Than Quang Ninh",
+   "hl": "https://media.api-sports.io/football/teams/9164.png",
+   "al": "https://media.api-sports.io/football/teams/3679.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 65,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "V. S. Pham"
+    }
+   ]
+  },
+  {
+   "id": 1635030,
+   "league": "Vietnam - V.League 2",
+   "home": "Sanna Khanh Hoa",
+   "away": "Ho Chi Minh",
+   "hl": "https://media.api-sports.io/football/teams/3677.png",
+   "al": "https://media.api-sports.io/football/teams/3672.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 63,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 5,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Lynch"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Huy Hoang"
+    }
+   ]
+  },
+  {
+   "id": 1637496,
+   "league": "World - AFC Champions League Two",
+   "home": "Viettel",
+   "away": "Persib Bandung",
+   "hl": "https://media.api-sports.io/football/teams/3681.png",
+   "al": "https://media.api-sports.io/football/teams/2445.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 62,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Uilliam Barros Pereira"
+    }
+   ]
+  },
+  {
+   "id": 1648461,
+   "league": "Azerbaijan - Cup",
+   "home": "Araz",
+   "away": "Marafon",
+   "hl": "https://media.api-sports.io/football/teams/11238.png",
+   "al": "https://media.api-sports.io/football/teams/28532.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 48,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 41,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Q. Alizada"
+    }
+   ]
+  },
+  {
+   "id": 1649102,
+   "league": "Turkey - Türkiye Kupası",
+   "home": " Kahramanmaraş İstiklal Spor",
+   "away": "Erzurumspor FK",
+   "hl": "https://media.api-sports.io/football/teams/24601.png",
+   "al": "https://media.api-sports.io/football/teams/1009.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 62,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Kerk"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Ozturk"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "G. Kerk"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Y. Kirtay"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. I. Talay"
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "C. Dogan"
+    }
+   ]
+  },
+  {
+   "id": 1653488,
+   "league": "South-Korea - K League 2",
+   "home": "Daegu FC",
+   "away": "Hwaseong",
+   "hl": "https://media.api-sports.io/football/teams/2747.png",
+   "al": "https://media.api-sports.io/football/teams/7087.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 60,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Hwang Jae-Won"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Han Kook-Young"
+    },
+    {
+     "m": 46,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "L. Pllana"
+    },
+    {
+     "m": 47,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "L. Pllana"
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Choi Myung-Hee"
+    }
+   ]
+  },
+  {
+   "id": 1653489,
+   "league": "South-Korea - K League 2",
+   "home": "Seoul E-Land FC",
+   "away": "Busan I Park",
+   "hl": "https://media.api-sports.io/football/teams/2749.png",
+   "al": "https://media.api-sports.io/football/teams/2752.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 62,
+   "time": "2026-12-02T10:00:00+00:00",
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Kim"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kim Hee-Seung"
+    },
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Bak Jae-Yong"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jo Jun-hyun"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Cho Dong-Jae"
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Min Seong-Jun"
+    }
+   ]
   },
   {
    "id": 1649083,
@@ -183,8 +641,8 @@
    "al": "https://media.api-sports.io/football/teams/3601.png",
    "gh": 2,
    "ga": 0,
-   "status": "1H",
-   "minute": 36,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
     {
@@ -217,7 +675,7 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "E. Koyuncu"
+     "p": "Y. Sonmez"
     },
     {
      "m": 26,
@@ -225,7 +683,7 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Y. Sonmez"
+     "p": "E. Koyuncu"
     },
     {
      "m": 28,
@@ -246,8 +704,8 @@
    "al": "https://media.api-sports.io/football/teams/7402.png",
    "gh": 1,
    "ga": 0,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
     {
@@ -269,10 +727,18 @@
    "al": "https://media.api-sports.io/football/teams/6541.png",
    "gh": 0,
    "ga": 0,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "G. Karadeniz"
+    },
     {
      "m": 29,
      "x": null,
@@ -282,35 +748,12 @@
      "p": null
     },
     {
-     "m": 29,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Karadeniz"
-    }
-   ]
-  },
-  {
-   "id": 1649093,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Anadolu Üniversitesi",
-   "away": "Samsunspor",
-   "hl": "https://media.api-sports.io/football/teams/21997.png",
-   "al": "https://media.api-sports.io/football/teams/3603.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 10,
-   "time": "2026-12-02T11:00:00+00:00",
-   "ev": [
-    {
-     "m": 3,
+     "m": 43,
      "x": null,
      "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Jarju"
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Y. Ulas"
     }
    ]
   },
@@ -323,8 +766,8 @@
    "al": "https://media.api-sports.io/football/teams/6533.png",
    "gh": 1,
    "ga": 1,
-   "status": "1H",
-   "minute": 41,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
     {
@@ -354,8 +797,8 @@
    "al": "https://media.api-sports.io/football/teams/1003.png",
    "gh": 1,
    "ga": 5,
-   "status": "1H",
-   "minute": 41,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
     {
@@ -417,8 +860,8 @@
    "al": "https://media.api-sports.io/football/teams/7414.png",
    "gh": 1,
    "ga": 0,
-   "status": "1H",
-   "minute": 41,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
     {
@@ -428,6 +871,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "C. Yilmaz"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -440,8 +891,8 @@
    "al": "https://media.api-sports.io/football/teams/3605.png",
    "gh": 1,
    "ga": 0,
-   "status": "1H",
-   "minute": 41,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
     {
@@ -459,6 +910,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "E. Karakus"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Yilmaz"
     }
    ]
   },
@@ -471,8 +930,8 @@
    "al": "https://media.api-sports.io/football/teams/28703.png",
    "gh": 1,
    "ga": 1,
-   "status": "1H",
-   "minute": 39,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-02T10:30:00+00:00",
    "ev": [
     {
@@ -490,380 +949,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1611784,
-   "league": "Ukraine - U19 League",
-   "home": "Dynamo Kyiv U19",
-   "away": "Obolon' Kyiv U19",
-   "hl": "https://media.api-sports.io/football/teams/7898.png",
-   "al": "https://media.api-sports.io/football/teams/23080.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 49,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 4,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1629997,
-   "league": "World - AFC Champions League Elite",
-   "home": "Jeonbuk Motors",
-   "away": "Gamba Osaka",
-   "hl": "https://media.api-sports.io/football/teams/2762.png",
-   "al": "https://media.api-sports.io/football/teams/293.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 51,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Shota Fukuoka"
-    },
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Cho Wi-Je"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Bruno Mota"
-    }
-   ]
-  },
-  {
-   "id": 1630420,
-   "league": "World - AFC Champions League Two",
-   "home": "FC Seoul",
-   "away": "Melbourne Victory",
-   "hl": "https://media.api-sports.io/football/teams/2766.png",
-   "al": "https://media.api-sports.io/football/teams/944.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 53,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Guillermo May"
-    },
-    {
-     "m": 21,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yazan Al-Arab"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jeong Hyeon-Woo"
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Son Jeong-Beom"
-    }
-   ]
-  },
-  {
-   "id": 1635029,
-   "league": "Vietnam - V.League 2",
-   "home": "Dong Thap",
-   "away": "Than Quang Ninh",
-   "hl": "https://media.api-sports.io/football/teams/9164.png",
-   "al": "https://media.api-sports.io/football/teams/3679.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 55,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "V. S. Pham"
-    }
-   ]
-  },
-  {
-   "id": 1635030,
-   "league": "Vietnam - V.League 2",
-   "home": "Sanna Khanh Hoa",
-   "away": "Ho Chi Minh",
-   "hl": "https://media.api-sports.io/football/teams/3677.png",
-   "al": "https://media.api-sports.io/football/teams/3672.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 53,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 5,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Lynch"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Huy Hoang"
-    }
-   ]
-  },
-  {
-   "id": 1637496,
-   "league": "World - AFC Champions League Two",
-   "home": "Viettel",
-   "away": "Persib Bandung",
-   "hl": "https://media.api-sports.io/football/teams/3681.png",
-   "al": "https://media.api-sports.io/football/teams/2445.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 52,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Uilliam Barros Pereira"
-    }
-   ]
-  },
-  {
-   "id": 1649102,
-   "league": "Turkey - Türkiye Kupası",
-   "home": " Kahramanmaraş İstiklal Spor",
-   "away": "Erzurumspor FK",
-   "hl": "https://media.api-sports.io/football/teams/24601.png",
-   "al": "https://media.api-sports.io/football/teams/1009.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 52,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Kerk"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Kerk"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Ozturk"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Y. Kirtay"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "C. Dogan"
-    },
-    {
-     "m": 51,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Dogan"
-    }
-   ]
-  },
-  {
-   "id": 1653488,
-   "league": "South-Korea - K League 2",
-   "home": "Daegu FC",
-   "away": "Hwaseong",
-   "hl": "https://media.api-sports.io/football/teams/2747.png",
-   "al": "https://media.api-sports.io/football/teams/7087.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 50,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Hwang Jae-Won"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Han Kook-Young"
-    },
-    {
-     "m": 46,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Pllana"
-    },
-    {
-     "m": 47,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "L. Pllana"
-    }
-   ]
-  },
-  {
-   "id": 1653489,
-   "league": "South-Korea - K League 2",
-   "home": "Seoul E-Land FC",
-   "away": "Busan I Park",
-   "hl": "https://media.api-sports.io/football/teams/2749.png",
-   "al": "https://media.api-sports.io/football/teams/2752.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 52,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Kim"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Kim Hee-Seung"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Bak Jae-Yong"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jo Jun-hyun"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Cho Dong-Jae"
-    }
-   ]
-  },
-  {
-   "id": 1648461,
-   "league": "Azerbaijan - Cup",
-   "home": "Araz",
-   "away": "Marafon",
-   "hl": "https://media.api-sports.io/football/teams/11238.png",
-   "al": "https://media.api-sports.io/football/teams/28532.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-02T10:00:00+00:00",
-   "ev": [
-    {
-     "m": 41,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Q. Alizada"
     }
    ]
   }
