@@ -13,6 +13,7 @@ import urllib.parse
 from datetime import datetime, timedelta
 
 import sports_bot as sb
+import gulf_page_blocks as gulf
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, "data", "pages.json")
@@ -20,7 +21,8 @@ NAMES = json.load(open(os.path.join(ROOT, "names_ar.json"), encoding="utf-8"))
 CACHE = os.path.join(ROOT, "data", "names_cache.json")
 DRY = os.environ.get("DRY_RUN", "0") == "1"
 SLUG = "matches-today"
-TITLE = "مباريات اليوم ونتائجها مباشرة"
+TITLE = "مباريات اليوم والقنوات الناقلة"
+DESCRIPTION = "مواعيد مباريات اليوم ونتائجها بتوقيت السعودية، والقنوات الناقلة لكل مباراة عند توفر إعلان رسمي موثّق، مع روابط تفاصيل المباريات."
 SITE = "https://www.fottballcia.com"
 # صورة ثابتة داخل السكربت حتى لا تُمسح مع كل تحديث (تظهر كصورة مصغرة للصفحة)
 BANNER = "https://nawaf737991-coder.github.io/fottballcia/img/pages/matches-today.jpg"
@@ -111,7 +113,8 @@ def cell_status(f):
 TD = "padding:9px 6px;border-bottom:1px solid #e6ebf1;text-align:center;font-size:15px"
 
 
-def league_block(lid, items, cache):
+def league_block(lid, items, cache, *, channel_registry=None, now=None):
+    channel_registry = gulf.load_channels() if channel_registry is None else channel_registry
     f0 = items[0]
     rnd = html.escape(f0["league"].get("round") or "").replace("Regular Season - ", "الجولة ")
     rows = []
@@ -126,6 +129,9 @@ def league_block(lid, items, cache):
             f"<td style='{TD};color:#5b6b7c;font-size:13px'>{b}<br><a href='{SITE}/p/match.html?id={f['fixture']['id']}' style='font-weight:700;color:#153a5b'>تفاصيل المباراة</a></td></tr>"
             + (f"<tr><td colspan='4' style='padding:0 6px 8px;text-align:center;font-size:12px;color:#8a97a6;border-bottom:1px solid #e6ebf1'>الملعب: {venue}</td></tr>" if venue else "")
         )
+        rows.append("<tr><td colspan='4' style='padding:6px;text-align:center;font-size:13px;color:#5b6b7c;border-bottom:1px solid #e6ebf1'>"
+                    + gulf.fixture_channels_html(f["fixture"]["id"], registry=channel_registry, now=now)
+                    + "</td></tr>")
     return (f"<h3 style='margin:22px 0 8px;font-size:19px'>{html.escape(LNAME[lid])}"
             + (f" <small style='color:#8a97a6;font-weight:400'>({rnd})</small>" if rnd else "") + "</h3>"
             "<table style='width:100%;border-collapse:collapse;background:#fff;border:1px solid #e6ebf1;border-radius:10px'>"
@@ -134,13 +140,14 @@ def league_block(lid, items, cache):
             f"<th style='padding:8px'>الحالة</th></tr></thead><tbody>{''.join(rows)}</tbody></table>")
 
 
-def day_section(title, fx, cache):
+def day_section(title, fx, cache, *, channel_registry=None, now=None):
     if not fx:
         return f"<h2>{title}</h2><p>لا توجد مباريات في البطولات الكبرى والعربية المتابعة في هذا اليوم.</p>"
     groups = {}
     for f in fx:
         groups.setdefault(f["league"]["id"], []).append(f)
-    return f"<h2>{title}</h2>" + "".join(league_block(l, it, cache) for l, it in groups.items())
+    return f"<h2>{title}</h2>" + "".join(league_block(l, it, cache, channel_registry=channel_registry, now=now)
+                                       for l, it in groups.items())
 
 
 def summary(fx):
@@ -159,6 +166,13 @@ def summary(fx):
 
 def build(today_fx, tomorrow_fx, now, cache):
     tomorrow = now + timedelta(days=1)
+    channel_registry = gulf.load_channels()
+    rights_reference = ""
+    for fixture in today_fx + tomorrow_fx:
+        league = fixture["league"]
+        rights_reference = gulf.roshn_rights_block(league["id"], league.get("season"), registry=channel_registry, now=now)
+        if rights_reference:
+            break
     links = [("ترتيب الدوري السعودي", "/p/saudi-league-table.html"),
              ("ترتيب الدوري الإنجليزي", "/p/premier-league-table.html"),
              ("ترتيب الدوري الإسباني", "/p/laliga-table.html"),
@@ -168,10 +182,12 @@ def build(today_fx, tomorrow_fx, now, cache):
     rel = " · ".join(f"<a href='{SITE}{html.escape(u)}'>{t}</a>" for t, u in links)
     return f"""<div dir="rtl" style="line-height:1.9">
 <div class="separator" style="text-align:center;margin:0 0 12px"><img src="{BANNER}" alt="مباريات اليوم ونتائجها مباشرة" width="1200" height="630" style="width:100%;max-width:820px;height:auto;border-radius:12px"></div>
-<p><strong>مباريات اليوم {ar_date(now)}</strong>: جدول كامل بمواعيد ونتائج مباريات اليوم في الدوري السعودي والدوريات الأوروبية الكبرى ودوري أبطال أوروبا وآسيا والبطولات العربية، مع النتيجة المباشرة لكل مباراة. {summary(today_fx)}</p>
+<p><strong>مباريات اليوم والقنوات الناقلة — {ar_date(now)}</strong>: مواعيد ونتائج المباريات المتابعة في الدوري السعودي والدوريات الأوروبية ودوري أبطال أوروبا وآسيا والبطولات العربية. تظهر القناة لكل مباراة فقط عند توفر إعلان رسمي موثّق يخصها؛ ولا تكفي حقوق البطولة العامة لتأكيد قناة مباراة بعينها. {summary(today_fx)}</p>
 <p style="font-size:13px;color:#5b6b7c">جميع المواعيد بتوقيت مكة المكرمة (السعودية). آخر تحديث: {now.strftime('%H:%M')} - يتم تحديث الصفحة تلقائيًا خلال اليوم.</p>
-{day_section('جدول مباريات اليوم ' + ar_date(now), today_fx, cache)}
-{day_section('مباريات الغد ' + ar_date(tomorrow), tomorrow_fx, cache)}
+{day_section('جدول مباريات اليوم ' + ar_date(now), today_fx, cache, channel_registry=channel_registry, now=now)}
+{day_section('مباريات الغد ' + ar_date(tomorrow), tomorrow_fx, cache, channel_registry=channel_registry, now=now)}
+{rights_reference}
+{gulf.guide_block()}
 <h2>أسئلة شائعة عن مباريات اليوم</h2>
 <h3>ما توقيت مباريات اليوم في الجدول؟</h3>
 <p>كل المواعيد المذكورة بتوقيت السعودية (GMT+3)، ويمكنك إضافة أو طرح الفرق حسب توقيت بلدك؛ فمصر متأخرة ساعة عن السعودية، والإمارات متقدمة ساعة.</p>

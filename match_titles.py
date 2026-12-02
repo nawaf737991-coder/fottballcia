@@ -70,4 +70,16 @@ def report_title(fixture, home_ar, away_ar, league_ar, state=None):
     fid = str(fix.get("id") or "")
     seed = int(fid) if fid.isdigit() else sum(map(ord, fid))
     seed += sum(map(ord, status)) + len((state or {}).get("reports") or [])
-    return titles[seed % len(titles)]
+    concise = [title for title in titles if len(title) <= 60]
+    if not concise:
+        # Omit secondary competition wording, never truncate a team name or fact.
+        if status == "PEN":
+            fallback = f"{home} و{away}: حسم بركلات الترجيح"
+        elif gh == ga:
+            fallback = f"تعادل {home} و{away}"
+        else:
+            fallback = f"{winner} يفوز على {loser}"
+        if len(fallback) > 60:
+            raise ValueError("تحتاج أسماء الفريقين إلى عنوان مختصر معتمد دون بترها")
+        concise = [fallback]
+    return concise[seed % len(concise)]

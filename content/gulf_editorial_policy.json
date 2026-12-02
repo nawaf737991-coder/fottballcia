@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "approved_at": "2026-12-02T03:00:01+03:00",
+  "timezone": "Asia/Riyadh",
+  "additive_only": true,
+  "preserve_existing_workflow_schedules": true,
+  "preserve_published_urls": true,
+  "title_max_chars": 60,
+  "description_max_chars": 155,
+  "native_blogger_search_description_api_supported": false,
+  "new_plan_windows": [
+    "07:05",
+    "12:05",
+    "18:05",
+    "23:05"
+  ],
+  "existing_news_schedule": "hourly at minute 17 UTC; unchanged",
+  "existing_pages_schedule": "every hour at minutes 07 and 37 UTC; unchanged",
+  "daily_review_drafts": 3,
+  "first_week_topic_ids": [
+    7,
+    8,
+    15,
+    16
+  ],
+  "ongoing_topic_ids": [
+    6,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20
+  ],
+  "exceptions_scope": "Saudi/Gulf content plan only; no global relaxation of old match-report gates",
+  "allow_search_keyword_maw3id": true,
+  "allow_verified_future_fixtures": true,
+  "derby_lead_hours": 48,
+  "round_summary": "one new article per complete official Saudi league round; no standalone ordinary-match reports",
+  "reused_pages": {
+    "7": "https://www.fottballcia.com/p/saudi-league-table.html",
+    "8": "https://www.fottballcia.com/p/saudi-league-table.html#top-scorers",
+    "16": "https://www.fottballcia.com/p/matches-today.html",
+    "20_epl": "https://www.fottballcia.com/p/premier-league-table.html",
+    "20_ucl": "https://www.fottballcia.com/p/champions-league-table.html"
+  },
+  "news_topics_17_18_19": "Use the existing news writer and its duplicate checks, sources, importance filters and draft quota; prioritize eligible Saudi/AFC/Ronaldo-with-Al-Nassr/transfer stories instead of adding a competing writer.",
+  "images": "Existing photo-first policy remains: relevant licensed photo, verified logo, then approved navy fallback.",
+  "unannounced_data": "Never fabricate final squad, draw, ticket prices, exact broadcasters, fixture time or venue. Publish only a useful verified guide or hold the topic until official facts exist.",
+  "priority_override_at": "2026-12-02T03:06:07+03:00",
+  "deferred_topic_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "asian_cup_auto_resume": true,
+  "asian_cup_trigger": "Revised official schedule is verified and sufficient trustworthy data exists; no extra owner reminder required."
+}

@@ -11,6 +11,7 @@ import os
 from datetime import datetime
 
 import sports_bot as sb
+from gulf_page_blocks import truncate_words
 from matches_page import CACHE, NAMES, SITE, STATE, load, save
 
 DRY = os.environ.get("DRY_RUN", "0") == "1"
@@ -125,7 +126,14 @@ def season_label(s):
 
 
 def title_of(lid, season):
-    return f"ترتيب {PAGES[lid][1]} {season_label(season)} وقائمة الهدافين"
+    if lid == 307:
+        return truncate_words(f"ترتيب دوري روشن السعودي {season_label(season)} والهدافين")
+    return truncate_words(f"ترتيب {PAGES[lid][1]} {season_label(season)} وقائمة الهدافين")
+
+
+def description_of(lid, season):
+    """Candidate metadata for the metadata owner; not a Blogger API field."""
+    return truncate_words(f"ترتيب {PAGES[lid][1]} موسم {season_label(season)} بالنقاط والمباريات وفارق الأهداف، مع قائمة الهدافين في الصفحة نفسها.", 155)
 
 
 def build(lg, cache, now, others):
@@ -162,10 +170,10 @@ def build(lg, cache, now, others):
 <p style="font-size:13px;color:#5b6b7c">آخر تحديث: {now.strftime('%Y-%m-%d %H:%M')} بتوقيت السعودية.</p>
 <h2>جدول ترتيب {full} {season}</h2>
 {standings_table(rows, cache, lid)}
-<h2>ترتيب هدافي {full} {season}</h2>
+<h2 id="top-scorers">ترتيب هدافي {full} {season}</h2>
 {scorers_table(sc, cache)}
 {faq}
-<p>تابع أيضًا: <a href="{SITE}/p/matches-today.html">مباريات اليوم ونتائجها مباشرة</a> · {rel}</p>
+<p>تابع أيضًا: <a href="{SITE}/p/matches-today.html">مباريات اليوم والقنوات الناقلة</a> · {rel}</p>
 </div>"""
 
 
@@ -209,8 +217,8 @@ def main():
     for lg in leagues:
         slug = PAGES[lg["id"]][0]
         content = build(lg, cache, now, others)
-        sig = hashlib.md5(json.dumps([lg["table"], lg.get("scorers"), sorted(others)], ensure_ascii=False).encode()
-                          + str(len(cache)).encode() + b"v5").hexdigest()
+        sig = hashlib.md5(json.dumps([lg["season"], lg["table"], lg.get("scorers"), sorted(others)], ensure_ascii=False).encode()
+                          + str(len(cache)).encode() + b"v6-gulf").hexdigest()
         if DRY:
             open(f"/tmp/table_{slug}.html", "w", encoding="utf-8").write(content)
             print("DRY:", slug)
@@ -238,7 +246,7 @@ def main():
         if lid in have or DRY:
             continue
         rec = ids.get(slug) or {}
-        if rec.get("sig") == "placeholder-v1":
+        if rec.get("sig") == "placeholder-v2-gulf":
             continue
         rel = " · ".join(f"<a href='{SITE}/p/{PAGES[o][0]}.html'>ترتيب {PAGES[o][1]}</a>" for o in others)
         content = f"""<div dir="rtl" style="line-height:1.9">
@@ -256,8 +264,9 @@ def main():
             page = api("/pages", "POST", {"title": slug.replace("-", " "), "content": content})
             pid = page["id"]
             print("أُنشئت صفحة مؤقتة:", page.get("url"))
-        api(f"/pages/{pid}", "PATCH", {"title": f"ترتيب {full} وقائمة الهدافين", "content": content})
-        ids[slug] = {"id": pid, "sig": "placeholder-v1"}
+        title = "ترتيب دوري روشن السعودي والهدافين" if lid == 307 else f"ترتيب {full} وقائمة الهدافين"
+        api(f"/pages/{pid}", "PATCH", {"title": truncate_words(title), "content": content})
+        ids[slug] = {"id": pid, "sig": "placeholder-v2-gulf"}
         save(STATE, st)
         print("صفحة مؤقتة:", slug)
 

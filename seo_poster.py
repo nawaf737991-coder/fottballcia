@@ -33,6 +33,7 @@ import sports_bot as sb
 import quality as Q
 from match_policy import major_reasons, is_major_match, is_today_fixture
 from match_titles import report_title
+from content_seo import prepare_content, NATIVE_SEARCH_DESCRIPTION_SUPPORTED
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, "data", "seo_state.json")
@@ -83,7 +84,13 @@ def slug_words(text, n=8):
     words = [w for w in words if w not in stop and (len(w) > 1 or w.isdigit())][:n]
     return " ".join(words) if len(words) >= 2 else ""
 _last = {}
-def publish(title, content, labels, slug="", draft=None):
+def publish(title, content, labels, slug="", draft=None, *, description=None):
+    # New posts only: validate before DRY or any Blogger call. Never migrate old posts.
+    title, content, desc = prepare_content(title, content, description)
+    if slug and len(slug) > 60:
+        raise ValueError("Initial permalink title exceeds 60 Unicode characters; supply a shorter slug")
+    _last["description"] = desc  # Available for manual native Search Description entry.
+    _last["native_search_description_supported"] = NATIVE_SEARCH_DESCRIPTION_SUPPORTED
     draft = DRAFT if draft is None else draft
     if DRY:
         print("=== DRY ===", title, "| slug:", slug, labels)
@@ -1126,7 +1133,9 @@ def _collect(seen, recent):
             if sc < 1:
                 continue  # خبر غير مهم: لا نكتب عنه
             cands.append((sc, link, key, title, desc))
-    cands.sort(key=lambda c: -c[0])
+    # Regional order only: existing eligibility, duplicate and quota gates remain.
+    from gulf_editorial import gulf_priority
+    cands.sort(key=lambda c: (-gulf_priority(c[3], c[4]), -c[0]))
     return cands
 def ai_dup(title, intro, titles):
     """يسأل الذكاء الاصطناعي: هل الخبر الجديد نفس قصة أحد العناوين المنشورة (حتى لو اختلفت الصياغة)؟"""

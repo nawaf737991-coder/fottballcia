@@ -1,0 +1,96 @@
+name: gulf-content-plan
+
+on:
+  schedule:
+    # Asia/Riyadh: 07:05, 12:05, 18:05, 23:05. Existing workflows are unchanged.
+    - cron: "5 4,9,15,20 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "bootstrap | run"
+        type: choice
+        options: [bootstrap, run]
+        default: run
+      dry:
+        description: "1 = inspect without publishing; 0 = apply verified content"
+        type: choice
+        options: ["1", "0"]
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  # Share the existing article writer's lock to avoid concurrent publication.
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GULF_MODE: ${{ inputs.mode || 'run' }}
+      GULF_DRY: ${{ inputs.dry || '0' }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install official schedule reader
+        run: pip install --disable-pip-version-check 'pypdf>=6,<7'
+      - name: Verify additive content safeguards
+        run: |
+          python3 -m unittest discover -s tests -p 'test_gulf_*.py'
+          python3 -m unittest discover -s tests -p 'test_content_seo.py'
+          python3 -m unittest discover -s tests -p 'test_asian_cup_watch.py'
+      - name: Inspect existing pages and proposed changes without writes
+        run: python3 -u gulf_content.py "$GULF_MODE" --dry
+      - name: Save pre-publication inspection and backups
+        uses: actions/upload-artifact@v4
+        with:
+          name: gulf-content-before-${{ github.run_id }}
+          path: |
+            /tmp/gulf-before/
+            /tmp/gulf-output.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Apply verified additive content
+        if: env.GULF_DRY != '1'
+        run: python3 -u gulf_content.py "$GULF_MODE" --apply
+      - name: Save verification and descriptions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gulf-content-result-${{ github.run_id }}
+          path: |
+            /tmp/gulf-before/
+            /tmp/gulf-output.json
+            data/gulf_content_state.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Save only this plan's state
+        if: always() && env.GULF_DRY != '1'
+        run: |
+          set -euo pipefail
+          test -f data/gulf_content_state.json || exit 0
+          cp data/gulf_content_state.json /tmp/gulf-content-state.json
+          git config user.name "fottballcia-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp /tmp/gulf-content-state.json data/gulf_content_state.json
+            git add data/gulf_content_state.json
+            git diff --staged --quiet && exit 0
+            git commit -q -m "Update Gulf content plan state"
+            if git push -q origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
