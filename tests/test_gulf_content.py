@@ -113,6 +113,39 @@ class GulfContentTests(unittest.TestCase):
     def writes(self, method):
         return [c for c in self.api.writes if c[1] == method]
 
+    def test_native_page_get_omits_status_but_insert_returns_live(self):
+        class NativeBlogger(Blogger):
+            def __call__(self, path, method="GET", data=None, **params):
+                result = super().__call__(path, method, data, **params)
+                if method == "POST":
+                    result["status"] = "LIVE"
+                elif method == "GET" and len(path.strip("/").split("/")) == 2:
+                    result.pop("status", None)
+                return result
+        self.api = NativeBlogger()
+        self.plan([entry()])
+        engine = self.engine(True)
+        engine.run("bootstrap")
+        self.assertEqual(engine.state["entries"]["schedule1"]["status"], "published")
+        self.assertEqual(len(self.writes("POST")), 1)
+        self.assertEqual(len(self.writes("PATCH")), 1)
+        self.assertEqual(next(iter(self.api.data["page"].values()))["title"], entry()["title"])
+
+    def test_missing_status_does_not_prove_live_if_page_is_not_in_live_listing(self):
+        class UnlistedBlogger(Blogger):
+            def __call__(self, path, method="GET", data=None, **params):
+                result = super().__call__(path, method, data, **params)
+                if method == "GET" and len(path.strip("/").split("/")) == 1:
+                    result["items"] = []
+                return result
+        self.api = UnlistedBlogger()
+        self.plan([entry()])
+        engine = self.engine(True)
+        with self.assertRaisesRegex(ValueError, "absent from Blogger's live"):
+            engine.run("bootstrap")
+        self.assertNotEqual(engine.state["entries"]["schedule1"].get("status"), "published")
+        self.assertEqual(len(self.writes("POST")), 1)
+
     def own(self, resource, e, engine):
         kind = e.get("kind", "page")
         resource = copy.deepcopy(resource)
@@ -165,7 +198,9 @@ class GulfContentTests(unittest.TestCase):
         page = next(iter(self.api.data["page"].values()))
         self.assertEqual(page["title"], entry()["title"])
         self.assertEqual(page["url"], g.SITE + "/p/asia-cup-2027-schedule.html")
-        self.assertEqual(self.api.calls[-1][0], "/pages/1001")
+        self.assertEqual(self.api.calls[-2][0], "/pages/1001")
+        self.assertEqual(self.api.calls[-1][0], "/pages")
+        self.assertEqual(self.api.calls[-1][3]["status"], "live")
 
     def test_rerun_is_idempotent(self):
         self.plan([entry()])

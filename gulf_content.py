@@ -57,6 +57,10 @@ def digest(value):
 
 def signature(obj):
     fields = {k: obj.get(k) for k in ("id", "url", "title", "content", "labels", "status", "published")}
+    # Page insert returns LIVE but pages.get omits status. An explicit DRAFT
+    # stays distinct; publication is separately proven using the live listing.
+    if "status" not in obj:
+        fields["status"] = "LIVE"
     # Blogger insert truncates published to seconds, while a subsequent GET
     # returns milliseconds. Compare the same instant at supported precision,
     # not transport formatting. Other mutable content remains byte-sensitive.
@@ -286,6 +290,11 @@ class Engine:
             raise ValueError("Blogger readback does not match submitted content")
         if readback.get("status", "LIVE") != "LIVE":
             raise ValueError("Readback is not a live publication")
+        if "status" not in readback:
+            live = self.listing(kind, refresh=True)
+            if not any(str(p.get("id")) == str(readback["id"]) and p.get("url") == readback["url"]
+                       and p.get("status", "LIVE") == "LIVE" for p in live):
+                raise ValueError("Readback is absent from Blogger's live publications")
         self.state["entries"][key] = dict(kind=kind, slug=slug, id=str(readback["id"]), url=readback["url"],
             hash=signature(readback), revision=revision, dynamic=dynamic, fixture=fixture, status="published")
         if fixture is not None:
