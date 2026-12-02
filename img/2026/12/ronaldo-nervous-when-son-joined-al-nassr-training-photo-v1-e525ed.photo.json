@@ -1,0 +1,45 @@
+{
+  "policy": "photo-v1",
+  "kind": "photo",
+  "subject_kind": "person",
+  "subject": "Cristiano Ronaldo",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Cristiano_Ronaldo%22_(5098214382).jpg",
+  "credit": "Jan S0L0",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%22Cristiano_Ronaldo%22_%285098214382%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "attempts": [
+    {
+      "provider": "wikipedia-commons",
+      "kind": "person",
+      "subject": "Cristiano Ronaldo",
+      "basis": "article-person",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Cristiano Ronaldo",
+          "kind": "person",
+          "files": [
+            {
+              "file": "Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "\"Cristiano Ronaldo\" (5098214382).jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:%22Cristiano_Ronaldo%22_(5098214382).jpg",
+              "license": "CC BY-SA 2.0",
+              "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%22Cristiano_Ronaldo%22_%285098214382%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Cristiano Ronaldo",
+          "source": "https://commons.wikimedia.org/wiki/File:%22Cristiano_Ronaldo%22_(5098214382).jpg",
+          "license": "CC BY-SA 2.0"
+        }
+      ],
+      "status": "selected"
+    }
+  ]
+}

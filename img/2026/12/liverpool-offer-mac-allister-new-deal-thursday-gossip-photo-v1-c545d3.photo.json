@@ -1,0 +1,55 @@
+{
+  "policy": "photo-v1",
+  "kind": "photo",
+  "subject_kind": "person",
+  "subject": "Alexis Mac Allister",
+  "source": "https://commons.wikimedia.org/wiki/File:Alexis_Mac_Allister_WC_2022.jpg",
+  "credit": "Hossein Zohrevand",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Alexis_Mac_Allister_WC_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "attempts": [
+    {
+      "provider": "wikipedia-commons",
+      "kind": "person",
+      "subject": "Alexis Mac Allister",
+      "basis": "article-person",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Alexis Mac Allister",
+          "kind": "person",
+          "files": [
+            {
+              "file": "Alexis_Mac_Allister_Argentina_v_Spain_19_July_2026-162_(cropped).jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Alexis Mac Allister 04012026 (3).jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Alexis Mac Allister Argentina v Spain 19 July 2026-162 (cropped).jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Alexis Mac Allister WC 2022.jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:Alexis_Mac_Allister_WC_2022.jpg",
+              "license": "CC BY 4.0",
+              "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Alexis_Mac_Allister_WC_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Alexis Mac Allister",
+          "source": "https://commons.wikimedia.org/wiki/File:Alexis_Mac_Allister_WC_2022.jpg",
+          "license": "CC BY 4.0"
+        }
+      ],
+      "status": "selected"
+    }
+  ]
+}
