@@ -1,6 +1,13 @@
 {
   "policy": "photo-v1",
-  "kind": "navy",
+  "kind": "photo",
+  "subject_kind": "venue",
+  "subject": "Stadium",
+  "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+  "credit": "A Cricket Premi",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Narendra_Modi_Stadium_view_from_the_gallery.jpg/1280px-Narendra_Modi_Stadium_view_from_the_gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "attempts": [
     {
       "provider": "wikipedia-commons",
@@ -13,11 +20,11 @@
           "subject": "Liverpool",
           "kind": "club",
           "status": "miss",
-          "reason": "lookup-failed:HTTPError"
+          "reason": "unverified-subject-type-or-gender"
         }
       ],
       "status": "miss",
-      "reason": "lookup-failed:HTTPError"
+      "reason": "unverified-subject-type-or-gender"
     },
     {
       "provider": "wikipedia-commons",
@@ -30,11 +37,11 @@
           "subject": "Arsenal",
           "kind": "club",
           "status": "miss",
-          "reason": "lookup-failed:HTTPError"
+          "reason": "unverified-subject-type-or-gender"
         }
       ],
       "status": "miss",
-      "reason": "lookup-failed:HTTPError"
+      "reason": "unverified-subject-type-or-gender"
     },
     {
       "provider": "wikipedia-commons",
@@ -46,45 +53,22 @@
           "provider": "wikipedia-commons",
           "subject": "Stadium",
           "kind": "venue",
-          "status": "miss",
-          "reason": "lookup-failed:HTTPError"
+          "files": [
+            {
+              "file": "Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+              "license": "CC BY-SA 4.0",
+              "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Narendra_Modi_Stadium_view_from_the_gallery.jpg/1280px-Narendra_Modi_Stadium_view_from_the_gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Stadium",
+          "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+          "license": "CC BY-SA 4.0"
         }
       ],
-      "status": "miss",
-      "reason": "lookup-failed:HTTPError"
-    },
-    {
-      "provider": "wikipedia-commons",
-      "kind": "competition",
-      "subject": "Premier League",
-      "basis": "fixture-league",
-      "verification": [
-        {
-          "provider": "wikipedia-commons",
-          "subject": "Premier League",
-          "kind": "competition",
-          "status": "miss",
-          "reason": "lookup-failed:HTTPError"
-        }
-      ],
-      "status": "miss",
-      "reason": "lookup-failed:HTTPError"
-    },
-    {
-      "provider": "api-football-known-logo",
-      "kind": "logo",
-      "subject": "Liverpool",
-      "status": "miss",
-      "reason": "logo-failed:ValueError"
-    },
-    {
-      "provider": "api-football-known-logo",
-      "kind": "logo",
-      "subject": "Arsenal",
-      "status": "miss",
-      "reason": "no-known-or-downloadable-logo"
+      "status": "selected"
     }
-  ],
-  "fallback_reason": "no-suitable-verified-photo-or-known-logo",
-  "selected_url": "image.png"
+  ]
 }
