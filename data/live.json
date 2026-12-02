@@ -1,38 +1,7 @@
 {
- "updated": "2026-12-02T04:10:20+03:00",
- "ts": 1796173820,
+ "updated": "2026-12-02T04:20:30+03:00",
+ "ts": 1796174430,
  "matches": [
-  {
-   "id": 1645560,
-   "league": "Bolivia - Primera División",
-   "home": "Real Potosí",
-   "away": "Universitario de Vinto",
-   "hl": "https://media.api-sports.io/football/teams/3708.png",
-   "al": "https://media.api-sports.io/football/teams/17762.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-01T23:30:00+00:00",
-   "ev": [
-    {
-     "m": 26,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Fran Supayabe Alpiri"
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Oswaldo Blanco"
-    }
-   ]
-  },
   {
    "id": 1648039,
    "league": "World - CONCACAF Caribbean Club Championship",
@@ -43,7 +12,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-02T00:00:00+00:00",
    "ev": [
     {
@@ -61,85 +30,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Warner Brown"
-    }
-   ]
-  },
-  {
-   "id": 1651155,
-   "league": "Colombia - Primera A",
-   "home": "Bucaramanga",
-   "away": "Deportivo Cali",
-   "hl": "https://media.api-sports.io/football/teams/1131.png",
-   "al": "https://media.api-sports.io/football/teams/1127.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-01T23:20:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Daniel Giraldo"
     },
     {
-     "m": 21,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Carlos Romaña"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Emerson Batalla"
-    },
-    {
-     "m": 44,
+     "m": 50,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Fredy Salazar"
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nicolás Benedetti"
-    },
-    {
-     "m": 47,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Pedro Gallese"
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Emerson Batalla"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "Carlos Romaña"
+     "p": "Akeem Mullings"
     }
    ]
   },
@@ -150,10 +48,10 @@
    "away": "Anzoátegui FC",
    "hl": "https://media.api-sports.io/football/teams/2807.png",
    "al": "https://media.api-sports.io/football/teams/18806.png",
-   "gh": 2,
+   "gh": 4,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-01T23:30:00+00:00",
    "ev": [
     {
@@ -219,6 +117,53 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1645560,
+   "league": "Bolivia - Primera División",
+   "home": "Real Potosí",
+   "away": "Universitario de Vinto",
+   "hl": "https://media.api-sports.io/football/teams/3708.png",
+   "al": "https://media.api-sports.io/football/teams/17762.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-01T23:30:00+00:00",
+   "ev": [
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Fran Supayabe Alpiri"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Oswaldo Blanco"
     }
    ]
   }
