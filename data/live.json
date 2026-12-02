@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T02:40:14+03:00",
- "ts": 1796254814,
+ "updated": "2026-12-03T02:50:21+03:00",
+ "ts": 1796255421,
  "matches": [
   {
    "id": 1650306,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -43,9 +43,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-02T23:20:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1653366,
@@ -57,7 +66,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 34,
+   "minute": 44,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": []
   },
@@ -69,9 +78,9 @@
    "hl": "https://media.api-sports.io/football/teams/1929.png",
    "al": "https://media.api-sports.io/football/teams/1948.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 35,
+   "minute": 45,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -81,6 +90,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "A. Quintana"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -92,9 +109,9 @@
    "hl": "https://media.api-sports.io/football/teams/10476.png",
    "al": "https://media.api-sports.io/football/teams/1183.png",
    "gh": 1,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -160,6 +177,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Carlos Caballero"
+    },
+    {
+     "m": 90,
+     "x": 1,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Iván Maggi"
     }
    ]
   },
@@ -173,7 +198,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-02T22:30:00+00:00",
    "ev": [
     {
@@ -199,6 +224,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Tommy Tobar"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Tommy Tobar"
     }
    ]
   },
@@ -209,10 +242,10 @@
    "away": "Colo Colo",
    "hl": "https://media.api-sports.io/football/teams/2320.png",
    "al": "https://media.api-sports.io/football/teams/2315.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 4,
    "status": "2H",
-   "minute": 78,
+   "minute": 88,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -294,6 +327,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "L. Pastran"
+    },
+    {
+     "m": 88,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -305,9 +346,9 @@
    "hl": "https://media.api-sports.io/football/teams/5644.png",
    "al": "https://media.api-sports.io/football/teams/2322.png",
    "gh": 2,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -349,6 +390,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "F. Baez"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Torres"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
