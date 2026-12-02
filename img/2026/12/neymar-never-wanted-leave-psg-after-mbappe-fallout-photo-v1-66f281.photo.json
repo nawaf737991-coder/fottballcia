@@ -1,0 +1,45 @@
+{
+  "policy": "photo-v1",
+  "kind": "photo",
+  "subject_kind": "person",
+  "subject": "Neymar",
+  "source": "https://commons.wikimedia.org/wiki/File:Amigos_de_Neymar_vs._Sele%C3%A7%C3%A3o_Baiana_03.jpg",
+  "credit": "bahianoticias",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Amigos_de_Neymar_vs._Sele%C3%A7%C3%A3o_Baiana_03.jpg/1280px-Amigos_de_Neymar_vs._Sele%C3%A7%C3%A3o_Baiana_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "attempts": [
+    {
+      "provider": "wikipedia-commons",
+      "kind": "person",
+      "subject": "Neymar",
+      "basis": "article-person",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Neymar",
+          "kind": "person",
+          "files": [
+            {
+              "file": "Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Amigos de Neymar vs. Seleção Baiana 03.jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:Amigos_de_Neymar_vs._Sele%C3%A7%C3%A3o_Baiana_03.jpg",
+              "license": "CC BY 2.0",
+              "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Amigos_de_Neymar_vs._Sele%C3%A7%C3%A3o_Baiana_03.jpg/1280px-Amigos_de_Neymar_vs._Sele%C3%A7%C3%A3o_Baiana_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Neymar",
+          "source": "https://commons.wikimedia.org/wiki/File:Amigos_de_Neymar_vs._Sele%C3%A7%C3%A3o_Baiana_03.jpg",
+          "license": "CC BY 2.0"
+        }
+      ],
+      "status": "selected"
+    }
+  ]
+}
