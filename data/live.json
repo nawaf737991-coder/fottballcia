@@ -1,53 +1,7 @@
 {
- "updated": "2026-12-02T18:40:33+03:00",
- "ts": 1796226033,
+ "updated": "2026-12-02T18:50:29+03:00",
+ "ts": 1796226629,
  "matches": [
-  {
-   "id": 1590108,
-   "league": "Albania - Superliga",
-   "home": "Skenderbeu Korce",
-   "away": "Vora",
-   "hl": "https://media.api-sports.io/football/teams/605.png",
-   "al": "https://media.api-sports.io/football/teams/3340.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 39,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1598755,
-   "league": "Portugal - Liga Revelação U23",
-   "home": "Estrela U23",
-   "away": "Rio Ave U23",
-   "hl": "https://media.api-sports.io/football/teams/19824.png",
-   "al": "https://media.api-sports.io/football/teams/15468.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 37,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
   {
    "id": 1628581,
    "league": "Nigeria - NPFL",
@@ -56,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/22585.png",
    "al": "https://media.api-sports.io/football/teams/5192.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 37,
+   "minute": 45,
    "time": "2026-12-02T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 39,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Innocent"
+    }
+   ]
   },
   {
    "id": 1640306,
@@ -72,7 +35,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 38,
+   "minute": 45,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": [
     {
@@ -82,68 +45,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Kalosha"
-    }
-   ]
-  },
-  {
-   "id": 1640310,
-   "league": "Egypt - League Cup",
-   "home": "Ceramica Cleopatra",
-   "away": "Ghazl El Mehalla",
-   "hl": "https://media.api-sports.io/football/teams/14651.png",
-   "al": "https://media.api-sports.io/football/teams/13819.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Gwargis"
     },
     {
-     "m": 32,
+     "m": 39,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "A. Gomaa"
+     "p": "H. Temsah"
     },
     {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. El Maghraby"
-    }
-   ]
-  },
-  {
-   "id": 1648463,
-   "league": "Azerbaijan - Cup",
-   "home": "Cəbrayıl",
-   "away": "Şamaxı FK",
-   "hl": "https://media.api-sports.io/football/teams/22789.png",
-   "al": "https://media.api-sports.io/football/teams/666.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 32,
-     "x": null,
+     "m": 45,
+     "x": 1,
      "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Suleymanov"
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -157,7 +74,7 @@
    "gh": 0,
    "ga": 3,
    "status": "1H",
-   "minute": 38,
+   "minute": 45,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": [
     {
@@ -187,99 +104,6 @@
    ]
   },
   {
-   "id": 1649103,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Kocaelispor",
-   "away": "Serik Spor",
-   "hl": "https://media.api-sports.io/football/teams/7411.png",
-   "al": "https://media.api-sports.io/football/teams/7421.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "1H",
-   "minute": 42,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 27,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Aye"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Aye"
-    }
-   ]
-  },
-  {
-   "id": 1649633,
-   "league": "Jordan - League",
-   "home": "Doqarah",
-   "away": "Al Buqa'a",
-   "hl": "https://media.api-sports.io/football/teams/22188.png",
-   "al": "https://media.api-sports.io/football/teams/4530.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Abu Hashhash"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Ghatasha"
-    }
-   ]
-  },
-  {
-   "id": 1651870,
-   "league": "Serbia - Cup",
-   "home": "Teleoptik",
-   "away": "FK Partizan",
-   "hl": "https://media.api-sports.io/football/teams/2645.png",
-   "al": "https://media.api-sports.io/football/teams/573.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 38,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "I. Zubairu"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Markisic"
-    }
-   ]
-  },
-  {
    "id": 1653472,
    "league": "Belarus - Premier League",
    "home": "Arsenal",
@@ -289,7 +113,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
+   "minute": 45,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": [
     {
@@ -307,53 +131,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "nikolay sotnikov"
-    }
-   ]
-  },
-  {
-   "id": 1558999,
-   "league": "Slovenia - 2. SNL",
-   "home": "Brežice",
-   "away": "Ilirija",
-   "hl": "https://media.api-sports.io/football/teams/4369.png",
-   "al": "https://media.api-sports.io/football/teams/4381.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T14:00:00+00:00",
-   "ev": [
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
     },
     {
-     "m": 51,
+     "m": 39,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 90,
-     "x": 1,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Dzambolat·Tsallagov"
     }
    ]
   },
@@ -367,7 +152,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
@@ -390,7 +175,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 67,
+   "minute": 77,
    "time": "2026-12-02T14:15:00+00:00",
    "ev": [
     {
@@ -421,7 +206,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-02T14:30:00+00:00",
    "ev": [
     {
@@ -444,7 +229,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
@@ -475,7 +260,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
@@ -506,7 +291,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-02T14:30:00+00:00",
    "ev": [
     {
@@ -529,7 +314,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-02T14:30:00+00:00",
    "ev": [
     {
@@ -568,7 +353,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-02T14:30:00+00:00",
    "ev": [
     {
@@ -598,6 +383,45 @@
    ]
   },
   {
+   "id": 1651127,
+   "league": "South-Africa - Cup",
+   "home": "Magesi",
+   "away": "Hope FC",
+   "hl": "https://media.api-sports.io/football/teams/19999.png",
+   "al": "https://media.api-sports.io/football/teams/28235.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "ET",
+   "minute": 110,
+   "time": "2026-12-02T13:30:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "T. Gamildien"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "N. Mashego"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
    "id": 1651131,
    "league": "South-Africa - Cup",
    "home": "Upington City",
@@ -606,8 +430,8 @@
    "al": "https://media.api-sports.io/football/teams/10569.png",
    "gh": 3,
    "ga": 3,
-   "status": "BT",
-   "minute": null,
+   "status": "ET",
+   "minute": 95,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -661,25 +485,95 @@
    ]
   },
   {
-   "id": 1651127,
-   "league": "South-Africa - Cup",
-   "home": "Magesi",
-   "away": "Hope FC",
-   "hl": "https://media.api-sports.io/football/teams/19999.png",
-   "al": "https://media.api-sports.io/football/teams/28235.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "ET",
-   "minute": 100,
-   "time": "2026-12-02T13:30:00+00:00",
+   "id": 1590108,
+   "league": "Albania - Superliga",
+   "home": "Skenderbeu Korce",
+   "away": "Vora",
+   "hl": "https://media.api-sports.io/football/teams/605.png",
+   "al": "https://media.api-sports.io/football/teams/3340.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T15:00:00+00:00",
    "ev": [
     {
-     "m": 14,
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1598755,
+   "league": "Portugal - Liga Revelação U23",
+   "home": "Estrela U23",
+   "away": "Rio Ave U23",
+   "hl": "https://media.api-sports.io/football/teams/19824.png",
+   "al": "https://media.api-sports.io/football/teams/15468.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": null
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1640310,
+   "league": "Egypt - League Cup",
+   "home": "Ceramica Cleopatra",
+   "away": "Ghazl El Mehalla",
+   "hl": "https://media.api-sports.io/football/teams/14651.png",
+   "al": "https://media.api-sports.io/football/teams/13819.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "P. Gwargis"
+    },
+    {
+     "m": 32,
      "x": null,
      "s": "a",
      "t": "Card",
-     "d": "Red Card",
-     "p": "T. Gamildien"
+     "d": "Yellow Card",
+     "p": "A. Gomaa"
     },
     {
      "m": 38,
@@ -687,15 +581,139 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "N. Mashego"
+     "p": "M. El Maghraby"
     },
     {
-     "m": 50,
+     "m": 45,
+     "x": 4,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1648463,
+   "league": "Azerbaijan - Cup",
+   "home": "Cəbrayıl",
+   "away": "Şamaxı FK",
+   "hl": "https://media.api-sports.io/football/teams/22789.png",
+   "al": "https://media.api-sports.io/football/teams/666.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 32,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "E. Suleymanov"
+    }
+   ]
+  },
+  {
+   "id": 1649103,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Kocaelispor",
+   "away": "Serik Spor",
+   "hl": "https://media.api-sports.io/football/teams/7411.png",
+   "al": "https://media.api-sports.io/football/teams/7421.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Aye"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Aye"
+    }
+   ]
+  },
+  {
+   "id": 1649633,
+   "league": "Jordan - League",
+   "home": "Doqarah",
+   "away": "Al Buqa'a",
+   "hl": "https://media.api-sports.io/football/teams/22188.png",
+   "al": "https://media.api-sports.io/football/teams/4530.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Abu Hashhash"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Ghatasha"
+    }
+   ]
+  },
+  {
+   "id": 1651870,
+   "league": "Serbia - Cup",
+   "home": "Teleoptik",
+   "away": "FK Partizan",
+   "hl": "https://media.api-sports.io/football/teams/2645.png",
+   "al": "https://media.api-sports.io/football/teams/573.png",
+   "gh": 2,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Zubairu"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Markisic"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Markisic"
     }
    ]
   }
