@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "plans": {
+    "2026-12-02": {
+      "fixtures": [
+        {
+          "fixture": {
+            "id": 1557495,
+            "referee": "Darren England",
+            "timezone": "Asia/Riyadh",
+            "date": "2026-12-02T23:15:00+03:00",
+            "timestamp": 1796242500,
+            "periods": {
+              "first": null,
+              "second": null
+            },
+            "venue": {
+              "id": 562,
+              "name": "St James' Park",
+              "city": "Newcastle upon Tyne"
+            },
+            "status": {
+              "long": "First Half",
+              "short": "1H",
+              "elapsed": 41,
+              "extra": null
+            }
+          },
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "logo": "https://media.api-sports.io/football/leagues/39.png",
+            "flag": "https://media.api-sports.io/flags/gb-eng.svg",
+            "season": 2026,
+            "round": "Regular Season - 13",
+            "standings": true
+          },
+          "teams": {
+            "home": {
+              "id": 34,
+              "name": "Newcastle",
+              "logo": "https://media.api-sports.io/football/teams/34.png",
+              "winner": true
+            },
+            "away": {
+              "id": 33,
+              "name": "Manchester United",
+              "logo": "https://media.api-sports.io/football/teams/33.png",
+              "winner": false
+            }
+          },
+          "goals": {
+            "home": 1,
+            "away": 0
+          },
+          "score": {
+            "halftime": {
+              "home": 1,
+              "away": 0
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          }
+        },
+        {
+          "fixture": {
+            "id": 1570555,
+            "referee": null,
+            "timezone": "Asia/Riyadh",
+            "date": "2026-12-02T23:30:00+03:00",
+            "timestamp": 1796243400,
+            "periods": {
+              "first": null,
+              "second": null
+            },
+            "venue": {
+              "id": 19939,
+              "name": "Camp Nou",
+              "city": "Barcelona"
+            },
+            "status": {
+              "long": "First Half",
+              "short": "1H",
+              "elapsed": 24,
+              "extra": null
+            }
+          },
+          "league": {
+            "id": 140,
+            "name": "La Liga",
+            "country": "Spain",
+            "logo": "https://media.api-sports.io/football/leagues/140.png",
+            "flag": "https://media.api-sports.io/flags/es.svg",
+            "season": 2026,
+            "round": "Regular Season - 23",
+            "standings": true
+          },
+          "teams": {
+            "home": {
+              "id": 529,
+              "name": "Barcelona",
+              "logo": "https://media.api-sports.io/football/teams/529.png",
+              "winner": null
+            },
+            "away": {
+              "id": 530,
+              "name": "Atletico Madrid",
+              "logo": "https://media.api-sports.io/football/teams/530.png",
+              "winner": null
+            }
+          },
+          "goals": {
+            "home": 0,
+            "away": 0
+          },
+          "score": {
+            "halftime": {
+              "home": 0,
+              "away": 0
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          }
+        }
+      ],
+      "selected_at": "2026-12-02T23:56:27.689251+03:00"
+    },
+    "2026-12-03": {
+      "fixtures": [],
+      "selected_at": "2026-12-02T23:56:27.689251+03:00"
+    }
+  },
+  "posts": {},
+  "pending": {}
+}
