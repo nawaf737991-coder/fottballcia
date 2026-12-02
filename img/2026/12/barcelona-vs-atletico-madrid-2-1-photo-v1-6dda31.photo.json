@@ -1,0 +1,84 @@
+{
+  "policy": "photo-v1",
+  "kind": "photo",
+  "subject_kind": "person",
+  "subject": "Raphinha",
+  "source": "https://commons.wikimedia.org/wiki/File:Brazil_vs_Serbia_WC2022_Raphinha_and_Pavlovic_(cropped).jpg",
+  "credit": "Hossein Zohrevand",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Brazil_vs_Serbia_WC2022_Raphinha_and_Pavlovic_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "attempts": [
+    {
+      "provider": "wikipedia-commons",
+      "kind": "person",
+      "subject": "Lamine Yamal",
+      "basis": "fixture-person",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Lamine Yamal",
+          "kind": "person",
+          "files": [
+            {
+              "file": "Lamine_Yamal_France_v_Spain_7.24.26-142.jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Lamine Yamal Argentina v Spain 19 July 2026-319.jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Lamine Yamal France v Spain 7.24.26-142.jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Lamine Yamal France v Spain 7.24.26-187.jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            }
+          ],
+          "status": "miss",
+          "reason": "unverified-or-nonfree-license"
+        }
+      ],
+      "status": "miss",
+      "reason": "unverified-or-nonfree-license"
+    },
+    {
+      "provider": "wikipedia-commons",
+      "kind": "person",
+      "subject": "Raphael Dias Belloli",
+      "basis": "fixture-event",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Raphael Dias Belloli",
+          "kind": "person",
+          "files": [
+            {
+              "file": "Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Brazil vs Serbia WC2022 Raphinha and Pavlovic (cropped).jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:Brazil_vs_Serbia_WC2022_Raphinha_and_Pavlovic_(cropped).jpg",
+              "license": "CC BY 4.0",
+              "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Brazil_vs_Serbia_WC2022_Raphinha_and_Pavlovic_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Raphinha",
+          "source": "https://commons.wikimedia.org/wiki/File:Brazil_vs_Serbia_WC2022_Raphinha_and_Pavlovic_(cropped).jpg",
+          "license": "CC BY 4.0"
+        }
+      ],
+      "status": "selected"
+    }
+  ]
+}
