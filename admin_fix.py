@@ -66,6 +66,25 @@ def fix_broken(apply):
 
 
 def main():
+    if os.environ.get("LEAGUE_CATALOG", "").strip() == "1":
+        # Read-only metadata lookup: no Blogger calls, standings probes, or edits.
+        import json
+        from pathlib import Path
+        catalog = {}
+        for search in ("CAF", "Africa"):
+            for item in sb.football("leagues", search=search):
+                league = item.get("league") or {}
+                catalog[league["id"]] = {
+                    "id": league["id"], "name": league.get("name"),
+                    "country": (item.get("country") or {}).get("name"),
+                    "type": league.get("type"),
+                    "current_seasons": [s.get("year") for s in item.get("seasons", []) if s.get("current")],
+                }
+        result = sorted(catalog.values(), key=lambda row: row["id"])
+        Path("/tmp/footballcia-africa-catalog.json").write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("AFRICA_CATALOG_JSON=" + json.dumps(result, ensure_ascii=False), flush=True)
+        return
     if os.environ.get("FIX_DRAFT_SLUGS") == "1":
         fix_draft_slugs()
     n = os.environ.get("SEED_IMPORTANT", "").strip()

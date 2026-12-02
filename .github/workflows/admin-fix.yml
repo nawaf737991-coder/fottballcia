@@ -17,6 +17,9 @@ on:
       probe_league:
         description: "رقم بطولة لفحص الترتيب في API"
         default: ""
+      league_catalog:
+        description: "1 = قراءة معرّفات بطولات أفريقيا فقط، دون أي تعديل"
+        default: ""
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -28,6 +31,7 @@ jobs:
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       REVERT_URLS: ${{ inputs.revert_urls }}
       PROBE_LEAGUE: ${{ inputs.probe_league }}
+      LEAGUE_CATALOG: ${{ inputs.league_catalog }}
       FIX_BROKEN: ${{ inputs.fix_broken }}
       FIX_DRAFT_SLUGS: ${{ inputs.fix_draft_slugs }}
       SEED_IMPORTANT: ${{ inputs.seed_important }}
@@ -37,3 +41,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -u admin_fix.py
+      - uses: actions/upload-artifact@v4
+        if: inputs.league_catalog == '1'
+        with:
+          name: africa-competition-catalog
+          path: /tmp/footballcia-africa-catalog.json
