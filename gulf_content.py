@@ -56,7 +56,16 @@ def digest(value):
 
 
 def signature(obj):
-    return digest({k: obj.get(k) for k in ("id", "url", "title", "content", "labels", "status", "published")})
+    fields = {k: obj.get(k) for k in ("id", "url", "title", "content", "labels", "status", "published")}
+    # Blogger insert truncates published to seconds, while a subsequent GET
+    # returns milliseconds. Compare the same instant at supported precision,
+    # not transport formatting. Other mutable content remains byte-sensitive.
+    if fields["published"]:
+        try:
+            fields["published"] = moment(fields["published"]).replace(microsecond=0).isoformat()
+        except (AttributeError, TypeError, ValueError):
+            pass
+    return digest(fields)
 
 
 def moment(value):
