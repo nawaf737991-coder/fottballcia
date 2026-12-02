@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T20:10:23+03:00",
- "ts": 1796231423,
+ "updated": "2026-12-02T20:20:33+03:00",
+ "ts": 1796232033,
  "matches": [
   {
    "id": 1560051,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -24,11 +24,20 @@
    "hl": "https://media.api-sports.io/football/teams/1631.png",
    "al": "https://media.api-sports.io/football/teams/1630.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-02T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1603621,
@@ -40,9 +49,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-02T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Balogiannis"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1603625,
@@ -54,7 +80,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": [
     {
@@ -68,29 +94,6 @@
    ]
   },
   {
-   "id": 1606569,
-   "league": "Qatar - Second Division",
-   "home": "Al-Markhiya",
-   "away": "Al Mesaimeer",
-   "hl": "https://media.api-sports.io/football/teams/2908.png",
-   "al": "https://media.api-sports.io/football/teams/2915.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-02T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1632479,
    "league": "Rwanda - National Soccer League",
    "home": "Rayon Sports",
@@ -100,7 +103,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 38,
+   "minute": 45,
    "time": "2026-12-02T16:30:00+00:00",
    "ev": []
   },
@@ -114,7 +117,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -128,7 +131,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -142,7 +145,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -156,9 +159,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-02T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "D. Chatsidis"
+    }
+   ]
   },
   {
    "id": 1635516,
@@ -170,7 +182,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -184,7 +196,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -198,7 +210,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -212,7 +224,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": [
     {
@@ -222,6 +234,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "R. Yaremchuk"
+    },
+    {
+     "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "L. Garcia"
     }
    ]
   },
@@ -235,7 +255,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -249,7 +269,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -263,7 +283,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": []
   },
@@ -274,12 +294,21 @@
    "away": "RB Leipzig",
    "hl": "https://media.api-sports.io/football/teams/168.png",
    "al": "https://media.api-sports.io/football/teams/173.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Patrik Schick"
+    }
+   ]
   },
   {
    "id": 1648357,
@@ -291,16 +320,16 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-02T17:00:00+00:00",
    "ev": [
     {
-     "m": 6,
+     "m": 12,
      "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Semih Sahin"
     }
    ]
   },
@@ -312,9 +341,9 @@
    "hl": "https://media.api-sports.io/football/teams/3413.png",
    "al": "https://media.api-sports.io/football/teams/2247.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-02T16:00:00+00:00",
    "ev": [
     {
@@ -324,6 +353,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Sastre"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Degenek"
     }
    ]
   },
@@ -334,10 +371,10 @@
    "away": "Plzen",
    "hl": "https://media.api-sports.io/football/teams/603.png",
    "al": "https://media.api-sports.io/football/teams/567.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-02T16:00:00+00:00",
    "ev": [
     {
@@ -371,6 +408,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "F. Wiegele"
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Kratochvil"
     }
    ]
   },
@@ -384,7 +429,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-02T16:00:00+00:00",
    "ev": [
     {
@@ -422,18 +467,41 @@
     {
      "m": 44,
      "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "N. Obradovic"
-    },
-    {
-     "m": 44,
-     "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Missed Penalty",
      "p": "S. Pena"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Obradovic"
+    }
+   ]
+  },
+  {
+   "id": 1606569,
+   "league": "Qatar - Second Division",
+   "home": "Al-Markhiya",
+   "away": "Al Mesaimeer",
+   "hl": "https://media.api-sports.io/football/teams/2908.png",
+   "al": "https://media.api-sports.io/football/teams/2915.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T16:30:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
