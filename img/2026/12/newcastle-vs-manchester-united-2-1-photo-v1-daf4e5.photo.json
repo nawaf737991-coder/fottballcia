@@ -1,0 +1,50 @@
+{
+  "policy": "photo-v1",
+  "kind": "photo",
+  "subject_kind": "person",
+  "subject": "Harvey Barnes",
+  "source": "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_2022_(cropped).jpg",
+  "credit": "Pottercomuneo",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Harvey_Barnes_2022_%28cropped%29.jpg/1280px-Harvey_Barnes_2022_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "attempts": [
+    {
+      "provider": "wikipedia-commons",
+      "kind": "person",
+      "subject": "Harvey Barnes",
+      "basis": "fixture-person",
+      "verification": [
+        {
+          "provider": "wikipedia-commons",
+          "subject": "Harvey Barnes",
+          "kind": "person",
+          "files": [
+            {
+              "file": "Harvey_Barnes_and_Rodrigo_Muniz_24052026_(1).jpg",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Harvey-barnes (cropped).png",
+              "status": "miss",
+              "reason": "unverified-or-nonfree-license"
+            },
+            {
+              "file": "Harvey Barnes 2022 (cropped).jpg",
+              "status": "selected",
+              "source": "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_2022_(cropped).jpg",
+              "license": "CC BY-SA 4.0",
+              "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Harvey_Barnes_2022_%28cropped%29.jpg/1280px-Harvey_Barnes_2022_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "status": "selected",
+          "resolved_subject": "Harvey Barnes",
+          "source": "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_2022_(cropped).jpg",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "status": "selected"
+    }
+  ]
+}
