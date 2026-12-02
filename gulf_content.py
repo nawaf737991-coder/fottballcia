@@ -236,6 +236,7 @@ class Engine:
             fresh = self.blog(path)
             self.identity(fresh, kind, old["id"], old["url"])
             if not self.marked(fresh, key) or signature(fresh) != old["hash"]:
+                dump(self.backup / f'read-{kind}-{old["id"]}.json', fresh)
                 self.note("concurrent-or-user-edit", key); return
             if all(fresh.get(k) == v for k, v in payload.items()):
                 self.note("unchanged", key); return
