@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T02:30:27+03:00",
- "ts": 1796254227,
+ "updated": "2026-12-03T02:40:14+03:00",
+ "ts": 1796254814,
  "matches": [
   {
    "id": 1650306,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -43,7 +43,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
    "time": "2026-12-02T23:20:00+00:00",
    "ev": []
   },
@@ -57,7 +57,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 24,
+   "minute": 34,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": []
   },
@@ -71,9 +71,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-02T23:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Quintana"
+    }
+   ]
   },
   {
    "id": 1632078,
@@ -83,9 +92,9 @@
    "hl": "https://media.api-sports.io/football/teams/10476.png",
    "al": "https://media.api-sports.io/football/teams/1183.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 75,
+   "minute": 84,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -127,6 +136,69 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Juan Isidro Núñez Benítez"
+    },
+    {
+     "m": 75,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Marcelo Pérez"
+    },
+    {
+     "m": 78,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Thiago Vidal"
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Carlos Caballero"
+    }
+   ]
+  },
+  {
+   "id": 1645562,
+   "league": "Bolivia - Primera División",
+   "home": "The Strongest",
+   "away": "Nacional Potosí",
+   "hl": "https://media.api-sports.io/football/teams/3711.png",
+   "al": "https://media.api-sports.io/football/teams/3706.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-02T22:30:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "juan orellana"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Gabriel Sotomayor"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tommy Tobar"
     }
    ]
   },
@@ -137,10 +209,10 @@
    "away": "Colo Colo",
    "hl": "https://media.api-sports.io/football/teams/2320.png",
    "al": "https://media.api-sports.io/football/teams/2315.png",
-   "gh": 1,
-   "ga": 3,
+   "gh": 2,
+   "ga": 4,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -206,6 +278,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "E. Moreira"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Schor"
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "L. Pastran"
     }
    ]
   },
@@ -219,7 +307,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 71,
+   "minute": 80,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -253,45 +341,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "G. Alvarez"
-    }
-   ]
-  },
-  {
-   "id": 1645562,
-   "league": "Bolivia - Primera División",
-   "home": "The Strongest",
-   "away": "Nacional Potosí",
-   "hl": "https://media.api-sports.io/football/teams/3711.png",
-   "al": "https://media.api-sports.io/football/teams/3706.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-02T22:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "juan orellana"
     },
     {
-     "m": 31,
+     "m": 76,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gabriel Sotomayor"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Tommy Tobar"
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Baez"
     }
    ]
   }
