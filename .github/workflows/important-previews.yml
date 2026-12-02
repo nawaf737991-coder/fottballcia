@@ -38,6 +38,9 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Queued runs must read the latest ledger after the shared lock opens.
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
