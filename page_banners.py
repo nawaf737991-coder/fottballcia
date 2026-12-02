@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """صور ثابتة 1200x630 لصفحتي مركز المباراة ومباريات اليوم (تُستضاف على GitHub Pages)."""
-import os
+import os, shutil
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +16,16 @@ def ar(t):
 
 
 def banner(title, sub, fname):
+    # Keep the approved center artwork/logo intact when this generator is rerun.
+    # The only edited artwork region is the Footballcia brand capsule.
+    if fname == "match-center.jpg":
+        source = os.path.join(OUT, "match-center-footballcia-v1.jpg")
+        if not os.path.isfile(source):
+            raise FileNotFoundError("Approved Footballcia center banner is missing")
+        target = os.path.join(OUT, fname)
+        shutil.copyfile(source, target)
+        print(target)
+        return
     im = Image.new("RGB", (W, H), "#071a33")
     px = ImageDraw.Draw(im)
     for y in range(H):  # تدرج عمودي
@@ -52,7 +62,7 @@ def banner(title, sub, fname):
     d.text((right - d.textlength(s, font=f2), 300), s, font=f2, fill="#9fd3ff")
     d.rounded_rectangle([right - 330, 390, right, 450], 30, fill="#1b8cff")
     f3 = ImageFont.truetype(FB, 32, layout_engine=ImageFont.Layout.RAQM)
-    b = ar("عالم المستديرة")
+    b = ar("Footballcia")
     d.text((right - 165 - d.textlength(b, font=f3) / 2, 398), b, font=f3, fill="#ffffff")
     f4 = ImageFont.truetype(FM, 26)
     d.text((right - d.textlength("www.fottballcia.com", font=f4), 480), "www.fottballcia.com", font=f4, fill="#cfe6ff")

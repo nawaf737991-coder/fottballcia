@@ -1,4 +1,4 @@
-/* مركز المباراة - عالم المستديرة. يُحمَّل داخل صفحة /p/match.html?id=FIXTURE_ID */
+/* مركز المباراة - Footballcia. يُحمَّل داخل صفحة /p/match.html?id=FIXTURE_ID */
 (function () {
   "use strict";
   var SERVER = "https://178-62-45-69.sslip.io";
@@ -94,7 +94,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function ar(n) { return esc(names[n] || n || ""); }
   function fmtDate(iso) {
-    try { return new Intl.DateTimeFormat("ar-SA-u-nu-latn", {timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"}).format(new Date(iso)) + " بتوقيت السعودية"; } catch (e) { return ""; }
+    try { return new Intl.DateTimeFormat("ar-SA-u-nu-latn", {calendar: "gregory", timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"}).format(new Date(iso)) + " بتوقيت السعودية"; } catch (e) { return ""; }
   }
   function statusOf(d) {
     var s = d.status, m = d.elapsed ? d.elapsed + (d.extra ? "+" + d.extra : "") + "'" : "";
@@ -292,7 +292,7 @@
       if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(root);
       else if (!window.TW_LOADING) { window.TW_LOADING = 1; var ws = document.createElement("script"); ws.async = true; ws.src = "https://platform.twitter.com/widgets.js"; document.body.appendChild(ws); }
     }
-    if (!embedded) document.title = (names[d.home.name] || d.home.name) + " × " + (names[d.away.name] || d.away.name) + " | مركز المباراة | عالم المستديرة";
+    if (!embedded) document.title = (names[d.home.name] || d.home.name) + " × " + (names[d.away.name] || d.away.name) + " | مركز المباراة | Footballcia";
     if (DISQUS && !window.DISQUS_LOADED) {
       window.DISQUS_LOADED = 1; window.disqus_config = function () { this.page.identifier = "match-" + id; this.page.url = location.href; };
       var s = document.createElement("script"); s.src = "https://" + DISQUS + ".disqus.com/embed.js"; s.setAttribute("data-timestamp", +new Date()); document.body.appendChild(s);
