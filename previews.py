@@ -720,6 +720,12 @@ def tweets_page(st, *, social_feed=None):
         badge = ('<span class="new">🎬 فيديو النتيجة جاهز</span>' if e.get("result_video") else
                  '<span class="old">انتهت</span>' if ko < now else '<span class="new">قادمة</span>')
         res = ""
+        score = ""
+        result = e.get("result") or {}
+        if e.get("result_video") and all(type(result.get(k)) is int and result[k] >= 0 for k in ("gh", "ga")):
+            score = (f'<p class="result-score">النتيجة النهائية: {esc(e.get("home_ar", ""))} '
+                     f'<bdi dir="ltr">{result["gh"]}–{result["ga"]}</bdi> {esc(e.get("away_ar", ""))}</p>'
+                     + (f'<p class="t">{esc(result["pens"])}</p>' if result.get("pens") else ""))
         if e.get("result_video"):
             cap = e.get("result_caption") or ""
             res = ('<div class="tk rs"><div class="tkh">🎬 فيديو النتيجة والأهداف</div>'
@@ -728,10 +734,11 @@ def tweets_page(st, *, social_feed=None):
                    f'<button class="btn tkb sh" data-img="{esc(e["result_video"])}" data-type="video/mp4" data-name="result.mp4" data-text="{esc(cap)}">🎵 انشر النتيجة في تيك توك</button>'
                    f'<a class="lnk" href="{esc(e["result_video"])}" download>💾 حفظ الفيديو في الجوال</a>'
                    f'<a class="btn alt" href="{esc(x_post.intent(cap.split(chr(10))[0] + chr(10) + (e.get("url") or "")))}" target="_blank" rel="noopener">انشر النتيجة في X (نص)</a></div>')
+        card_id = (' id="match-' + str(e.get("fid")) + '"') if str(e.get("fid", "")).isdigit() else ""
         cards.append(
-            f'<div class="c{" past" if past else ""}"><div class="h"><b>{esc(e.get("home_ar", ""))} × {esc(e.get("away_ar", ""))}</b>{badge}</div>'
+            f'<div class="c{" past" if past else ""}"{card_id}><div class="h"><b>{esc(e.get("home_ar", ""))} × {esc(e.get("away_ar", ""))}</b>{badge}</div>'
             f'<div class="t">{esc(when)}</div>'
-            + res
+            + score + res
             + (f'<img src="{esc(e["img"])}" alt="" loading="lazy">' if e.get("img") else "")
             + f'<pre>{esc(e["tweet"])}</pre>'
             + (f'<button class="btn sh" data-img="{esc(e["img"])}" data-text="{esc(e["tweet"])}">📷 انشر مع الصورة</button>' if e.get("img") else "")
@@ -758,10 +765,15 @@ def tweets_page(st, *, social_feed=None):
             ".tk video{width:60%;display:block;margin:0 auto 8px;border-radius:12px;background:#000}.tkb{background:linear-gradient(90deg,#25f4ee,#fe2c55);color:#fff}"
             ".lnk{display:block;text-align:center;color:#1d5fd1;margin-top:8px;font-size:14px;text-decoration:none}"
             ".new,.old{font-size:12px;padding:3px 8px;border-radius:20px}.new{background:#d9f7e6;color:#0b6b3a}.old{background:#eee;color:#777}"
+            ".result-score{font-weight:800;line-height:1.8;background:#eef5ff;padding:10px;border-radius:10px}"
+            ".ready-nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ready-nav a{color:#1d5fd1}"
             "</style></head><body><header>تغريدات وفيديوهات جاهزة للمباريات الكبيرة<small>آخر تحديث: "
             + now.strftime("%Y-%m-%d %H:%M") + " بتوقيت السعودية - اضغط «انشر في X» ثم «نشر»</small></header><div class='w'>"
+            + '<nav class="ready-nav" aria-label="أقسام النشر"><a href="#match-ready">المباريات والنتائج لتيك توك</a><a href="#social-ready">منشورات الأندية والأخبار</a></nav>'
+            + '<section id="match-ready"><h2>المباريات والنتائج الجاهزة لتيك توك</h2><p>داخل بطاقة كل مباراة: فيديو النتيجة النهائية وزر نشره في تيك توك، وفيديو ما قبل المباراة إن توفر.</p>'
+            + ("".join(cards) or "<p>لا توجد تغريدات بعد.</p>") + '</section>'
             + social_section
-            + ("".join(cards) or "<p>لا توجد تغريدات بعد.</p>") + "</div><div id='toast'>تم نسخ النص - الصقه في التغريدة إذا ما ظهر</div>"
+            + "</div><div id='toast'>تم نسخ النص - الصقه في التغريدة إذا ما ظهر</div>"
             "<script>var F={};function get(b){var u=b.dataset.img;if(!F[u])F[u]=fetch(u).then(function(r){return r.blob()}).then(function(bl){"
             "return new File([bl],b.dataset.name||'match.jpg',{type:b.dataset.type||'image/jpeg'})});return F[u]}"
             "document.querySelectorAll('.sh').forEach(function(b){get(b);b.onclick=async function(){var t=b.dataset.text;var vid=(b.dataset.type||'').indexOf('video')==0;"

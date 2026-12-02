@@ -250,7 +250,7 @@ class TweetsPageIntegrationTests(unittest.TestCase):
         expanded = self.render(feed(entry()))
         removed = re.sub(r'<section id="social-ready".*?</section>', "", expanded, flags=re.S)
         self.assertEqual(baseline, removed)
-        self.assertLess(expanded.index('id="social-ready"'), expanded.index("نص المباراة القديم"))
+        self.assertLess(expanded.index("نص المباراة القديم"), expanded.index('id="social-ready"'))
         for old in ("result.mp4", "preview.mp4", "وصف النتيجة القديم", "وصف تيك توك القديم", "data-img=", "function get(b)", "navigator.share(d)"):
             self.assertIn(old, expanded)
 

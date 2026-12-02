@@ -1,3 +1,4 @@
+import ast
 import hashlib
 from pathlib import Path
 import unittest
@@ -11,25 +12,17 @@ class ImportantPreviewPreservation(unittest.TestCase):
             with self.subTest(name=name):
                 source = (ROOT / name).read_bytes()
                 if name == 'previews.py':
-                    # 3 Dec: owner authorized more manual social copy. Remove
-                    # ONLY the exact additive rendering hook, then retain the
-                    # original digest for every byte of worker/publisher logic.
+                    # 3 Dec 02:02: owner restored match/result cards above news.
+                    # Only this manual-page renderer is authorized to change;
+                    # every byte outside it retains the prior worker digest.
                     text = source.decode()
-                    additions = [
-                        ('def tweets_page(st, *, social_feed=None):', 'def tweets_page(st):'),
-                        ('    # Manual news cards are independent of the disabled preview publisher.\n'
-                         '    # Offline tests/callers may inject public feed JSON; outages keep old cards.\n'
-                         '    try:\n'
-                         '        from social_ready import render_section\n'
-                         '        social_section = render_section(social_feed, now=now)\n'
-                         '    except Exception:\n'
-                         '        social_section = ""\n', ''),
-                        ('            + social_section\n', ''),
-                    ]
-                    for addition, original in additions:
-                        self.assertEqual(text.count(addition), 1)
-                        text = text.replace(addition, original, 1)
-                    source = text.encode()
+                    renderer = next(n for n in ast.parse(text).body
+                                    if isinstance(n, ast.FunctionDef) and n.name == 'tweets_page')
+                    lines = text.splitlines(keepends=True)
+                    source = (''.join(lines[:renderer.lineno - 1])
+                              + '# MANUAL_SOCIAL_PAGE_RENDERER\n'
+                              + ''.join(lines[renderer.end_lineno:])).encode()
+                    digest = 'f0e8d93ce9675eaaebf6632ceccff784ce4b1908bc3c9b018d9696c14c618927'
                 self.assertEqual(hashlib.sha256(source).hexdigest(), digest)
 
     def test_separate_schedule_uses_same_publication_lock(self):
