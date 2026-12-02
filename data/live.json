@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T18:10:31+03:00",
- "ts": 1796224231,
+ "updated": "2026-12-02T18:20:36+03:00",
+ "ts": 1796224836,
  "matches": [
   {
    "id": 1590108,
@@ -12,9 +12,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-02T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1598755,
@@ -26,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": []
   },
@@ -40,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": []
   },
@@ -54,7 +63,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": [
     {
@@ -63,7 +72,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "A. Kalosha"
     }
    ]
   },
@@ -74,33 +83,19 @@
    "away": "Ghazl El Mehalla",
    "hl": "https://media.api-sports.io/football/teams/14651.png",
    "al": "https://media.api-sports.io/football/teams/13819.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 11,
-   "time": "2026-12-02T15:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1645899,
-   "league": "Cameroon - Elite One",
-   "home": "Panthère",
-   "away": "Gazelle",
-   "hl": "https://media.api-sports.io/football/teams/5564.png",
-   "al": "https://media.api-sports.io/football/teams/28568.png",
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
-   "time": "2026-12-02T14:30:00+00:00",
+   "minute": 21,
+   "time": "2026-12-02T15:00:00+00:00",
    "ev": [
     {
-     "m": 17,
+     "m": 13,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "P. Gwargis"
     }
    ]
   },
@@ -114,7 +109,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": []
   },
@@ -126,11 +121,28 @@
    "hl": "https://media.api-sports.io/football/teams/5503.png",
    "al": "https://media.api-sports.io/football/teams/556.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 2,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-02T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Ismaheel"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Qurbanly"
+    }
+   ]
   },
   {
    "id": 1649103,
@@ -142,7 +154,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": []
   },
@@ -156,7 +168,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-02T15:00:00+00:00",
    "ev": [
     {
@@ -165,77 +177,9 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "S. Abu Hashhash"
     }
    ]
-  },
-  {
-   "id": 1651864,
-   "league": "Serbia - Cup",
-   "home": "Cukaricki",
-   "away": "Javor",
-   "hl": "https://media.api-sports.io/football/teams/2656.png",
-   "al": "https://media.api-sports.io/football/teams/2653.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 39,
-   "time": "2026-12-02T14:30:00+00:00",
-   "ev": [
-    {
-     "m": 29,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Nenadovic"
-    }
-   ]
-  },
-  {
-   "id": 1651866,
-   "league": "Serbia - Cup",
-   "home": "Macva",
-   "away": "Novi Pazar",
-   "hl": "https://media.api-sports.io/football/teams/2637.png",
-   "al": "https://media.api-sports.io/football/teams/2643.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-02T14:30:00+00:00",
-   "ev": [
-    {
-     "m": 26,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "V. Ilic"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Ljajic"
-    }
-   ]
-  },
-  {
-   "id": 1651868,
-   "league": "Serbia - Cup",
-   "home": "Radnik Surdulica",
-   "away": "Grafičar",
-   "hl": "https://media.api-sports.io/football/teams/2657.png",
-   "al": "https://media.api-sports.io/football/teams/4252.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 38,
-   "time": "2026-12-02T14:30:00+00:00",
-   "ev": []
   },
   {
    "id": 1651870,
@@ -245,25 +189,43 @@
    "hl": "https://media.api-sports.io/football/teams/2645.png",
    "al": "https://media.api-sports.io/football/teams/573.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-02T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Zubairu"
+    }
+   ]
   },
   {
    "id": 1653472,
    "league": "Belarus - Premier League",
-   "home": "FC Slutsk",
-   "away": "Arsenal",
-   "hl": "https://media.api-sports.io/football/teams/379.png",
-   "al": "https://media.api-sports.io/football/teams/9419.png",
+   "home": "Arsenal",
+   "away": "FC Slutsk",
+   "hl": "https://media.api-sports.io/football/teams/9419.png",
+   "al": "https://media.api-sports.io/football/teams/379.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
-   "time": "2026-12-05T10:00:00+00:00",
-   "ev": []
+   "minute": 19,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ignatyi·Sidor"
+    }
+   ]
   },
   {
    "id": 1558999,
@@ -275,7 +237,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
@@ -306,7 +268,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
@@ -315,6 +277,29 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1606571,
+   "league": "Qatar - Second Division",
+   "home": "Qatar U23",
+   "away": "Al Kharaitiyat",
+   "hl": "https://media.api-sports.io/football/teams/10954.png",
+   "al": "https://media.api-sports.io/football/teams/2894.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 46,
+   "time": "2026-12-02T14:15:00+00:00",
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
      "p": null
     }
    ]
@@ -329,7 +314,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -355,6 +340,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "R. Thiland Herard"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
   },
@@ -368,7 +361,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 85,
+   "minute": 90,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -399,7 +392,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
@@ -419,12 +412,21 @@
    "away": "Renate U19",
    "hl": "https://media.api-sports.io/football/teams/15680.png",
    "al": "https://media.api-sports.io/football/teams/22405.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-02T13:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 90,
+     "x": 3,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1648209,
@@ -436,7 +438,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": []
   },
@@ -450,7 +452,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -489,7 +491,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -509,10 +511,10 @@
    "away": "University of Pretoria",
    "hl": "https://media.api-sports.io/football/teams/22235.png",
    "al": "https://media.api-sports.io/football/teams/10569.png",
-   "gh": 1,
-   "ga": 1,
+   "gh": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 74,
+   "minute": 84,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -530,55 +532,17 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1606571,
-   "league": "Qatar - Second Division",
-   "home": "Qatar U23",
-   "away": "Al Kharaitiyat",
-   "hl": "https://media.api-sports.io/football/teams/10954.png",
-   "al": "https://media.api-sports.io/football/teams/2894.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-02T14:15:00+00:00",
-   "ev": [
+    },
     {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1648173,
-   "league": "Italy - Coppa Italia Serie D",
-   "home": "Latte Dolce",
-   "away": "Real Aversa",
-   "hl": "https://media.api-sports.io/football/teams/9528.png",
-   "al": "https://media.api-sports.io/football/teams/17858.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "P",
-   "minute": null,
-   "time": "2026-12-02T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 36,
+     "m": 78,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "G. Pecchia"
+     "p": null
     },
     {
-     "m": 63,
+     "m": 80,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -586,11 +550,119 @@
      "p": null
     },
     {
-     "m": 120,
-     "x": 1,
+     "m": 81,
+     "x": null,
      "s": "a",
      "t": "Goal",
-     "d": "Penalty",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1645899,
+   "league": "Cameroon - Elite One",
+   "home": "Panthère",
+   "away": "Gazelle",
+   "hl": "https://media.api-sports.io/football/teams/5564.png",
+   "al": "https://media.api-sports.io/football/teams/28568.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T14:30:00+00:00",
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1651864,
+   "league": "Serbia - Cup",
+   "home": "Cukaricki",
+   "away": "Javor",
+   "hl": "https://media.api-sports.io/football/teams/2656.png",
+   "al": "https://media.api-sports.io/football/teams/2653.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T14:30:00+00:00",
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Nenadovic"
+    }
+   ]
+  },
+  {
+   "id": 1651866,
+   "league": "Serbia - Cup",
+   "home": "Macva",
+   "away": "Novi Pazar",
+   "hl": "https://media.api-sports.io/football/teams/2637.png",
+   "al": "https://media.api-sports.io/football/teams/2643.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T14:30:00+00:00",
+   "ev": [
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "V. Ilic"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Ljajic"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "P. Gadio"
+    }
+   ]
+  },
+  {
+   "id": 1651868,
+   "league": "Serbia - Cup",
+   "home": "Radnik Surdulica",
+   "away": "Grafičar",
+   "hl": "https://media.api-sports.io/football/teams/2657.png",
+   "al": "https://media.api-sports.io/football/teams/4252.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T14:30:00+00:00",
+   "ev": [
+    {
+     "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": null
     }
    ]
