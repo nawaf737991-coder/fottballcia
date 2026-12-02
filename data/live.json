@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T03:50:25+03:00",
- "ts": 1796172625,
+ "updated": "2026-12-02T04:00:16+03:00",
+ "ts": 1796173216,
  "matches": [
   {
    "id": 1645560,
@@ -12,30 +12,24 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-01T23:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1648039,
-   "league": "World - CONCACAF Caribbean Club Championship",
-   "home": "Portmore United",
-   "away": "Mount Pleasant Academy",
-   "hl": "https://media.api-sports.io/football/teams/3443.png",
-   "al": "https://media.api-sports.io/football/teams/3442.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 44,
-   "time": "2026-12-02T00:00:00+00:00",
    "ev": [
     {
-     "m": 41,
+     "m": 26,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Romeo Guthrie"
+     "p": "Fran Supayabe Alpiri"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Oswaldo Blanco"
     }
    ]
   },
@@ -49,7 +43,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-12-01T23:20:00+00:00",
    "ev": [
     {
@@ -120,7 +114,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-01T23:30:00+00:00",
    "ev": [
     {
@@ -148,12 +142,43 @@
      "p": null
     },
     {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
      "m": 59,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1648039,
+   "league": "World - CONCACAF Caribbean Club Championship",
+   "home": "Portmore United",
+   "away": "Mount Pleasant Academy",
+   "hl": "https://media.api-sports.io/football/teams/3443.png",
+   "al": "https://media.api-sports.io/football/teams/3442.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T00:00:00+00:00",
+   "ev": [
+    {
+     "m": 41,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Romeo Guthrie"
     }
    ]
   }
