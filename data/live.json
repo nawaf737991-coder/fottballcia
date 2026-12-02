@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T01:10:18+03:00",
- "ts": 1796249418,
+ "updated": "2026-12-03T01:20:34+03:00",
+ "ts": 1796250034,
  "matches": [
   {
    "id": 1632078,
@@ -10,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/10476.png",
    "al": "https://media.api-sports.io/football/teams/1183.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-02T22:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Iván Maggi"
+    }
+   ]
   },
   {
    "id": 1651872,
@@ -24,9 +33,9 @@
    "hl": "https://media.api-sports.io/football/teams/2320.png",
    "al": "https://media.api-sports.io/football/teams/2315.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -44,6 +53,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Romero"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Sosa"
     }
    ]
   },
@@ -54,97 +71,19 @@
    "away": "San Luis",
    "hl": "https://media.api-sports.io/football/teams/5644.png",
    "al": "https://media.api-sports.io/football/teams/2322.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
    "time": "2026-12-02T22:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1557487,
-   "league": "England - Premier League",
-   "home": "Aston Villa",
-   "away": "Everton",
-   "hl": "https://media.api-sports.io/football/teams/66.png",
-   "al": "https://media.api-sports.io/football/teams/45.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T20:15:00+00:00",
    "ev": [
     {
-     "m": 7,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jake O'Brien"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "João Gomes"
-    },
-    {
-     "m": 60,
+     "m": 14,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "João Gomes"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Emiliano Buendía"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "James Garner"
-    },
-    {
-     "m": 75,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Brian Madjo"
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Brennan Johnson"
-    },
-    {
-     "m": 90,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Unai Emery Etxegoien"
-    },
-    {
-     "m": 90,
-     "x": 2,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Pau Torres"
+     "p": "M. Arguinarena"
     }
    ]
   },
@@ -156,9 +95,9 @@
    "hl": "https://media.api-sports.io/football/teams/529.png",
    "al": "https://media.api-sports.io/football/teams/530.png",
    "gh": 2,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-02T20:30:00+00:00",
    "ev": [
     {
@@ -192,100 +131,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Lamine Yamal"
-    }
-   ]
-  },
-  {
-   "id": 1576533,
-   "league": "Portugal - Segunda Liga",
-   "home": "União de Leiria",
-   "away": "Sporting CP B",
-   "hl": "https://media.api-sports.io/football/teams/4662.png",
-   "al": "https://media.api-sports.io/football/teams/761.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T20:15:00+00:00",
-   "ev": [
-    {
-     "m": 2,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "",
-     "p": "Jose Pedro Barros Goncalves"
     },
     {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Miguel Nobrega"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "jaiminho"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "Miguel Nobrega"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Rodrigo Rodrigues"
-    }
-   ]
-  },
-  {
-   "id": 1648127,
-   "league": "San-Marino - Campionato",
-   "home": "Cailungo",
-   "away": "Cosmos",
-   "hl": "https://media.api-sports.io/football/teams/5297.png",
-   "al": "https://media.api-sports.io/football/teams/5298.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T20:15:00+00:00",
-   "ev": [
-    {
-     "m": 11,
+     "m": 88,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "V. Tonini"
-    },
-    {
-     "m": 75,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Costa"
-    },
-    {
-     "m": 85,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Colagiovanni"
+     "p": "Jonathan David"
     }
    ]
   },
@@ -299,7 +152,7 @@
    "gh": 0,
    "ga": 1,
    "status": "ET",
-   "minute": 104,
+   "minute": 111,
    "time": "2026-12-02T20:00:00+00:00",
    "ev": [
     {
@@ -357,6 +210,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Buksa"
+    },
+    {
+     "m": 108,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Buksa"
+    },
+    {
+     "m": 109,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Sala"
     }
    ]
   }
