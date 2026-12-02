@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T17:50:29+03:00",
- "ts": 1796223029,
+ "updated": "2026-12-02T18:00:23+03:00",
+ "ts": 1796223623,
  "matches": [
   {
    "id": 1606571,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 35,
+   "minute": 45,
    "time": "2026-12-02T14:15:00+00:00",
    "ev": [
     {
@@ -26,6 +26,20 @@
    ]
   },
   {
+   "id": 1640310,
+   "league": "Egypt - League Cup",
+   "home": "Ceramica Cleopatra",
+   "away": "Ghazl El Mehalla",
+   "hl": "https://media.api-sports.io/football/teams/14651.png",
+   "al": "https://media.api-sports.io/football/teams/13819.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 1,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1645899,
    "league": "Cameroon - Elite One",
    "home": "Panthère",
@@ -35,7 +49,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 29,
    "time": "2026-12-02T14:30:00+00:00",
    "ev": [
     {
@@ -49,6 +63,20 @@
    ]
   },
   {
+   "id": 1649103,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Kocaelispor",
+   "away": "Serik Spor",
+   "hl": "https://media.api-sports.io/football/teams/7411.png",
+   "al": "https://media.api-sports.io/football/teams/7421.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 1,
+   "time": "2026-12-02T15:00:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1651864,
    "league": "Serbia - Cup",
    "home": "Cukaricki",
@@ -56,11 +84,20 @@
    "hl": "https://media.api-sports.io/football/teams/2656.png",
    "al": "https://media.api-sports.io/football/teams/2653.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 18,
+   "minute": 29,
    "time": "2026-12-02T14:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1651866,
@@ -72,9 +109,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-02T14:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1651868,
@@ -86,25 +132,33 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-12-02T14:30:00+00:00",
    "ev": []
   },
   {
-   "id": 1629128,
-   "league": "Kenya - FKF Premier League",
-   "home": "Nairobi United",
-   "away": "Tusker",
-   "hl": "https://media.api-sports.io/football/teams/22231.png",
-   "al": "https://media.api-sports.io/football/teams/2475.png",
+   "id": 1558999,
+   "league": "Slovenia - 2. SNL",
+   "home": "Brežice",
+   "away": "Ilirija",
+   "hl": "https://media.api-sports.io/football/teams/4369.png",
+   "al": "https://media.api-sports.io/football/teams/4381.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 89,
-   "time": "2026-12-02T13:00:00+00:00",
+   "minute": 52,
+   "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
-     "m": 85,
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 51,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -123,177 +177,9 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
-   "time": "2026-12-02T13:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1630661,
-   "league": "Zambia - Super League",
-   "home": "Zanaco",
-   "away": "Nchanga Rangers",
-   "hl": "https://media.api-sports.io/football/teams/5215.png",
-   "al": "https://media.api-sports.io/football/teams/5511.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 85,
-   "time": "2026-12-02T13:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1630663,
-   "league": "Zambia - Super League",
-   "home": "Chirundu Utd",
-   "away": "Green Buffaloes",
-   "hl": "https://media.api-sports.io/football/teams/28278.png",
-   "al": "https://media.api-sports.io/football/teams/5199.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-12-02T13:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1632506,
-   "league": "Rwanda - National Soccer League",
-   "home": "Gicumbi",
-   "away": "Al Merreikh",
-   "hl": "https://media.api-sports.io/football/teams/5315.png",
-   "al": "https://media.api-sports.io/football/teams/5239.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
    "minute": 90,
    "time": "2026-12-02T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Camara"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Asad"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Tuyisenge"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1635343,
-   "league": "Uganda - Premier League",
-   "home": "Kataka",
-   "away": "Mbarara City",
-   "hl": "https://media.api-sports.io/football/teams/28319.png",
-   "al": "https://media.api-sports.io/football/teams/12455.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Olinga"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Ssenkubuge"
-    }
-   ]
-  },
-  {
-   "id": 1635345,
-   "league": "Uganda - Premier League",
-   "home": "NEC",
-   "away": "Police",
-   "hl": "https://media.api-sports.io/football/teams/22699.png",
-   "al": "https://media.api-sports.io/football/teams/12461.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Mujuzi"
-    }
-   ]
-  },
-  {
-   "id": 1635346,
-   "league": "Uganda - Premier League",
-   "home": "Ntugasaze",
-   "away": "SC Villa",
-   "hl": "https://media.api-sports.io/football/teams/28318.png",
-   "al": "https://media.api-sports.io/football/teams/12457.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 86,
-   "time": "2026-12-02T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 3,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Kakande"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Muserero"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Ssebuufu"
-    }
-   ]
+   "ev": []
   },
   {
    "id": 1648043,
@@ -305,7 +191,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -325,12 +211,12 @@
      "p": "E. Tartaglia"
     },
     {
-     "m": 60,
+     "m": 59,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Red Card",
-     "p": null
+     "p": "R. Thiland Herard"
     }
    ]
   },
@@ -344,7 +230,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 64,
+   "minute": 75,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -375,7 +261,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": []
   },
@@ -389,7 +275,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -420,7 +306,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 85,
+   "minute": 90,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -430,6 +316,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "S. Khalilzadeh"
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 1,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Bagheri"
+    },
+    {
+     "m": 90,
+     "x": 5,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -443,7 +353,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 59,
+   "minute": 70,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -482,7 +392,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 62,
+   "minute": 73,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
@@ -505,35 +415,12 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-02T13:30:00+00:00",
    "ev": [
     {
      "m": 45,
      "x": 8,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1558999,
-   "league": "Slovenia - 2. SNL",
-   "home": "Brežice",
-   "away": "Ilirija",
-   "hl": "https://media.api-sports.io/football/teams/4369.png",
-   "al": "https://media.api-sports.io/football/teams/4381.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-02T14:00:00+00:00",
-   "ev": [
-    {
-     "m": 32,
-     "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
