@@ -42,10 +42,11 @@ class ExistingSetupPreservationTests(unittest.TestCase):
         policy = json.loads((ROOT / 'content/gulf_editorial_policy.json').read_text())
         self.assertIs(policy['native_blogger_search_description_api_supported'], False)
 
-    def test_theme_source_is_not_changed_by_the_content_plan(self):
+    def test_theme_matches_owner_approved_brand_baseline(self):
+        # Rebased only for the explicit 2 Dec Footballcia naming request.
         data = (ROOT / 'themes/Footballcia_Theme.xml').read_bytes()
         self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         '444183c0f387ee57524e1e9fbc9bd1d7a26f7705b26a11422fac810ef718fbf0')
+                         '03f62a416dc704521d03db921a8f314c35c2719a9bef9943336033035c416356')
 
     def test_four_existing_team_urls_and_ids_are_reused(self):
         state = json.loads((ROOT / 'data/team_pages.json').read_text())

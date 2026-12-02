@@ -57,7 +57,7 @@ class HomepageLayoutTests(unittest.TestCase):
 
     def test_logo_dimensions_name_and_header_controls_remain(self):
         self.assertIn("height='1024' src='https://nawaf737991-coder.github.io/fottballcia/img/pages/logo-f.png' width='1024'", self.text)
-        self.assertIn('content: "عالم المستديرة  |  FOTTBALLCIA"', self.text)
+        self.assertIn('content: "Footballcia"', self.text)
         self.assertIn('.centered-top-container .hamburger-menu,.centered-top-container .search .search-expand .flat-icon-button', self.text)
         css = self.text.split('/* Footballcia homepage layout v20 */',1)[1].split('/* End Footballcia homepage layout v20 */',1)[0]
         self.assertNotIn('header-image-wrapper', css)

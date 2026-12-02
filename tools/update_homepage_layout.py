@@ -63,7 +63,7 @@ def apply_layout(text: str) -> str:
     old_home = text[start:end]
     ticker = re.search(r"  <div class='news-ticker'[\s\S]*?\n  </div>", old_home).group(0)
     top = """<div id='fb-home'>
-  <h1 class='fc-sr-only'>أخبار كرة القدم - عالم المستديرة</h1>
+  <h1 class='fc-sr-only'>أخبار كرة القدم - Footballcia</h1>
   <section class='sec' id='sec-articles' aria-label='الخبر الرئيسي'>
     <div id='fb-featured'><div class='empty'>جارٍ تحميل الخبر الرئيسي...</div></div>
   </section>

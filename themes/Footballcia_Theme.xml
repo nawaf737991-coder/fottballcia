@@ -3,15 +3,16 @@
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.3.3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
   <head>
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
-    <b:if cond='data:view.isHomepage'><title>عالم المستديرة | مباريات اليوم ونتائج مباشرة وأخبار كرة القدم</title><b:else/><title><data:view.title.escaped/> | عالم المستديرة</title></b:if>
+    <b:if cond='data:view.isHomepage'><title>Footballcia | مباريات اليوم ونتائج مباشرة وأخبار الكورة</title><b:else/><title><data:view.title.escaped/> | Footballcia</title></b:if>
     <b:include data='blog' name='all-head-content'/>
+    <meta content='Footballcia' property='og:site_name'/>
     <b:if cond='data:view.url == &quot;https://www.fottballcia.com/p/matches-today.html&quot; and !data:blog.metaDescription'><meta content='جدول مباريات اليوم ونتائجها مباشرة لحظة بلحظة: الدوري السعودي، دوري أبطال أوروبا وآسيا وأفريقيا، والدوريات الأوروبية الكبرى، مع مواعيد المباريات بتوقيت السعودية.' name='description'/></b:if>
     <b:if cond='data:view.isPost and !data:blog.metaDescription'><meta expr:content='data:view.description.escaped' name='description'/></b:if>
     <meta content='summary_large_image' name='twitter:card'/>
     <b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/></b:if>
     <b:if cond='data:view.isHomepage'>
-    <script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"عالم المستديرة","alternateName":["Fottballcia","fottballcia.com"],"url":"https://www.fottballcia.com/","inLanguage":"ar","potentialAction":{"@type":"SearchAction","target":"https://www.fottballcia.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-    <script type='application/ld+json'>{"@context":"https://schema.org","@type":"Organization","name":"عالم المستديرة","url":"https://www.fottballcia.com/","logo":"https://nawaf737991-coder.github.io/fottballcia/img/site-icon-512.png"}</script>
+    <script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"Footballcia","alternateName":["Footballcia","fottballcia.com"],"url":"https://www.fottballcia.com/","inLanguage":"ar","potentialAction":{"@type":"SearchAction","target":"https://www.fottballcia.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+    <script type='application/ld+json'>{"@context":"https://schema.org","@type":"Organization","name":"Footballcia","url":"https://www.fottballcia.com/","logo":"https://nawaf737991-coder.github.io/fottballcia/img/site-icon-512.png"}</script>
     </b:if>
 
     <b:skin version='1.3.3'><![CDATA[/*! normalize.css v3.0.1 | MIT License | git.io/normalize */html{font-family:sans-serif;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block}audio,canvas,progress,video{display:inline-block;vertical-align:baseline}audio:not([controls]){display:none;height:0}[hidden],template{display:none}a{background:transparent}a:active,a:hover{outline:0}abbr[title]{border-bottom:1px dotted}b,strong{font-weight:bold}dfn{font-style:italic}h1{font-size:2em;margin:.67em 0}mark{background:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sup{top:-0.5em}sub{bottom:-0.25em}img{border:0}svg:not(:root){overflow:hidden}figure{margin:1em 40px}hr{-moz-box-sizing:content-box;box-sizing:content-box;height:0}pre{overflow:auto}code,kbd,pre,samp{font-family:monospace,monospace;font-size:1em}button,input,optgroup,select,textarea{color:inherit;font:inherit;margin:0}button{overflow:visible}button,select{text-transform:none}button,html input[type="button"],input[type="reset"],input[type="submit"]{-webkit-appearance:button;cursor:pointer}button[disabled],html input[disabled]{cursor:default}button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}input{line-height:normal}input[type="checkbox"],input[type="radio"]{box-sizing:border-box;padding:0}input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{height:auto}input[type="search"]{-webkit-appearance:textfield;-moz-box-sizing:content-box;-webkit-box-sizing:content-box;box-sizing:content-box}input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none}fieldset{border:1px solid #c0c0c0;margin:0 2px;padding:.35em .625em .75em}legend{border:0;padding:0}textarea{overflow:auto}optgroup{font-weight:bold}table{border-collapse:collapse;border-spacing:0}td,th{padding:0}
@@ -2660,7 +2661,7 @@ body.collapsed-header.item-view .centered-top-container .blog-name{
 margin-left:40px
 }
 }
-/* ===== عالم المستديرة | مباريات الصفحة الرئيسية ===== */
+/* ===== Footballcia | مباريات الصفحة الرئيسية ===== */
 
 .almatches-home{
   direction:rtl;
@@ -2908,7 +2909,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
 }
 #header .header-widget:before {
   order: 1;
-  content: "عالم المستديرة  |  FOTTBALLCIA";
+  content: "Footballcia";
   display: block;
   flex: 0 0 auto;
   color: #fff;
@@ -2995,7 +2996,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
 .centered-top-container.sticky{background:#ffffff!important;box-shadow:0 2px 14px rgba(16,36,62,.14)!important;padding:4px 12px!important;min-height:0!important}
 .centered-top-container.sticky .blog-name{display:none!important}
 .centered-top-container.sticky .hamburger-menu,.centered-top-container.sticky .search .search-expand .flat-icon-button{box-shadow:none!important;background:#eef3f8!important;margin-top:2px!important}
-.centered-top-container.sticky .centered-top::after{content:"عالم المستديرة";position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:800;font-size:18px;color:#0f2440;pointer-events:none}
+.centered-top-container.sticky .centered-top::after{content:"Footballcia";position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:800;font-size:18px;color:#0f2440;pointer-events:none}
 .centered-top-container.sticky .search{margin-top:0!important;top:0!important}
 .centered-top-container.sticky .search .search-expand{margin-top:-6px!important}
 /* v12 tv */
@@ -3382,7 +3383,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
 
                 <div class='blog-name container'>
                   <b:section class='container' id='header' name='Header' showaddelement='false'>
-                    <b:widget id='Header1' locked='true' title='عالم المستديرة (رأس الصفحة)' type='Header' visible='true'>
+                    <b:widget id='Header1' locked='true' title='Footballcia (رأس الصفحة)' type='Header' visible='true'>
                       <b:widget-settings>
                         <b:widget-setting name='displayUrl'>https://nawaf737991-coder.github.io/fottballcia/img/pages/logo-f.png</b:widget-setting>
                         <b:widget-setting name='displayHeight'>1024</b:widget-setting>
@@ -3425,7 +3426,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
                       <b:includable id='image'>
           <!-- Authoritative site logo: blue F; no legacy widget-image fallback. -->
           <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
-            <img alt='عالم المستديرة - FOTTBALLCIA' decoding='async' height='1024' src='https://nawaf737991-coder.github.io/fottballcia/img/pages/logo-f.png' width='1024'/>
+            <img alt='Footballcia' decoding='async' height='1024' src='https://nawaf737991-coder.github.io/fottballcia/img/pages/logo-f.png' width='1024'/>
           </a>
           <b:include cond='data:this.imagePlacement == &quot;REPLACE&quot;' name='title'/>
         </b:includable>
@@ -3825,7 +3826,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
 /* FOOTBALLCIA_GOAL_ALERT_CSS_V1_END */
 /*]]>*/</style>
 <div id='fb-home'>
-  <h1 class='fc-sr-only'>أخبار كرة القدم - عالم المستديرة</h1>
+  <h1 class='fc-sr-only'>أخبار كرة القدم - Footballcia</h1>
   <section class='sec' id='sec-articles' aria-label='الخبر الرئيسي'>
     <div id='fb-featured'><div class='empty'>جارٍ تحميل الخبر الرئيسي...</div></div>
   </section>
@@ -4586,7 +4587,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
               </main>
             </div>
             <nav aria-label='صفحات الموقع' class='fc-footer'>
-              <div class='fc-footer-brand'>عالم المستديرة</div>
+              <div class='fc-footer-brand'>Footballcia</div>
               <p class='fc-footer-about'>موقع رياضي عربي لمتابعة نتائج المباريات المباشرة وترتيب الدوريات وأخبار وتقارير كرة القدم.</p>
               <div class='fc-footer-links'>
                 <a href='https://www.fottballcia.com/p/matches-today.html'>مباريات اليوم</a>
@@ -4595,7 +4596,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
                 <a href='https://www.fottballcia.com/p/blog-page.html'>سياسة الخصوصية</a>
               </div>
               <div class='fc-footer-links fc-footer-tables'><a href='https://www.fottballcia.com/p/saudi-league-table.html'>ترتيب الدوري السعودي</a><a href='https://www.fottballcia.com/p/premier-league-table.html'>ترتيب الإنجليزي</a><a href='https://www.fottballcia.com/p/laliga-table.html'>ترتيب الإسباني</a><a href='https://www.fottballcia.com/p/serie-table.html'>ترتيب الإيطالي</a><a href='https://www.fottballcia.com/p/bundesliga-table.html'>ترتيب الألماني</a><a href='https://www.fottballcia.com/p/ligue1-table.html'>ترتيب الفرنسي</a><a href='https://www.fottballcia.com/p/champions-league-table.html'>ترتيب دوري أبطال أوروبا</a><a href='https://www.fottballcia.com/p/caf-champions-league-table.html'>ترتيب أبطال أفريقيا</a><a href='https://www.fottballcia.com/p/afc-champions-league-table.html'>ترتيب أبطال آسيا</a></div>
-              <div class='fc-footer-copy'>&#169; 2026 عالم المستديرة - fottballcia.com</div>
+              <div class='fc-footer-copy'>&#169; 2026 Footballcia - fottballcia.com</div>
             </nav>
             <b:section class='footer' id='footer' name='Footer' showaddelement='false' tag='footer'>
               <b:widget id='Attribution1' locked='true' title='' type='Attribution' visible='true'>
@@ -5194,7 +5195,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
   <b:include name='reportAbuse'/>
 </b:includable>
         </b:widget>
-        <b:widget id='Image1' locked='false' title='عالم المستديرة' type='Image' visible='true'>
+        <b:widget id='Image1' locked='false' title='Footballcia' type='Image' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='displayUrl'>https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Chelsea_on_Tour_-_Barcelona_311006.jpg/500px-Chelsea_on_Tour_-_Barcelona_311006.jpg</b:widget-setting>
             <b:widget-setting name='displayHeight'>233</b:widget-setting>
@@ -5226,7 +5227,7 @@ body { background: #f1f5f9 !important; color: #172a40; }
   ]]></style>
   <div class='widget-content fc-sidebar-hub' dir='rtl'>
     <p class='fc-sidebar-hub-intro'>الأخبار والنتائج في مكان واحد</p>
-    <nav aria-label='اختصارات عالم المستديرة' class='fc-sidebar-hub-links'>
+    <nav aria-label='اختصارات Footballcia' class='fc-sidebar-hub-links'>
       <a class='fc-sidebar-hub-link fc-sidebar-hub-link--today' href='https://www.fottballcia.com/p/matches-today.html'><span class='fc-sidebar-hub-label'>مباريات اليوم</span><span aria-hidden='true' class='fc-sidebar-hub-arrow'>&#8592;</span></a>
       <a class='fc-sidebar-hub-link' href='https://www.fottballcia.com/search/label/أخبار%20مهمة'><span class='fc-sidebar-hub-label'>أهم الأخبار</span><span aria-hidden='true' class='fc-sidebar-hub-arrow'>&#8592;</span></a>
       <a class='fc-sidebar-hub-link' href='https://www.fottballcia.com/p/saudi-league-table.html'><span class='fc-sidebar-hub-label'>ترتيب الدوري السعودي</span><span aria-hidden='true' class='fc-sidebar-hub-arrow'>&#8592;</span></a>

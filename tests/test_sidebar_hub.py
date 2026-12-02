@@ -1,4 +1,4 @@
-"""Offline v22 sidebar hub guards; no network, Blogger writes or backup dependency."""
+"""Offline v24 sidebar hub guards; no network, Blogger writes or backup dependency."""
 from io import BytesIO
 import hashlib
 from pathlib import Path
@@ -20,11 +20,11 @@ LINKS = [
     ("https://www.fottballcia.com/p/saudi-league-table.html", "ترتيب الدوري السعودي"),
     ("https://www.fottballcia.com/p/champions-league-table.html", "ترتيب دوري الأبطال"),
 ]
-# Literal SHA-256 values from the unchanged canonical v21 source, before this patch.
-# Hash raw bytes (not ElementTree serialization): protect the whole Header1 and
+# Approved v24 baseline after the owner-requested Footballcia text rename.
+# Hash raw bytes (not ElementTree serialization): preserve the header/layout and
 # all bytes outside Image1 without reading machine-local backups in CI.
-HEADER1_V21_SHA256 = "994176a3b6b4d5ef511a8248537260ed4710f9620d030f7a656e8486b62bcf34"
-OUTSIDE_IMAGE1_V21_SHA256 = "9880cb35bb6167d341c19220a079500bf3138eb3979bbc0d873d23361b27a8bb"
+HEADER1_V24_SHA256 = "389d194217ce156a40f9e25203779832a85039760c5194c0e950f49387035ee9"
+OUTSIDE_IMAGE1_V24_SHA256 = "ce0269d719a0ea64b70c4eb5c8232278e7ab509e7da8bd1859d9e67315d712ef"
 
 
 class SidebarHubTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class SidebarHubTests(unittest.TestCase):
 
     def test_existing_widget_identity_title_and_main_are_preserved(self):
         self.assertEqual(self.widget.attrib, {
-            "id": "Image1", "locked": "false", "title": "عالم المستديرة",
+            "id": "Image1", "locked": "false", "title": "Footballcia",
             "type": "Image", "visible": "true",
         })
         main = self.widget.find(B + "includable[@id='main']")
@@ -131,7 +131,7 @@ class SidebarHubTests(unittest.TestCase):
         self.assertEqual(card.get("dir"), "rtl")
         self.assertEqual(card.find(H + "p").text, INTRO)
         nav = card.find(H + "nav")
-        self.assertEqual(nav.get("aria-label"), "اختصارات عالم المستديرة")
+        self.assertEqual(nav.get("aria-label"), "اختصارات Footballcia")
         self.assertIn("grid-template-columns:minmax(0,1fr)", self.rule("#Image1 .fc-sidebar-hub-links"))
         card_rule = self.rule("#Image1 .fc-sidebar-hub")
         for declaration in ["box-sizing:border-box", "max-width:100%", "min-width:0", "direction:rtl"]:
@@ -143,14 +143,14 @@ class SidebarHubTests(unittest.TestCase):
         self.assertIn("overflow-wrap:anywhere", self.rule("#Image1 .fc-sidebar-hub-label"))
         self.assertNotIn("white-space:nowrap", self.css)
 
-    def test_entire_header1_is_byte_identical_to_canonical_v21(self):
+    def test_entire_header1_is_byte_identical_to_approved_v24(self):
         header = re.search(WIDGET_PATTERN % b"Header1", self.raw, re.S).group()
-        self.assertEqual(hashlib.sha256(header).hexdigest(), HEADER1_V21_SHA256)
+        self.assertEqual(hashlib.sha256(header).hexdigest(), HEADER1_V24_SHA256)
 
     def test_every_byte_outside_image1_is_unchanged(self):
         masked, count = re.subn(WIDGET_PATTERN % b"Image1", b"<!-- Image1 -->", self.raw, flags=re.S)
         self.assertEqual(count, 1)
-        self.assertEqual(hashlib.sha256(masked).hexdigest(), OUTSIDE_IMAGE1_V21_SHA256)
+        self.assertEqual(hashlib.sha256(masked).hexdigest(), OUTSIDE_IMAGE1_V24_SHA256)
 
 
 if __name__ == "__main__":

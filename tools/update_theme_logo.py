@@ -33,7 +33,7 @@ def apply_logo(text):
         "<b:includable id='image'>\n"
         "          <!-- Authoritative site logo: blue F; no legacy widget-image fallback. -->\n"
         "          <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>\n"
-        "            <img alt='عالم المستديرة - FOTTBALLCIA' decoding='async' height='1024' "
+        "            <img alt='Footballcia' decoding='async' height='1024' "
         "src='" + LOGO_URL + "' width='1024'/>\n"
         "          </a>\n"
         "          <b:include cond='data:this.imagePlacement == &quot;REPLACE&quot;' name='title'/>\n"
