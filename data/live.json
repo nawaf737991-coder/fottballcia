@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T17:20:22+03:00",
- "ts": 1796221222,
+ "updated": "2026-12-02T17:30:30+03:00",
+ "ts": 1796221830,
  "matches": [
   {
    "id": 1558999,
@@ -10,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/4369.png",
    "al": "https://media.api-sports.io/football/teams/4381.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-02T14:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1598757,
@@ -26,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": []
   },
@@ -40,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-02T14:15:00+00:00",
    "ev": []
   },
@@ -54,16 +63,16 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": [
     {
-     "m": 14,
+     "m": 13,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "R. Saviano"
     }
    ]
   },
@@ -77,271 +86,23 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-02T14:00:00+00:00",
    "ev": []
   },
   {
-   "id": 1651130,
-   "league": "South-Africa - Cup",
-   "home": "The Bees",
-   "away": "Leicesterfield",
-   "hl": "https://media.api-sports.io/football/teams/25529.png",
-   "al": "https://media.api-sports.io/football/teams/26434.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 44,
-   "time": "2026-12-02T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Madela"
-    }
-   ]
-  },
-  {
-   "id": 1651131,
-   "league": "South-Africa - Cup",
-   "home": "Upington City",
-   "away": "University of Pretoria",
-   "hl": "https://media.api-sports.io/football/teams/22235.png",
-   "al": "https://media.api-sports.io/football/teams/10569.png",
+   "id": 1651866,
+   "league": "Serbia - Cup",
+   "home": "Macva",
+   "away": "Novi Pazar",
+   "hl": "https://media.api-sports.io/football/teams/2637.png",
+   "al": "https://media.api-sports.io/football/teams/2643.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 45,
-   "time": "2026-12-02T13:30:00+00:00",
+   "minute": 1,
+   "time": "2026-12-02T14:30:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1590106,
-   "league": "Albania - Superliga",
-   "home": "Laci",
-   "away": "Dinamo Tirana",
-   "hl": "https://media.api-sports.io/football/teams/2256.png",
-   "al": "https://media.api-sports.io/football/teams/3326.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Traore"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Kalaj"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "E. Hoxhallari"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "F. Azizi"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "L. Vila"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "A. Kurti"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1628398,
-   "league": "Albania - 1st Division",
-   "home": "Besa Kavajë",
-   "away": "Sopoti Librazhd",
-   "hl": "https://media.api-sports.io/football/teams/3322.png",
-   "al": "https://media.api-sports.io/football/teams/3839.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-12-02T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 45,
-     "x": 2,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Ruzgis"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Ruzgis"
-    }
-   ]
-  },
-  {
-   "id": 1628399,
-   "league": "Albania - 1st Division",
-   "home": "Burreli",
-   "away": "Flamurtari",
-   "hl": "https://media.api-sports.io/football/teams/3324.png",
-   "al": "https://media.api-sports.io/football/teams/3317.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 86,
-   "time": "2026-12-02T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 45,
-     "x": 3,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Pjeshka"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Migone"
-    }
-   ]
-  },
-  {
-   "id": 1628400,
-   "league": "Albania - 1st Division",
-   "home": "Bylis",
-   "away": "Oriku",
-   "hl": "https://media.api-sports.io/football/teams/3325.png",
-   "al": "https://media.api-sports.io/football/teams/3333.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T12:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1628401,
-   "league": "Albania - 1st Division",
-   "home": "Kastrioti Krujë",
-   "away": "Pogradeci",
-   "hl": "https://media.api-sports.io/football/teams/3319.png",
-   "al": "https://media.api-sports.io/football/teams/3334.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Meca"
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Chinwendu"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1628402,
-   "league": "Albania - 1st Division",
-   "home": "Korabi Peshkopi",
-   "away": "Besëlidhja Lezhë",
-   "hl": "https://media.api-sports.io/football/teams/3331.png",
-   "al": "https://media.api-sports.io/football/teams/3323.png",
-   "gh": 0,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Bilali"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "F. Alidema"
-    },
-    {
-     "m": 85,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Ogungbire"
-    }
-   ]
   },
   {
    "id": 1628403,
@@ -353,7 +114,7 @@
    "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-02T12:30:00+00:00",
    "ev": [
     {
@@ -400,7 +161,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 59,
+   "minute": 69,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -420,10 +181,10 @@
    "away": "Man Utd Zambia Academy",
    "hl": "https://media.api-sports.io/football/teams/5514.png",
    "al": "https://media.api-sports.io/football/teams/5205.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": []
   },
@@ -437,7 +198,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": []
   },
@@ -449,9 +210,9 @@
    "hl": "https://media.api-sports.io/football/teams/28278.png",
    "al": "https://media.api-sports.io/football/teams/5199.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 57,
+   "minute": 67,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": []
   },
@@ -465,7 +226,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -501,10 +262,10 @@
    "away": "Mbarara City",
    "hl": "https://media.api-sports.io/football/teams/28319.png",
    "al": "https://media.api-sports.io/football/teams/12455.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -514,6 +275,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Olinga"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -527,7 +296,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -550,7 +319,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 57,
+   "minute": 66,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -581,7 +350,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -595,61 +364,6 @@
    ]
   },
   {
-   "id": 1649100,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Karacabey Belediyespor",
-   "away": "Çorum FK",
-   "hl": "https://media.api-sports.io/football/teams/7407.png",
-   "al": "https://media.api-sports.io/football/teams/6343.png",
-   "gh": 0,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Moukoko"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "H. Bulut"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Moukoko"
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Moukoko"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Gurpuz"
-    }
-   ]
-  },
-  {
    "id": 1649602,
    "league": "Iran - Persian Gulf Pro League",
    "home": "Foolad FC",
@@ -659,7 +373,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-12-02T13:00:00+00:00",
    "ev": [
     {
@@ -776,6 +490,52 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "N. Mashego"
+    }
+   ]
+  },
+  {
+   "id": 1651130,
+   "league": "South-Africa - Cup",
+   "home": "The Bees",
+   "away": "Leicesterfield",
+   "hl": "https://media.api-sports.io/football/teams/25529.png",
+   "al": "https://media.api-sports.io/football/teams/26434.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T13:30:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Madela"
+    }
+   ]
+  },
+  {
+   "id": 1651131,
+   "league": "South-Africa - Cup",
+   "home": "Upington City",
+   "away": "University of Pretoria",
+   "hl": "https://media.api-sports.io/football/teams/22235.png",
+   "al": "https://media.api-sports.io/football/teams/10569.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T13:30:00+00:00",
+   "ev": [
+    {
+     "m": 45,
+     "x": 8,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
