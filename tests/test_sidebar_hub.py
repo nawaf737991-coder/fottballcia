@@ -20,11 +20,11 @@ LINKS = [
     ("https://www.fottballcia.com/p/saudi-league-table.html", "ترتيب الدوري السعودي"),
     ("https://www.fottballcia.com/p/champions-league-table.html", "ترتيب دوري الأبطال"),
 ]
-# Approved v24 baseline after the owner-requested Footballcia text rename.
-# Hash raw bytes (not ElementTree serialization): preserve the header/layout and
-# all bytes outside Image1 without reading machine-local backups in CI.
+# Header remains the approved v24 identity. The owner-authorized v25 Egypt/Africa
+# competition maps deliberately change the outside-Image1 fingerprint only.
+# test_egypt_africa_display also pins every byte outside those two maps to v24.
 HEADER1_V24_SHA256 = "389d194217ce156a40f9e25203779832a85039760c5194c0e950f49387035ee9"
-OUTSIDE_IMAGE1_V24_SHA256 = "ce0269d719a0ea64b70c4eb5c8232278e7ab509e7da8bd1859d9e67315d712ef"
+OUTSIDE_IMAGE1_V25_SHA256 = "ddbda5354a80aa9bbe6eff742fcdcbd9054d093ebceeb6672a01a9ecc9947ad8"
 
 
 class SidebarHubTests(unittest.TestCase):
@@ -150,7 +150,7 @@ class SidebarHubTests(unittest.TestCase):
     def test_every_byte_outside_image1_is_unchanged(self):
         masked, count = re.subn(WIDGET_PATTERN % b"Image1", b"<!-- Image1 -->", self.raw, flags=re.S)
         self.assertEqual(count, 1)
-        self.assertEqual(hashlib.sha256(masked).hexdigest(), OUTSIDE_IMAGE1_V24_SHA256)
+        self.assertEqual(hashlib.sha256(masked).hexdigest(), OUTSIDE_IMAGE1_V25_SHA256)
 
 
 if __name__ == "__main__":

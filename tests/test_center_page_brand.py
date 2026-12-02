@@ -14,7 +14,7 @@ class CenterPageBrandTests(unittest.TestCase):
         source = (ROOT / 'mkpage.py').read_text()
         self.assertIn('match-center-footballcia-v1.jpg', source)
         self.assertIn('alt="مركز المباراة - Footballcia"', source)
-        self.assertIn('match.js?v=7', source)
+        self.assertIn('match.js?v=8', source)
         self.assertIn('endswith("/p/match.html")', source)
         self.assertNotIn('عالم المستديرة', source)
         self.assertIn('https://www.fottballcia.com/p/matches-today.html', source)

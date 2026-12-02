@@ -14,7 +14,9 @@ HOME_TITLE = 'Footballcia | مباريات اليوم ونتائج مباشرة 
 # Fingerprints taken BEFORE the rename, not regenerated from the candidate.
 URLS_SHA256 = '42deb072ac6a5411f392099df2bcae2f0e214b6684a52f27d09b514c480e2079'
 SETTINGS_SHA256 = '963ab4ba1d6fd7420c88c18416329bb65132257e39fde53b4fe36ba6845113ce'
-RUNTIME_SCRIPTS_SHA256 = 'c578d9fe384e75c4ba200a0f8ef949186930503934447c23b207245d86241547'
+# v25 request authorizes ONLY competition-name/eligibility mapping changes.
+# test_egypt_africa_display also pins every byte outside those two declarations.
+RUNTIME_SCRIPTS_SHA256 = '388ac02643981bce66ad194d3056f8005f6d3bbe425b5d521a67880218703356'
 
 
 def digest(parts):

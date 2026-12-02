@@ -43,10 +43,11 @@ class ExistingSetupPreservationTests(unittest.TestCase):
         self.assertIs(policy['native_blogger_search_description_api_supported'], False)
 
     def test_theme_matches_owner_approved_brand_baseline(self):
-        # Rebased only for the explicit 2 Dec Footballcia naming request.
+        # v25: the new request authorizes ONLY Egypt/Africa competition mappings.
+        # All bytes outside those maps remain pinned in test_egypt_africa_display.
         data = (ROOT / 'themes/Footballcia_Theme.xml').read_bytes()
         self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         '03f62a416dc704521d03db921a8f314c35c2719a9bef9943336033035c416356')
+                         'be56e51e6eb337d65f4c29746162bc024f612e40f2829b9d8caaba207e14ed9a')
 
     def test_four_existing_team_urls_and_ids_are_reused(self):
         state = json.loads((ROOT / 'data/team_pages.json').read_text())

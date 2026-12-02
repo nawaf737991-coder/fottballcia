@@ -304,7 +304,11 @@ class ExistingPageTests(unittest.TestCase):
                     self.assertEqual(block.count(gulf.NO_CHANNEL), 1)
 
     def test_all_current_leagues_and_empty_schedule_remain(self):
-        self.assertEqual(len(matches.LEAGUES), 36)
+        original = {1, 2, 3, 5, 6, 7, 10, 12, 17, 18, 29, 30, 32, 39, 45, 48,
+                    61, 66, 78, 81, 88, 94, 135, 137, 140, 143, 200, 203, 233,
+                    301, 305, 307, 308, 504, 848, 860}
+        self.assertEqual(set(matches.ORDER), original | {19, 20, 36, 533, 1043, 1163})
+        self.assertEqual(len(matches.LEAGUES), len(matches.ORDER))
         with mock.patch.object(gulf, "load_channels", return_value={}), \
                 mock.patch.object(gulf, "guide_block", return_value=""):
             body = matches.build([], [], NOW, {})
@@ -346,7 +350,8 @@ class ExistingPageTests(unittest.TestCase):
     def test_sensitive_existing_functions_ast_unchanged(self):
         expected = {
             "matches_page.py": {
-                "fetch": "5c41d19ec11cba728d1427a8e8b6433ddc3bfb88ecfd39eaaac8410c9ae16930",
+                # Dec 2 Egypt/Africa expansion adds the shared senior-only guard.
+                "fetch": "3f437fda888d1da1fc0f1e136a6c9da30d88595fa953232d5e90214f44b56641",
                 "cell_status": "24193a6c3ac690a0071dcb0d48b956ea9478e15ab4eb2f4e565983f5ed61600b",
                 "find_page": "a50977c5a53b6c291ff9742a7af891c4fae7abc30597637e27f968f35482e102"},
             "tables_pages.py": {

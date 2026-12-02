@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 
 import sports_bot as sb
 import gulf_page_blocks as gulf
+from match_policy import is_senior_fixture
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, "data", "pages.json")
@@ -37,7 +38,11 @@ LEAGUES = [
     (860, "كأس العرب"), (6, "كأس أمم أفريقيا"), (7, "كأس آسيا"),
     (32, "تصفيات كأس العالم - أوروبا"), (30, "تصفيات كأس العالم - آسيا"),
     (29, "تصفيات كأس العالم - أفريقيا"), (5, "دوري الأمم الأوروبية"), (10, "مباريات ودية دولية"),
-    (12, "دوري أبطال أفريقيا"), (233, "الدوري المصري الممتاز"), (305, "دوري نجوم قطر"),
+    (12, "دوري أبطال أفريقيا"), (20, "كأس الكونفدرالية الأفريقية"),
+    (533, "كأس السوبر الأفريقي"), (1043, "الدوري الأفريقي لكرة القدم"),
+    (36, "تصفيات كأس أمم أفريقيا"), (19, "بطولة أمم أفريقيا للمحليين"),
+    (1163, "تصفيات أمم أفريقيا للمحليين"),
+    (233, "الدوري المصري الممتاز"), (305, "دوري نجوم قطر"),
     (301, "دوري أدنوك للمحترفين الإماراتي"), (200, "الدوري المغربي الاحترافي"),
     (143, "كأس ملك إسبانيا"), (45, "كأس الاتحاد الإنجليزي"), (48, "كأس الرابطة الإنجليزية"),
     (137, "كأس إيطاليا"), (81, "كأس ألمانيا"), (66, "كأس فرنسا"),
@@ -71,7 +76,7 @@ def ar_date(d):
 
 def fetch(day):
     fx = sb.football("fixtures", date=day.strftime("%Y-%m-%d"), timezone="Asia/Riyadh")
-    return sorted([f for f in fx if f["league"]["id"] in ORDER],
+    return sorted([f for f in fx if is_senior_fixture(f) and f["league"]["id"] in ORDER],
                   key=lambda f: (ORDER[f["league"]["id"]], f["fixture"]["timestamp"]))
 
 
@@ -182,7 +187,7 @@ def build(today_fx, tomorrow_fx, now, cache):
     rel = " · ".join(f"<a href='{SITE}{html.escape(u)}'>{t}</a>" for t, u in links)
     return f"""<div dir="rtl" style="line-height:1.9">
 <div class="separator" style="text-align:center;margin:0 0 12px"><img src="{BANNER}" alt="مباريات اليوم ونتائجها مباشرة" width="1200" height="630" style="width:100%;max-width:820px;height:auto;border-radius:12px"></div>
-<p><strong>مباريات اليوم والقنوات الناقلة — {ar_date(now)}</strong>: مواعيد ونتائج المباريات المتابعة في الدوري السعودي والدوريات الأوروبية ودوري أبطال أوروبا وآسيا والبطولات العربية. تظهر القناة لكل مباراة فقط عند توفر إعلان رسمي موثّق يخصها؛ ولا تكفي حقوق البطولة العامة لتأكيد قناة مباراة بعينها. {summary(today_fx)}</p>
+<p><strong>مباريات اليوم والقنوات الناقلة — {ar_date(now)}</strong>: مواعيد ونتائج المباريات المتابعة في الدوري السعودي والدوري المصري والدوريات الأوروبية ودوري أبطال أوروبا وآسيا وأفريقيا وكأس الكونفدرالية وأمم أفريقيا والبطولات العربية. تظهر القناة لكل مباراة فقط عند توفر إعلان رسمي موثّق يخصها؛ ولا تكفي حقوق البطولة العامة لتأكيد قناة مباراة بعينها. {summary(today_fx)}</p>
 <p style="font-size:13px;color:#5b6b7c">جميع المواعيد بتوقيت مكة المكرمة (السعودية). آخر تحديث: {now.strftime('%H:%M')} - يتم تحديث الصفحة تلقائيًا خلال اليوم.</p>
 {day_section('جدول مباريات اليوم ' + ar_date(now), today_fx, cache, channel_registry=channel_registry, now=now)}
 {day_section('مباريات الغد ' + ar_date(tomorrow), tomorrow_fx, cache, channel_registry=channel_registry, now=now)}

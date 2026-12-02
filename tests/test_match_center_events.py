@@ -113,7 +113,7 @@ def fixture(events=None, **extra):
 HARNESS = r'''
 "use strict";
 var names = {"Home Team": "الفريق المضيف", "Away Team": "الفريق الضيف"};
-var tweets = [], videos = [], LG = {}, REASON = [], TABLES = {};
+var tweets = [], videos = [], LG = {}, LG_NAMES = {}, REASON = [], TABLES = {};
 var SITE = "https://example.invalid", DISQUS = "", embedded = true;
 var data = null, tab = "sum", id = "9001";
 var root = {innerHTML: "", querySelectorAll: function () { return []; }};

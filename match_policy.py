@@ -2,7 +2,8 @@
 
 Eligibility is categorical, never an additive popularity/event score: two curated
 major sides, an explicitly named rivalry, a major continental/world knockout tie
-with a major side, or the final of a curated major cup. Dates are a separate rule:
+with a major side, the final of a curated major cup, or the scoped Egyptian/African
+senior competitions below. Dates are a separate rule:
 only pre-match pages must be on the current Asia/Riyadh calendar day.
 
 The club/nation names below reuse the repository's explicit curation, rather than
@@ -72,6 +73,148 @@ def _team(value):
     return _ALIASES.get(key, key)
 
 
+# Provider IDs are verified, never inferred from adjacent catalog entries. The
+# African additions were checked against the locally fetched provider catalog
+# footballcia-africa-catalog.json (2026-12-02). Extend only from verified records.
+EGYPT_PREMIER_IDS = frozenset({233})
+CAF_CLUB_COMPETITION_IDS = frozenset({12, 20, 1043})
+AFCON_FINALS_IDS = frozenset({6})
+AFRICA_WORLD_CUP_QUALIFIER_IDS = frozenset({29})
+AFCON_QUALIFIER_IDS = frozenset({36})
+CAF_SUPER_CUP_IDS = frozenset({533})
+AFRICAN_NATIONS_CHAMPIONSHIP_IDS = frozenset({19})
+AFRICAN_NATIONS_CHAMPIONSHIP_QUALIFIER_IDS = frozenset({1163})
+
+# These are exact names after punctuation/accent normalization, not substrings.
+# Generic "Premier League" additionally requires Egypt or the verified ID.
+EGYPT_PREMIER_NAMES = frozenset({
+    "Premier League", "Egyptian Premier League", "Egypt Premier League",
+    "الدوري المصري الممتاز",
+})
+CAF_CLUB_COMPETITION_NAMES = frozenset({
+    "CAF Champions League", "CAF Confederation Cup", "African Football League",
+})
+AFCON_FINALS_NAMES = frozenset({"Africa Cup of Nations", "African Cup of Nations", "AFCON"})
+AFRICA_WORLD_CUP_QUALIFIER_NAMES = frozenset({
+    "World Cup - Qualification Africa", "World Cup Qualification Africa",
+    "WC Qualification Africa", "FIFA World Cup Qualification - CAF",
+})
+AFCON_QUALIFIER_NAMES = frozenset({
+    "Africa Cup of Nations - Qualification", "Africa Cup of Nations Qualification",
+    "Africa Cup of Nations - Qualifiers", "Africa Cup of Nations Qualifiers",
+    "African Cup of Nations Qualification", "AFCON Qualification", "AFCON Qualifiers",
+})
+CAF_SUPER_CUP_NAMES = frozenset({"CAF Super Cup", "CAF Supercup", "African Super Cup"})
+AFRICAN_NATIONS_CHAMPIONSHIP_NAMES = frozenset({"African Nations Championship"})
+AFRICAN_NATIONS_CHAMPIONSHIP_QUALIFIER_NAMES = frozenset({
+    "African Nations Championship - Qualification", "African Nations Championship Qualifiers",
+})
+
+# Regional curation MUST NOT enlarge MAJOR_CLUBS/MAJOR_NATIONS: it must not make
+# Pyramids/Raja/Senegal friendlies or unrelated leagues eligible by popularity.
+EGYPT_IMPORTANT_CLUBS = frozenset({"Al Ahly", "Zamalek", "Pyramids FC"})
+AFRICA_IMPORTANT_CLUBS = EGYPT_IMPORTANT_CLUBS | frozenset({
+    "Wydad AC", "Esperance Sportive De Tunis", "Raja Casablanca", "RS Berkane",
+    "Mamelodi Sundowns", "Orlando Pirates", "TP Mazembe", "Etoile du Sahel", "USM Alger",
+})
+AFRICA_IMPORTANT_NATIONS = frozenset({
+    "Egypt", "Morocco", "Algeria", "Tunisia", "Senegal", "Nigeria", "Cameroon",
+    "Ghana", "Ivory Coast", "South Africa", "DR Congo", "Mali", "Burkina Faso",
+})
+# Finals-tournament coverage is not restricted to the popular nations, but both
+# sides must be recognized senior African national teams, not similarly named clubs.
+AFRICA_SENIOR_NATIONS = AFRICA_IMPORTANT_NATIONS | frozenset({
+    "Angola", "Benin", "Botswana", "Burundi", "Cape Verde", "Central African Republic",
+    "Chad", "Comoros", "Congo", "Djibouti", "Equatorial Guinea", "Eritrea", "Eswatini",
+    "Ethiopia", "Gabon", "Gambia", "Guinea", "Guinea-Bissau", "Kenya", "Lesotho",
+    "Liberia", "Libya", "Madagascar", "Malawi", "Mauritania", "Mauritius", "Mozambique",
+    "Namibia", "Niger", "Rwanda", "Sao Tome and Principe", "Seychelles", "Sierra Leone",
+    "Somalia", "South Sudan", "Sudan", "Tanzania", "Togo", "Uganda", "Zambia", "Zimbabwe",
+})
+_REGIONAL_ALIASES = {
+    _key(alias): _team(canonical)
+    for canonical, aliases in {
+        "Al Ahly": ("Al Ahly SC", "Al Ahly Cairo", "Al Ahly (Egypt)"),
+        "Zamalek": ("Zamalek SC",),
+        "Pyramids FC": ("Pyramids",),
+        "Raja Casablanca": ("Raja CA",),
+        "RS Berkane": ("Renaissance Berkane", "Renaissance de Berkane", "RSB Berkane"),
+        "Mamelodi Sundowns": ("Mamelodi Sundowns FC",),
+        "Etoile du Sahel": ("Etoile Sportive du Sahel",),
+        "Ivory Coast": ("Cote d'Ivoire", "Côte d’Ivoire"),
+        "DR Congo": ("Congo DR", "Congo Democratic Republic", "Democratic Republic of the Congo"),
+        "Congo": ("Republic of the Congo",),
+        "Cape Verde": ("Cabo Verde",),
+        "Eswatini": ("Swaziland",),
+        "Gambia": ("The Gambia",),
+        "Sao Tome and Principe": ("São Tomé e Príncipe",),
+    }.items()
+    for alias in aliases
+}
+_EGYPT_CLUBS = frozenset(_team(n) for n in EGYPT_IMPORTANT_CLUBS)
+_AFRICA_CLUBS = frozenset(_team(n) for n in AFRICA_IMPORTANT_CLUBS)
+_AFRICA_MAJORS = frozenset(_team(n) for n in AFRICA_IMPORTANT_NATIONS)
+_AFRICA_NATIONS = frozenset(_team(n) for n in AFRICA_SENIOR_NATIONS)
+_REGIONAL_COMPETITIONS = (
+    (EGYPT_PREMIER_IDS, EGYPT_PREMIER_NAMES),
+    (CAF_CLUB_COMPETITION_IDS, CAF_CLUB_COMPETITION_NAMES),
+    (AFCON_FINALS_IDS, AFCON_FINALS_NAMES),
+    (AFRICA_WORLD_CUP_QUALIFIER_IDS, AFRICA_WORLD_CUP_QUALIFIER_NAMES),
+    (AFCON_QUALIFIER_IDS, AFCON_QUALIFIER_NAMES),
+    (CAF_SUPER_CUP_IDS, CAF_SUPER_CUP_NAMES),
+    (AFRICAN_NATIONS_CHAMPIONSHIP_IDS, AFRICAN_NATIONS_CHAMPIONSHIP_NAMES),
+    (AFRICAN_NATIONS_CHAMPIONSHIP_QUALIFIER_IDS, AFRICAN_NATIONS_CHAMPIONSHIP_QUALIFIER_NAMES),
+)
+_REGIONAL_IDS = frozenset(i for ids, _ in _REGIONAL_COMPETITIONS for i in ids)
+_REGIONAL_NAMES = frozenset(_key(n) for _, names in _REGIONAL_COMPETITIONS for n in names)
+
+
+def _regional_competition(league, ids, names, *, egypt=False):
+    """Accept verified IDs/exact names, never contradictory competition countries."""
+    lid, name, country = league.get("id"), _key(league.get("name")), _key(league.get("country"))
+    names = frozenset(_key(n) for n in names)
+    if country and country not in ({"egypt"} if egypt else {"world", "africa"}):
+        return False
+    if lid in _REGIONAL_IDS and lid not in ids:
+        return False
+    if name in _REGIONAL_NAMES and name not in names:
+        return False
+    if egypt and not country and name == "premier league" and lid not in ids:
+        return False
+    return lid in ids or name in names
+
+
+def _regional_reasons(home, away, league):
+    h, a = (_REGIONAL_ALIASES.get(_key(n), _team(n)) for n in (home, away))
+    if h == a:
+        return []
+    reasons = []
+    if (h in _EGYPT_CLUBS or a in _EGYPT_CLUBS) and _regional_competition(
+        league, EGYPT_PREMIER_IDS, EGYPT_PREMIER_NAMES, egypt=True
+    ):
+        reasons.append("مباراة ناد مصري كبير في الدوري المصري الممتاز")
+    if h in _AFRICA_CLUBS or a in _AFRICA_CLUBS:
+        if _regional_competition(league, CAF_CLUB_COMPETITION_IDS, CAF_CLUB_COMPETITION_NAMES):
+            reasons.append("مشاركة ناد أفريقي كبير في بطولة أندية أفريقية معتمدة")
+        if _regional_competition(league, CAF_SUPER_CUP_IDS, CAF_SUPER_CUP_NAMES):
+            reasons.append("كأس السوبر الأفريقي بمشاركة ناد كبير")
+    if h in _AFRICA_NATIONS and a in _AFRICA_NATIONS:
+        if _regional_competition(league, AFCON_FINALS_IDS, AFCON_FINALS_NAMES):
+            reasons.append("مباراة في نهائيات كأس أمم أفريقيا للمنتخبات الأولى")
+        if _regional_competition(league, AFRICAN_NATIONS_CHAMPIONSHIP_IDS,
+                                 AFRICAN_NATIONS_CHAMPIONSHIP_NAMES):
+            reasons.append("مباراة في بطولة أمم أفريقيا للمحليين للمنتخبات الأولى")
+        if (h in _AFRICA_MAJORS or a in _AFRICA_MAJORS) and (
+            _regional_competition(league, AFRICA_WORLD_CUP_QUALIFIER_IDS,
+                                  AFRICA_WORLD_CUP_QUALIFIER_NAMES)
+            or _regional_competition(league, AFCON_QUALIFIER_IDS, AFCON_QUALIFIER_NAMES)
+            or _regional_competition(league, AFRICAN_NATIONS_CHAMPIONSHIP_QUALIFIER_IDS,
+                                     AFRICAN_NATIONS_CHAMPIONSHIP_QUALIFIER_NAMES)
+        ):
+            reasons.append("منتخب أفريقي كبير في تصفيات كأس العالم أو بطولات أمم أفريقيا")
+    return reasons
+
+
 _MAJOR = frozenset(_team(n) for n in MAJOR_CLUBS | MAJOR_NATIONS)
 _DERBIES = {
     frozenset(_team(n) for n in pair): label
@@ -127,24 +270,39 @@ _KNOCKOUT_ROUND = re.compile(
 )
 
 
-def major_reasons(f) -> list[str]:
-    """Explain genuine major-match eligibility; goals/cards never grant it."""
+def is_senior_fixture(f) -> bool:
+    """Reject malformed, women's, youth and reserve fixtures, without ranking them.
+
+    Display workers may use this for all tracked senior matches. It deliberately
+    imposes neither importance, a competition allowlist, nor a calendar-day gate.
+    """
     if not isinstance(f, Mapping):
-        return []
+        return False
     teams, league = f.get("teams") or {}, f.get("league") or {}
     try:
         home, away = teams["home"]["name"], teams["away"]["name"]
         if not isinstance(home, str) or not isinstance(away, str) or not home.strip() or not away.strip():
-            return []
+            return False
         texts = (home, away, league.get("name") or "", league.get("round") or "")
         if any(_EXCLUDED.search(t) for t in texts):
-            return []
-        if any(re.search(r"(?:\s|\()(?:II|III|B|W)(?:\))?$", n) for n in (home, away)):
-            return []
+            return False
+        if any(re.search(r"(?:\s|\()(?:II|III|B|W)(?:\))?$", n.strip(), re.IGNORECASE)
+               for n in (home, away)):
+            return False
+        return _team(home) != _team(away)
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return False
+
+
+def major_reasons(f) -> list[str]:
+    """Explain genuine major-match eligibility; goals/cards never grant it."""
+    if not is_senior_fixture(f):
+        return []
+    teams, league = f.get("teams") or {}, f.get("league") or {}
+    try:
+        home, away = teams["home"]["name"], teams["away"]["name"]
         h, a = _team(home), _team(away)
-        if h == a:
-            return []
-        reasons = []
+        reasons = _regional_reasons(home, away, league)
         if h in _MAJOR and a in _MAJOR:
             reasons.append("قمة بين فريقين كبيرين من القائمة المعتمدة")
         derby = _DERBIES.get(frozenset((h, a)))
