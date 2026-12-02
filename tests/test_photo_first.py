@@ -34,7 +34,9 @@ def raster(size=(900, 1200), color="#b2a391", fmt="JPEG"):
 def photo(subject="Mohamed Salah", kind="person", **changes):
     value = {"bytes": raster(), "credit": "Artist & Owner", "license": "CC BY-SA 4.0",
              "license_url": LICENCE, "page": SOURCE, "image_url": UPLOAD,
-             "subject": subject, "kind": kind, "verified": True}
+             "subject": subject, "kind": kind, "verified": True,
+             "file_title": "File:Mohamed Salah Liverpool 2026.jpg",
+             "source_description": "Mohamed Salah in Liverpool kit at Anfield"}
     value.update(changes)
     return value
 
@@ -180,14 +182,14 @@ class Priority(Offline):
                         {"page": "https://evil.invalid/file"}, {"image_url": "https://evil.invalid/image.jpg"}):
             with self.subTest(changes=changes):
                 self.wiki.return_value = photo(**changes)
-                image, credit = self.news(photo_subject_en="Mohamed Salah")
+                image, credit = self.news(photo_subject_en="Mohamed Salah", teams_en=["Liverpool"])
                 self.assertEqual(image.photo_metadata["kind"], "navy")
                 self.assertEqual(credit, "")
 
     def test_no_green_helpers_are_imported_or_called(self):
         with patch.dict(sys.modules, {"cover": None}):
             self.wiki.return_value = photo()
-            image, _ = self.news(photo_subject_en="Mohamed Salah")
+            image, _ = self.news(photo_subject_en="Mohamed Salah", teams_en=["Liverpool"])
         self.assertTrue(self.path_for(image).is_file())
 
 
@@ -200,7 +202,7 @@ class MetadataAndRendering(Offline):
         raw = io.BytesIO()
         source.save(raw, "PNG")
         self.wiki.return_value = photo(bytes=raw.getvalue())
-        image, _ = self.news(photo_subject_en="Mohamed Salah")
+        image, _ = self.news(photo_subject_en="Mohamed Salah", teams_en=["Liverpool"])
         path = self.path_for(image)
         with Image.open(path) as output:
             self.assertEqual((output.format, output.size), ("JPEG", (1200, 675)))
@@ -213,7 +215,7 @@ class MetadataAndRendering(Offline):
 
     def test_credit_source_and_schema_stay_with_the_actual_article(self):
         self.wiki.side_effect = [photo("Mohamed Salah"), photo("Liverpool", "club", credit="Second Author")]
-        first, first_credit = self.news(photo_subject_en="Mohamed Salah")
+        first, first_credit = self.news(photo_subject_en="Mohamed Salah", teams_en=["Liverpool"])
         second, _ = sp.news_image({"teams_en": ["Liverpool"]}, "another", "another", "عنوان آخر", [])
         self.assertEqual(second.photo_metadata["credit"], "Second Author")
         body = sp.wrap_article("عنوان", "وصف", first, "<p>نص المقال</p>", "أخبار", first_credit)
@@ -230,7 +232,7 @@ class MetadataAndRendering(Offline):
         self.assertNotIn("source", schema)  # The article's publisher isn't the photographer.
 
     def test_navy_html_includes_photo_attempt_audit_but_no_stale_credit(self):
-        image, credit = self.news(photo_subject_en="Mohamed Salah")
+        image, credit = self.news(photo_subject_en="Mohamed Salah", teams_en=["Liverpool"])
         body = sp.wrap_article("عنوان", "وصف", image, "body", "news", credit)
         self.assertIn('data-cover="navy-v1"', body)
         self.assertIn('data-photo-policy="photo-v1"', body)
@@ -247,7 +249,7 @@ class MetadataAndRendering(Offline):
 
     def test_credit_is_not_lost_when_page_caller_omits_optional_argument(self):
         self.wiki.return_value = photo()
-        image, _ = self.news(photo_subject_en="Mohamed Salah")
+        image, _ = self.news(photo_subject_en="Mohamed Salah", teams_en=["Liverpool"])
         body = sp.wrap_article("عنوان", "وصف", image, "body", "أخبار")
         self.assertIn("Artist &amp; Owner", body)
         self.assertIn('alt="صورة توضيحية: Mohamed Salah"', body)

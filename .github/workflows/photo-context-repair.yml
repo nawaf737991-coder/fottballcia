@@ -1,0 +1,59 @@
+name: photo-context-repair
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '1 = read-only plan; 0 = correct the eight reviewed covers only'
+        type: choice
+        required: true
+        default: '1'
+        options: ['1', '0']
+permissions:
+  contents: read
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline content-only safety tests
+        run: python3 -m unittest discover -s tests -p 'test_photo_context_repair.py' -v
+      - name: Verify public image hashes and prepare exact-ID backup and plan
+        run: python3 -u photo_context_repair.py plan --out /tmp/photo-context-repair
+      - name: Upload reviewed-post backup BEFORE any mutation
+        id: backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-context-before-${{ github.run_id }}
+          path: /tmp/photo-context-repair
+          retention-days: 30
+          if-no-files-found: error
+      - name: Bind backup receipt to the exact plan
+        if: success() && inputs.dry == '0'
+        run: python3 photo_context_repair.py backup-uploaded --out /tmp/photo-context-repair --artifact-id '${{ steps.backup.outputs.artifact-id }}'
+      - name: Correct only covers with fresh metadata, content hash and ETag
+        if: success() && inputs.dry == '0'
+        run: python3 -u photo_context_repair.py apply --out /tmp/photo-context-repair
+      - name: Save exact plan, before and after HTML, read-back proofs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-context-run-${{ github.run_id }}
+          path: /tmp/photo-context-repair
+          retention-days: 30
+          if-no-files-found: warn

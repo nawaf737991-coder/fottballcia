@@ -16,6 +16,7 @@ import warnings
 
 from PIL import Image, ImageOps
 import photos
+from photo_context import person_context, photo_matches_context
 
 POLICY_VERSION = "photo-v1"
 SIZE = (1200, 675)
@@ -195,18 +196,29 @@ def select_image(data, name, *, root, image_base, navy_fallback, fixture=None):
         attempts.append(attempt)
         detail = []
         try:
-            photo = photos.wiki_photo(subject, expected_kind=kind, audit=detail)
+            context = person_context(data or {}, fixture, subject) if kind == "person" else None
+            if kind == "person" and not context:
+                attempt.update(status="miss", reason="unknown-person-kit-context")
+                continue
+            kwargs = {"context": context} if kind == "person" else {}
+            photo = photos.wiki_photo(subject, expected_kind=kind, audit=detail, **kwargs)
             if detail:
                 attempt["verification"] = detail
             if not _verified(photo, kind):
                 attempt.update(status="miss", reason=(detail[-1].get("reason") if detail else "no-verified-photo"))
+                continue
+            if kind == "person" and not photo_matches_context(photo, context):
+                attempt.update(status="miss", reason="unverified-or-conflicting-kit-context")
                 continue
             _render_atomic(path, render_plain, photo["bytes"])
             attempt["status"] = "selected"
             metadata = {"policy": POLICY_VERSION, "kind": "photo", "subject_kind": kind,
                         "subject": photo["subject"], "source": photo["page"], "credit": photo["credit"],
                         "license": photo["license"], "license_url": photo["license_url"],
-                        "image_url": photo["image_url"], "attempts": attempts}
+                        "image_url": photo["image_url"], "attempts": attempts,
+                        "file_title": photo.get("file_title", ""),
+                        "source_description": photo.get("source_description", ""),
+                        "kit_context": sorted(context) if context else []}
             _record_sidecar(path, metadata)
             credit = _credit(photo)
             return ArticleImage(image_base + name, metadata, credit), credit

@@ -700,10 +700,17 @@ def run_results(st):
             print("::warning::فشل فيديو النتيجة", e.get("fid"), sp.why(ex), flush=True)
 
 
-def tweets_page(st):
+def tweets_page(st, *, social_feed=None):
     """صفحة خاصة (غير مفهرسة) فيها تغريدات جاهزة: ضغطة وحدة وتنشر"""
     import x_post
     now = datetime.now(sb.TZ)
+    # Manual news cards are independent of the disabled preview publisher.
+    # Offline tests/callers may inject public feed JSON; outages keep old cards.
+    try:
+        from social_ready import render_section
+        social_section = render_section(social_feed, now=now)
+    except Exception:
+        social_section = ""
     items = [e for e in st["posts"] if e.get("tweet")][-30:][::-1]
     cards = []
     for e in items:
@@ -753,6 +760,7 @@ def tweets_page(st):
             ".new,.old{font-size:12px;padding:3px 8px;border-radius:20px}.new{background:#d9f7e6;color:#0b6b3a}.old{background:#eee;color:#777}"
             "</style></head><body><header>تغريدات وفيديوهات جاهزة للمباريات الكبيرة<small>آخر تحديث: "
             + now.strftime("%Y-%m-%d %H:%M") + " بتوقيت السعودية - اضغط «انشر في X» ثم «نشر»</small></header><div class='w'>"
+            + social_section
             + ("".join(cards) or "<p>لا توجد تغريدات بعد.</p>") + "</div><div id='toast'>تم نسخ النص - الصقه في التغريدة إذا ما ظهر</div>"
             "<script>var F={};function get(b){var u=b.dataset.img;if(!F[u])F[u]=fetch(u).then(function(r){return r.blob()}).then(function(bl){"
             "return new File([bl],b.dataset.name||'match.jpg',{type:b.dataset.type||'image/jpeg'})});return F[u]}"

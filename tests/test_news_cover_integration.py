@@ -37,7 +37,9 @@ def image_fixture():
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
             "page": "https://commons.wikimedia.org/wiki/File:Salah.jpg",
             "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Salah.jpg",
-            "subject": "Mohamed Salah", "kind": "person", "verified": True}
+            "subject": "Mohamed Salah", "kind": "person", "verified": True,
+            "file_title": "File:Mohamed Salah Liverpool 2026.jpg",
+            "source_description": "Mohamed Salah in Liverpool kit at Anfield"}
 
 
 class NewsPhotoIntegration(unittest.TestCase):

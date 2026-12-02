@@ -10,6 +10,7 @@ import re
 import unicodedata
 import urllib.parse
 import urllib.request
+from photo_context import photo_matches_context
 
 UA = {"User-Agent": "fottballcia-bot/2.0 (https://www.fottballcia.com; bot@users.noreply.github.com)"}
 API_BASES = frozenset({
@@ -218,11 +219,13 @@ def _commons_photo(fname, subject, kind, min_w, record):
         record.update(status="selected", source=source, license=licence["name"], image_url=url)
         return {"bytes": data, "credit": credit, "license": licence["name"],
                 "license_url": licence["url"], "page": source, "image_url": url,
-                "subject": subject, "kind": kind, "file_title": cp[0]["title"], "verified": True}
+                "subject": subject, "kind": kind, "file_title": _strip(cp[0]["title"]),
+                "source_description": _strip((meta.get("ImageDescription") or {}).get("value")),
+                "verified": True}
     return reject("untrusted-or-unavailable-image-url")
 
 
-def wiki_photo(title, lang="en", min_w=300, expected_kind="person", audit=None):
+def wiki_photo(title, lang="en", min_w=300, expected_kind="person", audit=None, context=None):
     """Exact subject and a free Commons file, never an arbitrary first search hit.
 
     Try the primary image, then up to three raster files actually linked from the
@@ -274,6 +277,9 @@ def wiki_photo(title, lang="en", min_w=300, expected_kind="person", audit=None):
                 file_record.update(status="miss", reason="file-lookup-failed:" + type(error).__name__)
                 continue
             if photo:
+                if context is not None and not photo_matches_context(photo, context):
+                    file_record.update(status="miss", reason="unverified-or-conflicting-kit-context")
+                    continue
                 record.update(status="selected", resolved_subject=page["title"], source=photo["page"], license=photo["license"])
                 return photo
         return reject(record["files"][-1].get("reason", "no-verified-free-file"))
