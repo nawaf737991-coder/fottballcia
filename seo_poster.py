@@ -31,6 +31,7 @@ from datetime import datetime, timedelta
 import time
 import sports_bot as sb
 import quality as Q
+import important_preview_registry as ipr
 from match_policy import major_reasons, is_major_match, is_today_fixture
 from match_titles import report_title
 from content_seo import prepare_content, NATIVE_SEARCH_DESCRIPTION_SUPPORTED
@@ -492,6 +493,9 @@ def videos_html(fid):
 
 def prematch_link(fid):
     """رابط مقال/صفحة ما قبل المباراة إن وُجد في الموقع (قراءة فقط، بلا أي تعديل عليه)"""
+    preview = ipr.registered_preview(fid, published_only=True)
+    if preview:
+        return preview['url']
     try:
         with open(os.path.join(ROOT, "data", "match_pages_state.json"), encoding="utf-8") as f:
             pg = json.load(f).get("pages", {}).get(str(fid))
@@ -530,6 +534,8 @@ def _has_report_score(text, score):
 def _same_match_report(post, home_ar, away_ar, score, fixture=None):
     """هوية صريحة أولًا، ثم فحص تاريخ/فريقين/تقرير فعلي للتدوينات القديمة."""
     body = post.get("content") or ""
+    if ipr.is_owned_preview(body):
+        return False  # A live-updated preview is not the separate final report.
     fid = str((fixture or {}).get("fixture", {}).get("id") or "")
     markers = re.findall(r"<!--\s*match-report:fixture=(\d+)\s*-->", body)
     if fid and markers:
@@ -866,6 +872,11 @@ def confirmed_finished(f):
                and goals[side] >= 0 for side in ("home", "away"))
 
 
+def report_reasons(f):
+    """Existing eligibility plus the additive, published 12-hour-preview exception."""
+    return major_reasons(f) or ipr.additional_report_reasons(f)
+
+
 def run_reports():
     st = load()
     done = {str(fid) for fid in st["reports"]}
@@ -889,12 +900,12 @@ def run_reports():
              if confirmed_finished(f)
              and str(f["fixture"]["id"]) not in done
              and not Q.is_women(f["teams"]["home"]["name"], f["teams"]["away"]["name"], f["league"].get("name"))
-             and major_reasons(f)]
+             and report_reasons(f)]
     # الأحدث أولًا حتى لا يؤخر تراكم الأمس تقارير المباريات التي انتهت للتو.
     order = list(LEAGUES)
     pf = _page_fids()
     cands.sort(key=lambda f: (-datetime.fromisoformat(f["fixture"]["date"]).timestamp(),
-                             str(f["fixture"]["id"]) not in pf, -len(major_reasons(f)),
+                             str(f["fixture"]["id"]) not in pf, -len(report_reasons(f)),
                              order.index(f["league"]["id"]) if f["league"]["id"] in order else len(order)))
     print("مباريات مرشحة:", len(cands), flush=True)
     try:
@@ -947,7 +958,7 @@ def _reports_loop(st, cands, limit, pages=None):
             teams, league = full.get("teams") or {}, full.get("league") or {}
             women = Q.is_women((teams.get("home") or {}).get("name"),
                                (teams.get("away") or {}).get("name"), league.get("name"))
-            why_ = major_reasons(full)
+            why_ = report_reasons(full)
             if women or not why_:
                 print("تخطي مباراة خارج سياسة التقارير الكبرى:", fid, flush=True)
                 continue  # التخطي ليس نشرًا: لا نضيفها إلى reports.

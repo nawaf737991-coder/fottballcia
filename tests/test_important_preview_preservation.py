@@ -1,0 +1,41 @@
+import hashlib
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+EXPECTED = {'match_policy.py': '5f2aa7ecccc9414313272c85eb4e014ecfa5bafde2c2d5fe67e833d4dfd4a5fa', 'previews.py': '703d43bd133f5278fd593adf0cf9d8d0eb2b9205199bdd6a5165a11280749d78', 'quality.py': '4944243921f338afbe097c0656e51bc1a2336a8416cb3a2a0be7bb126284d719', 'content_seo.py': '04bc969f24e23a87da57732da3aaa8a9ed8e66bc13bd2a4eadf2bfddb7f2cdae', 'themes/Footballcia_Theme.xml': 'be56e51e6eb337d65f4c29746162bc024f612e40f2829b9d8caaba207e14ed9a', '.github/workflows/seo.yml': '8eb9949e5e84111501ed2fcfa8b51ae6555d1e87cf89d3a8c2de5998f06c35ac', '.github/workflows/site.yml': 'fb7a137ab5497dfa732bdcee7b2508b8f22f7086c8ea9491fd9051543d514eea', '.github/workflows/backfill.yml': 'a63ea0d65b28fadb1409d7383af22943daaeb1daff4dd2f7861f3d82844f678a', '.github/workflows/cleanup.yml': 'f841b1ca32e99c1b36bc191d7e77a3ca2c14f5b29167c67323a4ea0f520793ec', '.github/workflows/matches-page.yml': '1d61745d41db6a563b9dc82e781cde75066ec07aa43da635c8cd016db5571fae', '.github/workflows/photo-backfill.yml': '32c3dfd927fc0dac75cdf571cddd4ed354b6847427e661a4bbd4a3f8081b7b5d', '.github/workflows/previews.yml': '69a9d2f2c9d5737595a2996545a7f1a7a787c6357cbf6792a8a132cb7b762323', '.github/workflows/ticker.yml': '79a367f53c64672243a43c58227e19e5a50d098f3095075f0f8422f2f9b050bf', '.github/workflows/mc-test.yml': '7365dee5f1ae0802141f4216e5d6a5a6fc836e7fc6b769939b151536846edea8', '.github/workflows/mkpage.yml': 'be2087a25590d3caa07e93b3e9131dbdcaa2bc94ccca7a5e48119f110a5dfd1a', '.github/workflows/add-tweet.yml': '68e29916a812679086b9a927632db3cd56f74cbbea87e5896fe5ce28f63d698e', '.github/workflows/yt-videos.yml': '8dde93d322a4f67a9fd6fe6c8246074a4cdca7b7ca641f24b72f326e22180a01', '.github/workflows/match-pages.yml': '0ab73b5447b98eb57f2128ce134758c4986be8abc430b19c8a4f79f83955295e', '.github/workflows/fix-schema.yml': '93d91b5025fe994422549d2c25e4641a417622a8aaa14d2dbdb6548244a1ab8e', '.github/workflows/admin-fix.yml': '97c5edeb2367ef9f11226dfc17f916fdd28bae4cd35fcee15a4fc954872b890b', '.github/workflows/navy-backfill.yml': '1bf14d0cdfceda92b390f161a60acaa77d150009762454ee45a0a21a1e0626ed', '.github/workflows/photo-first-restore.yml': 'bf4c208e145115920f0a536b47d1ca651d2555f6ce8c729ecf029b407ab04d36', '.github/workflows/photo-first-verify.yml': 'e86678c071b49c6c27453590391eca22ef6359aefc9847c8b8b6e3a83dc3a36f', '.github/workflows/gulf-content.yml': '9c3a79125cfe815f0e6ee93866604122f9b9e8cf44fd521e29f02d51b900cf0d', '.github/workflows/verified-article.yml': '686f60a91191a175ce7569ed0d503a0d151a4bccfaddb3046ba644f686f1424f'}
+
+class ImportantPreviewPreservation(unittest.TestCase):
+    def test_existing_jobs_policy_theme_and_drafts_byte_preserved(self):
+        for name, digest in EXPECTED.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+
+    def test_separate_schedule_uses_same_publication_lock(self):
+        text = (ROOT / '.github/workflows/important-previews.yml').read_text()
+        self.assertIn('6,16,26,36,46,56 * * * *', text)
+        self.assertIn('group: seo-posts', text)
+        self.assertIn('cancel-in-progress: false', text)
+        self.assertIn('workflow_dispatch:', text)
+        self.assertNotIn('DAILY_LIVE_TOTAL', text)
+        self.assertNotIn('DAILY_REPORTS', text)
+        self.assertNotIn('PREVIEWS_ON', text)
+        self.assertNotIn('seo_poster.py all', text)
+
+    def test_image_commit_precedes_insertion_and_artifacts_always_saved(self):
+        text = (ROOT / '.github/workflows/important-previews.yml').read_text()
+        self.assertLess(text.index('important_previews.py prepare'), text.index('commit_important_previews.sh prepared'))
+        self.assertLess(text.index('commit_important_previews.sh prepared'), text.index('important_previews.py apply'))
+        self.assertIn('if: always()', text)
+        self.assertIn('artifacts/important-previews/', text)
+
+    def test_state_commit_is_scoped_never_git_add_all(self):
+        text = (ROOT / 'tools/commit_important_previews.sh').read_text()
+        self.assertIn('data/important_previews_state.json', text)
+        self.assertNotIn('git add -A', text)
+        self.assertNotIn('git push --force', text)
+        self.assertNotIn('data/match_pages_state.json', text)
+        self.assertNotIn('data/previews_state.json', text)
+
+if __name__ == '__main__':
+    unittest.main()

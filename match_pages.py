@@ -21,6 +21,7 @@ import schema_ld
 import seo_poster as sp
 import quality as Q
 import previews as pv
+import important_preview_registry as ipr
 from match_policy import major_reasons, is_today_fixture
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -223,6 +224,8 @@ def create_page(f, tbl, ps, st, n_today):
     if not page_reasons(f) or not daily_slots(ps, datetime.now(RUH)):
         return False
     fid = f["fixture"]["id"]
+    if ipr.preview_for_fixture(f):
+        return False  # The additive preview already owns this fixture's prematch URL.
     if str(fid) in ps["pages"]:
         return False
     if DRY:

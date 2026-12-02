@@ -1,0 +1,75 @@
+name: important-match-previews
+
+on:
+  schedule:
+    # Additive polling: publish near T-12h, official XI near T-1h, then live events.
+    # Existing schedules and the three daily drafts remain unchanged.
+    - cron: "6,16,26,36,46,56 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = فحص دون نشر؛ 0 = تشغيل المعاينات المهمة فقط"
+        type: choice
+        options: ["1", "0"]
+        default: "1"
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      IMPORTANT_DRY: ${{ inputs.dry || '0' }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install existing photo runtime
+        run: |
+          pip install -q pillow arabic-reshaper python-bidi
+          bash tools/install_cover_runtime.sh
+      - name: Test the additive exception and preservation guards
+        run: |
+          python3 -m unittest discover -s tests -p 'test_important*.py'
+          python3 -m unittest discover -s tests -p 'test_gulf_preservation.py'
+      - name: Inspect today's and tomorrow's top three without writes
+        run: python3 -u important_previews.py dry
+      - name: Prepare due previews and their images
+        if: env.IMPORTANT_DRY != '1'
+        run: python3 -u important_previews.py prepare
+      - name: Publish prepared image assets before Blogger insertion
+        if: env.IMPORTANT_DRY != '1'
+        run: bash tools/commit_important_previews.sh prepared
+      - name: Publish once and update only owned previews
+        if: env.IMPORTANT_DRY != '1'
+        run: python3 -u important_previews.py apply
+      - name: Retain inspection, new-post receipts and update backups
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: important-previews-${{ github.run_id }}
+          path: |
+            artifacts/important-previews/
+            data/important_previews_state.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Save only the additive worker state and generated assets
+        if: always() && env.IMPORTANT_DRY != '1'
+        run: bash tools/commit_important_previews.sh final

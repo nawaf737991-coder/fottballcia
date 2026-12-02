@@ -1,0 +1,455 @@
+#!/usr/bin/env python3
+"""Additive important-match previews; existing publishers and schedules stay intact.
+
+prepare persists tomorrow's top three and prepares only the 12-hour publication
+window. apply publishes once, updates ONLY its own marked previews, and asks the
+existing report worker for a separate confirmed-final report. No total-10 limit.
+"""
+import argparse
+from datetime import datetime, timedelta
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import time
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+import important_match_policy as policy
+import important_preview_content as content
+import important_preview_registry as registry
+import seo_poster as sp
+import sports_bot as sb
+from content_seo import prepare_content
+
+ROOT = Path(__file__).resolve().parent
+RUH = ZoneInfo('Asia/Riyadh')
+ARTIFACTS = ROOT / 'artifacts/important-previews'
+SITE = 'https://www.fottballcia.com'
+WINDOW = timedelta(minutes=45)
+LIVE = {'1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE', 'INT'}
+
+
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    temporary.replace(path)
+
+
+def save(state):
+    write_json(registry.STATE, state)
+
+
+def due(f, now):
+    start = policy.kickoff(f)
+    return bool(start and (f.get('fixture', {}).get('status') or {}).get('short') in {'NS', 'TBD'}
+                and timedelta(0) <= now - (start - timedelta(hours=12)) <= WINDOW)
+
+
+def section(body, name, value):
+    pattern = (r'<!--\s*important-preview:section=' + re.escape(name) + r'\s*-->.*?'
+               r'<!--\s*important-preview:end=' + re.escape(name) + r'\s*-->')
+    replacement = '<!-- important-preview:section=' + name + ' -->\n' + value + '\n<!-- important-preview:end=' + name + ' -->'
+    if len(re.findall(pattern, body, flags=re.S)) != 1:
+        raise ValueError('Owned preview section missing or duplicated: ' + name)
+    result, count = re.subn(pattern, lambda _: replacement, body, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError('Owned preview section missing or duplicated: ' + name)
+    return result
+
+
+def fixture_copy(f):
+    return json.loads(json.dumps(f))
+
+
+def _slug(f):
+    def team(name):
+        words = re.findall(r'[a-z]+', name.lower())
+        return ' '.join(words[:2]) or 'team'
+    return team(f['teams']['home']['name']) + ' vs ' + team(f['teams']['away']['name']) + ' preview ' + str(f['fixture']['id'])
+
+
+def sports_event(f, prepared, image):
+    venue = f['fixture'].get('venue') or {}
+    start = policy.kickoff(f)
+    if not start or not venue.get('name'):
+        return ''
+    value = {'@context': 'https://schema.org', '@type': 'SportsEvent',
+             'name': prepared['home_ar'] + ' ضد ' + prepared['away_ar'] + ' - ' + prepared['league_ar'],
+             'description': 'تفاصيل المباراة والأهداف والأحداث عند انطلاقها',
+             'image': image, 'sport': 'Soccer',
+             'startDate': start.isoformat(timespec='seconds'),
+             'endDate': (start + timedelta(hours=2)).isoformat(timespec='seconds'),
+             'eventStatus': 'https://schema.org/EventScheduled',
+             'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+             'location': {'@type': 'Place', 'name': venue['name']},
+             'homeTeam': {'@type': 'SportsTeam', 'name': prepared['home_ar']},
+             'awayTeam': {'@type': 'SportsTeam', 'name': prepared['away_ar']},
+             'performer': [{'@type': 'SportsTeam', 'name': prepared['home_ar']},
+                           {'@type': 'SportsTeam', 'name': prepared['away_ar']}],
+             'organizer': {'@type': 'SportsOrganization', 'name': prepared['league_ar']}}
+    if venue.get('city'):
+        value['location']['address'] = {'@type': 'PostalAddress', 'addressLocality': venue['city']}
+    return '<script type="application/ld+json">' + json.dumps(value, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
+def image_evidence(url):
+    from urllib.parse import urlsplit, unquote
+    parsed = urlsplit(url)
+    prefix = '/fottballcia/'
+    if parsed.hostname == 'nawaf737991-coder.github.io' and parsed.path.startswith(prefix):
+        local = (ROOT / unquote(parsed.path[len(prefix):])).resolve()
+        if ROOT in local.parents and local.is_file():
+            return hashlib.sha256(local.read_bytes()).hexdigest()
+    with urlopen(Request(url, headers={'User-Agent': 'FootballciaEditorial/1.0'}), timeout=25) as response:
+        if response.status != 200 or not response.headers.get('Content-Type', '').startswith('image/'):
+            raise RuntimeError('Preview image unavailable')
+        return hashlib.sha256(response.read()).hexdigest()
+
+
+def verify_public_image(item):
+    for attempt in range(24):
+        try:
+            with urlopen(Request(item['image'], headers={'Cache-Control': 'no-cache', 'User-Agent': 'FootballciaEditorial/1.0'}), timeout=20) as response:
+                if response.status == 200 and hashlib.sha256(response.read()).hexdigest() == item['image_sha256']:
+                    return
+        except Exception:
+            pass
+        if attempt % 4 == 0:
+            print('Waiting for prepared preview image:', item['fid'], flush=True)
+        time.sleep(5)
+    raise RuntimeError('Public image not yet synchronized; no post inserted')
+
+
+def legacy_preview(f):
+    fid = str(f['fixture']['id'])
+    for filename, collection in [('match_pages_state.json', 'pages'), ('previews_state.json', 'posts')]:
+        path = ROOT / 'data' / filename
+        if not path.exists():
+            continue
+        state = json.loads(path.read_text())
+        rows = state.get(collection, {})
+        if isinstance(rows, dict):
+            row = rows.get(fid)
+            rows = [row] if row else []
+        for row in rows:
+            if row and str(row.get('fid', fid)) == fid and row.get('post_id'):
+                return row
+    return None
+
+
+def find_existing(f):
+    """Live, draft and scheduled duplicate check; unavailable lookup fails closed."""
+    fid, start = str(f['fixture']['id']), policy.kickoff(f)
+    found = []
+    for status in ('live', 'draft', 'scheduled'):
+        params = {'status': status, 'view': 'ADMIN', 'fetchBodies': 'true', 'maxResults': 100}
+        if status == 'live':
+            params.update(startDate=(start - timedelta(days=2)).isoformat(), endDate=(start + timedelta(days=2)).isoformat())
+        tokens = set()
+        while True:
+            result = sb.blogger('/posts', **params)
+            for post in result.get('items', []):
+                body = post.get('content') or ''
+                own = registry.marker(fid) in body
+                widget = bool(re.search(r'<div\b[^>]*\bdata-id=[\"\']' + re.escape(fid) + r'[\"\']', body))
+                if own or widget:
+                    found.append({'post': post, 'status': status, 'own': own})
+            token = result.get('nextPageToken')
+            if not token:
+                break
+            if token in tokens:
+                raise RuntimeError('Repeated Blogger pagination token')
+            tokens.add(token)
+            params['pageToken'] = token
+    unique = {str(row['post']['id']): row for row in found}
+    if len(unique) > 1:
+        raise RuntimeError('Multiple preview identities exist; no publication or old edit')
+    return next(iter(unique.values()), None)
+
+
+def prepare(state, now, *, dry=False):
+    summary = {'mode': 'dry' if dry else 'prepare', 'plans': {}, 'prepared': [], 'skipped': [], 'total_article_limit': None}
+    if dry:
+        state = fixture_copy(state)
+    for day in (now.date(), (now + timedelta(days=1)).date()):
+        key = day.isoformat()
+        fixtures = sb.football('fixtures', date=key, timezone='Asia/Riyadh')
+        selected = policy.select_day(fixtures, day)
+        prior = state['plans'].get(key) or {}
+        active = [record for record in state['posts'].values() if record.get('match_day') == key and record.get('status') in {'inserted', 'published'}]
+        if active and prior.get('fixtures'):
+            selected = prior['fixtures']  # No fourth fixture after the first publication.
+        else:
+            state['plans'][key] = {'fixtures': selected, 'selected_at': now.isoformat()}
+        summary['plans'][key] = [{'fid': f['fixture']['id'], 'home': f['teams']['home']['name'], 'away': f['teams']['away']['name'],
+                                'kickoff': policy.kickoff(f).isoformat(), 'reasons': policy.important_reasons(f),
+                                'publish_at': (policy.kickoff(f) - timedelta(hours=12)).isoformat()} for f in selected]
+        for f in selected:
+            fid = str(f['fixture']['id'])
+            if not due(f, now) or fid in state['posts'] or fid in state['pending']:
+                continue
+            if legacy_preview(f):
+                summary['skipped'].append({'fid': fid, 'reason': 'existing-preview-preserved'})
+                continue
+            if dry:
+                summary['prepared'].append({'fid': fid, 'action': 'would-prepare'})
+                continue
+            fresh = sb.football('fixtures', id=int(fid))
+            if len(fresh) != 1 or registry.identity(fresh[0]) != registry.identity(f) or not due(fresh[0], now) or not policy.important_reasons(fresh[0]):
+                summary['skipped'].append({'fid': fid, 'reason': 'fixture-changed-or-window-closed'})
+                continue
+            f = fresh[0]
+            if find_existing(f):
+                summary['skipped'].append({'fid': fid, 'reason': 'existing-Blogger-preview-preserved'})
+                continue
+            facts = content.collect(f)
+            prepared = content.render_preview(facts, policy.important_reasons(f), now)
+            slug = _slug(f)
+            image, credit = sp.match_image({}, slug, 'important' + fid, prepared['title'], prepared['league_ar'], f,
+                                            prepared['home_ar'], prepared['away_ar'], category='متابعة مباراة')
+            if not image:
+                raise RuntimeError('No suitable preview image')
+            body = prepared['body']
+            # Only this new post is owned by this worker; markers bound future updates.
+            if '<!-- important-preview:section=reportlink -->' not in body:
+                body += '\n<!-- important-preview:section=reportlink --><p>سيُضاف رابط التقرير بعد النهاية الرسمية.</p><!-- important-preview:end=reportlink -->'
+            body += (f'\n<div id="mc-root" data-id="{fid}"></div>'
+                     '<script src="https://nawaf737991-coder.github.io/fottballcia/match.js?v=8"></script>'
+                     + sports_event(f, prepared, image))
+            full = registry.marker(fid) + '\n' + sp.wrap_article(prepared['title'], prepared['description'], image, body, 'ما قبل المباريات', credit)
+            title, full, description = prepare_content(prepared['title'], full, prepared['description'])
+            item = {**registry.identity(f), 'fixture': fixture_copy(f), 'title': title, 'body': full,
+                    'description': description, 'slug': slug, 'image': image, 'image_sha256': image_evidence(image),
+                    'home_ar': prepared['home_ar'], 'away_ar': prepared['away_ar'], 'league_ar': prepared['league_ar'],
+                    'labels': ['ما قبل المباريات', prepared['league_ar'], prepared['home_ar'], prepared['away_ar']],
+                    'prepared_at': now.isoformat(), 'match_day': key}
+            state['pending'][fid] = item
+            save(state)  # Prepared image and article are retained before any Blogger insert.
+            (ARTIFACTS / ('preview-' + fid + '.html')).write_text(full, encoding='utf-8')
+            summary['prepared'].append({'fid': fid, 'title': title, 'image': image})
+    if not dry:
+        save(state)
+    return summary
+
+
+def verify_insert(item, created):
+    pid = str(created['id'])
+    current = sb.blogger('/posts/' + pid, view='ADMIN')
+    if registry.marker(item['fid']) not in current.get('content', '') or current.get('title') != item['title']:
+        raise RuntimeError('Inserted preview verification mismatch; never insert again')
+    params = {'status': 'live', 'view': 'ADMIN', 'fetchBodies': 'false', 'maxResults': 100}
+    tokens, listed = set(), False
+    while True:
+        live = sb.blogger('/posts', **params)
+        if pid in {str(p['id']) for p in live.get('items', [])}:
+            listed = True
+            break
+        token = live.get('nextPageToken')
+        if not token:
+            break
+        if token in tokens:
+            raise RuntimeError('Repeated live-list pagination token')
+        tokens.add(token)
+        params['pageToken'] = token
+    if not listed or current.get('status', 'LIVE').upper() != 'LIVE':
+        raise RuntimeError('Inserted preview not proved live; do not duplicate')
+    if not registry.safe_url(current.get('url')):
+        raise RuntimeError('Unexpected new-preview URL')
+    return current
+
+
+def publish_pending(state, now):
+    results = []
+    for fid, item in list(state['pending'].items()):
+        record = state['posts'].get(fid)
+        if record and record.get('status') == 'published':
+            if not registry.preview_for_fixture(item['fixture'], state=state, published_only=True):
+                raise RuntimeError('Pending published identity does not match its ledger')
+            del state['pending'][fid]
+            save(state)
+            continue
+        if record:
+            # A previous POST already returned an ID. Resume ONLY that new post;
+            # the publication window no longer applies to verification of it.
+            if (record.get('owner') != registry.OWNER or record.get('status') != 'inserted'
+                    or not record.get('post_id')
+                    or any(record.get(k) != v for k, v in registry.identity(item['fixture']).items())):
+                raise RuntimeError('Untrusted insertion receipt; never insert again')
+            created = sb.blogger('/posts/' + record['post_id'], view='ADMIN')
+        else:
+            created = None
+        fresh = sb.football('fixtures', id=int(fid))
+        if len(fresh) != 1 or registry.identity(fresh[0]) != registry.identity(item['fixture']) or not policy.important_reasons(fresh[0]):
+            if record:
+                raise RuntimeError('Inserted fixture changed; retain receipt and preserve post')
+            results.append({'fid': fid, 'action': 'missed-window-no-late-publication'})
+            del state['pending'][fid]
+            save(state)
+            continue
+        if not record and not due(fresh[0], now):
+            results.append({'fid': fid, 'action': 'missed-window-no-late-publication'})
+            del state['pending'][fid]
+            save(state)
+            continue
+        if not record and legacy_preview(fresh[0]):
+            results.append({'fid': fid, 'action': 'existing-preview-preserved'})
+            del state['pending'][fid]
+            save(state)
+            continue
+        day_posts = [r for r in state['posts'].values() if r.get('match_day') == item['match_day'] and r.get('status') in {'inserted', 'published'}]
+        if not record and len(day_posts) >= 3:
+            raise RuntimeError('Three important previews already exist for this match day')
+        found = None if record else find_existing(fresh[0])
+        if found and (not found['own'] or found['status'] != 'live'):
+            results.append({'fid': fid, 'action': 'existing-live-draft-or-scheduled-preview-preserved'})
+            del state['pending'][fid]
+            save(state)
+            continue
+        if found:
+            created = found['post']
+        if created is None:
+            verify_public_image(item)
+            # Exactly one POST; persist its identity before PATCH/title verification.
+            created = sb.publish(item['slug'], item['body'], item['labels'], draft=False)
+        if not record:
+            state['posts'][fid] = {**registry.identity(item['fixture']), 'owner': registry.OWNER, 'status': 'inserted',
+                                   'post_id': str(created['id']), 'url': created.get('url', ''), 'match_day': item['match_day'],
+                                   'published': now.isoformat(), 'title': item['title'], 'image': item['image']}
+            save(state)
+            write_json(ARTIFACTS / ('receipt-' + fid + '.json'), state['posts'][fid])
+        current_insert = sb.blogger('/posts/' + str(created['id']), view='ADMIN')
+        if (registry.marker(fid) not in current_insert.get('content', '')
+                or not registry.safe_url(current_insert.get('url'))
+                or current_insert.get('status', 'LIVE').upper() != 'LIVE'):
+            raise RuntimeError('Insertion identity/status changed; preserve post and receipt')
+        if current_insert.get('title') != item['title']:
+            if current_insert.get('title') != item['slug'] or current_insert.get('content') != item['body']:
+                raise RuntimeError('Inserted preview was edited; do not overwrite it')
+            sb.blogger('/posts/' + str(created['id']), 'PATCH', {'title': item['title']})
+        current = verify_insert(item, created)
+        record = state['posts'].setdefault(fid, {**registry.identity(item['fixture']), 'owner': registry.OWNER,
+                                                'post_id': str(created['id']), 'match_day': item['match_day'],
+                                                'published': current.get('published', now.isoformat()), 'image': item['image']})
+        record.update(status='published', url=current['url'], title=current['title'], official=False)
+        if not record.get('counted'):
+            seo = sp.load()
+            sp.Q.day_counts(seo)['pub'] += 1  # Tracking only; no total-10 gate.
+            sp.save(seo)
+            record['counted'] = True
+        del state['pending'][fid]
+        save(state)
+        results.append({'fid': fid, 'action': 'published', 'url': current['url']})
+    return results
+
+
+def verified_tweets(fid):
+    path = ROOT / 'data/embed_tweets.json'
+    if not path.exists():
+        return ''
+    rows = json.loads(path.read_text()).get('matches', {}).get(str(fid), [])
+    blocks = []
+    for row in rows:
+        url = row.get('u') or ''
+        if re.fullmatch(r'https://(?:x|twitter)\.com/(?:beinsports|beinsports_en|beinsportsnews)/status/\d+', url, re.I):
+            blocks.append('<blockquote class="twitter-tweet" data-lang="ar"><a href="' + html.escape(url) + '"></a></blockquote>')
+    if blocks:
+        blocks.append('<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>')
+    return '\n'.join(blocks)
+
+
+def update_owned(state, now):
+    results = []
+    for fid, saved_record in list(state['posts'].items()):
+        record = dict(saved_record)
+        if record.get('status') != 'published' or record.get('updates_complete'):
+            continue
+        start = datetime.fromisoformat(record['kickoff'])
+        if now < start - timedelta(minutes=75):
+            continue
+        if now > start + timedelta(days=2):
+            continue
+        values = sb.football('fixtures', id=int(fid))
+        if len(values) != 1:
+            continue
+        f = values[0]
+        if not registry.preview_for_fixture(f, state=state, published_only=True):
+            results.append({'fid': fid, 'action': 'identity-changed-preserve-post'})
+            continue
+        status = f['fixture']['status']['short']
+        current = sb.blogger('/posts/' + record['post_id'], view='ADMIN')
+        if registry.marker(fid) not in current.get('content', '') or current.get('url') != record['url'] or current.get('status', 'LIVE').upper() != 'LIVE':
+            raise RuntimeError('Owned preview identity/status changed; no old-post update')
+        original = current['content']
+        updated = original
+        title = current['title']
+        if not record.get('official') and status not in {'PST', 'CANC', 'ABD', 'WO', 'AWD'}:
+            lineups = sb.football('fixtures/lineups', fixture=int(fid))
+            official = content.official_lineups_html(f, lineups)
+            if official:
+                updated = section(updated, 'lineups', official)
+                title = title.replace('التشكيل المتوقع', 'التشكيل الرسمي').replace('التشكيلة المتوقعة', 'التشكيلة الرسمية')
+                record['official'] = True
+        if status in LIVE or sp.confirmed_finished(f):
+            events = f.get('events')
+            if events is None:
+                events = sb.football('fixtures/events', fixture=int(fid))
+            live = content.live_html(f, events, now) + verified_tweets(fid)
+            updated = section(updated, 'events', live)
+        seo = sp.load()
+        report_id = seo.get('report_posts', {}).get(fid)
+        final = fid in {str(x) for x in seo.get('reports', [])}
+        if sp.confirmed_finished(f) and not final:
+            # Existing worker, one selected fixture only; never run seo all/news.
+            sp._reports_loop(seo, [f], 1, pages=sp._pages())
+            sp.save(seo)
+            report_id = seo.get('report_posts', {}).get(fid)
+            final = fid in {str(x) for x in seo.get('reports', [])}
+        if final and report_id:
+            report = sb.blogger('/posts/' + str(report_id), view='ADMIN')
+            if registry.safe_url(report.get('url')) and '<!-- match-report:fixture=' + fid + ' -->' in report.get('content', ''):
+                updated = section(updated, 'reportlink', '<p><a href="' + html.escape(report['url']) + '">اقرأ تقرير المباراة والنتيجة والأهداف</a></p>')
+                record['report_url'] = report['url']
+                record['updates_complete'] = True
+        if updated != original or title != current['title']:
+            # Compare immediately before patch: do not overwrite user edits.
+            fresh = sb.blogger('/posts/' + record['post_id'], view='ADMIN')
+            if (fresh.get('content') != original or fresh.get('title') != current['title']
+                    or fresh.get('url') != record['url'] or fresh.get('status', 'LIVE').upper() != 'LIVE'):
+                raise RuntimeError('Concurrent preview edit; update postponed')
+            (ARTIFACTS / ('before-update-' + fid + '.html')).write_text(original, encoding='utf-8')
+            title, updated, _ = prepare_content(title, updated)
+            sb.blogger('/posts/' + record['post_id'], 'PATCH', {'title': title, 'content': updated})
+            check = sb.blogger('/posts/' + record['post_id'], view='ADMIN')
+            if (check.get('content') != updated or check.get('url') != record['url']
+                    or check.get('title') != title or check.get('status', 'LIVE').upper() != 'LIVE'):
+                raise RuntimeError('Owned preview update verification mismatch')
+            record['last_update'] = now.isoformat()
+            record['title'] = title
+            results.append({'fid': fid, 'action': 'updated-same-post', 'url': record['url'], 'official': record.get('official')})
+        state['posts'][fid] = record
+        save(state)
+    return results
+
+
+def run(mode, now=None):
+    now = datetime.now(RUH) if now is None else now.astimezone(RUH)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    state = registry.load_state()
+    if mode in {'dry', 'prepare'}:
+        summary = prepare(state, now, dry=mode == 'dry')
+    else:
+        summary = {'mode': mode, 'published': publish_pending(state, now), 'updates': update_owned(state, now),
+                   'total_article_limit': None}
+    write_json(ARTIFACTS / ('summary-' + mode + '.json'), summary)
+    print(json.dumps(summary, ensure_ascii=False), flush=True)
+    return summary
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('mode', choices=['dry', 'prepare', 'apply'])
+    run(parser.parse_args().mode)
