@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T01:30:18+03:00",
- "ts": 1796250618,
+ "updated": "2026-12-03T01:40:24+03:00",
+ "ts": 1796251224,
  "matches": [
   {
    "id": 1632078,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -34,6 +34,20 @@
    ]
   },
   {
+   "id": 1645562,
+   "league": "Bolivia - Primera División",
+   "home": "The Strongest",
+   "away": "Nacional Potosí",
+   "hl": "https://media.api-sports.io/football/teams/3711.png",
+   "al": "https://media.api-sports.io/football/teams/3706.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-02T22:30:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1651872,
    "league": "Chile - Copa Chile",
    "home": "O'Higgins",
@@ -43,7 +57,7 @@
    "gh": 0,
    "ga": 2,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -69,6 +83,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Sosa"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Rojas"
     }
    ]
   },
@@ -82,7 +104,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -112,8 +134,8 @@
    "al": "https://media.api-sports.io/football/teams/798.png",
    "gh": 1,
    "ga": 1,
-   "status": "ET",
-   "minute": 121,
+   "status": "P",
+   "minute": null,
    "time": "2026-12-02T20:00:00+00:00",
    "ev": [
     {
@@ -195,6 +217,70 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "O. Mesa"
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Choco"
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "A. Sala"
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "R. Hernandez"
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "A. Buksa"
+    },
+    {
+     "m": 120,
+     "x": 3,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "M. Gonzaga"
+    },
+    {
+     "m": 120,
+     "x": 3,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "J. Cerda"
+    },
+    {
+     "m": 120,
+     "x": 4,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "O. Mesa"
+    },
+    {
+     "m": 120,
+     "x": 4,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "T. Lato"
     }
    ]
   }
