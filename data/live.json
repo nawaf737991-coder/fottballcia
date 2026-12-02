@@ -1,38 +1,7 @@
 {
- "updated": "2026-12-03T02:10:30+03:00",
- "ts": 1796253030,
+ "updated": "2026-12-03T02:20:19+03:00",
+ "ts": 1796253619,
  "matches": [
-  {
-   "id": 1645562,
-   "league": "Bolivia - Primera División",
-   "home": "The Strongest",
-   "away": "Nacional Potosí",
-   "hl": "https://media.api-sports.io/football/teams/3711.png",
-   "al": "https://media.api-sports.io/football/teams/3706.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-02T22:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "juan orellana"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gabriel Sotomayor"
-    }
-   ]
-  },
   {
    "id": 1650306,
    "league": "Argentina - Copa Argentina",
@@ -43,9 +12,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 16,
    "time": "2026-12-02T23:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Delgado"
+    }
+   ]
   },
   {
    "id": 1653366,
@@ -57,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 4,
+   "minute": 14,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": []
   },
@@ -71,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": []
   },
@@ -85,7 +63,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -119,6 +97,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Mathías Nicolás Masi Puschkarevich"
+    },
+    {
+     "m": 62,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Juan Isidro Núñez Benítez"
     }
    ]
   },
@@ -130,9 +116,9 @@
    "hl": "https://media.api-sports.io/football/teams/2320.png",
    "al": "https://media.api-sports.io/football/teams/2315.png",
    "gh": 0,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -174,6 +160,14 @@
      "t": "Goal",
      "d": "Missed Penalty",
      "p": "T. Vecino"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "F. Marchant"
     }
    ]
   },
@@ -187,7 +181,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-02T22:00:00+00:00",
    "ev": [
     {
@@ -213,6 +207,45 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "S. Parada"
+    }
+   ]
+  },
+  {
+   "id": 1645562,
+   "league": "Bolivia - Primera División",
+   "home": "The Strongest",
+   "away": "Nacional Potosí",
+   "hl": "https://media.api-sports.io/football/teams/3711.png",
+   "al": "https://media.api-sports.io/football/teams/3706.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T22:30:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "juan orellana"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Gabriel Sotomayor"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tommy Tobar"
     }
    ]
   }
