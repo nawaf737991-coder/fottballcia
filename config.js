@@ -1,6 +1,6 @@
-// إعدادات موقع Fottballcia
+// إعدادات موقع Footballcia
 window.FB_CONFIG = {
-  siteName: "Fottballcia",
+  siteName: "Footballcia",
 
   // اتركه فارغًا لاستخدام data/live.json (يتحدث كل ~10 دقايق عبر GitHub Actions).
   // للتحديث اللحظي (كل 15-30 ثانية) ضع رابط HTTPS لسيرفرك الذي يشغّل: python3 sports_bot.py loop

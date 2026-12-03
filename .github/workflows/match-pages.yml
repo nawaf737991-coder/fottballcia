@@ -28,10 +28,10 @@ jobs:
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-      SEO_DRAFT: ${{ vars.SEO_DRAFT || '0' }}
+      SEO_DRAFT: '1'
       DRY_RUN: ${{ inputs.dry || '0' }}
-      PAGES_MAX_DAY: '5'
-      PAGES_PER_RUN: '2'
+      PAGES_MAX_DAY: '0'  # Legacy short match posts suspended by 3 Dec policy
+      PAGES_PER_RUN: '0'
       MAX_REPORTS: '2'
       DAILY_REPORTS: '4'
       DAILY_NEWS: '3'
@@ -39,6 +39,8 @@ jobs:
       MAX_NEWS: '2'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -50,8 +52,20 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Publish
         run: python3 -u match_pages.py
+      - name: Preserve shared editorial ledger even after an uncertain insert
+        id: editorial_ledger
+        if: always()
+        run: bash tools/commit_editorial_ledger.sh
+      - name: Retain exact editorial ledger for recovery
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-ledger-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/editorial_draft_ledger.json
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Commit data
-        if: always() && inputs.dry != '1'
+        if: always() && steps.editorial_ledger.outcome == 'success' && inputs.dry != '1'
         run: |
           git config user.name "fottballcia-bot"
           git config user.email "bot@users.noreply.github.com"

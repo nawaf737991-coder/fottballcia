@@ -13,6 +13,33 @@ from unittest.mock import mock_open, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import seo_poster as sp
 from match_titles import report_title
+from article_photo import ArticleImage
+
+
+def fixture_words(count, offset=0):
+    """Unique alphabetic counters for offline length tests, not editorial prose."""
+    def token(n):
+        out = ''
+        while True:
+            out = chr(0x0628 + n % 5) + out
+            n //= 5
+            if not n:
+                return 'اختبار' + out
+    return ' '.join(token(i + offset) for i in range(count))
+
+
+def report_fixture_data():
+    return {'intro': fixture_words(80), 'home_ar': 'ليفربول', 'away_ar': 'آرسنال',
+            'description': 'قراءة موثقة في المباراة وحدود البيانات.',
+            'first_half': [fixture_words(80, 100)], 'second_half': [fixture_words(80, 200)],
+            'analysis': [fixture_words(180, 300), fixture_words(190, 500)],
+            'conclusion': fixture_words(80, 800)}
+
+
+def licensed_photo():
+    return ArticleImage('https://images.invalid/report-photo-v1.jpg', {
+        'kind': 'photo', 'source': 'https://commons.wikimedia.org/wiki/File:Anfield.jpg',
+        'license': 'CC BY-SA 4.0', 'license_url': 'https://creativecommons.org/licenses/by-sa/4.0/'})
 
 
 def fixture(home="Liverpool", away="Arsenal", gh=2, ga=1, status="FT", fid=999999101,
@@ -246,6 +273,11 @@ class ReportTitleTests(unittest.TestCase):
 class ReportDedupTests(unittest.TestCase):
     HOME, AWAY = "ليفربول", "آرسنال"
 
+    def setUp(self):
+        budget = patch.object(sp.sb, 'editorial_budget', return_value={'remaining': 3})
+        budget.start()
+        self.addCleanup(budget.stop)
+
     def post(self, content=None, title="ليفربول يتغلب على آرسنال في الدوري الإنجليزي", **extra):
         post = {"id": "post-id", "url": "https://example.invalid/report", "title": title}
         if content is not None:
@@ -374,8 +406,7 @@ class ReportDedupTests(unittest.TestCase):
 
     def test_existing_nonnumeric_report_prevents_publish_in_full_report_loop(self):
         f = fixture()
-        text = " ".join(["واقعة موثقة"] * 220)
-        data = {"intro": text, "home_ar": self.HOME, "away_ar": self.AWAY, "first_half": [text]}
+        data = report_fixture_data()
         existing = self.post('<p>ليفربول 2-1 آرسنال</p><h2>أهداف المباراة</h2>')
         with patch.object(sp.sb, "football", return_value=[f]), \
                 patch.object(sp.sb, "claude", return_value=json.dumps(data)), \
@@ -392,12 +423,11 @@ class ReportDedupTests(unittest.TestCase):
         image.assert_not_called()
         self.assertEqual(state["reports"], [f["fixture"]["id"]])
 
-    def test_major_report_publishes_immediately_with_editorial_title_score_body_and_schema(self):
+    def test_major_report_saves_draft_with_editorial_title_score_body_and_schema(self):
         f = fixture()
         f["fixture"]["venue"] = {"name": "Anfield", "city": "Liverpool"}
         f["league"]["country"] = "England"
-        text = " ".join(["واقعة موثقة"] * 220)
-        data = {"intro": text, "home_ar": self.HOME, "away_ar": self.AWAY, "first_half": [text]}
+        data = report_fixture_data()
         with patch.object(sp.sb, "football", return_value=[f]), \
                 patch.object(sp.sb, "claude", return_value=json.dumps(data)), \
                 patch.object(sp.sb, "blogger", return_value={"items": []}) as blogger, \
@@ -409,7 +439,7 @@ class ReportDedupTests(unittest.TestCase):
                 patch.object(sp, "extras_html", return_value=""), \
                 patch.object(sp, "tweets_html", return_value=""), \
                 patch.object(sp, "videos_html", return_value=""), \
-                patch.object(sp, "match_image", return_value=("", "")), \
+                patch.object(sp, "match_image", return_value=(licensed_photo(), "Test photographer")), \
                 patch.object(sp, "publish") as publish, \
                 patch.dict(sp._last, {"post": {"id": "new-report", "url": "https://example.invalid/new"}}, clear=True), \
                 patch.dict(os.environ, {"REPORT_DRY": "0"}):
@@ -424,7 +454,7 @@ class ReportDedupTests(unittest.TestCase):
         self.assertIn(f'<!-- match-report:fixture={f["fixture"]["id"]} -->', body)
         self.assertIn('"@type": "SportsEvent"', body)
         self.assertIn('"@type": "NewsArticle"', body)
-        self.assertIs(publish.call_args.kwargs["draft"], False)
+        self.assertIs(publish.call_args.kwargs["draft"], True)
         self.assertEqual(state["reports"], [f["fixture"]["id"]])
         self.assertEqual(state["report_posts"][str(f["fixture"]["id"])], "new-report")
         self.assertEqual(sp.Q.day_counts(state)["rep"], 1)

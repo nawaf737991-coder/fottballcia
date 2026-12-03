@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-مولد صور الغلاف لمقالات عالم المستديرة (1200x675 JPEG).
+مولد صور الغلاف لمقالات Footballcia (1200x675 JPEG).
 - تقارير المباريات: شعارا الفريقين والنتيجة واسم البطولة والعنوان.
 - الأخبار: تصميم الموقع مع العنوان والتصنيف.
 يحتاج: pillow, arabic-reshaper, python-bidi
@@ -25,7 +25,7 @@ ACCENT = (46, 226, 122)
 INK = (6, 35, 20)
 TEXT = (240, 247, 243)
 MUTED = (160, 186, 172)
-BRAND = "عالم المستديرة"
+BRAND = "Footballcia"
 SITE = "fottballcia.com"
 
 
@@ -195,7 +195,7 @@ def news_cover(path, title, kicker, date_text):
         d.text((W / 2, top + i * lh + lh // 2), ar(ln), font=f, fill=TEXT, anchor="mm")
     fk = _font(FONT_BOLD, 40)
     d.text((W - 60, H - 150), ar(kicker or "أخبار كرة القدم"), font=fk, fill=ACCENT, anchor="rm")
-    d.text((W - 60, H - 90), ar("تابع آخر الأخبار والنتائج على عالم المستديرة"), font=_font(FONT_MED, 30),
+    d.text((W - 60, H - 90), ar("تابع آخر الأخبار والنتائج على Footballcia"), font=_font(FONT_MED, 30),
            fill=MUTED, anchor="rm")
     d.text((60, H - 26), SITE, font=_font(FONT_MED, 22), fill=MUTED, anchor="ls")
     _save(img, path)

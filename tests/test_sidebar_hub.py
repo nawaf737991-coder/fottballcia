@@ -7,6 +7,7 @@ import unittest
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from test_theme_brand_name import prior_identity_baseline
 
 ROOT = Path(__file__).resolve().parents[1]
 THEME = ROOT / "themes" / "Footballcia_Theme.xml"
@@ -148,7 +149,8 @@ class SidebarHubTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(header).hexdigest(), HEADER1_V24_SHA256)
 
     def test_every_byte_outside_image1_is_unchanged(self):
-        masked, count = re.subn(WIDGET_PATTERN % b"Image1", b"<!-- Image1 -->", self.raw, flags=re.S)
+        baseline = prior_identity_baseline(self.raw.decode()).encode()
+        masked, count = re.subn(WIDGET_PATTERN % b"Image1", b"<!-- Image1 -->", baseline, flags=re.S)
         self.assertEqual(count, 1)
         self.assertEqual(hashlib.sha256(masked).hexdigest(), OUTSIDE_IMAGE1_V25_SHA256)
 

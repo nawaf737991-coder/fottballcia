@@ -90,7 +90,7 @@ def main():
                     f'<button class="btn ok" data-k="{esc(today)}-{i}">✅ تم</button></div></div></div>')
     page = ("<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'><meta name='robots' content='noindex,nofollow'>"
-            "<title>روابط الفهرسة اليومية - عالم المستديرة</title><style>"
+            "<title>روابط الفهرسة اليومية - Footballcia</title><style>"
             "body{margin:0;background:#eef2f7;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;color:#0f2340}"
             "header{background:#0f2340;color:#fff;padding:18px 16px;font-size:20px;font-weight:800}header small{display:block;font-weight:400;opacity:.85;font-size:13px;margin-top:6px;line-height:1.7}"
             ".w{max-width:640px;margin:0 auto;padding:12px}.c{display:flex;gap:10px;background:#fff;border-radius:14px;padding:12px;margin:0 0 10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}"

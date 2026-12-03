@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: match-previews
+  group: seo-posts
   cancel-in-progress: false
 jobs:
   preview:
@@ -25,7 +25,7 @@ jobs:
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-      SEO_DRAFT: ${{ vars.SEO_DRAFT || '0' }}
+      SEO_DRAFT: '1'
       DRY_RUN: ${{ inputs.dry || '0' }}
       MAX_PREVIEWS: '0'
       PREVIEWS_ON: '0'
@@ -38,6 +38,8 @@ jobs:
       X_DAILY: ${{ vars.X_DAILY || '3' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -57,8 +59,20 @@ jobs:
         if: always() && inputs.dry != '1'
         continue-on-error: true
         run: python3 -u index_links.py
+      - name: Preserve shared editorial ledger even after an uncertain insert
+        id: editorial_ledger
+        if: always()
+        run: bash tools/commit_editorial_ledger.sh
+      - name: Retain exact editorial ledger for recovery
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-ledger-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/editorial_draft_ledger.json
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Commit data
-        if: always() && inputs.dry != '1'
+        if: always() && steps.editorial_ledger.outcome == 'success' && inputs.dry != '1'
         run: |
           git config user.name "fottballcia-bot"
           git config user.email "bot@users.noreply.github.com"

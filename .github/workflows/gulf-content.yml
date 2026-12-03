@@ -40,6 +40,8 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -64,6 +66,18 @@ jobs:
       - name: Apply verified additive content
         if: env.GULF_DRY != '1'
         run: python3 -u gulf_content.py "$GULF_MODE" --apply
+      - name: Preserve shared editorial ledger even after an uncertain insert
+        id: editorial_ledger
+        if: always()
+        run: bash tools/commit_editorial_ledger.sh
+      - name: Retain exact editorial ledger for recovery
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-ledger-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/editorial_draft_ledger.json
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Save verification and descriptions
         if: always()
         uses: actions/upload-artifact@v4
@@ -76,7 +90,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
       - name: Save only this plan's state
-        if: always() && env.GULF_DRY != '1'
+        if: always() && steps.editorial_ledger.outcome == 'success' && env.GULF_DRY != '1'
         run: |
           set -euo pipefail
           test -f data/gulf_content_state.json || exit 0

@@ -378,7 +378,7 @@ def body_html(facts, data):
     if data.get("predicted_score"):
         p.append(f"<p><strong>النتيجة المتوقعة:</strong> {esc(H)} {esc(data['predicted_score'])} {esc(A)}</p>")
     p.append("<p><small>التوقعات رأي تحريري مبني على الأرقام وليست نتيجة مؤكدة. تابع المباراة مباشرة بالأحداث "
-             "والنتيجة لحظة بلحظة على الصفحة الرئيسية لعالم المستديرة.</small></p>")
+             "والنتيجة لحظة بلحظة على الصفحة الرئيسية لFootballcia.</small></p>")
     return "\n".join(p)
 
 
@@ -752,7 +752,7 @@ def tweets_page(st, *, social_feed=None):
             + f'<a class="lnk" href="{esc(e.get("url", ""))}" target="_blank" rel="noopener">فتح المقال</a></div>')
     page = ("<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'><meta name='robots' content='noindex,nofollow'>"
-            "<title>تغريدات جاهزة - عالم المستديرة</title><style>"
+            "<title>تغريدات جاهزة - Footballcia</title><style>"
             "body{margin:0;background:#eef2f7;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;color:#0f2340}"
             "header{background:#0f2340;color:#fff;padding:18px 16px;font-size:20px;font-weight:800}header small{display:block;font-weight:400;opacity:.8;font-size:13px;margin-top:4px}"
             ".w{max-width:640px;margin:0 auto;padding:12px}.c{background:#fff;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}"

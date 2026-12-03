@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""سيرفر المباشر لموقع Fottballcia.
+"""سيرفر المباشر لموقع Footballcia.
 يحدّث live.json كل ~30 ثانية وقت المباريات، و today.json كل 10 دقائق،
 ويقدمهما عبر HTTP (خلف Caddy للـ HTTPS). يحتاج فقط API_FOOTBALL_KEY."""
 import json

@@ -2,7 +2,7 @@
   "use strict";
 
   var CFG = Object.assign(
-    { siteName: "Fottballcia", liveEndpoint: "", refreshMs: 15000, timeZone: "Asia/Riyadh" },
+    { siteName: "Footballcia", liveEndpoint: "", refreshMs: 15000, timeZone: "Asia/Riyadh" },
     window.FB_CONFIG || {}
   );
   var app = document.getElementById("app");

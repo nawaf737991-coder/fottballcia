@@ -3,7 +3,7 @@
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.3.3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
   <head>
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
-    <b:if cond='data:view.isHomepage'><title>Footballcia | مباريات اليوم ونتائج مباشرة وأخبار الكورة</title><b:else/><title><data:view.title.escaped/> | Footballcia</title></b:if>
+    <b:if cond='data:view.isHomepage'><title>Footballcia | فوتبولسيا</title><b:else/><title><data:view.title.escaped/> | Footballcia</title></b:if>
     <b:include data='blog' name='all-head-content'/>
     <meta content='Footballcia' property='og:site_name'/>
     <b:if cond='data:view.url == &quot;https://www.fottballcia.com/p/matches-today.html&quot; and !data:blog.metaDescription'><meta content='جدول مباريات اليوم ونتائجها مباشرة لحظة بلحظة: الدوري السعودي، دوري أبطال أوروبا وآسيا وأفريقيا، والدوريات الأوروبية الكبرى، مع مواعيد المباريات بتوقيت السعودية.' name='description'/></b:if>
@@ -11,7 +11,7 @@
     <meta content='summary_large_image' name='twitter:card'/>
     <b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/></b:if>
     <b:if cond='data:view.isHomepage'>
-    <script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"Footballcia","alternateName":["Footballcia","fottballcia.com"],"url":"https://www.fottballcia.com/","inLanguage":"ar","potentialAction":{"@type":"SearchAction","target":"https://www.fottballcia.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+    <script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"Footballcia","alternateName":["فوتبولسيا","fottballcia.com"],"url":"https://www.fottballcia.com/","inLanguage":"ar","potentialAction":{"@type":"SearchAction","target":"https://www.fottballcia.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
     <script type='application/ld+json'>{"@context":"https://schema.org","@type":"Organization","name":"Footballcia","url":"https://www.fottballcia.com/","logo":"https://nawaf737991-coder.github.io/fottballcia/img/site-icon-512.png"}</script>
     </b:if>
 
@@ -4588,12 +4588,14 @@ body { background: #f1f5f9 !important; color: #172a40; }
             </div>
             <nav aria-label='صفحات الموقع' class='fc-footer'>
               <div class='fc-footer-brand'>Footballcia</div>
-              <p class='fc-footer-about'>موقع رياضي عربي لمتابعة نتائج المباريات المباشرة وترتيب الدوريات وأخبار وتقارير كرة القدم.</p>
+              <p class='fc-footer-about'>Footballcia — تحليلات ومقالات كرة القدم السعودية والعالمية برؤية مختلفة.</p>
               <div class='fc-footer-links'>
                 <a href='https://www.fottballcia.com/p/matches-today.html'>مباريات اليوم</a>
                 <a href='https://www.fottballcia.com/p/blog-page_29.html'>من نحن</a>
                 <a href='https://www.fottballcia.com/p/blog-page_74.html'>اتصل بنا</a>
                 <a href='https://www.fottballcia.com/p/blog-page.html'>سياسة الخصوصية</a>
+                <a href='https://www.fottballcia.com/p/terms-of-use.html'>شروط الاستخدام</a>
+                <a href='https://www.fottballcia.com/p/disclaimer.html'>إخلاء المسؤولية</a>
               </div>
               <div class='fc-footer-links fc-footer-tables'><a href='https://www.fottballcia.com/p/saudi-league-table.html'>ترتيب الدوري السعودي</a><a href='https://www.fottballcia.com/p/premier-league-table.html'>ترتيب الإنجليزي</a><a href='https://www.fottballcia.com/p/laliga-table.html'>ترتيب الإسباني</a><a href='https://www.fottballcia.com/p/serie-table.html'>ترتيب الإيطالي</a><a href='https://www.fottballcia.com/p/bundesliga-table.html'>ترتيب الألماني</a><a href='https://www.fottballcia.com/p/ligue1-table.html'>ترتيب الفرنسي</a><a href='https://www.fottballcia.com/p/champions-league-table.html'>ترتيب دوري أبطال أوروبا</a><a href='https://www.fottballcia.com/p/caf-champions-league-table.html'>ترتيب أبطال أفريقيا</a><a href='https://www.fottballcia.com/p/afc-champions-league-table.html'>ترتيب أبطال آسيا</a></div>
               <div class='fc-footer-copy'>&#169; 2026 Footballcia - fottballcia.com</div>

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Additive important-match previews; existing publishers and schedules stay intact.
+"""Draft-only important-match candidates; existing articles remain untouched.
 
-prepare persists tomorrow's top three and prepares only the 12-hour publication
-window. apply publishes once, updates ONLY its own marked previews, and asks the
-existing report worker for a separate confirmed-final report. No total-10 limit.
+prepare persists the top three and prepares only the 12-hour candidate window.
+apply inserts new DRAFTs only, retaining authenticated verification receipts.
+Legacy published previews retain their separately owned match-tracking updates.
 """
 import argparse
 from datetime import datetime, timedelta
@@ -21,6 +21,7 @@ import important_preview_content as content
 import important_preview_registry as registry
 import seo_poster as sp
 import sports_bot as sb
+import editorial_policy as editorial
 from content_seo import prepare_content
 
 ROOT = Path(__file__).resolve().parent
@@ -41,6 +42,36 @@ def write_json(path, value):
 
 def save(state):
     write_json(registry.STATE, state)
+
+
+def remaining_budget():
+    """Advisory only: sports_bot reserves/rechecks the shared quota at insertion."""
+    remaining = sb.editorial_budget()['remaining']
+    if type(remaining) is not int or not 0 <= remaining <= 3:
+        raise editorial.PolicyError('Invalid shared editorial budget; no expensive work allowed')
+    return remaining
+
+
+def hold_candidate(state, f, candidate, reasons, now, *, source):
+    """Keep inspectable editorial work locally, never a pending insert or live URL."""
+    fid = str(f['fixture']['id'])
+    held = {**registry.identity(f), 'fixture': fixture_copy(f), 'status': 'held',
+            'candidate': fixture_copy(candidate), 'reasons': list(reasons),
+            'held_at': now.isoformat(), 'source': source}
+    state.setdefault('held', {})[fid] = held
+    state['pending'].pop(fid, None)
+    write_json(ARTIFACTS / ('held-' + fid + '.json'), held)
+    body = candidate.get('body', '')
+    if isinstance(body, str):
+        (ARTIFACTS / ('held-' + fid + '.html')).write_text(body, encoding='utf-8')
+    save(state)
+    return {'fid': fid, 'action': 'held', 'reasons': held['reasons']}
+
+
+def validate_candidate(item):
+    return editorial.validate_article(
+        {'title': item['title'], 'content': item['body'], 'labels': item['labels']},
+        description=item.get('description'))
 
 
 def due(f, now):
@@ -172,7 +203,7 @@ def find_existing(f):
 
 
 def prepare(state, now, *, dry=False):
-    summary = {'mode': 'dry' if dry else 'prepare', 'plans': {}, 'prepared': [], 'skipped': [], 'total_article_limit': None}
+    summary = {'mode': 'dry' if dry else 'prepare', 'plans': {}, 'prepared': [], 'held': [], 'skipped': [], 'total_article_limit': 3}
     if dry:
         state = fixture_copy(state)
     for day in (now.date(), (now + timedelta(days=1)).date()):
@@ -180,9 +211,9 @@ def prepare(state, now, *, dry=False):
         fixtures = sb.football('fixtures', date=key, timezone='Asia/Riyadh')
         selected = policy.select_day(fixtures, day)
         prior = state['plans'].get(key) or {}
-        active = [record for record in state['posts'].values() if record.get('match_day') == key and record.get('status') in {'inserted', 'published'}]
+        active = [record for record in state['posts'].values() if record.get('match_day') == key and record.get('status') in {'inserted', 'draft', 'published'}]
         if active and prior.get('fixtures'):
-            selected = prior['fixtures']  # No fourth fixture after the first publication.
+            selected = prior['fixtures']  # No fourth fixture after the first insertion.
         else:
             state['plans'][key] = {'fixtures': selected, 'selected_at': now.isoformat()}
         summary['plans'][key] = [{'fid': f['fixture']['id'], 'home': f['teams']['home']['name'], 'away': f['teams']['away']['name'],
@@ -190,13 +221,16 @@ def prepare(state, now, *, dry=False):
                                 'publish_at': (policy.kickoff(f) - timedelta(hours=12)).isoformat()} for f in selected]
         for f in selected:
             fid = str(f['fixture']['id'])
-            if not due(f, now) or fid in state['posts'] or fid in state['pending']:
+            if not due(f, now) or fid in state['posts'] or fid in state['pending'] or fid in state.get('held', {}):
                 continue
             if legacy_preview(f):
                 summary['skipped'].append({'fid': fid, 'reason': 'existing-preview-preserved'})
                 continue
             if dry:
                 summary['prepared'].append({'fid': fid, 'action': 'would-prepare'})
+                continue
+            if remaining_budget() <= len(state['pending']):
+                summary['skipped'].append({'fid': fid, 'reason': 'shared-daily-budget-unavailable-or-pending'})
                 continue
             fresh = sb.football('fixtures', id=int(fid))
             if len(fresh) != 1 or registry.identity(fresh[0]) != registry.identity(f) or not due(fresh[0], now) or not policy.important_reasons(fresh[0]):
@@ -207,7 +241,20 @@ def prepare(state, now, *, dry=False):
                 summary['skipped'].append({'fid': fid, 'reason': 'existing-Blogger-preview-preserved'})
                 continue
             facts = content.collect(f)
-            prepared = content.render_preview(facts, policy.important_reasons(f), now)
+            try:
+                prepared = content.render_preview(facts, policy.important_reasons(f), now)
+            except content.PreviewPolicyBlocked as blocked:
+                summary['held'].append(hold_candidate(state, f, blocked.candidate, blocked.reasons, now, source='render'))
+                continue
+            labels = ['ما قبل المباريات', prepared['league_ar'], prepared['home_ar'], prepared['away_ar']]
+            try:
+                validate_candidate({**prepared, 'labels': labels})
+            except editorial.PolicyError as blocked:
+                summary['held'].append(hold_candidate(state, f, prepared, [str(blocked)], now, source='prepare-validation'))
+                continue
+            if remaining_budget() <= len(state['pending']):
+                summary['skipped'].append({'fid': fid, 'reason': 'shared-daily-budget-unavailable-or-pending'})
+                continue
             slug = _slug(f)
             image, credit = sp.match_image({}, slug, 'important' + fid, prepared['title'], prepared['league_ar'], f,
                                             prepared['home_ar'], prepared['away_ar'], category='متابعة مباراة')
@@ -225,10 +272,16 @@ def prepare(state, now, *, dry=False):
             item = {**registry.identity(f), 'fixture': fixture_copy(f), 'title': title, 'body': full,
                     'description': description, 'slug': slug, 'image': image, 'image_sha256': image_evidence(image),
                     'home_ar': prepared['home_ar'], 'away_ar': prepared['away_ar'], 'league_ar': prepared['league_ar'],
-                    'labels': ['ما قبل المباريات', prepared['league_ar'], prepared['home_ar'], prepared['away_ar']],
+                    'labels': labels,
                     'prepared_at': now.isoformat(), 'match_day': key}
+            try:
+                validate_candidate(item)
+            except editorial.PolicyError as blocked:
+                summary['held'].append(hold_candidate(state, f, item, [str(blocked)], now, source='wrapped-validation'))
+                continue
             state['pending'][fid] = item
             save(state)  # Prepared image and article are retained before any Blogger insert.
+            ARTIFACTS.mkdir(parents=True, exist_ok=True)
             (ARTIFACTS / ('preview-' + fid + '.html')).write_text(full, encoding='utf-8')
             summary['prepared'].append({'fid': fid, 'title': title, 'image': image})
     if not dry:
@@ -239,30 +292,36 @@ def prepare(state, now, *, dry=False):
 def verify_insert(item, created):
     pid = str(created['id'])
     current = sb.blogger('/posts/' + pid, view='ADMIN')
-    if registry.marker(item['fid']) not in current.get('content', '') or current.get('title') != item['title']:
+    if (str(current.get('id')) != pid or registry.marker(item['fid']) not in current.get('content', '')
+            or current.get('title') != item['title']):
         raise RuntimeError('Inserted preview verification mismatch; never insert again')
-    params = {'status': 'live', 'view': 'ADMIN', 'fetchBodies': 'false', 'maxResults': 100}
+    if current.get('status') != 'DRAFT':
+        raise RuntimeError('Inserted preview not proved DRAFT; preserve receipt, never publish or revert')
+    params = {'status': 'draft', 'view': 'ADMIN', 'fetchBodies': 'false', 'maxResults': 100}
     tokens, listed = set(), False
     while True:
-        live = sb.blogger('/posts', **params)
-        if pid in {str(p['id']) for p in live.get('items', [])}:
+        drafts = sb.blogger('/posts', **params)
+        matches = [p for p in drafts.get('items', []) if str(p.get('id')) == pid]
+        if matches and all(p.get('status') == 'DRAFT' for p in matches):
             listed = True
             break
-        token = live.get('nextPageToken')
+        token = drafts.get('nextPageToken')
         if not token:
             break
         if token in tokens:
-            raise RuntimeError('Repeated live-list pagination token')
+            raise RuntimeError('Repeated draft-list pagination token')
         tokens.add(token)
         params['pageToken'] = token
-    if not listed or current.get('status', 'LIVE').upper() != 'LIVE':
-        raise RuntimeError('Inserted preview not proved live; do not duplicate')
-    if not registry.safe_url(current.get('url')):
+    if not listed:
+        raise RuntimeError('Inserted preview not proved DRAFT in ADMIN list; do not duplicate')
+    # Blogger drafts need not expose a public URL. If present it must be ours.
+    if current.get('url') and not registry.safe_url(current['url']):
         raise RuntimeError('Unexpected new-preview URL')
     return current
 
 
 def publish_pending(state, now):
+    """Historical name; new articles are inserted as DRAFT, never made LIVE."""
     results = []
     for fid, item in list(state['pending'].items()):
         record = state['posts'].get(fid)
@@ -273,76 +332,89 @@ def publish_pending(state, now):
             save(state)
             continue
         if record:
-            # A previous POST already returned an ID. Resume ONLY that new post;
-            # the publication window no longer applies to verification of it.
-            if (record.get('owner') != registry.OWNER or record.get('status') != 'inserted'
+            # Resume only an authenticated receipt, even after its due window.
+            if (record.get('owner') != registry.OWNER or record.get('status') not in {'inserted', 'draft'}
                     or not record.get('post_id')
                     or any(record.get(k) != v for k, v in registry.identity(item['fixture']).items())):
                 raise RuntimeError('Untrusted insertion receipt; never insert again')
             created = sb.blogger('/posts/' + record['post_id'], view='ADMIN')
+            if (record.get('status') == 'inserted' and not record.get('creation_status')
+                    and created.get('status') == 'LIVE'):
+                # Pre-policy insertion receipts may already point to LIVE posts.
+                # Preserve them in place; never PATCH/title-fix/revert/reinsert.
+                if (str(created.get('id')) != str(record['post_id'])
+                        or registry.marker(fid) not in created.get('content', '')
+                        or not registry.safe_url(created.get('url'))
+                        or (record.get('url') and created['url'] != record['url'])):
+                    raise RuntimeError('Legacy LIVE receipt identity changed; preserve post')
+                record.update(status='published', title=created.get('title', record.get('title')),
+                              url=created['url'])
+                del state['pending'][fid]
+                save(state)
+                results.append({'fid': fid, 'action': 'existing-live-preview-preserved', 'url': created['url']})
+                continue
         else:
             created = None
-        fresh = sb.football('fixtures', id=int(fid))
-        if len(fresh) != 1 or registry.identity(fresh[0]) != registry.identity(item['fixture']) or not policy.important_reasons(fresh[0]):
-            if record:
-                raise RuntimeError('Inserted fixture changed; retain receipt and preserve post')
-            results.append({'fid': fid, 'action': 'missed-window-no-late-publication'})
-            del state['pending'][fid]
-            save(state)
-            continue
-        if not record and not due(fresh[0], now):
-            results.append({'fid': fid, 'action': 'missed-window-no-late-publication'})
-            del state['pending'][fid]
-            save(state)
-            continue
-        if not record and legacy_preview(fresh[0]):
-            results.append({'fid': fid, 'action': 'existing-preview-preserved'})
-            del state['pending'][fid]
-            save(state)
-            continue
-        day_posts = [r for r in state['posts'].values() if r.get('match_day') == item['match_day'] and r.get('status') in {'inserted', 'published'}]
-        if not record and len(day_posts) >= 3:
-            raise RuntimeError('Three important previews already exist for this match day')
-        found = None if record else find_existing(fresh[0])
-        if found and (not found['own'] or found['status'] != 'live'):
-            results.append({'fid': fid, 'action': 'existing-live-draft-or-scheduled-preview-preserved'})
-            del state['pending'][fid]
-            save(state)
-            continue
-        if found:
-            created = found['post']
-        if created is None:
-            verify_public_image(item)
-            # Exactly one POST; persist its identity before PATCH/title verification.
-            created = sb.publish(item['slug'], item['body'], item['labels'], draft=False)
         if not record:
+            # Old prepared bodies must pass the SAME gate before image checks or
+            # insertion. A short candidate is held, not a failure of the whole run.
+            try:
+                validate_candidate(item)
+            except editorial.PolicyError as blocked:
+                results.append(hold_candidate(state, item['fixture'], item, [str(blocked)], now,
+                                              source='pending-validation'))
+                continue
+            fresh = sb.football('fixtures', id=int(fid))
+            if (len(fresh) != 1 or registry.identity(fresh[0]) != registry.identity(item['fixture'])
+                    or not policy.important_reasons(fresh[0]) or not due(fresh[0], now)):
+                results.append({'fid': fid, 'action': 'missed-window-no-late-publication'})
+                del state['pending'][fid]
+                save(state)
+                continue
+            if legacy_preview(fresh[0]):
+                results.append({'fid': fid, 'action': 'existing-preview-preserved'})
+                del state['pending'][fid]
+                save(state)
+                continue
+            day_posts = [r for r in state['posts'].values() if r.get('match_day') == item['match_day']
+                         and r.get('status') in {'inserted', 'draft', 'published'}]
+            if len(day_posts) >= 3:
+                results.append({'fid': fid, 'action': 'three-important-previews-already-exist'})
+                continue
+            if find_existing(fresh[0]):
+                results.append({'fid': fid, 'action': 'existing-live-draft-or-scheduled-preview-preserved'})
+                del state['pending'][fid]
+                save(state)
+                continue
+            if remaining_budget() <= 0:
+                results.append({'fid': fid, 'action': 'shared-daily-budget-exhausted'})
+                continue
+            verify_public_image(item)
+            # Final Arabic title in the single draft insert: no transient LIVE,
+            # English-slug insert, title PATCH, publish or revert operation.
+            created = sb.publish(item['title'], item['body'], item['labels'], draft=True,
+                                 description=item.get('description'))
             state['posts'][fid] = {**registry.identity(item['fixture']), 'owner': registry.OWNER, 'status': 'inserted',
                                    'post_id': str(created['id']), 'url': created.get('url', ''), 'match_day': item['match_day'],
-                                   'published': now.isoformat(), 'title': item['title'], 'image': item['image']}
+                                   'creation_status': 'DRAFT', 'inserted_at': now.isoformat(),
+                                   'title': item['title'], 'image': item['image']}
             save(state)
             write_json(ARTIFACTS / ('receipt-' + fid + '.json'), state['posts'][fid])
-        current_insert = sb.blogger('/posts/' + str(created['id']), view='ADMIN')
-        if (registry.marker(fid) not in current_insert.get('content', '')
-                or not registry.safe_url(current_insert.get('url'))
-                or current_insert.get('status', 'LIVE').upper() != 'LIVE'):
-            raise RuntimeError('Insertion identity/status changed; preserve post and receipt')
-        if current_insert.get('title') != item['title']:
-            if current_insert.get('title') != item['slug'] or current_insert.get('content') != item['body']:
-                raise RuntimeError('Inserted preview was edited; do not overwrite it')
-            sb.blogger('/posts/' + str(created['id']), 'PATCH', {'title': item['title']})
+            if created.get('status') != 'DRAFT':
+                raise RuntimeError('Insert response did not explicitly confirm DRAFT; preserve receipt')
         current = verify_insert(item, created)
-        record = state['posts'].setdefault(fid, {**registry.identity(item['fixture']), 'owner': registry.OWNER,
-                                                'post_id': str(created['id']), 'match_day': item['match_day'],
-                                                'published': current.get('published', now.isoformat()), 'image': item['image']})
-        record.update(status='published', url=current['url'], title=current['title'], official=False)
-        if not record.get('counted'):
+        record = state['posts'][fid]
+        record.update(status='draft', url=current.get('url', ''), title=current['title'],
+                      draft_verified_at=now.isoformat())
+        if not record.get('draft_counted'):
             seo = sp.load()
-            sp.Q.day_counts(seo)['pub'] += 1  # Tracking only; no total-10 gate.
+            counts = sp.Q.day_counts(seo)
+            counts['draft'] = counts.get('draft', 0) + 1
             sp.save(seo)
-            record['counted'] = True
+            record['draft_counted'] = True
         del state['pending'][fid]
         save(state)
-        results.append({'fid': fid, 'action': 'published', 'url': current['url']})
+        results.append({'fid': fid, 'action': 'draft', 'post_id': str(current['id'])})
     return results
 
 
@@ -442,8 +514,8 @@ def run(mode, now=None):
     if mode in {'dry', 'prepare'}:
         summary = prepare(state, now, dry=mode == 'dry')
     else:
-        summary = {'mode': mode, 'published': publish_pending(state, now), 'updates': update_owned(state, now),
-                   'total_article_limit': None}
+        summary = {'mode': mode, 'drafts': publish_pending(state, now), 'updates': update_owned(state, now),
+                   'total_article_limit': 3}
     write_json(ARTIFACTS / ('summary-' + mode + '.json'), summary)
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     return summary

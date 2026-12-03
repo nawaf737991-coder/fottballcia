@@ -23,6 +23,8 @@ import match_pages as mp
 import photo_backfill as backfill
 import photos
 import seo_poster as sp
+from test_report_policy import report_fixture_data
+from test_news_cover_integration import news_fixture
 
 
 RUH = ZoneInfo("Asia/Riyadh")
@@ -70,6 +72,7 @@ class LocalOnlyTests(unittest.TestCase):
         self.stack.enter_context(patch.object(sp, "ROOT", self.directory))
         self.stack.enter_context(patch.object(sp, "datetime", Clock))
         self.stack.enter_context(patch.object(mp, "datetime", Clock))
+        self.stack.enter_context(patch.object(sp.sb, 'editorial_budget', return_value={'remaining': 3}))
         for owner, name in (
             (sp.urllib.request, "urlopen"), (sp.sb, "football"),
             (sp.sb, "blogger"), (sp.sb, "claude"), (sp, "publish"),
@@ -380,8 +383,7 @@ class PublisherBoundaryTests(LocalOnlyTests):
 
     def test_report_render_failure_does_not_publish_or_consume_report_quota(self):
         match = fixture("FT")
-        text = " ".join(["واقعة موثقة"] * 220)
-        data = {"intro": text, "home_ar": "ليفربول", "away_ar": "أرسنال", "first_half": [text]}
+        data = report_fixture_data()
         state = {"reports": []}
         with patch.object(sp.sb, "football", return_value=[match]), \
                 patch.object(sp.sb, "claude", return_value=json.dumps(data)), \
@@ -391,18 +393,16 @@ class PublisherBoundaryTests(LocalOnlyTests):
                 patch.object(sp, "match_standings", return_value={}), \
                 patch.object(sp, "prematch_link", return_value=""), \
                 patch.object(sp, "report_exists", return_value=False), \
-                patch.object(article_cover, "render_cover", side_effect=article_cover.CoverError("failed")), \
+                patch.object(article_cover, "render_cover", side_effect=article_cover.CoverError("failed")) as render, \
                 patch.object(sp, "publish") as publish:
             sp._reports_loop(state, [match], 1)
+        render.assert_called_once()
         publish.assert_not_called()
         self.assertEqual(state["reports"], [])
         self.assertNotIn("report_posts", state)
 
     def test_news_render_failure_does_not_publish_or_consume_news_quota(self):
-        text = " ".join(["تفاصيل موثقة"] * 160)
-        data = {"title": "صلاح يوضح موقفه من تطورات الفريق", "intro": text,
-                "category": "statement", "article_type": "news", "talk_today": "نعم",
-                "confirmed": "نعم", "important": "نعم", "sections": [{"paragraphs": [text]}]}
+        text, extracted, data = news_fixture()
         counts = {"rep": 0, "pub": 0, "draft": 0}
         state = {"reports": [], "news": []}
         seen = set()
@@ -412,15 +412,16 @@ class PublisherBoundaryTests(LocalOnlyTests):
                 patch.object(sp, "_collect", return_value=[(3, "https://example.test/football/news", "key", "Salah news", "source")]), \
                 patch.object(sp.Q, "site_titles", return_value=[]), \
                 patch.object(sp, "source_text", return_value=text), \
-                patch.object(sp.sb, "claude", return_value=json.dumps(data)), \
+                patch.object(sp.sb, "claude", side_effect=[json.dumps(extracted), json.dumps(data)]), \
                 patch.object(sp.Q, "proofread", side_effect=lambda value: value), \
                 patch.object(sp.Q, "bad_title", return_value=False), \
                 patch.object(sp.Q, "is_women", return_value=False), \
                 patch.object(sp.Q, "dup_site", return_value=False), \
                 patch.object(sp, "ai_dup", return_value=False), \
-                patch.object(article_cover, "render_cover", side_effect=article_cover.CoverError("failed")), \
+                patch.object(article_cover, "render_cover", side_effect=article_cover.CoverError("failed")) as render, \
                 patch.object(sp, "publish") as publish:
             sp._news_loop(seen, state)
+        render.assert_called_once()
         publish.assert_not_called()
         self.assertEqual(counts, {"rep": 0, "pub": 0, "draft": 0})
         self.assertEqual(seen, set())

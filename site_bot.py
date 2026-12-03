@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-بوت بيانات موقع Fottballcia (GitHub Pages) - بدون مكتبات خارجية.
+بوت بيانات موقع Footballcia (GitHub Pages) - بدون مكتبات خارجية.
 يكتب ملفات JSON في مجلد data/ والموقع يقرأها.
 
 الأوضاع:
@@ -193,7 +193,7 @@ def run_days():
 
 # ---------- الأخبار ----------
 def run_news():
-    review = os.environ.get("REVIEW_NEWS", "0") == "1"
+    review = True  # 2026-12-03: short RSS items must not be published directly.
     target = "news_pending.json" if review else "news.json"
     store = read(target, {"items": []})
     items = store.get("items", [])

@@ -13,6 +13,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from test_home_match_fallback import DOM
+from test_theme_brand_name import prior_identity_baseline
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (ROOT / "themes/Footballcia_Theme.xml").read_text(encoding="utf-8")
@@ -73,7 +74,7 @@ class DisplayPreservationTests(unittest.TestCase):
     def test_xml_valid_and_every_byte_outside_authorized_maps_unchanged(self):
         tree = ET.fromstring(SOURCE)
         self.assertEqual(tree.tag, "{http://www.w3.org/1999/xhtml}html")
-        masked = SOURCE
+        masked = prior_identity_baseline(SOURCE)
         for name in ("LEAGUES", "MAIN_LEAGUES"):
             masked = masked.replace(declaration(name), "    var " + name + " = /* authorized v25 competition mapping */;", 1)
         self.assertEqual(hashlib.sha256(masked.encode()).hexdigest(), V24_OUTSIDE_COMPETITION_MAPS_SHA256)

@@ -7,11 +7,11 @@ on:
         required: true
         default: "content/manual/summerville-hilal-injury-2026-12-02.json"
       apply:
-        description: "Publish this one verified article live"
+        description: "Reserved legacy input; creation is disabled by the 3 Dec draft-only policy"
         type: boolean
         default: false
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: seo-posts
   cancel-in-progress: false
@@ -25,13 +25,16 @@ jobs:
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       ARTICLE: ${{ inputs.article }}
-      APPLY: ${{ inputs.apply }}
+      APPLY: 'false'  # Explicit no-insert, even if an old dispatch requests apply=true
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate and publish only the reviewed article
+      - name: Validate the reviewed article without inserting any Post
         run: |
           python3 - <<'PY'
           import os
@@ -41,27 +44,10 @@ jobs:
           base = Path('content/manual').resolve()
           if base not in path.parents or path.suffix != '.json':
               raise SystemExit('Only reviewed content/manual/*.json manifests are accepted')
-          run(path, apply=os.environ['APPLY'] == 'true')
+          run(path, apply=False)  # Never call the legacy LIVE creation path.
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: verified-article-receipt-${{ github.run_id }}
           path: artifacts/manual-news/
-      - name: Save only publication state, preserving other bot updates
-        if: success() && inputs.apply
-        run: |
-          git config user.name "fottballcia-bot"
-          git config user.email "bot@users.noreply.github.com"
-          cp data/seo_state.json /tmp/verified-seo-state.json
-          for attempt in 1 2 3 4; do
-            git fetch -q origin main
-            git reset -q --hard origin/main
-            cp /tmp/verified-seo-state.json data/seo_state.json
-            git add -- data/seo_state.json
-            if git diff --staged --quiet; then exit 0; fi
-            git commit -q -m "Record owner-requested verified news publication"
-            if git push -q origin HEAD:main; then exit 0; fi
-            sleep 3
-          done
-          exit 1

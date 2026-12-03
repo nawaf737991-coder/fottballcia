@@ -91,7 +91,7 @@ def slide_tv(v):
     d = ImageDraw.Draw(img, "RGBA")
     _center(d, 240, "القنوات الناقلة", 58, C.ACCENT)
     y = 360
-    for ch in (v.get("channels") or ["تتابعها مباشرة على عالم المستديرة"])[:3]:
+    for ch in (v.get("channels") or ["تتابعها مباشرة على Footballcia"])[:3]:
         d.rounded_rectangle((90, y - 50, VW - 90, y + 50), radius=26, fill=(255, 255, 255, 30), outline=(255, 255, 255, 60), width=2)
         d.text((VW / 2, y), C.ar(ch), font=C._font(C.FONT_BOLD, 44), fill=C.TEXT, anchor="mm")
         y += 128
@@ -151,8 +151,8 @@ def slide_pred(v):
         pass
     d.text((VW / 2, 560), sc, font=C._font(C.FONT_BOLD, 110), fill=C.TEXT, anchor="mm")
     _center(d, 760, "وش توقعك أنت؟ اكتبه في التعليقات" if v.get("pred") else "اكتب توقعك في التعليقات", 40, C.TEXT)
-    _pill(d, 930, "التفاصيل كاملة على عالم المستديرة", 36)
-    _center(d, 1040, "ابحث في قوقل: عالم المستديرة", 38, C.ACCENT)
+    _pill(d, 930, "التفاصيل كاملة على Footballcia", 36)
+    _center(d, 1040, "ابحث في قوقل: Footballcia", 38, C.ACCENT)
     return img
 
 
@@ -197,7 +197,7 @@ def caption(v):
     tags = " ".join(t for t in (_tag(v["home"]), _tag(v["away"]), _tag(v["league"]), "#كرة_القدم", "#عالم_المستديرة", "#اكسبلور") if t)
     return (f"{v['home']} × {v['away']} 🔥\n{v['league']} - {v['when']}\n"
             + ("القنوات الناقلة والتشكيلة المتوقعة وتوقعنا 👆 وش توقعك؟\n" if v.get("pred") else "القنوات الناقلة والتوقيت 👆 وش توقعك؟\n") +
-            "التفاصيل كاملة على موقع عالم المستديرة - ابحث في قوقل: عالم المستديرة أو fottballcia.com\n" + tags)
+            "التفاصيل كاملة على موقع Footballcia - ابحث في قوقل: Footballcia أو fottballcia.com\n" + tags)
 
 
 def _tag(s):

@@ -5,7 +5,7 @@
 الأوضاع:
   python sports_bot.py results   -> مقال نتائج مباريات اليوم (يتحدث نفس المقال كل مرة)
   python sports_bot.py live      -> مقال "النتائج المباشرة" يتحدث لحظيًا
-  python sports_bot.py news      -> أخبار جديدة من RSS يعاد كتابتها بالعربي وتنشر
+  python sports_bot.py news      -> متوقف: الخبر المختصر لا يستوفي سياسة المقال الأصلي
 
 المتغيرات المطلوبة (Environment Variables):
   API_FOOTBALL_KEY      مفتاح API-Football (api-sports.io)
@@ -13,7 +13,8 @@
   BLOGGER_BLOG_ID       رقم مدونتك
   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / GOOGLE_REFRESH_TOKEN   لصلاحية النشر على بلوقر
 اختياري:
-  PUBLISH_AS_DRAFT=1    ينشر كمسودة للمراجعة أول (مفعّل افتراضيًا للأخبار)
+  جميع المقالات الجديدة مسودات دائمًا؛ متغيرات النشر القديمة لا تتجاوز السياسة.
+  الحد المشترك 3 مقالات جديدة في يوم الرياض، و600 كلمة نثرية أصلية على الأقل.
 """
 import hashlib
 import html
@@ -30,6 +31,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+
+import editorial_policy as editorial
 
 TZ = timezone(timedelta(hours=3))  # توقيت الرياض
 STATE_FILE = "state.json"
@@ -59,7 +62,29 @@ def env(name, required=True):
     return v
 
 
+class HTTPRequestError(RuntimeError):
+    def __init__(self, status_code, host):
+        self.status_code = status_code
+        # Remote response bodies can include credentials; never include them.
+        super().__init__(f"HTTP {status_code} من {host}")
+
+
 def http(url, method="GET", headers=None, data=None):
+    """Public HTTP helper: Blogger writes cannot bypass the shared boundary."""
+    parsed = urllib.parse.urlsplit(url)
+    match = re.fullmatch(r"/blogger/v3/blogs/([^/]+)(/.*)", parsed.path)
+    if parsed.hostname in {"www.googleapis.com", "blogger.googleapis.com"} and match:
+        params = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
+        if method.upper() not in {"GET", "HEAD"}:
+            # Guard before credentials, token refresh or any HTTP operation.
+            editorial.guard_operation(match[2], method, data, params)
+            if match[1] != env("BLOGGER_BLOG_ID"):
+                raise editorial.PolicyError("Blogger write targets a different blog")
+            return blogger(match[2], method, data, **params)
+    return _http(url, method=method, headers=headers, data=data)
+
+
+def _http(url, method="GET", headers=None, data=None):
     body = None
     headers = dict(headers or {})
     if data is not None:
@@ -70,8 +95,7 @@ def http(url, method="GET", headers=None, data=None):
         with urllib.request.urlopen(req, timeout=30) as r:
             raw = r.read()
     except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:300]
-        raise RuntimeError(f"HTTP {e.code} من {urllib.parse.urlparse(url).netloc}: {detail}")
+        raise HTTPRequestError(e.code, urllib.parse.urlparse(url).netloc) from None
     return json.loads(raw) if raw else {}
 
 
@@ -203,9 +227,24 @@ def blogger_token():
 
 
 def blogger(path, method="GET", data=None, **params):
+    create = editorial.guard_operation(path, method, data, params)
+    if create:
+        # Validate BEFORE even reading credentials or listing posts. Caller flags
+        # (SEO_DRAFT=0, draft=False, isDraft=false, status=LIVE) cannot make it live.
+        payload, query = editorial.prepare_new_post(data, params)
+        return editorial.insert_draft(
+            payload, query, blog_id=env("BLOGGER_BLOG_ID"),
+            list_page=lambda **query: _blogger_request("/posts", **query),
+            insert=lambda payload, query: _blogger_request("/posts", "POST", payload, **query),
+        )
+    return _blogger_request(path, method, data, **params)
+
+
+def _blogger_request(path, method="GET", data=None, **params):
+    """Private one-shot transport; only blogger()/editorial callbacks call this."""
     q = urllib.parse.urlencode(params)
     base = f"https://www.googleapis.com/blogger/v3/blogs/{env('BLOGGER_BLOG_ID')}"
-    return http(
+    return _http(
         f"{base}{path}?{q}",
         method=method,
         headers={"Authorization": f"Bearer {blogger_token()}"},
@@ -213,9 +252,22 @@ def blogger(path, method="GET", data=None, **params):
     )
 
 
-def publish(title, content, labels, draft=False):
+def editorial_budget():
+    """Higher engines: inspect remaining shared slots before expensive work.
+
+    This is advisory; publish()/blogger() rechecks under a durable reservation.
+    A missing creation timestamp or incomplete API pagination raises, never opens
+    the gate. Persist data/editorial_draft_ledger.json in every writer workflow.
+    """
+    return editorial.remaining_budget(
+        lambda **query: _blogger_request("/posts", **query), blog_id=env("BLOGGER_BLOG_ID"))
+
+
+def publish(title, content, labels, draft=True, *, description=None):
+    # ``draft`` remains source-compatible only. It is intentionally ignored.
+    editorial.validate_article({"title": title, "content": content, "labels": labels}, description=description)
     return blogger("/posts/", "POST", {"title": title, "content": content, "labels": labels},
-                   isDraft=str(draft).lower())
+                   isDraft="true")
 
 
 def update(post_id, title, content):
@@ -226,6 +278,9 @@ def update(post_id, title, content):
 def run_results():
     state = load_state()
     today = datetime.now(TZ).strftime("%Y-%m-%d")
+    if today not in state.get("results_posts", {}):
+        print("امتناع: مقال النتائج المختصر/الجدول وحده لا يستوفي 600 كلمة أصلية؛ لا مقال جديد.")
+        return
     fixtures = [f for f in football("fixtures", date=today, timezone="Asia/Riyadh")
                 if f["fixture"]["status"]["short"] in FINISHED]
     if not fixtures:
@@ -245,13 +300,8 @@ def run_results():
     content = f"<p>{html.escape(intro)}</p>\n{matches_table(fixtures)}"
     title = f"نتائج مباريات اليوم {today}"
 
-    posts = state.setdefault("results_posts", {})
-    if today in posts:
-        update(posts[today], title, content)
-        print("تم تحديث مقال النتائج")
-    else:
-        posts[today] = publish(title, content, ["نتائج المباريات"])["id"]
-        print("تم نشر مقال النتائج")
+    update(state["results_posts"][today], title, content)
+    print("تم تحديث مقال النتائج الموجود دون تغيير حالة النشر")
     save_state(state)
 
 
@@ -261,6 +311,9 @@ def fetch_live():
 
 def run_live(fixtures=None):
     state = load_state()
+    if not state.get("live_post"):
+        print("امتناع: النتائج اللحظية ليست مقالًا أصليًا من 600 كلمة؛ لا مقال جديد.")
+        return
     if fixtures is None:
         fixtures = fetch_live()
     now = datetime.now(TZ).strftime("%H:%M")
@@ -271,54 +324,15 @@ def run_live(fixtures=None):
     content = f"<p>آخر تحديث: {now} (بتوقيت الرياض)</p>\n{body}"
     title = "النتائج المباشرة للمباريات الآن"
 
-    if state.get("live_post"):
-        update(state["live_post"], title, content)
-    else:
-        state["live_post"] = publish(title, content, ["مباشر"])["id"]
+    update(state["live_post"], title, content)
     save_state(state)
     print(f"تم التحديث ({len(fixtures)} مباراة جارية)")
 
 
 def run_news():
-    state = load_state()
-    seen = set(state.setdefault("seen_news", []))
-    published = 0
-    draft = os.environ.get("PUBLISH_AS_DRAFT", "1") == "1"
-
-    for feed in NEWS_FEEDS:
-        try:
-            with urllib.request.urlopen(urllib.request.Request(feed, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
-                root = ET.fromstring(r.read())
-        except Exception as e:
-            print("فشل الخلاصة", feed, e)
-            continue
-        for item in root.iter("item"):
-            if published >= MAX_NEWS_PER_RUN:
-                break
-            link = (item.findtext("link") or "").strip()
-            key = hashlib.md5(link.encode()).hexdigest()
-            if not link or key in seen:
-                continue
-            title = (item.findtext("title") or "").strip()
-            desc = re.sub(r"<[^>]+>", "", item.findtext("description") or "").strip()
-            text = claude(
-                "أنت محرر رياضي. اكتب خبرًا قصيرًا بالعربي (80-120 كلمة) بأسلوبك الخاص بالكامل "
-                "اعتمادًا فقط على العنوان والوصف التاليين. لا تنسخ الصياغة الأصلية ولا تضف معلومات أو "
-                "أرقام غير مذكورة. السطر الأول عنوان الخبر فقط، ثم فقرة الخبر.\n\n"
-                f"العنوان: {title}\nالوصف: {desc}",
-                max_tokens=500,
-            ).strip()
-            first, _, rest = text.partition("\n")
-            content = (
-                f"<p>{html.escape(rest.strip())}</p>"
-                f'<p><small>المصدر: <a href="{html.escape(link)}" rel="nofollow noopener">{html.escape(urllib.parse.urlparse(link).netloc)}</a></small></p>'
-            )
-            publish(first.strip("# *"), content, ["أخبار"], draft=draft)
-            seen.add(key)
-            published += 1
-            print("نشر:", first)
-    state["seen_news"] = list(seen)[-500:]
-    save_state(state)
+    # An RSS headline/summary cannot substantiate 600 original words and verified
+    # related-article links. Do not inflate it, invent facts, or spend LLM calls.
+    print("امتناع: كاتب RSS المختصر متوقف؛ يلزم مقال موثق أصلي من 600 كلمة وروابط مقالات متحققة.")
 
 
 # ---------- وضع السيرفر المستمر ----------

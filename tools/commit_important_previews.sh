@@ -2,6 +2,7 @@
 # Used by the additive preview workflow only; preserve unrelated bot commits.
 set -euo pipefail
 stage="${1:-final}"
+bash tools/commit_editorial_ledger.sh
 snapshot="$(mktemp -d /tmp/important-previews-save.XXXXXX)"
 paths=(data/important_previews_state.json img)
 if [[ "$stage" == final ]]; then paths+=(data/seo_state.json); fi

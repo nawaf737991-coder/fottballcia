@@ -278,12 +278,63 @@ def live_html(f, events, now):
     return "".join(blocks)
 
 
+class PreviewPolicyBlocked(ValueError):
+    """A held local candidate, never authority to insert it or generate media."""
+
+    def __init__(self, candidate):
+        self.candidate = candidate
+        self.reasons = candidate["blocked_reasons"]
+        super().__init__("Important preview held: " + "; ".join(self.reasons))
+
+
+def build_analysis(facts):
+    """Derive only what actual completed results prove, not a tactical narrative.
+
+    Results/lineups alone cannot establish pressing, chance quality, strengths,
+    weaknesses or a reasoned forecast. This deliberately short context is not a
+    substitute for 600 original editorial words; no provider is called here.
+    """
+    f = facts["fixture"]
+    cache = pv.names()
+    paragraphs, basis = [], []
+    cutoff = min(_when(f) or _now(), _now())
+    fid = _id((f.get("fixture") or {}).get("id"))
+    for team in _teams(f):
+        tid = _id(team.get("id"))
+        if tid is None:
+            continue
+        rows = _history(facts.get("recent", {}).get(tid, []), cutoff, {tid}, fid, official=True)
+        if not rows:
+            continue
+        scores = [(_score(row) if _id(_teams(row)[0].get("id")) == tid else _score(row)[::-1]) for row in rows]
+        scored, conceded = sum(a for a, _ in scores), sum(b for _, b in scores)
+        name = _ar(team.get("name"), cache)
+        paragraphs.append(_copy(
+            "تثبت العينة المتاحة أن {name} سجل {scored} هدفًا واستقبل {conceded} في {n} مباريات رسمية منتهية. "
+            "هذه حصيلة نتائج محدودة؛ لا تثبت وحدها جودة الفرص أو طريقة الضغط ولا تكفي لتوقع نتيجة المواجهة المقبلة.",
+            name=name, scored=scored, conceded=conceded, n=len(scores)))
+        basis.extend({"team_id": tid, "fixture_id": _id(row["fixture"]["id"]),
+                      "url": "https://v3.football.api-sports.io/fixtures?id=" + _id(row["fixture"]["id"])}
+                     for row in rows)
+    count = len(" ".join(paragraphs).split())
+    reasons = ["insufficient-original-analysis: fewer than 600 original Arabic prose words"]
+    if not basis:
+        reasons.append("missing-verified-analysis-basis")
+    return {"paragraphs": paragraphs, "basis": basis, "original_prose_words": count,
+            "blocked": True, "blocked_reasons": reasons}
+
+
 def render_preview(facts, reasons, now):
-    """Render factual Arabic fragments; the parent wraps image and schema."""
+    """Prepare factual context, then fail closed with a held candidate.
+
+    The caller may persist PreviewPolicyBlocked.candidate for editorial work,
+    but must not select/upload images or insert it. No LLM is available in this
+    deterministic module, so context is never inflated into a publishable article.
+    """
     f, cache = facts["fixture"], pv.names()
     names = [_ar(t.get("name"), cache) for t in _teams(f)]
     home, away = names
-    candidates = [_copy(template, home=home, away=away) for template in ("{home} ضد {away}: الموعد والقنوات والتشكيل المتوقع", "{home} و{away}: تفاصيل المباراة والتشكيل", "{home} ضد {away}: تفاصيل المباراة", "{home} ضد {away}")]
+    candidates = [_copy(template, home=home, away=away) for template in ("{home} و{away}: قراءة قبل المواجهة", "{home} ضد {away}: قبل المواجهة", "{home} ضد {away}")]
     title = next((t for t in candidates if len(t) <= 60), None)
     if not title:
         raise ValueError("Both complete team names cannot fit a factual 60-character title")
@@ -291,14 +342,21 @@ def render_preview(facts, reasons, now):
     league_ar = seo.LEAGUES.get(league.get("id")) or _text(league.get("name"))
     kickoff = _when(f)
     timing = kickoff.astimezone(RUH).strftime("%Y-%m-%d الساعة %H:%M") + " بتوقيت السعودية (التاريخ الميلادي)" if kickoff else "لم يتوفر موعد مؤكد في البيانات"
-    description = _copy("موعد مباراة {home} ضد {away} في {league}: {timing}. القنوات الموثقة والغيابات والتشكيل المحتمل وفق البيانات المتاحة عبر Footballcia.", home=home, away=away, league=league_ar, timing=timing)
-    intro = _copy("يقدم Footballcia تفاصيل مباراة {home} ضد {away} في {league} وفق البيانات المتاحة، دون توقع نتيجة.", home=home, away=away, league=league_ar)
+    description = _copy("سياق موثق قبل مباراة {home} ضد {away} في {league} عبر Footballcia: النتائج والغيابات والتشكيل المحتمل وحدود البيانات المتاحة للتحليل.", home=home, away=away, league=league_ar)
+    intro = _copy("يجمع Footballcia الوقائع المتاحة قبل مواجهة {home} ضد {away} في {league}. هذا سياق تحضيري، لا تحليل مكتمل ولا توقع نتيجة.", home=home, away=away, league=league_ar)
     blocks = [f'<div dir="rtl" class="important-preview"><p>{_esc(intro)}</p>', f"<h2>موعد المباراة والملعب</h2><p>{_esc(timing)}.</p>"]
     venue = f.get("fixture", {}).get("venue") or {}
     blocks.append(f"<p>الملعب: {_esc(venue['name'])}" + (f" — {_esc(venue['city'])}" if _text(venue.get("city")) else "") + ".</p>" if _text(venue.get("name")) else "<p>لم يتوفر اسم الملعب في البيانات المتاحة.</p>")
     reasons = [reasons] if isinstance(reasons, str) else reasons or []
     if reasons:
         blocks.append("<h2>أهمية المباراة</h2><ul>" + "".join(f"<li>{_esc(r)}</li>" for r in reasons if _text(r)) + "</ul>")
+    analysis = build_analysis(facts)
+    if analysis["paragraphs"]:
+        blocks.append("<h2>ما الذي تثبته النتائج وما الذي لا تثبته؟</h2>")
+        blocks.extend(f"<p>{_esc(paragraph)}</p>" for paragraph in analysis["paragraphs"])
+        blocks.append('<aside class="article-sources"><h3>مصادر عينة النتائج</h3><p>'
+                      + seo.source_links([{**row, "name": "API-Football: " + row["fixture_id"]}
+                                          for row in analysis["basis"]]) + '</p></aside>')
     channels = gulf.channels_for_fixture(f["fixture"]["id"], registry=facts.get("channel_registry", {}), now=now)
     blocks.append("<h2>القنوات الناقلة</h2><p>" + (_esc("، ".join(channels)) if channels else gulf.NO_CHANNEL) + ". لا تُعد حقوق البطولة العامة تأكيدًا لقناة هذه المباراة.</p>")
     blocks.append("<h2>الغيابات المسجلة</h2>")
@@ -334,4 +392,10 @@ def render_preview(facts, reasons, now):
     blocks.append(_section("reportlink", "<p>سيُضاف رابط تقرير المباراة هنا بعد نشره.</p>"))
     blocks.append(f'<p><a href="{SITE}/p/matches-today.html">جدول المباريات</a></p></div>')
     title, body, description = prepare_content(title, "".join(blocks), description=description)
-    return {"title": title, "description": description, "body": body, "home_ar": home, "away_ar": away, "league_ar": league_ar}
+    candidate = {"title": title, "description": description, "body": body, "home_ar": home,
+                 "away_ar": away, "league_ar": league_ar, "blocked": analysis["blocked"],
+                 "blocked_reasons": analysis["blocked_reasons"],
+                 "original_prose_words": analysis["original_prose_words"], "analysis_basis": analysis["basis"]}
+    if candidate["blocked"]:
+        raise PreviewPolicyBlocked(candidate)
+    return candidate

@@ -1,0 +1,43 @@
+name: editorial-readiness
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Observe the same post/ledger generation as the writers, after their lock ends.
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline editorial workflow and diagnostic tests
+        run: python3 -m unittest discover -s tests -p 'test_editorial_workflows.py' -v
+      - name: Inspect full ADMIN inventory and shared budget without Posts writes
+        run: python3 -u tools/editorial_readiness.py --out artifacts/editorial-readiness/readiness.json
+      - name: Always retain readiness JSON, including fail-closed holds
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-readiness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/editorial-readiness/readiness.json
+          if-no-files-found: warn
+          retention-days: 30

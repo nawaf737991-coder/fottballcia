@@ -308,18 +308,15 @@ class NewPublisherIntegrationTests(unittest.TestCase):
             publish.assert_not_called()
             api.assert_not_called()
 
-    def test_permalink_title_patch_and_revert_only_target_just_created_post(self):
+    def test_permalink_hint_keeps_final_arabic_title_and_never_patches_or_reverts(self):
         post = {'id': 'created-now', 'url': 'https://www.fottballcia.com/2026/12/club.html'}
         for draft in (True, False):
             with self.subTest(draft=draft), patch.object(sp, 'DRY', False), \
                     patch.object(sp.sb, 'publish', return_value=post) as publish, \
                     patch.object(sp.sb, 'blogger') as api, patch.dict(sp._last, {}, clear=True):
                 sp.publish('الهلال يستعد للمباراة', '<p>واصل الهلال العمل.</p>', ['الهلال'], slug='al hilal prepares', draft=draft)
-            publish.assert_called_once_with('al hilal prepares', '<p>واصل الهلال العمل.</p>', ['الهلال'], draft=False)
-            expected = [call('/posts/created-now', 'PATCH', {'title': 'الهلال يستعد للمباراة'})]
-            if draft:
-                expected.append(call('/posts/created-now/revert', 'POST'))
-            self.assertEqual(api.call_args_list, expected)
+            publish.assert_called_once_with('الهلال يستعد للمباراة', '<p>واصل الهلال العمل.</p>', ['الهلال'], draft=True)
+            api.assert_not_called()
             self.assertNotIn('customMetaData', repr(api.call_args_list))
             self.assertNotIn('searchDescription', repr(api.call_args_list))
 

@@ -28,7 +28,8 @@ jobs:
         if: always()
         run: python3 -u tables_pages.py
       - name: Update team pages
-        if: always()
+        # Existing timetable Posts stay unchanged pending owner review.
+        if: ${{ false }}
         continue-on-error: true
         run: python3 -u team_pages.py
       - name: Fill team names

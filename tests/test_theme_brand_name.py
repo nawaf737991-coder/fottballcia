@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 THEME = ROOT / 'themes/Footballcia_Theme.xml'
 H = '{http://www.w3.org/1999/xhtml}'
 B = '{http://www.google.com/2005/gml/b}'
-HOME_TITLE = 'Footballcia | مباريات اليوم ونتائج مباشرة وأخبار الكورة'
+HOME_TITLE = 'Footballcia | فوتبولسيا'
+DESCRIPTION = 'Footballcia — تحليلات ومقالات كرة القدم السعودية والعالمية برؤية مختلفة.'
 # Fingerprints taken BEFORE the rename, not regenerated from the candidate.
 URLS_SHA256 = '42deb072ac6a5411f392099df2bcae2f0e214b6684a52f27d09b514c480e2079'
 SETTINGS_SHA256 = '963ab4ba1d6fd7420c88c18416329bb65132257e39fde53b4fe36ba6845113ce'
@@ -21,6 +22,29 @@ RUNTIME_SCRIPTS_SHA256 = '388ac02643981bce66ad194d3056f8005f6d3bbe425b5d521a6788
 
 def digest(parts):
     return hashlib.sha256('\n'.join(parts).encode()).hexdigest()
+
+
+def prior_identity_baseline(text):
+    """Undo exact approved Dec-3 strings, never mask a widget/layout/JS region.
+
+    Existing fingerprints still detect every unrelated byte change. Exact counts
+    also prevent duplicate legal links or accidental broad identity rewrites.
+    """
+    replacements = [
+        ('<title>' + HOME_TITLE + '</title>',
+         '<title>Footballcia | مباريات اليوم ونتائج مباشرة وأخبار الكورة</title>'),
+        ('"alternateName":["فوتبولسيا","fottballcia.com"]',
+         '"alternateName":["Footballcia","fottballcia.com"]'),
+        ("<p class='fc-footer-about'>" + DESCRIPTION + '</p>',
+         "<p class='fc-footer-about'>موقع رياضي عربي لمتابعة نتائج المباريات المباشرة وترتيب الدوريات وأخبار وتقارير كرة القدم.</p>"),
+        ("                <a href='https://www.fottballcia.com/p/terms-of-use.html'>شروط الاستخدام</a>\n", ''),
+        ("                <a href='https://www.fottballcia.com/p/disclaimer.html'>إخلاء المسؤولية</a>\n", ''),
+    ]
+    for current, previous in replacements:
+        if text.count(current) != 1:
+            raise AssertionError('Approved theme identity/footer string missing or duplicated: ' + current)
+        text = text.replace(current, previous, 1)
+    return text
 
 
 class ThemeBrandNameTests(unittest.TestCase):
@@ -34,8 +58,9 @@ class ThemeBrandNameTests(unittest.TestCase):
         self.assertIn('<title><data:view.title.escaped/> | Footballcia</title>', self.text)
 
     def test_no_legacy_brand_text_or_misspelled_english_name(self):
-        for old in ['عالم المستديرة', 'عالم المستديره', 'فوتبولسيا', 'Fottballcia', 'FOTTBALLCIA']:
+        for old in ['عالم المستديرة', 'عالم المستديره', 'Fottballcia', 'FOTTBALLCIA']:
             self.assertNotIn(old, self.text)
+        self.assertIn("<p class='fc-footer-about'>" + DESCRIPTION + '</p>', self.text)
         self.assertNotIn('Footballcia  |  Footballcia', self.text)
 
     def test_site_name_and_schema_names_are_correct(self):
@@ -60,7 +85,7 @@ class ThemeBrandNameTests(unittest.TestCase):
         self.assertEqual((image.get('height'), image.get('width')), ('1024', '1024'))
 
     def test_every_existing_url_is_unchanged_including_domain_and_about(self):
-        urls = re.findall(r'https?://[^\s\"\'<>]+', self.text)
+        urls = re.findall(r'https?://[^\s\"\'<>]+', prior_identity_baseline(self.text))
         self.assertEqual(len(urls), 74)
         self.assertEqual(digest(urls), URLS_SHA256)
         self.assertIn('https://www.fottballcia.com/p/blog-page_29.html', self.text)

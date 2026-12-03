@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import important_previews as engine
 import important_preview_registry as registry
 import match_pages
+from test_report_policy import fixture_words
 
 NOW = datetime(2026, 12, 2, 12, tzinfo=engine.RUH)
 URL = "https://www.fottballcia.com/2026/12/important-preview-100.html"
@@ -53,9 +54,12 @@ def record(f, *, status="published"):
 
 def pending(f):
     return {**registry.identity(f), "fixture": copy.deepcopy(f), "title": TITLE,
-            "body": body(f["fixture"]["id"]), "slug": "al hilal vs al nassr preview 100",
+            "body": body(f["fixture"]["id"]) + '<h2>تحليل اختباري</h2><p>' + fixture_words(620) + '</p><p>'
+                    '<a href="https://www.fottballcia.com/2026/11/analysis.html">تحليل سابق</a> '
+                    '<a href="https://www.fottballcia.com/2026/12/report.html">تقرير سابق</a></p>',
+            "slug": "al hilal vs al nassr preview 100",
             "description": "A factual preview", "image": "https://image.test/cover.jpg",
-            "image_sha256": "not-a-network-image", "labels": ["ما قبل المباريات"],
+            "image_sha256": "not-a-network-image", "labels": ["ما قبل المباريات", "الدوري السعودي", "الهلال", "النصر"],
             "match_day": engine.policy.kickoff(f).date().isoformat()}
 
 
@@ -82,6 +86,7 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         self.publish = self.patch(engine.sb, "publish", side_effect=AssertionError("No real publication"))
         self.patch(engine.sb, "http", side_effect=AssertionError("No real HTTP"))
         self.patch(engine.sb, "claude", side_effect=AssertionError("No real LLM"))
+        self.budget = self.patch(engine.sb, "editorial_budget", return_value={"remaining": 3})
         self.patch(engine, "urlopen", side_effect=AssertionError("No real image/X network"))
         self.image = self.patch(engine.sp, "match_image", side_effect=AssertionError("No real media"))
         self.collect = self.patch(engine.content, "collect", side_effect=AssertionError("No real facts collection"))
@@ -149,7 +154,7 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         before = copy.deepcopy(self.state)
         result = engine.prepare(self.state, NOW, dry=True)
         self.assertEqual(result["prepared"], [{"fid": "100", "action": "would-prepare"}])
-        self.assertIsNone(result["total_article_limit"])
+        self.assertEqual(result["total_article_limit"], 3)
         self.assertEqual(self.state, before)
         saver.assert_not_called()
         writer.assert_not_called()
@@ -180,8 +185,9 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         self.state["posts"] = {str(i): record(fixture(i), status="inserted" if i == 101 else "published") for i in (101, 102, 103)}
         old = self.write("data/seo_state.json", {"drafts": [{"id": str(i)} for i in range(3)]})
         original = old.read_bytes()
-        with self.assertRaisesRegex(RuntimeError, "Three"):
-            engine.publish_pending(self.state, NOW)
+        result = engine.publish_pending(self.state, NOW)
+        self.assertEqual(result, [{"fid": "100", "action": "three-important-previews-already-exist"}])
+        self.assertIn("100", self.state["pending"])
         self.publish.assert_not_called()
         self.blogger.assert_not_called()
         self.assertEqual(old.read_bytes(), original)
@@ -306,28 +312,34 @@ class ImportantPreviewEngineTests(unittest.TestCase):
                     engine.find_existing(self.f)
         self.publish.assert_not_called()
 
-    def test_verify_insert_missing_get_status_requires_live_list_proof(self):
+    def test_verify_insert_requires_explicit_draft_get_and_draft_list_proof(self):
         item = pending(self.f)
-        post = {"id": "post-100", "title": TITLE, "content": body(), "url": URL}
-        for listed, expected in (([], False), ([{"id": "different-post"}], False), ([{"id": "post-100"}], True)):
+        post = {"id": "post-100", "title": TITLE, "content": body(), "status": "DRAFT"}
+        for listed, expected in (([], False), ([{"id": "different-post", "status": "DRAFT"}], False),
+                                 ([{"id": "post-100"}], False), ([{"id": "post-100", "status": "DRAFT"}], True)):
             with self.subTest(listed=listed):
                 self.blogger.side_effect = [copy.deepcopy(post), {"items": listed}]
                 if expected:
                     self.assertEqual(engine.verify_insert(item, post), post)
                 else:
-                    with self.assertRaisesRegex(RuntimeError, "not proved live"):
+                    with self.assertRaisesRegex(RuntimeError, "not proved DRAFT"):
                         engine.verify_insert(item, post)
-        post["status"] = "DRAFT"
-        self.blogger.side_effect = [post, {"items": [{"id": "post-100"}]}]
-        with self.assertRaisesRegex(RuntimeError, "not proved live"):
-            engine.verify_insert(item, post)
+        for status in (None, "LIVE", "SCHEDULED"):
+            with self.subTest(status=status):
+                self.blogger.reset_mock()
+                self.blogger.side_effect = [{**post, "status": status}]
+                with self.assertRaisesRegex(RuntimeError, "not proved DRAFT"):
+                    engine.verify_insert(item, post)
+                self.assertEqual(self.blogger.call_count, 1)
 
-    def test_verify_insert_paginates_live_list_to_prove_nonfirst_page_post(self):
-        post = {"id": "post-100", "title": TITLE, "content": body(), "url": URL}
-        self.blogger.side_effect = [post, {"items": [], "nextPageToken": "live-next"},
-                                   {"items": [{"id": "post-100"}]}]
+    def test_verify_insert_paginates_admin_drafts_without_requiring_public_url(self):
+        post = {"id": "post-100", "title": TITLE, "content": body(), "status": "DRAFT"}
+        self.blogger.side_effect = [post, {"items": [], "nextPageToken": "draft-next"},
+                                   {"items": [{"id": "post-100", "status": "DRAFT"}]}]
         self.assertEqual(engine.verify_insert(pending(self.f), post), post)
-        self.assertEqual(self.blogger.call_args_list[-1].kwargs["pageToken"], "live-next")
+        self.assertEqual(self.blogger.call_args_list[-1].kwargs["pageToken"], "draft-next")
+        self.assertEqual(self.blogger.call_args_list[-1].kwargs["status"], "draft")
+        self.assertTrue(all(c.kwargs.get("view") == "ADMIN" for c in self.blogger.call_args_list))
 
     def test_verified_tweets_only_exact_bein_feed_fixture_and_no_network(self):
         good = ["https://x.com/beinsports/status/123", "https://twitter.com/beINSPORTS_en/status/456",
@@ -458,51 +470,65 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         self.blogger.assert_not_called()
         verify_image.assert_not_called()
 
-    def test_publication_post_once_patch_failure_retains_receipt_and_resumes_after_window(self):
-        self.add_pending()
+    def test_draft_insert_once_failed_verification_retains_receipt_and_resumes_after_window(self):
+        item = self.add_pending()
         self.patch(engine, "find_existing", return_value=None)
         self.patch(engine, "verify_public_image")
         self.publish.side_effect = None
-        self.publish.return_value = {"id": "post-100", "url": URL}
-        post = {"id": "post-100", "url": URL, "title": pending(self.f)["slug"], "content": body(), "status": "LIVE"}
-        def failed_patch(path, method="GET", data=None, **kw):
-            if method == "PATCH":
-                raise RuntimeError("PATCH interrupted after insert")
-            return copy.deepcopy(post)
-        self.blogger.side_effect = failed_patch
-        with self.assertRaisesRegex(RuntimeError, "PATCH interrupted"):
+        self.publish.return_value = {"id": "post-100", "status": "DRAFT"}
+        post = {"id": "post-100", "title": TITLE, "content": item["body"], "status": "DRAFT"}
+        self.blogger.side_effect = RuntimeError("ADMIN verification interrupted")
+        with self.assertRaisesRegex(RuntimeError, "ADMIN verification interrupted"):
             engine.publish_pending(self.state, NOW)
-        self.publish.assert_called_once()
-        self.assertFalse(self.publish.call_args.kwargs["draft"])
+        self.publish.assert_called_once_with(TITLE, item["body"], item["labels"], draft=True,
+                                             description=item["description"])
         self.assertEqual(self.state["posts"]["100"]["status"], "inserted")
+        self.assertEqual(self.state["posts"]["100"]["creation_status"], "DRAFT")
         receipt = self.artifacts / "receipt-100.json"
         self.assertEqual(json.loads(receipt.read_text())["post_id"], "post-100")
         persisted = json.loads(registry.STATE.read_text())
-        self.assertEqual(persisted["posts"]["100"]["status"], "inserted")
         self.assertIn("100", persisted["pending"])
         self.seo_save.side_effect = None
-        counts = {"pub": 12, "rep": 0}
+        counts = {"pub": 12, "rep": 0, "draft": 0}
         self.patch(engine.sp.Q, "day_counts", return_value=counts)
+
         def blogger(path, method="GET", data=None, **kw):
+            self.assertEqual(method, "GET", "No title PATCH, publish, revert or duplicate POST")
+            self.assertEqual(kw["view"], "ADMIN")
             if path == "/posts":
-                return {"items": [{"id": "post-100"}]}
+                self.assertEqual(kw["status"], "draft")
+                return {"items": [{"id": "post-100", "status": "DRAFT"}]}
             self.assertEqual(path, "/posts/post-100")
-            if method == "PATCH":
-                post.update(data)
             return copy.deepcopy(post)
+
         self.blogger.side_effect = blogger
         self.clock.now.return_value = NOW + timedelta(hours=13)
         result = engine.publish_pending(persisted, NOW + timedelta(hours=13))
-        self.assertEqual(result, [{"fid": "100", "action": "published", "url": URL}])
+        self.assertEqual(result, [{"fid": "100", "action": "draft", "post_id": "post-100"}])
         self.publish.assert_called_once()
-        self.assertEqual(persisted["posts"]["100"]["status"], "published")
+        self.assertEqual(persisted["posts"]["100"]["status"], "draft")
+        self.assertTrue(persisted["posts"]["100"]["draft_counted"])
+        self.assertIn("draft_verified_at", persisted["posts"]["100"])
         self.assertEqual(persisted["pending"], {})
-        self.assertEqual(counts["pub"], 13, "No total-10 publication gate is introduced")
-        self.assertTrue(receipt.exists(), "Inserted identity receipt must remain for recovery/audit")
+        self.assertEqual(counts, {"pub": 12, "rep": 0, "draft": 1})
+        self.assertTrue(receipt.exists(), "Identity receipt remains for audit/recovery")
         engine.publish_pending(persisted, NOW + timedelta(hours=13))
         self.publish.assert_called_once()
         self.old_publish.assert_not_called()
         self.old_reports.assert_not_called()
+
+    def test_short_pending_candidate_is_held_before_media_or_network(self):
+        item = self.add_pending()
+        item["body"] = body()
+        result = engine.publish_pending(self.state, NOW)
+        self.assertEqual(result[0]["action"], "held")
+        self.assertIn("600", ";".join(result[0]["reasons"]))
+        self.assertEqual(self.state["held"]["100"]["candidate"]["body"], item["body"])
+        self.assertEqual(self.state["pending"], {})
+        self.blogger.assert_not_called()
+        self.publish.assert_not_called()
+        self.api.assert_not_called()
+        self.image.assert_not_called()
 
     def test_final_report_created_once_and_linked_to_same_owned_preview(self):
         post = self.add_owned(status="FT")

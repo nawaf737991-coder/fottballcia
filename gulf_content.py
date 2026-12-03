@@ -660,9 +660,9 @@ class Engine:
             self.asia(plan, entries)
         for entry in entries:
             self.sync(entry, dynamic=entry.pop("_dynamic", False), revision=revisions.get(str(entry["key"])))
-        if mode != "bootstrap":
-            self.previews()
-            self.summaries()
+        # 2026-12-03: retain Pages and official Asia monitoring, but suspend
+        # legacy timetable/round-news Posts. New analytical articles use the
+        # shared draft-only editorial path and its total three/day quota.
         if self.apply:
             # Prune bounded lookback cache, never the fixture deduplication history.
             self.state["cache"] = {k: v for k, v in self.state["cache"].items() if not k.startswith("saudi-recent-") or k >= "saudi-recent-" + (self.now - timedelta(days=14)).date().isoformat()}

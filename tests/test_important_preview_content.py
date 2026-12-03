@@ -77,6 +77,24 @@ class ImportantPreviewTests(unittest.TestCase):
     def facts(self):
         return content.collect(self.f, football=self.api)
 
+    def render_candidate(self, facts, reasons, now):
+        # Rendering regressions inspect local factual context, not an insertable
+        # article. A short deterministic result must remain an explicit hold.
+        with self.assertRaises(content.PreviewPolicyBlocked) as held:
+            content.render_preview(facts, reasons, now)
+        self.assertTrue(held.exception.candidate["blocked"])
+        self.assertIn("insufficient-original-analysis", ";".join(held.exception.reasons))
+        return held.exception.candidate
+
+    def test_short_deterministic_context_is_held_without_prose_padding(self):
+        facts = self.facts()
+        candidate = self.render_candidate(facts, [], NOW)
+        analysis = content.build_analysis(facts)
+        self.assertLess(candidate["original_prose_words"], 600)
+        self.assertEqual(candidate["original_prose_words"], analysis["original_prose_words"])
+        self.assertEqual(candidate["analysis_basis"], analysis["basis"])
+        self.assertEqual(candidate["blocked_reasons"], analysis["blocked_reasons"])
+
     def test_exact_endpoints_bounded_queries_and_json_compatible_facts(self):
         import json
         facts = self.facts()
@@ -92,8 +110,9 @@ class ImportantPreviewTests(unittest.TestCase):
         self.assertNotIn("2", facts["scorers"])
 
     def test_render_factual_date_rank_results_marker_ranges_and_brand(self):
-        result = content.render_preview(self.facts(), ["مواجهة قمة محددة بالسياسة", "سبب <script>"], NOW)
-        self.assertEqual(set(result), {"title", "description", "body", "home_ar", "away_ar", "league_ar"})
+        result = self.render_candidate(self.facts(), ["مواجهة قمة محددة بالسياسة", "سبب <script>"], NOW)
+        self.assertEqual(set(result), {"title", "description", "body", "home_ar", "away_ar", "league_ar",
+                                       "blocked", "blocked_reasons", "original_prose_words", "analysis_basis"})
         self.assertLessEqual(len(result["title"]), 60)
         self.assertLessEqual(len(result["description"]), 155)
         self.assertIn(result["home_ar"], result["title"])
@@ -116,7 +135,7 @@ class ImportantPreviewTests(unittest.TestCase):
         self.assertIn("https://www.fottballcia.com/", body)
 
     def test_probable_missing_excluded_questionable_retained_and_subs_labeled(self):
-        body = content.render_preview(self.facts(), [], NOW)["body"]
+        body = self.render_candidate(self.facts(), [], NOW)["body"]
         segment = body.split("<!-- important-preview:section=lineups -->")[1].split("<!-- important-preview:end=lineups -->")[0]
         self.assertNotIn("فريق 1 لاعب 1،", segment)
         self.assertIn("فريق 1 لاعب 2،", segment)
@@ -127,7 +146,7 @@ class ImportantPreviewTests(unittest.TestCase):
     def test_insufficient_substitutes_do_not_publish_short_or_fabricated_xi(self):
         facts = self.facts()
         facts["lineups"]["1"]["row"]["substitutes"] = []
-        body = content.render_preview(facts, [], NOW)["body"]
+        body = self.render_candidate(facts, [], NOW)["body"]
         self.assertIn("لا تتوفر أسماء كافية", body)
 
     def test_history_filters_future_ns_women_youth_wrong_identity_duplicate(self):
@@ -178,7 +197,7 @@ class ImportantPreviewTests(unittest.TestCase):
             return self.api(path, **params)
         facts = content.collect(self.f, football=api)
         self.assertEqual(facts["standings"], {})
-        self.assertNotIn("999", content.render_preview(facts, [], NOW)["body"])
+        self.assertNotIn("999", self.render_candidate(facts, [], NOW)["body"])
 
     def test_missing_season_skips_standings_and_topscorer_calls(self):
         del self.f["league"]["season"]
@@ -189,7 +208,7 @@ class ImportantPreviewTests(unittest.TestCase):
         for api in (lambda *a, **k: [], mock.Mock(side_effect=RuntimeError("sensitive error"))):
             with self.subTest(api=api):
                 facts = content.collect(self.f, football=api)
-                body = content.render_preview(facts, [], NOW)["body"]
+                body = self.render_candidate(facts, [], NOW)["body"]
                 self.assertIn("هذا لا يعني عدم وجود إصابات", body)
                 self.assertNotIn("لا توجد إصابات", body)
                 self.assertNotIn("sensitive error", str(facts))
@@ -200,26 +219,26 @@ class ImportantPreviewTests(unittest.TestCase):
         facts = self.facts()
         record = {"channels": ["ثمانية <1>"], "source": "https://thmanyah.com/fixture/100", "verified_at": NOW.isoformat()}
         facts["channel_registry"] = {"fixtures": {"100": record}}
-        body = content.render_preview(facts, [], NOW)["body"]
+        body = self.render_candidate(facts, [], NOW)["body"]
         self.assertIn("ثمانية &lt;1&gt;", body)
         self.assertNotIn("https://thmanyah.com", body)
         for registry in ({"competitions": {"307": record}}, {"fixtures": {"999": record}},
                          {"fixtures": {"100": dict(record, verified_at=(NOW - timedelta(days=8)).isoformat())}}):
             facts["channel_registry"] = registry
-            body = content.render_preview(facts, [], NOW)["body"]
+            body = self.render_candidate(facts, [], NOW)["body"]
             self.assertIn(content.gulf.NO_CHANNEL, body)
             self.assertNotIn("ثمانية &lt;1&gt;", body)
 
     def test_long_title_uses_complete_names_fallback_or_raises_never_blind_truncation(self):
         self.f["teams"]["home"]["name"] = "نادٍ باسم رسمي طويل"
         self.f["teams"]["away"]["name"] = "نادٍ آخر باسم رسمي"
-        result = content.render_preview(self.facts(), [], NOW)
+        result = self.render_candidate(self.facts(), [], NOW)
         self.assertLessEqual(len(result["title"]), 60)
         for team in content._teams(self.f):
             self.assertIn(team["name"], result["title"])
         self.f["teams"]["home"]["name"] = "اسم" * 30
         with self.assertRaises(ValueError):
-            content.render_preview(self.facts(), [], NOW)
+            self.render_candidate(self.facts(), [], NOW)
 
     def test_official_reverse_order_both_teams_ids_and_formations_escaped(self):
         rows = [lineup(2, 100), lineup(1)]
@@ -296,7 +315,7 @@ class ImportantPreviewTests(unittest.TestCase):
         self.f["teams"]["home"]["name"] = "هاذا نـادي"
         self.f["teams"]["away"]["name"] = "نـادٍ آخر"
         with mock.patch.object(content.Q, "fix_ar", wraps=content.Q.fix_ar) as fix_ar:
-            result = content.render_preview(self.facts(), [], NOW)
+            result = self.render_candidate(self.facts(), [], NOW)
             self.assertTrue(fix_ar.called)
             for call in fix_ar.call_args_list:
                 template = call.args[0]
@@ -314,7 +333,7 @@ class ImportantPreviewTests(unittest.TestCase):
         with mock.patch.object(content.sb, "football", side_effect=self.api) as football:
             facts = content.collect(self.f)
             self.assertTrue(football.called)
-        content.render_preview(facts, [], NOW)
+        self.render_candidate(facts, [], NOW)
         self.assertEqual(self.f, original)
         self.assertIsNot(facts["fixture"], self.f)
 

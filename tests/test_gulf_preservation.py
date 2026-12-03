@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 import unittest
 
+from test_theme_brand_name import prior_identity_baseline
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -45,7 +47,7 @@ class ExistingSetupPreservationTests(unittest.TestCase):
     def test_theme_matches_owner_approved_brand_baseline(self):
         # v25: the new request authorizes ONLY Egypt/Africa competition mappings.
         # All bytes outside those maps remain pinned in test_egypt_africa_display.
-        data = (ROOT / 'themes/Footballcia_Theme.xml').read_bytes()
+        data = prior_identity_baseline((ROOT / 'themes/Footballcia_Theme.xml').read_text()).encode()
         self.assertEqual(hashlib.sha256(data).hexdigest(),
                          'be56e51e6eb337d65f4c29746162bc024f612e40f2829b9d8caaba207e14ed9a')
 
