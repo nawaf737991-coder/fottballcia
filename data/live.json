@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T05:40:26+03:00",
- "ts": 1796265626,
+ "updated": "2026-12-03T05:50:24+03:00",
+ "ts": 1796266224,
  "matches": [
   {
    "id": 1653360,
@@ -9,49 +9,19 @@
    "away": "Xelajú",
    "hl": "https://media.api-sports.io/football/teams/3662.png",
    "al": "https://media.api-sports.io/football/teams/3667.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 37,
-   "time": "2026-12-03T02:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1653454,
-   "league": "Mexico - Liga MX",
-   "home": "Toluca",
-   "away": "Cruz Azul",
-   "hl": "https://media.api-sports.io/football/teams/2281.png",
-   "al": "https://media.api-sports.io/football/teams/2295.png",
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 40,
+   "minute": 45,
    "time": "2026-12-03T02:00:00+00:00",
    "ev": [
     {
-     "m": 9,
+     "m": 44,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "João Paulo Dias Fernandes"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Agustín Palavecino"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Santiago Simon"
+     "p": null
     }
    ]
   },
@@ -62,15 +32,23 @@
    "away": "Diriangén",
    "hl": "https://media.api-sports.io/football/teams/4645.png",
    "al": "https://media.api-sports.io/football/teams/4641.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
+   "minute": 45,
    "time": "2026-12-03T02:00:00+00:00",
    "ev": [
     {
      "m": 17,
      "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 45,
+     "x": 3,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
@@ -88,7 +66,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 76,
+   "minute": 85,
    "time": "2026-12-03T01:00:00+00:00",
    "ev": [
     {
@@ -106,6 +84,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "G. Gonzalez"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Villatoro"
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Hernandez"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Y. Molina"
     }
    ]
   },
@@ -119,7 +121,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-03T01:30:00+00:00",
    "ev": [
     {
@@ -157,6 +159,20 @@
    ]
   },
   {
+   "id": 1653395,
+   "league": "USA - Major League Soccer",
+   "home": "St. Louis City",
+   "away": "Los Angeles FC",
+   "hl": "https://media.api-sports.io/football/teams/20787.png",
+   "al": "https://media.api-sports.io/football/teams/1616.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-03T01:30:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1653477,
    "league": "Honduras - Liga Nacional",
    "home": "Lobos Upnfm",
@@ -166,7 +182,7 @@
    "gh": 2,
    "ga": 3,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-03T01:00:00+00:00",
    "ev": [
     {
@@ -212,18 +228,59 @@
    ]
   },
   {
-   "id": 1653395,
-   "league": "USA - Major League Soccer",
-   "home": "St. Louis City",
-   "away": "Los Angeles FC",
-   "hl": "https://media.api-sports.io/football/teams/20787.png",
-   "al": "https://media.api-sports.io/football/teams/1616.png",
-   "gh": 0,
+   "id": 1653454,
+   "league": "Mexico - Liga MX",
+   "home": "Toluca",
+   "away": "Cruz Azul",
+   "hl": "https://media.api-sports.io/football/teams/2281.png",
+   "al": "https://media.api-sports.io/football/teams/2295.png",
+   "gh": 2,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-03T01:30:00+00:00",
-   "ev": []
+   "time": "2026-12-03T02:00:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "João Paulo Dias Fernandes"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Agustín Palavecino"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Santiago Simon"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ángel Márquez"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Nicolás Castro"
+    }
+   ]
   }
  ]
 }
