@@ -141,6 +141,22 @@ class SocialPipelineTests(unittest.TestCase):
         self.assertEqual(st['posts'][0]['tk']['league'],'كأس إيطاليا')
         blogger.assert_not_called();media.assert_not_called()
 
+    def test_caption_and_renderer_use_current_brand_and_honest_center_link(self):
+        import tiktok_results as results
+        cap=results.caption({'home':'الهلال','away':'النصر','league':'الدوري السعودي',
+                             'gh':1,'ga':0,'goals':[]})
+        self.assertIn('#Footballcia',cap);self.assertNotIn('عالم_المستديرة',cap)
+        self.assertNotIn('التقرير الكامل',cap)
+        e=entry();e['result_video']='https://example.test/result.mp4'
+        e['result']={'gh':1,'ga':0}
+        e['result_caption']='التقرير الكامل على موقع Footballcia #عالم_المستديرة'
+        with patch.object(pv,'ROOT',self.tmp.name):
+            pv.tweets_page({'posts':[e]},social_feed={})
+        page=(Path(self.tmp.name)/'tweets.html').read_text()
+        self.assertIn('فتح مركز المباراة',page)
+        self.assertIn('تفاصيل المباراة على موقع Footballcia',page)
+        self.assertNotIn('عالم_المستديرة',page)
+
 
 if __name__=='__main__':
     unittest.main()

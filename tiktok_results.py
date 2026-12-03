@@ -122,11 +122,11 @@ def make_result_video(path, v):
 
 def caption(v):
     tags = " ".join(t for t in (T._tag(v["home"]), T._tag(v["away"]), T._tag(v["league"]),
-                                "#كرة_القدم", "#عالم_المستديرة", "#اكسبلور") if t)
+                                "#كرة_القدم", "#Footballcia", "#اكسبلور") if t)
     sc = "، ".join(dict.fromkeys(g["player"] for g in v.get("goals") or [] if g.get("kind") != "هدف عكسي" and g.get("player")))
     return (f"{v['home']} {v['gh']}-{v['ga']} {v['away']} ⚽\n{v['league']}\n"
             + (f"الأهداف: {sc}\n" if sc else "")
-            + "وش رأيك في النتيجة؟ 👇\nالتقرير الكامل على موقع Footballcia - ابحث في قوقل: Footballcia أو fottballcia.com\n" + tags)
+            + "وش رأيك في النتيجة؟ 👇\nتفاصيل المباراة على موقع Footballcia - ابحث في قوقل: Footballcia أو fottballcia.com\n" + tags)
 
 
 if __name__ == "__main__":

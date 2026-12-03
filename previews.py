@@ -784,7 +784,9 @@ def tweets_page(st, *, social_feed=None):
                      f'<bdi dir="ltr">{result["gh"]}–{result["ga"]}</bdi> {esc(e.get("away_ar", ""))}</p>'
                      + (f'<p class="t">{esc(result["pens"])}</p>' if result.get("pens") else ""))
         if e.get("result_video"):
-            cap = e.get("result_caption") or ""
+            cap = (e.get("result_caption") or "").replace("#عالم_المستديرة", "#Footballcia")
+            if e.get("src") == "social":
+                cap = cap.replace("التقرير الكامل على موقع Footballcia", "تفاصيل المباراة على موقع Footballcia")
             res = ('<div class="tk rs"><div class="tkh">🎬 فيديو النتيجة والأهداف</div>'
                    f'<video src="{esc(e["result_video"])}#t=0.5" controls playsinline muted preload="metadata"></video>'
                    f'<pre>{esc(cap)}</pre>'
@@ -806,7 +808,9 @@ def tweets_page(st, *, social_feed=None):
                 f'<button class="btn tkb sh" data-img="{esc(e["video"])}" data-type="video/mp4" data-name="match.mp4" data-text="{esc(tiktok_caption(e))}">🎵 انشر في تيك توك</button>'
                 f'<a class="lnk" href="{esc(e["video"])}" download>💾 حفظ الفيديو في الجوال</a></div>')
                if e.get("video") else "")
-            + f'<a class="lnk" href="{esc(e.get("url", ""))}" target="_blank" rel="noopener">فتح المقال</a></div>')
+            + f'<a class="lnk" href="{esc(e.get("url", ""))}" target="_blank" rel="noopener">'
+            + ("فتح مركز المباراة" if e.get("src") == "social" and "/p/match.html?" in e.get("url", "") else "فتح المقال")
+            + '</a></div>')
     page = ("<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'><meta name='robots' content='noindex,nofollow'>"
             "<title>تغريدات جاهزة - Footballcia</title><style>"
