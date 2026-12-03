@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T22:00:35+03:00",
- "ts": 1796324435,
+ "updated": "2026-12-03T22:10:19+03:00",
+ "ts": 1796325019,
  "matches": [
   {
    "id": 1615888,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 14,
+   "minute": 23,
    "time": "2026-12-03T18:45:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-03T18:30:00+00:00",
    "ev": [
     {
@@ -49,7 +49,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 40,
    "time": "2026-12-03T18:30:00+00:00",
    "ev": [
     {
@@ -71,6 +71,52 @@
    ]
   },
   {
+   "id": 1623292,
+   "league": "World - Premier League International Cup",
+   "home": "Middlesbrough U21",
+   "away": "Monaco U21",
+   "hl": "https://media.api-sports.io/football/teams/11910.png",
+   "al": "https://media.api-sports.io/football/teams/22419.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T19:00:00+00:00",
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "N. Haddani"
+    }
+   ]
+  },
+  {
+   "id": 1645564,
+   "league": "Bolivia - Primera División",
+   "home": "San Antonio Bulo Bulo",
+   "away": "Gualberto Villarroel SJ",
+   "hl": "https://media.api-sports.io/football/teams/17760.png",
+   "al": "https://media.api-sports.io/football/teams/22266.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T19:00:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
    "id": 1648199,
    "league": "Netherlands - KNVB Beker",
    "home": "Roda",
@@ -80,7 +126,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 1,
+   "minute": 10,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": []
   },
@@ -91,12 +137,84 @@
    "away": "FC Nordsjaelland",
    "hl": "https://media.api-sports.io/football/teams/625.png",
    "al": "https://media.api-sports.io/football/teams/398.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 1,
+   "minute": 10,
    "time": "2026-12-03T19:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Buur"
+    }
+   ]
+  },
+  {
+   "id": 1555557,
+   "league": "Israel - Ligat Ha'al",
+   "home": "Hapoel Tel Aviv",
+   "away": "Maccabi Netanya",
+   "hl": "https://media.api-sports.io/football/teams/4501.png",
+   "al": "https://media.api-sports.io/football/teams/4505.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 47,
+   "time": "2026-12-03T18:00:00+00:00",
+   "ev": [
+    {
+     "m": 2,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Amit lemkin"
+    },
+    {
+     "m": 6,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Roee alkokin"
+    },
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Yannick Leliendal"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Gabriel Simion"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Original decision changed",
+     "p": "Basam Zaarura"
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Karm Jaber"
+    }
+   ]
   },
   {
    "id": 1555558,
@@ -108,7 +226,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 58,
+   "minute": 68,
    "time": "2026-12-03T17:45:00+00:00",
    "ev": [
     {
@@ -153,9 +271,9 @@
    "hl": "https://media.api-sports.io/football/teams/20406.png",
    "al": "https://media.api-sports.io/football/teams/694.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-12-03T17:30:00+00:00",
    "ev": [
     {
@@ -173,6 +291,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 79,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -186,7 +312,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 68,
+   "minute": 77,
    "time": "2026-12-03T17:30:00+00:00",
    "ev": [
     {
@@ -228,6 +354,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 72,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -241,7 +375,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 71,
+   "minute": 80,
    "time": "2026-12-03T17:30:00+00:00",
    "ev": [
     {
@@ -287,6 +421,154 @@
    ]
   },
   {
+   "id": 1632281,
+   "league": "Romania - Cupa României",
+   "home": "FC Bacau",
+   "away": "FC Voluntari",
+   "hl": "https://media.api-sports.io/football/teams/22000.png",
+   "al": "https://media.api-sports.io/football/teams/2578.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 50,
+   "time": "2026-12-03T18:00:00+00:00",
+   "ev": [
+    {
+     "m": 16,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Gutea"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1632289,
+   "league": "Romania - Cupa României",
+   "home": "Sporting Lieşti",
+   "away": "Chindia Targoviste",
+   "hl": "https://media.api-sports.io/football/teams/6899.png",
+   "al": "https://media.api-sports.io/football/teams/2586.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 49,
+   "time": "2026-12-03T18:00:00+00:00",
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "V. Dumitrache"
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Rosu"
+    }
+   ]
+  },
+  {
+   "id": 1632290,
+   "league": "Romania - Cupa României",
+   "home": "Universitatea Craiova",
+   "away": "Dinamo Bucuresti",
+   "hl": "https://media.api-sports.io/football/teams/632.png",
+   "al": "https://media.api-sports.io/football/teams/635.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-03T18:00:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Al Hamlawi"
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1640311,
+   "league": "Egypt - League Cup",
+   "home": "El Geish",
+   "away": "Al Ittihad",
+   "hl": "https://media.api-sports.io/football/teams/1039.png",
+   "al": "https://media.api-sports.io/football/teams/1572.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 47,
+   "time": "2026-12-03T18:00:00+00:00",
+   "ev": [
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Tarek"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Hassan"
+    }
+   ]
+  },
+  {
    "id": 1648193,
    "league": "Netherlands - KNVB Beker",
    "home": "Emmen",
@@ -296,7 +578,7 @@
    "gh": 1,
    "ga": 4,
    "status": "2H",
-   "minute": 58,
+   "minute": 67,
    "time": "2026-12-03T17:45:00+00:00",
    "ev": [
     {
@@ -375,7 +657,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 71,
+   "minute": 80,
    "time": "2026-12-03T17:30:00+00:00",
    "ev": [
     {
@@ -421,223 +703,6 @@
    ]
   },
   {
-   "id": 1653644,
-   "league": "Mauritania - Premier League",
-   "home": "Gendrim",
-   "away": "Pompiers",
-   "hl": "https://media.api-sports.io/football/teams/20470.png",
-   "al": "https://media.api-sports.io/football/teams/21987.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 70,
-   "time": "2026-12-03T17:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1555557,
-   "league": "Israel - Ligat Ha'al",
-   "home": "Hapoel Tel Aviv",
-   "away": "Maccabi Netanya",
-   "hl": "https://media.api-sports.io/football/teams/4501.png",
-   "al": "https://media.api-sports.io/football/teams/4505.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 2,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Amit lemkin"
-    },
-    {
-     "m": 6,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Roee alkokin"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Yannick Leliendal"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Original decision changed",
-     "p": "Basam Zaarura"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Gabriel Simion"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Karm Jaber"
-    }
-   ]
-  },
-  {
-   "id": 1632281,
-   "league": "Romania - Cupa României",
-   "home": "FC Bacau",
-   "away": "FC Voluntari",
-   "hl": "https://media.api-sports.io/football/teams/22000.png",
-   "al": "https://media.api-sports.io/football/teams/2578.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Gutea"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1632289,
-   "league": "Romania - Cupa României",
-   "home": "Sporting Lieşti",
-   "away": "Chindia Targoviste",
-   "hl": "https://media.api-sports.io/football/teams/6899.png",
-   "al": "https://media.api-sports.io/football/teams/2586.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 20,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "V. Dumitrache"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1632290,
-   "league": "Romania - Cupa României",
-   "home": "Universitatea Craiova",
-   "away": "Dinamo Bucuresti",
-   "hl": "https://media.api-sports.io/football/teams/632.png",
-   "al": "https://media.api-sports.io/football/teams/635.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 9,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Al Hamlawi"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1640311,
-   "league": "Egypt - League Cup",
-   "home": "El Geish",
-   "away": "Al Ittihad",
-   "hl": "https://media.api-sports.io/football/teams/1039.png",
-   "al": "https://media.api-sports.io/football/teams/1572.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T18:00:00+00:00",
-   "ev": [
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "K. Tarek"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Hassan"
-    }
-   ]
-  },
-  {
    "id": 1651661,
    "league": "Spain - Copa del Rey",
    "home": "Atlético Paso",
@@ -646,8 +711,8 @@
    "al": "https://media.api-sports.io/football/teams/536.png",
    "gh": 1,
    "ga": 3,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 46,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -693,8 +758,8 @@
    "al": "https://media.api-sports.io/football/teams/546.png",
    "gh": 0,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 52,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -712,6 +777,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Valou"
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. de la Pena"
+    },
+    {
+     "m": 51,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -724,8 +805,8 @@
    "al": "https://media.api-sports.io/football/teams/2166.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 51,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -743,6 +824,29 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Albin Winbo"
+    }
+   ]
+  },
+  {
+   "id": 1653644,
+   "league": "Mauritania - Premier League",
+   "home": "Gendrim",
+   "away": "Pompiers",
+   "hl": "https://media.api-sports.io/football/teams/20470.png",
+   "al": "https://media.api-sports.io/football/teams/21987.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 79,
+   "time": "2026-12-03T17:00:00+00:00",
+   "ev": [
+    {
+     "m": 79,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
