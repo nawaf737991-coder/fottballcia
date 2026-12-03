@@ -1,7 +1,49 @@
 {
- "updated": "2026-12-03T15:30:31+03:00",
- "ts": 1796301031,
+ "updated": "2026-12-03T15:40:20+03:00",
+ "ts": 1796301620,
  "matches": [
+  {
+   "id": 1594922,
+   "league": "Egypt - Second League",
+   "home": "El Mansura",
+   "away": "El Seka El Hadid",
+   "hl": "https://media.api-sports.io/football/teams/16432.png",
+   "al": "https://media.api-sports.io/football/teams/18031.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 4,
+   "time": "2026-12-03T12:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1594923,
+   "league": "Egypt - Second League",
+   "home": "Kahraba Ismailia",
+   "away": "Haras El Hodood",
+   "hl": "https://media.api-sports.io/football/teams/20458.png",
+   "al": "https://media.api-sports.io/football/teams/1576.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 7,
+   "time": "2026-12-03T12:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1594924,
+   "league": "Egypt - Second League",
+   "home": "Pharco",
+   "away": "Ismaily SC",
+   "hl": "https://media.api-sports.io/football/teams/15736.png",
+   "al": "https://media.api-sports.io/football/teams/1030.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 4,
+   "time": "2026-12-03T12:30:00+00:00",
+   "ev": []
+  },
   {
    "id": 1630425,
    "league": "World - AFC Champions League Two",
@@ -12,9 +54,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-12-03T12:15:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ryan Lambert"
+    }
+   ]
   },
   {
    "id": 1630426,
@@ -24,11 +75,20 @@
    "hl": "https://media.api-sports.io/football/teams/5394.png",
    "al": "https://media.api-sports.io/football/teams/2746.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-12-03T12:15:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Valeriy Gryshyn"
+    }
+   ]
   },
   {
    "id": 1630586,
@@ -40,7 +100,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 39,
    "time": "2026-12-03T12:00:00+00:00",
    "ev": []
   },
@@ -54,7 +114,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 13,
+   "minute": 22,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -77,7 +137,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -100,7 +160,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-03T12:00:00+00:00",
    "ev": []
   },
@@ -114,9 +174,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 2,
+   "minute": 11,
    "time": "2026-12-03T12:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "H. Solak"
+    },
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1516201,
@@ -126,9 +203,9 @@
    "hl": "https://media.api-sports.io/football/teams/4210.png",
    "al": "https://media.api-sports.io/football/teams/4221.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -146,6 +223,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "O. Jurakuziev"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Roziev"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "G. Rizakulov"
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -159,7 +260,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 58,
+   "minute": 67,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -211,10 +312,10 @@
    "away": "Buxoro",
    "hl": "https://media.api-sports.io/football/teams/3695.png",
    "al": "https://media.api-sports.io/football/teams/4211.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -240,6 +341,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Yakhshiboev"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Mirzaev"
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -253,7 +370,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 55,
+   "minute": 64,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -295,6 +412,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Khusanov"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Jaloliddinov"
     }
    ]
   },
@@ -308,7 +433,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 56,
+   "minute": 65,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -339,7 +464,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -386,7 +511,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 77,
+   "minute": 86,
    "time": "2026-12-03T11:00:00+00:00",
    "ev": [
     {
@@ -425,7 +550,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-12-03T11:00:00+00:00",
    "ev": [
     {
@@ -461,10 +586,10 @@
    "away": "Wisla Plock",
    "hl": "https://media.api-sports.io/football/teams/6941.png",
    "al": "https://media.api-sports.io/football/teams/341.png",
-   "gh": 1,
-   "ga": 0,
+   "gh": 2,
+   "ga": 1,
    "status": "2H",
-   "minute": 73,
+   "minute": 82,
    "time": "2026-12-03T11:00:00+00:00",
    "ev": [
     {
@@ -490,6 +615,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "A. Deja"
+    },
+    {
+     "m": 75,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Walski"
+    },
+    {
+     "m": 78,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "K. Kruk"
     }
    ]
   }
