@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T17:10:25+03:00",
- "ts": 1796307025,
+ "updated": "2026-12-03T17:20:24+03:00",
+ "ts": 1796307624,
  "matches": [
   {
    "id": 1653632,
@@ -9,10 +9,10 @@
    "away": "Argentina U17",
    "hl": "https://media.api-sports.io/football/teams/17945.png",
    "al": "https://media.api-sports.io/football/teams/12500.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-03T14:00:00+00:00",
    "ev": [
     {
@@ -30,6 +30,22 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Giovanni Baroni"
+    },
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Juraj Frigan"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Goal confirmed",
+     "p": "Juraj Frigan"
     }
    ]
   },
@@ -43,7 +59,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -79,14 +95,22 @@
    "away": "Haras El Hodood",
    "hl": "https://media.api-sports.io/football/teams/20458.png",
    "al": "https://media.api-sports.io/football/teams/1576.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
      "m": 48,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 83,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -105,7 +129,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 68,
+   "minute": 79,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -136,7 +160,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -159,7 +183,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -169,6 +193,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Sherzod Temirov"
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Mohammed Ali Abbood"
     }
    ]
   },
@@ -182,7 +214,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -212,100 +244,6 @@
    ]
   },
   {
-   "id": 1642080,
-   "league": "Lebanon - Premier League",
-   "home": "Shabab Al Sahel",
-   "away": "Tripoli SC",
-   "hl": "https://media.api-sports.io/football/teams/4576.png",
-   "al": "https://media.api-sports.io/football/teams/4578.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Edidiong"
-    },
-    {
-     "m": 45,
-     "x": 3,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Al Haj"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Khriess"
-    }
-   ]
-  },
-  {
-   "id": 1642081,
-   "league": "Lebanon - Premier League",
-   "home": "Al Nejmeh",
-   "away": "Reyady Abaseya",
-   "hl": "https://media.api-sports.io/football/teams/4570.png",
-   "al": "https://media.api-sports.io/football/teams/22812.png",
-   "gh": 4,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. El Zein"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ibrahim"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Kassas"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ibrahim"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "I. Hammoudi"
-    }
-   ]
-  },
-  {
    "id": 1642082,
    "league": "Lebanon - Premier League",
    "home": "Al Ansar",
@@ -315,7 +253,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
@@ -329,6 +267,20 @@
    ]
   },
   {
+   "id": 1642134,
+   "league": "Oman - Professional League",
+   "home": "Dhofar",
+   "away": "Al-Shabab",
+   "hl": "https://media.api-sports.io/football/teams/5330.png",
+   "al": "https://media.api-sports.io/football/teams/5329.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 55,
+   "time": "2026-12-03T13:05:00+00:00",
+   "ev": []
+  },
+  {
    "id": 1643069,
    "league": "United-Arab-Emirates - Pro League",
    "home": "Al Wahda FC",
@@ -338,7 +290,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
@@ -372,6 +324,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Hugo"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Moussa Diarra"
+    },
+    {
+     "m": 66,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Facundo Kruspzky"
     }
    ]
   },
@@ -385,7 +353,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -451,6 +419,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Yavuz"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Can Koc"
     }
    ]
   },
@@ -462,9 +438,9 @@
    "hl": "https://media.api-sports.io/football/teams/2738.png",
    "al": "https://media.api-sports.io/football/teams/2733.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
@@ -490,6 +466,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "S. Saharkhizan"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Eslami"
+    },
+    {
+     "m": 68,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -503,7 +495,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 63,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -526,7 +518,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -536,6 +528,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Abdullah Abdulsalam"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Musab Khoder"
     }
    ]
   },
@@ -549,7 +549,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -585,20 +585,6 @@
      "p": "Lorenzo Costoli"
     }
    ]
-  },
-  {
-   "id": 1642134,
-   "league": "Oman - Professional League",
-   "home": "Dhofar",
-   "away": "Al-Shabab",
-   "hl": "https://media.api-sports.io/football/teams/5330.png",
-   "al": "https://media.api-sports.io/football/teams/5329.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T13:05:00+00:00",
-   "ev": []
   }
  ]
 }
