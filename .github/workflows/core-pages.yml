@@ -1,0 +1,63 @@
+name: core-pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '1 = read-only inventory, complete backup and plan; 0 = apply approved five Pages'
+        type: choice
+        required: true
+        default: '1'
+        options: ['1', '0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline Pages-only safety tests
+        run: python3 -m unittest discover -s tests -p 'test_core_pages.py' -v
+      - name: Read-only full Pages inventory, native blog backup and exact plan
+        run: python3 -u tools/maintain_core_pages.py plan --manifest content/core_pages.json --out artifacts/core-pages
+      - name: Upload current native blog and ALL Pages BEFORE any write
+        id: backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-pages-before-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/core-pages
+          retention-days: 30
+          if-no-files-found: error
+      - name: Bind successful backup upload to this exact plan and run
+        if: success() && inputs.dry == '0' && steps.backup.outputs.artifact-id != ''
+        run: python3 tools/maintain_core_pages.py backup-uploaded --out artifacts/core-pages --artifact-id '${{ steps.backup.outputs.artifact-id }}'
+      - name: Apply title and body to approved Pages only, with fresh ETag guards
+        if: success() && inputs.dry == '0' && steps.backup.outputs.artifact-id != ''
+        run: python3 -u tools/maintain_core_pages.py apply --out artifacts/core-pages
+      - name: Save plan, all backups, immediate receipts and verified actual URLs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-pages-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/core-pages
+          retention-days: 30
+          if-no-files-found: warn
