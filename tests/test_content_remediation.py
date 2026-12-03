@@ -38,6 +38,62 @@ def operation(row, action='delete', **updates):
     return result
 
 
+def correction_article():
+    prose = '''The coaching staff reviewed the match through several distinct phases rather than treating the final
+    score as a complete explanation. Early pressure came from coordinated movement between the forwards,
+    while the midfield protected the space behind them. When the opponent moved possession toward the
+    touchline, the nearest defender stepped forward and the remaining players narrowed their distances.
+    This adjustment reduced easy passing options without requiring a constant high defensive line.
+    After the interval, wider positioning created room for a central runner to receive the ball facing goal.
+    The resulting attacks depended on timing and support, not simply on individual speed or speculative shots.
+    Substitutions changed the balance again as fresh players offered shorter passing routes and more secure
+    recovery positions. These observations describe tactical choices visible during the contest, but they do
+    not establish what either manager privately intended. A responsible correction distinguishes confirmed
+    events from interpretation, retains relevant context, and explains uncertainty instead of adding unsupported
+    predictions merely to increase the length of an existing report.'''
+    return '<h2>Tactical review</h2><p>' + prose + '</p><ul>' + ''.join(
+        '<li><a href="' + m.SITE + '/2026/11/keep-' + str(i) + '.html">Related analysis</a></li>' for i in range(2)) + '</ul>'
+
+
+def schema_script(node):
+    return '<script type="application/ld+json" id="article-data">' + json.dumps(node, ensure_ascii=False) + '</script>'
+
+
+def metadata_fixture(kind='NewsArticle'):
+    context = {'title': 'قراءة فنية للمباراة', 'description': 'ملخص فني دقيق',
+               'metadata_modified_at': '2026-12-03T08:30:00Z'}
+    node = {'@context': 'https://schema.org', '@type': kind, 'headline': 'Old title',
+            'description': 'Old description', 'datePublished': '2026-11-01T12:00:00Z',
+            'dateModified': '2026-11-01T12:00:00Z', 'url': m.SITE + '/2026/11/report.html',
+            'mainEntityOfPage': {'@id': m.SITE + '/2026/11/report.html'},
+            'author': {'@type': 'Person', 'name': 'Editor', 'url': 'https://example.org/editor'},
+            'publisher': {'@type': 'Organization', 'name': 'Footballcia', 'url': m.SITE},
+            'image': 'https://images.org/cover.jpg'}
+    sports = '<script type="application/ld+json"> {"@type":"SportsEvent", "eventStatus":"https://schema.org/EventScheduled", "endDate":"2026-11-01T14:00:00Z", "image":"https://images.org/cover.jpg"} </script>'
+    executable = '<script  src="https://platform.twitter.com/widgets.js">/* original bytes */</script>'
+    image = '<a href="https://images.org/full.jpg"><img src="https://images.org/cover.jpg" alt="Old title" title="Old title" style="width:100%" width="800" height="450"></a>'
+    changed = copy.deepcopy(node)
+    changed.update(headline=context['title'], description=context['description'], dateModified=context['metadata_modified_at'])
+    desired_image = image.replace('alt="Old title"', 'alt="' + context['title'] + '"').replace(
+        'title="Old title"', 'title="' + context['title'] + '"')
+    return {'context': context, 'node': node, 'changed': changed, 'image': image,
+            'new_image': desired_image, 'sports': sports, 'executable': executable,
+            'original': image + schema_script(node) + sports + executable,
+            'desired': desired_image + schema_script(changed) + sports + executable}
+
+
+def reviewed_cover(before=None, after=None):
+    return {'before': before or '<div class="separator"><img src="https://images.org/cover.jpg" alt="Old title"></div>',
+            'after': after or '<figure><img src="https://commons.wikimedia.org/stadium.jpg" alt="Stadium"><figcaption>Paul2007, CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:KC_North_Stand.JPG">Source</a></figcaption></figure>',
+            'reason': 'Human-reviewed correction of a misidentified player cover',
+            'evidence_urls': ['https://commons.wikimedia.org/wiki/File:KC_North_Stand.JPG']}
+
+
+def checked_update(row, **updates):
+    p = m.validate_payload(payload([operation(row, 'update', **updates)]))
+    return m.make_entries(p, {row['id']: (row, row['status'])})
+
+
 class FakeAPI:
     def __init__(self, rows=None, omit_status=False):
         self.rows = {r['id']: copy.deepcopy(r) for r in (rows or [post()])}
@@ -281,6 +337,366 @@ class RemediationTests(unittest.TestCase):
             with self.subTest(evil=evil), self.assertRaises(m.Refused):
                 m.media_safe('', article() + evil, set())
         m.media_safe('', article() + '<script type="application/ld+json">{"@type":"NewsArticle"}</script>', set())
+
+    def test_correction_short_real_prose_allowed_without_padding(self):
+        content = correction_article()
+        self.assertGreaterEqual(m.policy.prose_word_count(content), 100)
+        self.assertLess(m.policy.prose_word_count(content), 600)
+        entries = checked_update(post(), maintenance_kind='correction', content=content)
+        self.assertEqual(entries[0]['patch']['content'], content)
+        # No timetable exception or policy mutation is necessary for maintenance.
+        entries = checked_update(post(), maintenance_kind='correction', content=content.replace('Tactical review', 'Match timetable'))
+        self.assertEqual(entries[0]['action'], 'patch')
+
+    def test_short_new_and_default_or_explicit_enrichment_still_refused(self):
+        content = correction_article()
+        with self.assertRaisesRegex(m.policy.PolicyError, '600'):
+            m.policy.prepare_new_post({'title': post()['title'], 'content': content, 'labels': post()['labels']})
+        for extra in ({}, {'maintenance_kind': 'enrichment'}):
+            with self.subTest(extra=extra), self.assertRaisesRegex(m.Refused, 'EDITORIAL_POLICY'):
+                checked_update(post(), content=content, **extra)
+
+    def test_update_kind_and_refresh_schema_are_strict_and_delete_unchanged(self):
+        for extra in ({'maintenance_kind': 'other'}, {'maintenance_kind': None}, {'maintenance_kind': True},
+                      {'metadata_refresh': 1}, {'metadata_refresh': 'true'},
+                      {'metadata_modified_at': '2026-12-03T08:30:00Z'},
+                      {'media_replacements': None}, {'media_replacements': {}}):
+            with self.subTest(extra=extra), self.assertRaises(m.Refused):
+                m.validate_payload(payload([operation(post(), 'update', **extra)]))
+        for key, value in [('maintenance_kind', 'correction'), ('metadata_refresh', False),
+                           ('metadata_modified_at', '2026-12-03T08:30:00Z'), ('media_replacements', [])]:
+            with self.subTest(key=key), self.assertRaisesRegex(m.Refused, 'DELETE_MUST_BE_EXACT'):
+                m.validate_payload(payload([operation(post(), **{key: value})]))
+
+    def test_correction_invalid_editorial_fields_are_refused(self):
+        content = correction_article()
+        for extra in ({'title': ''}, {'title': '&nbsp;'}, {'title': 'x' * 61}, {'title': '<b>Title</b>'},
+                      {'labels': ['one']}, {'labels': ['one', 'ONE', 'two']},
+                      {'labels': ['one', '', 'three']}, {'labels': ['one', 2, 'three']},
+                      {'description': 'x' * 151}, {'title': 'women football'},
+                      {'labels': ['سيدات', 'كرة القدم', 'تحليل']}, {'title': 'عالم المستديرة'}):
+            with self.subTest(extra=extra), self.assertRaises(m.Refused):
+                checked_update(post(), content=content, maintenance_kind='correction', **extra)
+        for bad in (content.replace('<h2>Tactical review</h2>', ''),
+                    content.replace('<h2>', '<h2 hidden>'),
+                    content.replace('<h2>', '<h2 class="sr-only">'),
+                    content.replace('<h2>', '<h2 class="source">'),
+                    content.replace('https://www.fottballcia.com/', 'http://www.fottballcia.com/'),
+                    content.replace('keep-1.html', 'keep-0.html'),
+                    content + '<p>women football</p>', content + '<p>عالم المستديرة</p>',
+                    content + '<meta name="description" content="' + 'x' * 151 + '">'):
+            with self.subTest(bad=bad[-120:]), self.assertRaises(m.Refused):
+                checked_update(post(), content=bad, maintenance_kind='correction')
+
+    def test_correction_true_prose_excludes_lists_hidden_and_repetition(self):
+        content = correction_article()
+        for bad in (content.replace('<p>', '<ul><li>').replace('</p>', '</li></ul>'),
+                    content.replace('<p>', '<p hidden>'),
+                    '<h2>Analysis</h2><p>' + 'Useful tactical context matters for every football report. ' * 100 + '</p>' + content[content.index('<ul>'):]):
+            with self.subTest(bad=bad[:80]), self.assertRaisesRegex(m.Refused, 'EDITORIAL_POLICY'):
+                checked_update(post(), content=bad, maintenance_kind='correction')
+
+    def test_correction_links_in_lists_allowed_but_hidden_media_and_sources_ignored(self):
+        content = correction_article()
+        checked_update(post(), content=content, maintenance_kind='correction')
+        beginning, links = content.split('<ul>', 1)
+        links = '<ul>' + links
+        for hidden in ('<div hidden>' + links + '</div>', '<figure>' + links + '</figure>',
+                       '<figcaption>' + links + '</figcaption>', '<div class="source">' + links + '</div>',
+                       '<div style="display:none">' + links + '</div>', '<div aria-hidden="true">' + links + '</div>',
+                       links.replace('Related analysis', '<img src="https://images.org/related.jpg">')):
+            with self.subTest(hidden=hidden[:80]), self.assertRaisesRegex(m.Refused, 'EDITORIAL_POLICY'):
+                # Original media matches; refusal must be editorial, not media preservation.
+                checked_update(post(content=beginning + hidden), content=beginning + hidden, maintenance_kind='correction')
+
+    def test_correction_unsafe_html_rejected_even_if_originally_present(self):
+        for unsafe in ('<a href="data:text/html,evil">bad</a>', '<div onclick="alert(1)">bad</div>',
+                       '<div style="background:url(javascript:alert(1))">bad</div>',
+                       '<style>body{display:none}</style>', '<a href="https://example.org" href="javascript:alert(1)">bad</a>'):
+            content = correction_article() + unsafe
+            with self.subTest(unsafe=unsafe), self.assertRaises(m.Refused):
+                checked_update(post(content=content), content=content, maintenance_kind='correction')
+
+    def test_metadata_refresh_exact_title_description_date_and_old_newsarticle(self):
+        for kind in ('NewsArticle', 'Article'):
+            f = metadata_fixture(kind)
+            with self.subTest(kind=kind):
+                m.media_safe(f['original'], f['desired'], set(), metadata_context=f['context'])
+                with self.assertRaises(m.Refused):
+                    m.media_safe(f['original'], f['desired'], set())
+
+    def test_metadata_refresh_fallback_title_and_validation_only_fields(self):
+        f = metadata_fixture()
+        row = post(content=correction_article() + f['original'])
+        row['title'] = f['context']['title']
+        op = operation(row, 'update', maintenance_kind='correction', metadata_refresh=True,
+                       metadata_modified_at=f['context']['metadata_modified_at'], description=f['context']['description'],
+                       content=correction_article() + f['desired'])
+        api, planned = self.prepare(FakeAPI([row]), [op])
+        self.assertEqual(set(planned['entries'][0]['patch']), {'content'})
+        m.apply(self.out, api)
+        self.assertEqual(api.rows['1']['content'], op['content'])
+        self.assertEqual(api.rows['1']['published'], row['published'])
+        self.assertFalse({'maintenance_kind', 'metadata_refresh', 'metadata_modified_at', 'description', 'media_replacements'} & set(api.rows['1']))
+        self.assertTrue(all(set(call[2]) <= {'content', 'title', 'labels'} for call in api.calls if call[1] == 'PATCH'))
+
+    def test_metadata_refresh_requires_explicit_valid_iso_instant(self):
+        for stamp in (None, '', 'today', '2026-12-03', '2026-12-03T08:30:00',
+                      '2026-13-03T08:30:00Z', '2026-12-03T25:30:00Z'):
+            op = operation(post(), 'update', metadata_refresh=True)
+            if stamp is not None:
+                op['metadata_modified_at'] = stamp
+            with self.subTest(stamp=stamp), self.assertRaisesRegex(m.Refused, 'ISO_METADATA'):
+                m.validate_payload(payload([op]))
+
+    def test_metadata_refresh_no_description_op_keeps_original_description(self):
+        f = metadata_fixture()
+        f['context'].pop('description')
+        f['changed']['description'] = f['node']['description']
+        desired = f['new_image'] + schema_script(f['changed']) + f['sports'] + f['executable']
+        m.media_safe(f['original'], desired, set(), metadata_context=f['context'])
+        with self.assertRaises(m.Refused):
+            m.media_safe(f['original'], f['desired'], set(), metadata_context=f['context'])
+
+    def test_metadata_refresh_other_newsarticle_properties_and_uris_blocked(self):
+        f = metadata_fixture()
+        mutations = [{'headline': 'Wrong headline'}, {'description': 'Wrong description'},
+                     {'dateModified': '2026-12-04T08:30:00Z'}, {'datePublished': '2026-12-03T08:30:00Z'},
+                     {'@type': 'Article'}, {'url': 'https://example.org/replacement'},
+                     {'image': 'https://images.org/unreviewed.jpg'},
+                     {'author': {'@type': 'Person', 'name': 'New author'}},
+                     {'publisher': {'@type': 'Organization', 'name': 'Other publisher'}},
+                     {'mainEntityOfPage': {'@id': 'https://example.org/elsewhere'}}, {'extra': 'new wrapper property'}]
+        for changes in mutations:
+            node = copy.deepcopy(f['changed'])
+            node.update(changes)
+            desired = f['new_image'] + schema_script(node) + f['sports'] + f['executable']
+            with self.subTest(changes=changes), self.assertRaises(m.Refused):
+                m.media_safe(f['original'], desired, set(), metadata_context=f['context'])
+        for raw in (schema_script({'@graph': [f['changed']]}),
+                    schema_script(f['changed']).replace('id="article-data"', 'id="new-id"'),
+                    schema_script(f['changed']).replace('"headline":', '"headline":"duplicate", "headline":')):
+            with self.subTest(raw=raw[:100]), self.assertRaises(m.Refused):
+                m.media_safe(f['original'], f['new_image'] + raw + f['sports'] + f['executable'], set(), metadata_context=f['context'])
+
+    def test_metadata_refresh_graph_changes_only_existing_article_nodes(self):
+        f = metadata_fixture()
+        organization = {'@type': 'Organization', 'name': 'Footballcia', 'url': m.SITE}
+        old = {'@context': 'https://schema.org', '@graph': [f['node'], organization]}
+        new = {'@context': 'https://schema.org', '@graph': [f['changed'], organization]}
+        m.media_safe(schema_script(old), schema_script(new), set(), metadata_context=f['context'])
+        new['@graph'][1] = {'@type': 'Organization', 'name': 'Changed', 'url': m.SITE}
+        with self.assertRaises(m.Refused):
+            m.media_safe(schema_script(old), schema_script(new), set(), metadata_context=f['context'])
+
+    def test_metadata_refresh_sportsevent_and_executable_scripts_byte_exact(self):
+        f = metadata_fixture()
+        for desired in (f['desired'].replace('EventScheduled', 'EventCompleted'),
+                        f['desired'].replace('"endDate":"2026-11-01', '"endDate":"2026-11-02'),
+                        f['desired'].replace('/* original bytes */', '/* changed bytes */'),
+                        f['desired'].replace('<script  src=', '<script src='),
+                        f['desired'].replace(f['sports'], f['sports'].replace(' {', '{')),
+                        f['desired'] + schema_script({'@type': 'NewsArticle', 'url': 'https://example.org/new'}),
+                        f['desired'] + '<script>alert(1)</script>'):
+            with self.subTest(desired=desired[-200:]), self.assertRaises(m.Refused):
+                m.media_safe(f['original'], desired, set(), metadata_context=f['context'])
+        # An entire script containing SportsEvent stays verbatim, even with an Article sibling.
+        combined = schema_script({'@graph': [f['node'], {'@type': 'SportsEvent', 'eventStatus': 'https://schema.org/EventScheduled'}]})
+        m.media_safe(combined, combined, set(), metadata_context=f['context'])
+        with self.assertRaises(m.Refused):
+            m.media_safe(combined, combined.replace('Old title', f['context']['title']), set(), metadata_context=f['context'])
+
+    def test_metadata_refresh_image_changes_only_existing_alt_title_to_effective_title(self):
+        f = metadata_fixture()
+        for desired in (f['desired'].replace('cover.jpg', 'other.jpg', 1),
+                        f['desired'].replace('full.jpg', 'other.jpg', 1),
+                        f['desired'].replace('width:100%', 'width:80%', 1),
+                        f['desired'].replace('width="800"', 'width="600"', 1),
+                        f['desired'].replace('alt="' + f['context']['title'] + '"', 'alt="Unrelated"', 1),
+                        f['desired'].replace('<img ', '<img onerror="alert(1)" ', 1),
+                        f['desired'].replace('<img ', '<img data-extra="x" ', 1)):
+            with self.subTest(desired=desired[:200]), self.assertRaises(m.Refused):
+                m.media_safe(f['original'], desired, set(), metadata_context=f['context'])
+        with self.assertRaises(m.Refused):
+            m.media_safe('<img src="https://images.org/a.jpg">', '<img src="https://images.org/a.jpg" alt="' + f['context']['title'] + '">', set(), metadata_context=f['context'])
+
+    def test_metadata_refresh_image_title_uses_decoded_text_not_active_markup(self):
+        context = {'title': 'A & "B"', 'metadata_modified_at': '2026-12-03T08:30:00+03:00'}
+        m.media_safe('<img src="https://images.org/a.jpg" alt="Old">',
+                     '<img src="https://images.org/a.jpg" alt="A &amp; &quot;B&quot;">', set(), metadata_context=context)
+
+    def test_reviewed_cover_exact_replacement_with_public_attribution_allowed(self):
+        cover = reviewed_cover()
+        row = post(content=correction_article() + cover['before'])
+        desired = correction_article() + cover['after']
+        entries = checked_update(row, maintenance_kind='correction', content=desired, media_replacements=[cover])
+        self.assertEqual(entries[0]['patch'], {'content': desired})
+        with self.assertRaises(m.Refused):
+            m.media_safe(row['content'], desired, set())
+
+    def test_reviewed_cover_does_not_automatically_rewrite_proposed_content(self):
+        cover = reviewed_cover()
+        row = post(content=correction_article() + cover['before'])
+        with self.assertRaisesRegex(m.Refused, 'EXACT_REVIEWED_COVER_AFTER'):
+            checked_update(row, maintenance_kind='correction', content=row['content'], media_replacements=[cover])
+        with self.assertRaisesRegex(m.Refused, 'EXACT_REVIEWED_COVER_AFTER'):
+            m.media_safe(row['content'], correction_article() + '<img src="https://commons.wikimedia.org/stadium.jpg" alt="Stadium">',
+                         set(), media_replacements=[cover])
+
+    def test_reviewed_cover_accepts_passive_blogger_cover_attributes(self):
+        original = '<div class="separator" style="clear:both;text-align:center"><a href="https://images.org/full.jpg" imageanchor="1" style="margin-left:1em;margin-right:1em"><img border="0" data-original-height="600" data-original-width="800" width="800" height="600" src="https://images.org/cover.jpg"></a></div>'
+        cover = reviewed_cover(before=original)
+        m.media_safe(original, cover['after'], set(), media_replacements=[cover])
+
+    def test_reviewed_cover_before_must_match_exactly_once(self):
+        cover = reviewed_cover()
+        for original in ('<img src="https://images.org/other.jpg">', cover['before'] * 2,
+                         cover['before'].replace('class="separator"', 'class="other"')):
+            with self.subTest(original=original), self.assertRaisesRegex(m.Refused, 'BEFORE_MUST_OCCUR_ONCE'):
+                m.media_safe(original, cover['after'], set(), media_replacements=[cover])
+
+    def test_reviewed_cover_schema_and_review_evidence_fail_closed(self):
+        cover = reviewed_cover()
+        for changes in ({'reason': ''}, {'evidence_urls': []}, {'evidence_urls': ['http://example.org/source']},
+                        {'before': ''}, {'after': ''}, {'after': cover['before']}, {'extra': True}):
+            item = dict(cover, **changes)
+            with self.subTest(changes=changes), self.assertRaises(m.Refused):
+                m.validate_payload(payload([operation(post(), 'update', media_replacements=[item])]))
+        with self.assertRaisesRegex(m.Refused, 'ONE_REVIEWED_COVER_ONLY'):
+            m.validate_payload(payload([operation(post(), 'update', media_replacements=[cover, cover])]))
+
+    def test_reviewed_cover_unsafe_active_and_non_https_content_forbidden(self):
+        cover = reviewed_cover()
+        for after in ('<p>No image</p>', '<img src="http://images.org/a.jpg">', '<img src="data:image/png,AAAA">',
+                      '<img src="javascript:alert(1)">', '<img src="https://images.org/a.jpg" onerror="alert(1)">',
+                      '<img src="https://images.org/a.jpg" srcset="javascript:alert(1)">',
+                      '<img src="https://images.org/a.jpg" style="background:url(javascript:alert(1))">',
+                      '<a href="javascript:alert(1)"><img src="https://images.org/a.jpg"></a>',
+                      '<img src="https://images.org/a.jpg"><script>alert(1)</script>',
+                      '<img src="https://images.org/a.jpg"><iframe src="https://example.org"></iframe>',
+                      '<blockquote><img src="https://images.org/a.jpg"></blockquote>',
+                      '<video><img src="https://images.org/a.jpg"></video>',
+                      '<audio><img src="https://images.org/a.jpg"></audio>',
+                      '<object><img src="https://images.org/a.jpg"></object>',
+                      '<embed src="https://images.org/a.jpg"><img src="https://images.org/a.jpg">',
+                      '<div><img src="https://images.org/a.jpg">',
+                      '<img src="https://images.org/a.jpg"><script',
+                      '<img src="https://images.org/a.jpg"><![CDATA[hidden]]>'):
+            with self.subTest(after=after), self.assertRaises(m.Refused):
+                m.validate_payload(payload([operation(post(), 'update', media_replacements=[dict(cover, after=after)])]))
+        with self.assertRaises(m.Refused):
+            m.validate_replacements([dict(cover, before=cover['before'] + '<script>alert(1)</script>')])
+
+    def test_reviewed_cover_cannot_authorize_extra_media_or_active_html(self):
+        cover = reviewed_cover()
+        for extra in ('<img src="https://images.org/extra.jpg">', '<iframe src="https://example.org"></iframe>',
+                      '<img src="https://images.org/extra.jpg" onerror="alert(1)">',
+                      '<a href="javascript:alert(1)">Unsafe</a>', '<div onclick="alert(1)">Unsafe</div>',
+                      '<script>alert(1)</script>'):
+            with self.subTest(extra=extra), self.assertRaises(m.Refused):
+                m.media_safe(cover['before'], cover['after'] + extra, set(), media_replacements=[cover])
+
+    def test_metadata_newsarticle_image_change_requires_derived_reviewed_cover_mapping(self):
+        f = metadata_fixture()
+        cover = reviewed_cover(before=f['image'], after=f['new_image'].replace(
+            'https://images.org/cover.jpg', 'https://commons.wikimedia.org/stadium.jpg'))
+        changed = dict(f['changed'], image='https://commons.wikimedia.org/stadium.jpg')
+        desired = cover['after'] + schema_script(changed) + f['sports'] + f['executable']
+        m.media_safe(f['original'], desired, set(), metadata_context=f['context'], media_replacements=[cover])
+        # No declaration, a different URL, or replacing an unrelated URI must fail.
+        with self.assertRaises(m.Refused):
+            m.media_safe(f['original'], desired, set(), metadata_context=f['context'])
+        for changes in ({'image': 'https://images.org/unreviewed.jpg'},
+                        {'url': 'https://commons.wikimedia.org/stadium.jpg'},
+                        {'author': {'@type': 'Person', 'name': 'Editor', 'url': 'https://commons.wikimedia.org/stadium.jpg'}}):
+            node = dict(changed, **changes)
+            with self.subTest(changes=changes), self.assertRaises(m.Refused):
+                m.media_safe(f['original'], cover['after'] + schema_script(node) + f['sports'] + f['executable'],
+                             set(), metadata_context=f['context'], media_replacements=[cover])
+        with self.assertRaises(m.Refused):
+            m.media_safe(f['original'], desired.replace(f['sports'], f['sports'].replace(
+                'https://images.org/cover.jpg', 'https://commons.wikimedia.org/stadium.jpg')),
+                set(), metadata_context=f['context'], media_replacements=[cover])
+
+    def test_metadata_newsarticle_image_objects_and_lists_preserve_other_fields(self):
+        f = metadata_fixture()
+        cover = reviewed_cover(before=f['image'], after=f['new_image'].replace(
+            'https://images.org/cover.jpg', 'https://commons.wikimedia.org/stadium.jpg'))
+        old_image = [{'@type': 'ImageObject', 'url': 'https://images.org/cover.jpg',
+                      'contentUrl': 'https://images.org/cover.jpg', 'width': 800, 'creditText': 'Original credit'},
+                     'https://images.org/unrelated.jpg']
+        new_image = copy.deepcopy(old_image)
+        new_image[0].update(url='https://commons.wikimedia.org/stadium.jpg', contentUrl='https://commons.wikimedia.org/stadium.jpg')
+        old = cover['before'] + schema_script(dict(f['node'], image=old_image))
+        new = cover['after'] + schema_script(dict(f['changed'], image=new_image))
+        m.media_safe(old, new, set(), metadata_context=f['context'], media_replacements=[cover])
+        new_image[0]['width'] = 1200
+        with self.assertRaises(m.Refused):
+            m.media_safe(old, cover['after'] + schema_script(dict(f['changed'], image=new_image)),
+                         set(), metadata_context=f['context'], media_replacements=[cover])
+
+    def test_metadata_article_image_not_authorized_by_newsarticle_image_exception(self):
+        f = metadata_fixture('Article')
+        cover = reviewed_cover(before=f['image'], after=f['new_image'].replace(
+            'https://images.org/cover.jpg', 'https://commons.wikimedia.org/stadium.jpg'))
+        # Reviewed cover is allowed, but the additional image-field exception is NewsArticle-only.
+        desired = cover['after'] + schema_script(f['changed']) + f['sports'] + f['executable']
+        m.media_safe(f['original'], desired, set(), metadata_context=f['context'], media_replacements=[cover])
+        with self.assertRaises(m.Refused):
+            m.media_safe(f['original'], desired.replace('"image": "https://images.org/cover.jpg"',
+                '"image": "https://commons.wikimedia.org/stadium.jpg"'), set(),
+                metadata_context=f['context'], media_replacements=[cover])
+
+    def test_metadata_refresh_non_article_scripts_have_no_semantic_edit_permission(self):
+        f = metadata_fixture()
+        original = schema_script({'@type': 'Organization', 'name': 'Footballcia', 'url': m.SITE})
+        m.media_safe(original, original, set(), metadata_context=f['context'])
+        for desired in (original.replace('Footballcia', 'Other name'), original.replace('> {', '>{'),
+                        original.replace('{', '{ ', 1)):
+            if desired != original:
+                with self.subTest(desired=desired), self.assertRaises(m.Refused):
+                    m.media_safe(original, desired, set(), metadata_context=f['context'])
+
+    def test_metadata_refresh_does_not_rewrite_missing_expected_schema_fields(self):
+        f = metadata_fixture()
+        with self.assertRaises(m.Refused):
+            m.media_safe(f['original'], f['original'], set(), metadata_context=f['context'])
+        changed = copy.deepcopy(f['changed'])
+        changed.pop('dateModified')
+        with self.assertRaises(m.Refused):
+            m.media_safe(f['original'], f['new_image'] + schema_script(changed) + f['sports'] + f['executable'],
+                         set(), metadata_context=f['context'])
+
+    def test_correction_keeps_global_policy_and_new_validator_unchanged(self):
+        before = m.policy.POLICY_PATH.read_bytes()
+        validator = m.policy.validate_article
+        checked_update(post(), maintenance_kind='correction', content=correction_article())
+        self.assertEqual(m.policy.POLICY_PATH.read_bytes(), before)
+        self.assertIs(m.policy.validate_article, validator)
+        self.assertEqual(m.policy.load_policy()['min_original_prose_words'], 600)
+        with self.assertRaisesRegex(m.policy.PolicyError, '600'):
+            validator({'title': post()['title'], 'labels': post()['labels'], 'content': correction_article()})
+
+    def test_reviewed_cover_existing_photo_first_styles_are_passive(self):
+        cover = ('<div class="post-cover" data-ph="1" data-cover="photo-v1">'
+                 '<img src="https://images.org/photo.jpg" alt="نص" width="1200" height="675" '
+                 'style="width:100%;height:auto;border-radius:12px;width:auto!important;'
+                 'max-width:min(100%,1200px)!important;height:auto!important;object-fit:contain" '
+                 'data-cover="photo-v1"/></div>')
+        self.assertEqual(m.SafeCover(cover).images, 1)
+        for function in ('url(evil)', 'image-set(evil)', 'expression(evil)'):
+            with self.subTest(function=function), self.assertRaises(m.Refused):
+                m.SafeCover(cover.replace('min(100%,1200px)', function))
+
+    def test_correction_preserves_existing_blogger_video_object_only(self):
+        video = '<object class="BLOG_video_class" contentid="existing" width="320" height="266"></object>'
+        row = post(content='<p>نص قديم</p>' + video)
+        checked_update(row, maintenance_kind='correction', content=correction_article() + video)
+        with self.assertRaises(m.Refused):
+            checked_update(row, maintenance_kind='correction', content=correction_article() + video + video)
+        with self.assertRaises(m.Refused):
+            m.validate_correction({'title': row['title'], 'labels': row['labels'],
+                                   'content': correction_article() + video})
 
     def test_delete_links_removed_before_delete_and_404_proved(self):
         remove = post('2')

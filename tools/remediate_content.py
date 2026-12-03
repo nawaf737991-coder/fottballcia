@@ -5,12 +5,21 @@ plan (default) is read-only. backup-uploaded binds a numeric uploaded artifact
 ID to this run/attempt and exact plan. apply never retries writes. All artifacts
 contain private bodies; retain privately. description is editorial validation
 metadata only (Blogger v3 has no writable search-description field).
+
+Update-only opt-ins: maintenance_kind='correction' validates at least 100 real
+prose words; default 'enrichment' still uses the unchanged new-article policy.
+metadata_refresh requires metadata_modified_at and validates proposed existing
+Article metadata, never synthesizing HTML. media_replacements authorizes one
+exact reviewed passive cover and, with refresh, its derived NewsArticle.image
+source mapping. These operation fields are never Blogger PATCH fields.
 """
 from __future__ import annotations
 
 import argparse
 from collections import Counter
 from copy import deepcopy
+from datetime import datetime
+import html
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -21,6 +30,7 @@ from urllib.parse import urlsplit, urlencode, unquote
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import editorial_policy as policy
 from editorial_policy import validate_article
 try:
     from tools.repair_brand_identity import (atomic, dump, load, digest, encoded,
@@ -45,7 +55,7 @@ LIMITATIONS = [
     'Existing Posts only; Pages, theme and external resources are not modified.',
     'description is validation-only; include intended metadata in complete content HTML.',
     'Editorial factual accuracy and evidence require human review; no prose is generated.',
-    'Original media, blockquotes and scripts are retained verbatim, including SportsEvent JSON-LD.',
+    'Media/scripts remain protected except explicit reviewed covers and exact opted-in Article metadata; SportsEvent/executable scripts stay verbatim.',
     'Ambiguous writes are never retried; inspect private receipts and reconcile fresh state.',
 ]
 
@@ -91,6 +101,7 @@ class SourceHTML(HTMLParser):
         self.active = Counter()
         self.blocks = []
         self.scripts = []
+        self.images = []
         self.hrefs = []
         self.unsafe = False
         self.feed(text)
@@ -127,6 +138,7 @@ class SourceHTML(HTMLParser):
             self.protected[raw] += 1
             # Preserve linked-image destinations, except explicitly removed links.
             if tag == 'img':
+                self.images.append(raw)
                 for href, hit in self.anchors:
                     if href and not hit:
                         self.protected['MEDIA-HREF:' + href] += 1
@@ -168,13 +180,283 @@ def unwrap(content, targets):
     return ''.join(parts), len(parsed.edits) // 2
 
 
-def media_safe(original, desired, targets):
-    # Compare AFTER the sole permitted anchor removals, including media links.
-    before = SourceHTML(unwrap(original, targets)[0], targets)
+def https_url(value):
+    """An ordinary absolute HTTPS URL, never credentials or browser fixups."""
+    if not isinstance(value, str) or re.search(r'[\s\x00-\x20\x7f\\]', value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return (parsed.scheme == 'https' and bool(parsed.hostname) and
+                parsed.username is None and parsed.password is None and parsed.port in (None, 443))
+    except ValueError:
+        return False
+
+
+def evidence(value):
+    return isinstance(value, list) and bool(value) and all(https_url(url) for url in value)
+
+
+def metadata_context_valid(context):
+    require(isinstance(context, dict) and {'title', 'metadata_modified_at'} <= set(context) and
+            set(context) <= {'title', 'description', 'metadata_modified_at'} and
+            isinstance(context['title'], str) and bool(context['title'].strip()), 'METADATA_CONTEXT_INVALID')
+    stamp = context['metadata_modified_at']
+    require(isinstance(stamp, str) and bool(re.fullmatch(
+        r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})', stamp)),
+        'EXPLICIT_ISO_METADATA_MODIFIED_AT_REQUIRED')
+    try:
+        require(datetime.fromisoformat(stamp.replace('Z', '+00:00')).tzinfo is not None,
+                'EXPLICIT_ISO_METADATA_MODIFIED_AT_REQUIRED')
+    except ValueError:
+        raise Refused('EXPLICIT_ISO_METADATA_MODIFIED_AT_REQUIRED') from None
+    require('description' not in context or isinstance(context['description'], str), 'METADATA_DESCRIPTION_INVALID')
+
+
+class SafeCover(HTMLParser):
+    """Small passive HTML allowlist for an explicitly reviewed cover fragment."""
+    TAGS = {'div', 'p', 'a', 'img', 'figure', 'figcaption', 'span', 'br', 'small', 'em', 'strong', 'b', 'i'}
+    COMMON = {'class', 'id', 'style', 'title', 'dir', 'lang', 'align', 'data-ph', 'data-cover'}
+    ATTRS = {'img': {'src', 'alt', 'width', 'height', 'border', 'loading', 'decoding',
+                     'data-original-height', 'data-original-width', 'fetchpriority', 'referrerpolicy'},
+             'a': {'href', 'target', 'rel', 'imageanchor'}}
+    CSS = {'text-align', 'margin', 'margin-left', 'margin-right', 'margin-top', 'margin-bottom',
+           'padding', 'border', 'border-width', 'border-style', 'border-color', 'display',
+           'float', 'clear', 'width', 'height', 'max-width', 'max-height', 'vertical-align',
+           'font-size', 'font-weight', 'line-height', 'color', 'background-color',
+           'border-radius', 'object-fit'}
+
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        # HTMLParser can silently discard an unfinished '<script' on close().
+        # Remove only complete lexical tags, respecting quoted attribute values.
+        residue = re.sub(r'''<(?:[^<>"']|"[^"]*"|'[^']*')*>''', '', text)
+        require('<' not in residue, 'INCOMPLETE_REVIEWED_COVER_MARKUP')
+        self.stack, self.images, self.sources = [], 0, []
+        self.feed(text)
+        self.close()
+        require(not self.stack and self.images > 0, 'COMPLETE_REVIEWED_COVER_WITH_IMAGE_REQUIRED')
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        require(tag in self.TAGS and len(a) == len(attrs) and
+                set(a) <= self.COMMON | self.ATTRS.get(tag, set()) and
+                all(isinstance(value, str) for value in a.values()), 'UNSAFE_REVIEWED_COVER_HTML')
+        for key in ('src', 'href'):
+            require(key not in a or https_url(a[key]), 'UNSAFE_REVIEWED_COVER_URL')
+        if 'style' in a:
+            for declaration in a['style'].split(';'):
+                if not declaration.strip():
+                    continue
+                key, sep, value = declaration.partition(':')
+                require(sep and key.strip().lower() in self.CSS and
+                        bool(re.fullmatch(r'[-#a-zA-Z0-9\s.,%!()]+', value)) and
+                        all(fn.lower() in {'min', 'max', 'calc', 'clamp'}
+                            for fn in re.findall(r'([a-zA-Z-]+)\s*\(', value)) and
+                        not re.search(r'expression|javascript|vbscript|behavior|binding', value, re.I),
+                        'UNSAFE_REVIEWED_COVER_STYLE')
+        if tag == 'img':
+            require(https_url(a.get('src')), 'HTTPS_REVIEWED_IMAGE_REQUIRED')
+            self.images += 1
+            self.sources.append(a['src'])
+        if tag not in policy.VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        require(tag in policy.VOID, 'AMBIGUOUS_REVIEWED_COVER_HTML')
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        require(bool(self.stack) and self.stack[-1] == tag, 'UNBALANCED_REVIEWED_COVER_HTML')
+        self.stack.pop()
+
+    def handle_comment(self, data):
+        require(False, 'REVIEWED_COVER_COMMENTS_FORBIDDEN')
+
+    def handle_decl(self, decl):
+        require(False, 'REVIEWED_COVER_DECLARATIONS_FORBIDDEN')
+
+    def handle_pi(self, data):
+        require(False, 'REVIEWED_COVER_DECLARATIONS_FORBIDDEN')
+
+    def unknown_decl(self, data):
+        require(False, 'REVIEWED_COVER_DECLARATIONS_FORBIDDEN')
+
+    def handle_data(self, data):
+        # An incomplete trailing '<script' must not be completed by surrounding
+        # proposed HTML after this fragment is independently validated.
+        require('<' not in data, 'INCOMPLETE_REVIEWED_COVER_MARKUP')
+
+
+def validate_replacements(replacements):
+    # This authorization repairs one reviewed cover, not an arbitrary media feed.
+    require(isinstance(replacements, list) and len(replacements) <= 1, 'ONE_REVIEWED_COVER_ONLY')
+    for item in replacements:
+        require(isinstance(item, dict) and set(item) == {'before', 'after', 'reason', 'evidence_urls'},
+                'MEDIA_REPLACEMENT_KEYS')
+        require(all(isinstance(item[key], str) and bool(item[key].strip()) for key in ('before', 'after', 'reason')) and
+                item['before'] != item['after'] and evidence(item['evidence_urls']), 'REVIEWED_MEDIA_EVIDENCE_REQUIRED')
+        SafeCover(item['before'])
+        SafeCover(item['after'])
+
+
+# Retain the entire source spelling except the values of existing alt/title.
+IMAGE_ATTR = re.compile(r'''([^\s=/>]+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))''')
+
+
+def image_metadata_match(original, proposed, title):
+    def values(raw):
+        parsed = SourceHTML(raw)
+        require(len(parsed.images) == 1, 'INVALID_METADATA_IMAGE')
+        # HTMLParser exposes decoded values and detects duplicate names here.
+        class Attributes(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                self.attrs = attrs
+        parser = Attributes(convert_charrefs=True)
+        parser.feed(raw)
+        attrs = parser.attrs
+        require(len(dict(attrs)) == len(attrs), 'DUPLICATE_METADATA_IMAGE_ATTRIBUTE')
+        spans, found = [], {}
+        for match in IMAGE_ATTR.finditer(raw):
+            key = match.group(1).lower()
+            if key in ('alt', 'title'):
+                group = next(i for i in (3, 4, 5) if match.group(i) is not None)
+                spans.append((match.start(group), match.end(group)))
+                found[key] = html.unescape(match.group(group))
+        require(set(found) == (set(dict(attrs)) & {'alt', 'title'}), 'INVALID_METADATA_IMAGE_ATTRIBUTE')
+        skeleton, cursor = [], 0
+        for start, end in spans:
+            skeleton.extend((raw[cursor:start], '\x00'))
+            cursor = end
+        skeleton.append(raw[cursor:])
+        return ''.join(skeleton), found
+    old_raw, old = values(original)
+    new_raw, new = values(proposed)
+    return old_raw == new_raw and set(old) == set(new) and all(
+        new[key] == old[key] or new[key] == title for key in old)
+
+
+def strict_json(text):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            require(key not in result, 'DUPLICATE_JSON_LD_KEY')
+            result[key] = value
+        return result
+    def invalid(value):
+        raise Refused('INVALID_JSON_LD_CONSTANT')
+    return json.loads(text, object_pairs_hook=pairs, parse_constant=invalid)
+
+
+def script_json(raw):
+    start, end = raw.find('>') + 1, raw.lower().rfind('</script')
+    return raw[:start], strict_json(raw[start:end]), raw[end:]
+
+
+def refreshed_schema(node, context, image_urls=None):
+    """Existing Article metadata only; URI exception is a derived NewsArticle image mapping."""
+    result = deepcopy(node)
+    changed, sports = False, False
+    def image(value):
+        if isinstance(value, str):
+            return (image_urls or {}).get(value, value)
+        if isinstance(value, list):
+            return [image(item) for item in value]
+        if isinstance(value, dict):
+            return {key: image(item) if key in ('url', 'contentUrl') else deepcopy(item)
+                    for key, item in value.items()}
+        return value
+    def visit(value):
+        nonlocal changed, sports
+        if isinstance(value, list):
+            for item in value:
+                visit(item)
+        elif isinstance(value, dict):
+            types = value.get('@type', [])
+            types = types if isinstance(types, list) else [types]
+            if any(kind in ('SportsEvent', 'https://schema.org/SportsEvent', 'http://schema.org/SportsEvent') for kind in types):
+                sports = True
+            if any(kind in ('Article', 'NewsArticle') for kind in types):
+                value['headline'] = context['title']
+                if 'description' in context:
+                    value['description'] = context['description']
+                value['dateModified'] = context['metadata_modified_at']
+                if 'NewsArticle' in types and 'image' in value:
+                    value['image'] = image(value['image'])
+                changed = True
+            for item in value.values():
+                if isinstance(item, (dict, list)):
+                    visit(item)
+    visit(result)
+    return result, changed, sports
+
+
+def metadata_scripts_safe(before, after, context, image_urls):
+    remaining = list(after.scripts)
+    for original, attrs in before.scripts:
+        expected, wrapper = None, None
+        if attrs.get('type', '').strip().lower() == 'application/ld+json':
+            try:
+                opening, node, closing = script_json(original)
+                node, relevant, sports = refreshed_schema(node, context, image_urls)
+                if relevant and not sports:
+                    expected = encoded(node)
+                    wrapper = (opening, closing)
+            except (ValueError, TypeError):
+                # Unparseable original blocks have no authorized transformation.
+                pass
+        found = None
+        for index, (proposed, _) in enumerate(remaining):
+            if expected is None:
+                match = proposed == original
+            else:
+                try:
+                    opening, node, closing = script_json(proposed)
+                    match = (opening, closing) == wrapper and encoded(node) == expected
+                except (ValueError, TypeError):
+                    match = False
+            if match:
+                found = index
+                break
+        require(found is not None, 'UNAUTHORIZED_METADATA_SCRIPT_CHANGE')
+        remaining.pop(found)
+    require(not remaining, 'NEW_SCRIPT_DURING_METADATA_REFRESH')
+
+
+def media_safe(original, desired, targets, *, metadata_context=None, media_replacements=None):
+    """Strict three-argument API; narrowly scoped, explicit update opt-ins only."""
+    replacements = [] if media_replacements is None else media_replacements
+    validate_replacements(replacements)
+    baseline, image_urls = original, {}
+    for item in replacements:
+        require(original.count(item['before']) == 1, 'REVIEWED_COVER_BEFORE_MUST_OCCUR_ONCE')
+        require(desired.count(item['after']) == 1, 'EXACT_REVIEWED_COVER_AFTER_REQUIRED')
+        baseline = baseline.replace(item['before'], item['after'], 1)
+        if metadata_context is not None:
+            old_sources = set(SafeCover(item['before']).sources)
+            new_sources = set(SafeCover(item['after']).sources)
+            require(len(old_sources) == len(new_sources) == 1, 'UNAMBIGUOUS_REVIEWED_IMAGE_MAPPING_REQUIRED')
+            image_urls[next(iter(old_sources))] = next(iter(new_sources))
+    # Compare against the reviewed baseline AFTER permitted anchor removals.
+    before = SourceHTML(unwrap(baseline, targets)[0], targets)
     after = SourceHTML(desired, targets)
     require(not after.unsafe, 'UNSAFE_URL')
+    if metadata_context is not None:
+        metadata_context_valid(metadata_context)
+        remaining = list(after.images)
+        for image in before.images:
+            found = next((i for i, candidate in enumerate(remaining) if candidate == image), None)
+            if found is None:
+                found = next((i for i, candidate in enumerate(remaining) if image_metadata_match(
+                    image, candidate, metadata_context['title'])), None)
+            require(found is not None, 'UNAUTHORIZED_IMAGE_METADATA_CHANGE')
+            before.protected[image] -= 1
+            after.protected[remaining.pop(found)] -= 1
+        require(not remaining, 'MEDIA_CHANGED_OR_ADDED')
     require(before.protected == after.protected, 'MEDIA_CHANGED_OR_ADDED')
     require(not (after.active - before.active), 'NEW_ACTIVE_HTML')
+    if metadata_context is not None:
+        metadata_scripts_safe(before, after, metadata_context, image_urls)
+        return
     old_scripts = Counter(raw for raw, _ in before.scripts)
     new_scripts = Counter(raw for raw, _ in after.scripts)
     require(not (old_scripts - new_scripts), 'ORIGINAL_SCRIPT_LOST_OR_ALTERED')
@@ -189,6 +471,122 @@ def media_safe(original, desired, targets):
         except (ValueError, TypeError):
             raise Refused('INVALID_NEW_JSON_LD') from None
         require(isinstance(node, (dict, list)), 'INVALID_NEW_JSON_LD')
+
+
+class CorrectionLinks(HTMLParser):
+    """Visible article links may live in lists; media/credits never qualify."""
+    SKIP = {'script', 'style', 'iframe', 'object', 'embed', 'video', 'audio', 'svg', 'canvas',
+            'blockquote', 'figure', 'figcaption', 'noscript', 'template'}
+
+    def __init__(self, content):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.anchors, self.links, self.headings = [], [], [], []
+        self.feed(content)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        style = re.sub(r'\s+', '', (a.get('style') or '').lower())
+        skip = (any(item[1] for item in self.stack) or tag in self.SKIP or 'hidden' in a or
+                (a.get('aria-hidden') or '').lower() == 'true' or
+                bool(policy.SKIP_ATTR.search(' '.join((a.get('class') or '', a.get('id') or '')))) or
+                any(value in style for value in ('display:none', 'visibility:hidden', 'font-size:0', 'opacity:0')))
+        if tag == 'a':
+            self.anchors.append({'href': a.get('href'), 'visible': not skip, 'text': []})
+        if tag in ('h2', 'h3') and not skip:
+            self.headings.append([])
+        if tag not in policy.VOID:
+            self.stack.append((tag, skip))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in policy.VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.anchors:
+            anchor = self.anchors.pop()
+            if anchor['visible'] and ''.join(anchor['text']).strip():
+                self.links.append(anchor['href'])
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        if not any(item[1] for item in self.stack):
+            if self.anchors:
+                self.anchors[-1]['text'].append(data)
+            if self.headings and any(tag in ('h2', 'h3') for tag, _ in self.stack):
+                self.headings[-1].append(data)
+
+
+class CorrectionSafety(HTMLParser):
+    """Reject active markup outside the separately protected original scripts."""
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        require(len(a) == len(attrs) and tag not in {'style', 'base', 'form', 'input', 'button',
+                'select', 'textarea', 'object', 'embed', 'link', 'svg', 'math'} and
+                not any(key.startswith('on') or key == 'srcdoc' for key in a) and
+                not (tag == 'meta' and 'http-equiv' in a), 'CORRECTION_UNSAFE_HTML')
+        for key, value in attrs:
+            if key in {'href', 'src', 'action', 'formaction', 'data', 'xlink:href', 'poster', 'background'}:
+                clean = re.sub(r'[\x00-\x20]+', '', value or '')
+                try:
+                    require(urlsplit(clean).scheme.lower() in ('', 'http', 'https'), 'CORRECTION_UNSAFE_URL')
+                except ValueError:
+                    raise Refused('CORRECTION_UNSAFE_URL') from None
+            if key == 'style':
+                require(not re.search(r'\\|/\*|url\s*\(|expression\s*\(|@import|behavior|binding', value or '', re.I),
+                        'CORRECTION_UNSAFE_STYLE')
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+
+def validate_correction(payload, *, description=None, original_content=None):
+    """Existing corrections only: real 100-word prose, never fake 600 padding."""
+    rules = policy.load_policy()
+    title, content, labels = (payload.get(key) for key in ('title', 'content', 'labels'))
+    require(isinstance(title, str) and bool(html.unescape(title).strip()) and
+            len(html.unescape(title).strip()) <= rules['title_max_chars'] and
+            not re.search(r'[<>\x00-\x1f]', html.unescape(title)), 'CORRECTION_TITLE')
+    require(isinstance(content, str) and bool(content.strip()), 'CORRECTION_CONTENT')
+    require(isinstance(labels, list) and 3 <= len(labels) <= 5 and
+            all(isinstance(label, str) and bool(policy._normalize(label)) for label in labels) and
+            len({policy._normalize(label) for label in labels}) == len(labels), 'CORRECTION_LABELS')
+    source = SourceHTML(content)
+    safety_content = content
+    if original_content is not None:
+        # media_safe already proves preservation against the exact original. A
+        # legacy Blogger video object may survive, but is never added or changed.
+        for raw, count in SourceHTML(original_content).protected.items():
+            if re.match(r'<(?:object|embed)\b', raw, re.I):
+                require(safety_content.count(raw) == count, 'ORIGINAL_VIDEO_OBJECT_CHANGED')
+                safety_content = safety_content.replace(raw, '')
+    safe_source = SourceHTML(safety_content)
+    require(not source.unsafe and not safe_source.active, 'CORRECTION_UNSAFE_HTML')
+    safety = CorrectionSafety(convert_charrefs=True)
+    safety.feed(safety_content)
+    safety.close()
+    article = policy._Article(content)
+    descriptions = article.descriptions + ([description] if description is not None else [])
+    require(all(isinstance(value, str) and len(html.unescape(value).strip()) <= rules['description_max_chars']
+                for value in descriptions), 'CORRECTION_DESCRIPTION')
+    inspected = policy._normalize(json.dumps(payload, ensure_ascii=False) + ' ' + ' '.join(descriptions))
+    require(not any(policy._normalize(brand) in inspected for brand in rules['forbidden_brands']), 'CORRECTION_OLD_BRAND')
+    require(not policy.WOMEN_RE.search(inspected), 'CORRECTION_WOMENS_CONTENT')
+    require(policy.prose_word_count(content) >= 100, 'CORRECTION_SUBSTANTIVE_PROSE_100_REQUIRED')
+    visible = CorrectionLinks(content)
+    require(any(''.join(parts).strip() for parts in visible.headings), 'CORRECTION_VISIBLE_H2_H3_REQUIRED')
+    links = set()
+    for link in visible.links:
+        if not https_url(link):
+            continue
+        parsed = urlsplit(link)
+        if parsed.hostname in rules['internal_article_hosts'] and policy.ARTICLE_PATH.fullmatch(unquote(parsed.path)):
+            links.add(unquote(parsed.path))
+    require(len(links) >= 2, 'CORRECTION_TWO_HTTPS_ARTICLE_LINKS_REQUIRED')
 
 
 class BloggerAPI:
@@ -253,7 +651,8 @@ def validate_payload(payload):
     required = {'id', 'url', 'action', 'before_content_sha256', 'original_title', 'reason', 'evidence_urls'}
     for op in payload['operations']:
         require(isinstance(op, dict) and required <= set(op) and
-                set(op) <= required | {'title', 'labels', 'description', 'content'}, 'OPERATION_KEYS')
+                set(op) <= required | {'title', 'labels', 'description', 'content', 'maintenance_kind',
+                                       'metadata_refresh', 'metadata_modified_at', 'media_replacements'}, 'OPERATION_KEYS')
         ident = op['id']
         require(isinstance(ident, str) and re.fullmatch(r'[0-9]+', ident) and ident not in seen, 'OPERATION_ID')
         seen.add(ident)
@@ -270,6 +669,17 @@ def validate_payload(payload):
             for key in ('title', 'description', 'content'):
                 require(key not in op or isinstance(op[key], str), 'UPDATE_STRING_REQUIRED')
             require('labels' not in op or isinstance(op['labels'], list), 'UPDATE_LABELS_REQUIRED')
+            require(op.get('maintenance_kind', 'enrichment') in ('enrichment', 'correction'), 'MAINTENANCE_KIND_INVALID')
+            require(type(op.get('metadata_refresh', False)) is bool, 'METADATA_REFRESH_BOOLEAN_REQUIRED')
+            if op.get('metadata_refresh', False):
+                context = {'title': op.get('title', op['original_title']),
+                           'metadata_modified_at': op.get('metadata_modified_at')}
+                if 'description' in op:
+                    context['description'] = op['description']
+                metadata_context_valid(context)
+            else:
+                require('metadata_modified_at' not in op, 'METADATA_TIMESTAMP_REQUIRES_REFRESH')
+            validate_replacements(op.get('media_replacements', []))
     return payload
 
 
@@ -306,11 +716,21 @@ def make_entries(payload, originals):
         if not op or op['action'] != 'delete':
             desired, removed = unwrap(op.get('content', row['content']) if op else row['content'], targets)
             if op:
-                media_safe(row['content'], desired, targets)
                 title = op.get('title', row['title'])
                 labels = op.get('labels', row.get('labels', []))
+                context = None
+                if op.get('metadata_refresh', False):
+                    context = {'title': title, 'metadata_modified_at': op['metadata_modified_at']}
+                    if 'description' in op:
+                        context['description'] = op['description']
+                media_safe(row['content'], desired, targets, metadata_context=context,
+                           media_replacements=op.get('media_replacements', []))
                 try:
-                    validate_article({'title': title, 'content': desired, 'labels': labels}, description=op.get('description'))
+                    article = {'title': title, 'content': desired, 'labels': labels}
+                    if op.get('maintenance_kind', 'enrichment') == 'correction':
+                        validate_correction(article, description=op.get('description'), original_content=row['content'])
+                    else:
+                        validate_article(article, description=op.get('description'))
                 except ValueError:
                     raise Refused('EDITORIAL_POLICY_FAILED_' + ident) from None
                 for key in ('title', 'labels'):
