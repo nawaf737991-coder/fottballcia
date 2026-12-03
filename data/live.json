@@ -1,7 +1,35 @@
 {
- "updated": "2026-12-03T19:30:23+03:00",
- "ts": 1796315423,
+ "updated": "2026-12-03T19:40:29+03:00",
+ "ts": 1796316029,
  "matches": [
+  {
+   "id": 1551112,
+   "league": "Bulgaria - First League",
+   "home": "Levski Sofia",
+   "away": "Ludogorets",
+   "hl": "https://media.api-sports.io/football/teams/646.png",
+   "al": "https://media.api-sports.io/football/teams/566.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T16:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1557995,
+   "league": "Slovenia - 1. SNL",
+   "home": "Celje",
+   "away": "Radomlje",
+   "hl": "https://media.api-sports.io/football/teams/4360.png",
+   "al": "https://media.api-sports.io/football/teams/4378.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-03T16:30:00+00:00",
+   "ev": []
+  },
   {
    "id": 1603622,
    "league": "Cyprus - 1. Division",
@@ -12,7 +40,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 40,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -30,6 +58,14 @@
      "t": "Var",
      "d": "Goal Disallowed - offside",
      "p": "Anderson Correia"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
   },
@@ -40,12 +76,21 @@
    "away": "Txantrea",
    "hl": "https://media.api-sports.io/football/teams/28120.png",
    "al": "https://media.api-sports.io/football/teams/9857.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 26,
+   "minute": 36,
    "time": "2026-12-03T16:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1621690,
@@ -57,7 +102,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -80,7 +125,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": []
   },
@@ -94,13 +139,36 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
      "m": 14,
      "x": null,
      "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1648208,
+   "league": "Poland - Cup",
+   "home": "Nieciecza",
+   "away": "Jagiellonia",
+   "hl": "https://media.api-sports.io/football/teams/3487.png",
+   "al": "https://media.api-sports.io/football/teams/336.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -117,7 +185,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -140,7 +208,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 40,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -160,16 +228,24 @@
    "away": "Sitra",
    "hl": "https://media.api-sports.io/football/teams/10234.png",
    "al": "https://media.api-sports.io/football/teams/10238.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
      "m": 26,
      "x": null,
      "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -186,7 +262,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -208,45 +284,6 @@
    ]
   },
   {
-   "id": 1603095,
-   "league": "Saudi-Arabia - Pro League",
-   "home": "Al Shabab",
-   "away": "Al-Ettifaq",
-   "hl": "https://media.api-sports.io/football/teams/2940.png",
-   "al": "https://media.api-sports.io/football/teams/2934.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T14:40:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Sultan Ali Huran"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mory Diaw"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Turki Al-Madani"
-    }
-   ]
-  },
-  {
    "id": 1603096,
    "league": "Saudi-Arabia - Pro League",
    "home": "Al Taawon",
@@ -256,7 +293,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 87,
+   "minute": 90,
    "time": "2026-12-03T14:45:00+00:00",
    "ev": [
     {
@@ -314,6 +351,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Mohammed Al-Dosari"
+    },
+    {
+     "m": 90,
+     "x": 6,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Parfait Guiagon"
+    },
+    {
+     "m": 90,
+     "x": 3,
+     "s": "a",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Loreintz Rosier"
     }
    ]
   },
@@ -325,9 +378,9 @@
    "hl": "https://media.api-sports.io/football/teams/9851.png",
    "al": "https://media.api-sports.io/football/teams/9583.png",
    "gh": 0,
-   "ga": 3,
+   "ga": 4,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-03T15:00:00+00:00",
    "ev": [
     {
@@ -353,6 +406,68 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1617109,
+   "league": "Spain - Tercera División RFEF - Group 15",
+   "home": "Mutilvera",
+   "away": "Pamplona",
+   "hl": "https://media.api-sports.io/football/teams/5270.png",
+   "al": "https://media.api-sports.io/football/teams/9854.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-03T15:30:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1628061,
+   "league": "Iraq - Iraqi League",
+   "home": "Mosul",
+   "away": "Al Minaa Basra",
+   "hl": "https://media.api-sports.io/football/teams/26598.png",
+   "al": "https://media.api-sports.io/football/teams/11065.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-03T15:30:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Alaa Al-Dali"
     }
    ]
   },
@@ -366,7 +481,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-03T15:00:00+00:00",
    "ev": [
     {
@@ -405,9 +520,48 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-03T15:20:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1643070,
+   "league": "United-Arab-Emirates - Pro League",
+   "home": "Al-Jazira",
+   "away": "Al Ain",
+   "hl": "https://media.api-sports.io/football/teams/2871.png",
+   "al": "https://media.api-sports.io/football/teams/2865.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 48,
+   "time": "2026-12-03T15:25:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ruben Amaral"
+    },
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Anderson Talisca"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Anderson Talisca"
+    }
+   ]
   },
   {
    "id": 1649086,
@@ -417,9 +571,9 @@
    "hl": "https://media.api-sports.io/football/teams/1010.png",
    "al": "https://media.api-sports.io/football/teams/997.png",
    "gh": 0,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-12-03T15:00:00+00:00",
    "ev": [
     {
@@ -453,130 +607,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "G. Erdem"
-    }
-   ]
-  },
-  {
-   "id": 1653633,
-   "league": "World - World Cup - U17",
-   "home": "Brazil U17",
-   "away": "Morocco U17",
-   "hl": "https://media.api-sports.io/football/teams/12502.png",
-   "al": "https://media.api-sports.io/football/teams/21302.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 75,
-   "time": "2026-12-03T15:00:00+00:00",
-   "ev": [
+    },
     {
-     "m": 41,
+     "m": 70,
      "x": null,
      "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ahmed Kantari"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Richard Wendel"
-    }
-   ]
-  },
-  {
-   "id": 1617109,
-   "league": "Spain - Tercera División RFEF - Group 15",
-   "home": "Mutilvera",
-   "away": "Pamplona",
-   "hl": "https://media.api-sports.io/football/teams/5270.png",
-   "al": "https://media.api-sports.io/football/teams/9854.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1628061,
-   "league": "Iraq - Iraqi League",
-   "home": "Mosul",
-   "away": "Al Minaa Basra",
-   "hl": "https://media.api-sports.io/football/teams/26598.png",
-   "al": "https://media.api-sports.io/football/teams/11065.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Alaa Al-Dali"
-    }
-   ]
-  },
-  {
-   "id": 1643070,
-   "league": "United-Arab-Emirates - Pro League",
-   "home": "Al-Jazira",
-   "away": "Al Ain",
-   "hl": "https://media.api-sports.io/football/teams/2871.png",
-   "al": "https://media.api-sports.io/football/teams/2865.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T15:25:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ruben Amaral"
-    },
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Anderson Talisca"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Anderson Talisca"
+     "p": "V. Orakpo"
     }
    ]
   },
@@ -589,8 +627,8 @@
    "al": "https://media.api-sports.io/football/teams/2895.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-03T15:30:00+00:00",
    "ev": [
     {
@@ -608,6 +646,53 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Younis Hussein Abdelrahman"
+    }
+   ]
+  },
+  {
+   "id": 1653633,
+   "league": "World - World Cup - U17",
+   "home": "Brazil U17",
+   "away": "Morocco U17",
+   "hl": "https://media.api-sports.io/football/teams/12502.png",
+   "al": "https://media.api-sports.io/football/teams/21302.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 82,
+   "time": "2026-12-03T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ahmed Kantari"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Richard Wendel"
+    },
+    {
+     "m": 74,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Lucca Caramico"
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Daniel Carvalho Marinho Da Silva"
     }
    ]
   }
