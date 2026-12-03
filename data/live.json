@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T00:40:20+03:00",
- "ts": 1796334020,
+ "updated": "2026-12-04T00:50:33+03:00",
+ "ts": 1796334633,
  "matches": [
   {
    "id": 1651873,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 37,
+   "minute": 45,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
     {
@@ -46,6 +46,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "M. Morales"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "L. Barrera"
     }
    ]
   },
@@ -59,7 +67,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 19,
    "time": "2026-12-03T21:30:00+00:00",
    "ev": []
   },
@@ -73,7 +81,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
     {
@@ -123,6 +131,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Navas"
     }
    ]
   },
@@ -136,7 +152,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -174,53 +190,6 @@
    ]
   },
   {
-   "id": 1574797,
-   "league": "France - Ligue 3",
-   "home": "Caen",
-   "away": "Cannes",
-   "hl": "https://media.api-sports.io/football/teams/88.png",
-   "al": "https://media.api-sports.io/football/teams/9932.png",
-   "gh": 0,
-   "ga": 3,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T19:45:00+00:00",
-   "ev": [
-    {
-     "m": 66,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Hervieu"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Sidibe"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "O. Sidibe"
-    },
-    {
-     "m": 85,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Gerbeaud"
-    }
-   ]
-  },
-  {
    "id": 1638134,
    "league": "Italy - Coppa Italia",
    "home": "Juventus",
@@ -230,7 +199,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -293,7 +262,7 @@
    "gh": 5,
    "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -371,69 +340,6 @@
    ]
   },
   {
-   "id": 1651658,
-   "league": "Spain - Copa del Rey",
-   "home": "Amorebieta",
-   "away": "Osasuna",
-   "hl": "https://media.api-sports.io/football/teams/9380.png",
-   "al": "https://media.api-sports.io/football/teams/727.png",
-   "gh": 0,
-   "ga": 3,
-   "status": "2H",
-   "minute": 82,
-   "time": "2026-12-03T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Del Castillo"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Entreca"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "I. Munoz"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Torro"
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Garcia"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "U. Santos"
-    }
-   ]
-  },
-  {
    "id": 1651662,
    "league": "Spain - Copa del Rey",
    "home": "CD Coria",
@@ -441,13 +347,21 @@
    "hl": "https://media.api-sports.io/football/teams/9827.png",
    "al": "https://media.api-sports.io/football/teams/535.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
      "m": 48,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Juani"
+    },
+    {
+     "m": 87,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -466,7 +380,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -484,204 +398,6 @@
      "t": "Goal",
      "d": "Own Goal",
      "p": "J. Pol"
-    }
-   ]
-  },
-  {
-   "id": 1651683,
-   "league": "Spain - Copa del Rey",
-   "home": "Zaragoza",
-   "away": "Burgos",
-   "hl": "https://media.api-sports.io/football/teams/732.png",
-   "al": "https://media.api-sports.io/football/teams/9580.png",
-   "gh": 5,
-   "ga": 0,
-   "status": "2H",
-   "minute": 82,
-   "time": "2026-12-03T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 24,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Karrikaburu"
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Saidu"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Sans"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Sans"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Saidu"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "P. Galdames"
-    },
-    {
-     "m": 75,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. D. Espiau Hernandez"
-    }
-   ]
-  },
-  {
-   "id": 1648199,
-   "league": "Netherlands - KNVB Beker",
-   "home": "Roda",
-   "away": "RKAV Volendam",
-   "hl": "https://media.api-sports.io/football/teams/414.png",
-   "al": "https://media.api-sports.io/football/teams/1238.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "P",
-   "minute": null,
-   "time": "2026-12-03T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. van den Hurk"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Schokker"
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Bentoumi"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "P. Kroon"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Plugboer"
-    },
-    {
-     "m": 120,
-     "x": 2,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "N. Runderkamp"
-    },
-    {
-     "m": 120,
-     "x": 1,
-     "s": "a",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "N. Runderkamp"
-    },
-    {
-     "m": 120,
-     "x": 1,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "A. van den Hurk"
-    },
-    {
-     "m": 120,
-     "x": 2,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "P. Plugboer"
-    },
-    {
-     "m": 120,
-     "x": 2,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "F. Schenten"
-    },
-    {
-     "m": 120,
-     "x": 3,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "W. Ait Abdellah"
-    },
-    {
-     "m": 120,
-     "x": 3,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "D. Van den Buijs"
-    },
-    {
-     "m": 120,
-     "x": 4,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "L. Veerman"
-    },
-    {
-     "m": 120,
-     "x": 4,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": "C. Seedorf"
     }
    ]
   }
