@@ -1,38 +1,7 @@
 {
- "updated": "2026-12-04T02:40:29+03:00",
- "ts": 1796341229,
+ "updated": "2026-12-04T02:50:18+03:00",
+ "ts": 1796341818,
  "matches": [
-  {
-   "id": 1653400,
-   "league": "Uruguay - Primera División",
-   "home": "Liverpool Montevideo",
-   "away": "Penarol",
-   "hl": "https://media.api-sports.io/football/teams/2358.png",
-   "al": "https://media.api-sports.io/football/teams/2348.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-03T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 5,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nahuel Herrera"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Santiago Strasorier"
-    }
-   ]
-  },
   {
    "id": 1632079,
    "league": "Paraguay - Division Profesional - Clausura",
@@ -43,7 +12,7 @@
    "gh": 2,
    "ga": 3,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-03T22:00:00+00:00",
    "ev": [
     {
@@ -109,6 +78,77 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Pablo Vegetti"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Cristian Nunez"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Pablo Vegetti"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Sergio Fretes"
+    }
+   ]
+  },
+  {
+   "id": 1653400,
+   "league": "Uruguay - Primera División",
+   "home": "Liverpool Montevideo",
+   "away": "Penarol",
+   "hl": "https://media.api-sports.io/football/teams/2358.png",
+   "al": "https://media.api-sports.io/football/teams/2348.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T23:00:00+00:00",
+   "ev": [
+    {
+     "m": 5,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nahuel Herrera"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Santiago Strasorier"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ignacio Alegre"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Rubén Bentancourt"
     }
    ]
   }
