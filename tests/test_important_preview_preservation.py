@@ -52,8 +52,10 @@ def prior_worker_policy_baseline(name, text):
         replacements = [
             ("      SEO_DRAFT: '1'  # Owner policy: drafts only, never transient LIVE\n", "      SEO_DRAFT: ${{ vars.SEO_DRAFT || '0' }}\n"),
             ("      MAX_REPORTS: '1'\n", "      MAX_REPORTS: '6'\n"),
-            ("      DAILY_REPORTS: '3'\n", "      DAILY_REPORTS: '10'\n"),
-            ("      DAILY_LIVE_TOTAL: '3'\n", "      DAILY_LIVE_TOTAL: '60'\n"),
+            ("      # Standard drafts: 10/day Riyadh. Important previews/reports/news are quota-exempt.\n", ''),
+            ("      DAILY_LIVE_TOTAL: '10'\n", "      DAILY_LIVE_TOTAL: '60'\n"),
+            ("      DAILY_NEWS: '10'\n", "      DAILY_NEWS: '3'\n"),
+            ("      DAILY_DRAFTS: '10'\n", "      DAILY_DRAFTS: '3'\n"),
             ("      MAX_NEWS: '1'\n", "      MAX_NEWS: '4'\n"),
             ('        run: pip install -q pillow arabic-reshaper python-bidi beautifulsoup4\n',
              '        run: pip install -q pillow arabic-reshaper python-bidi\n'),

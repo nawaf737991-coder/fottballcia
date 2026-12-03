@@ -37,10 +37,11 @@ jobs:
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       SEO_DRAFT: '1'  # Owner policy: drafts only, never transient LIVE
       MAX_REPORTS: '1'
-      DAILY_REPORTS: '3'
-      DAILY_LIVE_TOTAL: '3'
-      DAILY_NEWS: '3'
-      DAILY_DRAFTS: '3'
+      # Standard drafts: 10/day Riyadh. Important previews/reports/news are quota-exempt.
+      DAILY_REPORTS: '10'
+      DAILY_LIVE_TOTAL: '10'
+      DAILY_NEWS: '10'
+      DAILY_DRAFTS: '10'
       MAX_NEWS: '1'
       FORCE_URLS: ${{ inputs.force_urls || '' }}
       REPORT_DRY: ${{ inputs.report_dry || '0' }}

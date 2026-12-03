@@ -461,15 +461,15 @@ class KickoffAndSelectionTests(unittest.TestCase):
         self.assertEqual(ids(policy.select_day([previous, following, end, start, local_next], DAY)), [2, 3])
         self.assertEqual(ids(policy.select_day([following], "2026-12-03")), [4])
 
-    def test_only_new_preview_top_three_and_no_minimum_or_article_count(self):
+    def test_all_eligible_previews_and_no_minimum_or_ordinary_article_count(self):
         many = [fixture(fid=fid) for fid in range(1, 21)]
         with patch.dict("os.environ", {"ARTICLES_MAX_DAY": "10", "PAGES_MAX_DAY": "100"}):
-            self.assertEqual(ids(policy.select_day(many, DAY)), [1, 2, 3])
+            self.assertEqual(ids(policy.select_day(many, DAY)), list(range(1, 21)))
         self.assertEqual(policy.select_day([], DAY), [])
         self.assertEqual(policy.select_day([fixture("Arsenal", "Small Club")], DAY), [])
         self.assertEqual(policy.select_day([many[0]], DAY), [many[0]])
 
-    def test_top_three_are_ranked_not_first_three_or_first_kickoffs(self):
+    def test_all_eligible_are_ranked_not_input_order_or_first_kickoffs(self):
         candidates = [
             fixture(fid=1, kickoff="2026-12-02T01:00:00+03:00"),
             fixture("Small Town", "Small City", lid=2, league="UEFA Champions League", rnd="Final", fid=2),
@@ -477,17 +477,17 @@ class KickoffAndSelectionTests(unittest.TestCase):
             fixture("Al-Nassr", "Al Sadd", lid=17, league="AFC Champions League", fid=4),
             fixture("Al-Hilal Saudi FC", "Al-Nassr", lid=307, fid=5, kickoff="2026-12-02T23:00:00+03:00"),
         ]
-        self.assertEqual(ids(policy.select_day(candidates, DAY)), [5, 4, 3])
-        self.assertEqual(ids(policy.select_day(reversed(candidates), DAY)), [5, 4, 3])
+        self.assertEqual(ids(policy.select_day(candidates, DAY)), [5, 4, 3, 2, 1])
+        self.assertEqual(ids(policy.select_day(reversed(candidates), DAY)), [5, 4, 3, 2, 1])
 
     def test_ties_use_kickoff_then_numeric_fixture_id_independent_of_input_order(self):
         candidates = [fixture(fid=100), fixture(fid=2), fixture(fid=10),
                       fixture(fid=50, kickoff="2026-12-02T18:00:00+03:00")]
-        expected = [50, 2, 10]
+        expected = [50, 2, 10, 100]
         self.assertEqual(ids(policy.select_day(candidates, DAY)), expected)
         self.assertEqual(ids(policy.select_day(reversed(candidates), DAY)), expected)
 
-    def test_dedup_ids_before_cap_including_string_ids(self):
+    def test_dedup_ids_including_string_ids(self):
         a = fixture(fid=1)
         b = fixture(fid="001")
         c = fixture(fid=2)
@@ -519,11 +519,11 @@ class KickoffAndSelectionTests(unittest.TestCase):
                 self.assertEqual(policy.select_day([fixture()], day), [])
         self.assertEqual(policy.select_day(None, DAY), [])
 
-    def test_three_per_kickoff_date_not_three_across_all_dates(self):
+    def test_all_eligible_per_kickoff_date_not_across_all_dates(self):
         fixtures = [fixture(fid=i, kickoff=f"2026-12-{d:02d}T19:00:00+03:00")
                     for d in (2, 3) for i in range(d * 100, d * 100 + 5)]
-        self.assertEqual(len(policy.select_day(fixtures, "2026-12-02")), 3)
-        self.assertEqual(len(policy.select_day(fixtures, "2026-12-03")), 3)
+        self.assertEqual(len(policy.select_day(fixtures, "2026-12-02")), 5)
+        self.assertEqual(len(policy.select_day(fixtures, "2026-12-03")), 5)
 
 
 if __name__ == "__main__":

@@ -2,8 +2,8 @@ name: important-match-previews
 
 on:
   schedule:
-    # Additive polling: publish near T-12h, official XI near T-1h, then live events.
-    # Existing schedules and the three daily drafts remain unchanged.
+    # Additive polling: draft near T-12h, official XI near T-1h, then live events.
+    # Important match drafts are quota-exempt; ordinary drafts are capped at 10/day.
     - cron: "6,16,26,36,46,56 * * * *"
   workflow_dispatch:
     inputs:
@@ -53,7 +53,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p 'test_important*.py'
           python3 -m unittest discover -s tests -p 'test_gulf_preservation.py'
-      - name: Inspect today's and tomorrow's top three without writes
+      - name: Inspect today's and tomorrow's qualifying important matches without writes
         run: python3 -u important_previews.py dry
       - name: Prepare due previews and their images
         if: env.IMPORTANT_DRY != '1'
@@ -61,7 +61,7 @@ jobs:
       - name: Publish prepared image assets before Blogger insertion
         if: env.IMPORTANT_DRY != '1'
         run: bash tools/commit_important_previews.sh prepared
-      - name: Publish once and update only owned previews
+      - name: Save drafts once and update only owned previews
         if: env.IMPORTANT_DRY != '1'
         run: python3 -u important_previews.py apply
       - name: Preserve shared editorial ledger even after an uncertain insert

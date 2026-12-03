@@ -22,7 +22,7 @@ class ExistingSetupPreservationTests(unittest.TestCase):
                 text = (ROOT / '.github/workflows' / name).read_text()
                 self.assertEqual(re.findall(r'cron:\s*[\"\']([^\"\']+)', text), crons)
         seo = (ROOT / '.github/workflows/seo.yml').read_text()
-        self.assertRegex(seo, r"DAILY_DRAFTS:\s*['\"]3['\"]")
+        self.assertRegex(seo, r"DAILY_DRAFTS:\s*['\"]10['\"]")
         preview = (ROOT / '.github/workflows/previews.yml').read_text()
         self.assertRegex(preview, r"PREVIEWS_ON:\s*['\"]0['\"]")
 

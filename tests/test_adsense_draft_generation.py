@@ -100,12 +100,15 @@ class DraftInsertionTests(OfflineCase):
         for flag in (None, False, True):
             with self.subTest(flag=flag), patch.object(seo, "DRAFT", False), \
                     patch.dict(os.environ, {"SEO_DRAFT": "0"}), \
-                    patch.object(seo.sb, "publish", return_value={"id": "new", "status": "DRAFT"}) as insert, \
-                    patch.object(seo.sb, "blogger", side_effect=AssertionError("No lifecycle mutation")) as api:
+                    patch.object(seo.sb, "blogger", return_value={"id": "new", "status": "DRAFT"}) as insert, \
+                    patch.object(seo.sb, "publish", side_effect=AssertionError("No untyped insertion")) as api:
                 seo.publish("ليفربول يراجع أداء الفريق", "<p>نص اختباري.</p>", LABELS,
                             slug="liverpool new analysis", draft=flag)
-            self.assertEqual(insert.call_args.args[0], "ليفربول يراجع أداء الفريق")
-            self.assertIs(insert.call_args.kwargs["draft"], True)
+            self.assertEqual(insert.call_args.args[:2], ("/posts/", "POST"))
+            self.assertEqual(insert.call_args.args[2]["title"], "ليفربول يراجع أداء الفريق")
+            self.assertEqual(insert.call_args.args[2]["status"], "DRAFT")
+            self.assertEqual(insert.call_args.kwargs["isDraft"], "true")
+            self.assertEqual(insert.call_args.kwargs["article_kind"], "standard")
             api.assert_not_called()
 
     def test_real_guard_receives_only_a_draft_creation_request(self):
@@ -120,6 +123,7 @@ class DraftInsertionTests(OfflineCase):
         body = "<h2>تحليل أصلي للاختبار</h2><p>" + words(670) + "</p>" + INTERNAL
         with tempfile.TemporaryDirectory() as tmp, \
                 patch.object(policy, "_ledger_path", return_value=Path(tmp) / "ledger.json"), \
+                patch.object(policy, "_now", return_value=NOW), \
                 patch.dict(os.environ, {"BLOGGER_BLOG_ID": "offline-blog", "SEO_DRAFT": "0"}), \
                 patch.object(seo.sb, "_blogger_request", side_effect=transport):
             seo.publish("ليفربول يراجع أداء الفريق", body, LABELS, slug="english slug", draft=False)
@@ -130,15 +134,15 @@ class DraftInsertionTests(OfflineCase):
         self.assertTrue(all("revert" not in call[0] and "publish" not in call[0] for call in calls))
 
     def test_dry_is_not_permission_for_any_insert_or_budget_write(self):
-        with patch.object(seo, "DRY", True), patch.object(seo.sb, "publish") as insert, \
+        with patch.object(seo, "DRY", True), patch.object(seo.sb, "blogger") as insert, \
                 patch.object(seo.sb, "editorial_budget") as budget:
             seo.publish("تحليل أداء الفريق", "<p>مرشح محلي.</p>", LABELS, slug="test analysis", draft=False)
-            self.assertEqual(seo.remaining_articles(), 3)
+            self.assertEqual(seo.remaining_articles(), 10)
         insert.assert_not_called()
         budget.assert_not_called()
 
     def test_description_never_exceeds_central_150_character_limit(self):
-        with patch.object(seo.sb, "publish", return_value={"id": "new", "status": "DRAFT"}):
+        with patch.object(seo.sb, "blogger", return_value={"id": "new", "status": "DRAFT"}):
             seo.publish("تحليل أداء الفريق", "<p>نص.</p>", LABELS, description="وصف " * 40)
         self.assertLessEqual(len(seo._last["description"]), 150)
 
@@ -233,7 +237,7 @@ class ReportGenerationTests(OfflineCase):
         model = self.stack.enter_context(patch.object(seo.sb, "claude", side_effect=[json.dumps(data), RuntimeError("offline reviewer")] if reviewer_error else None,
                                                        return_value=json.dumps(data)))
         image = self.stack.enter_context(patch.object(seo, "match_image", return_value=(photo(), photo().photo_credit)))
-        insert = self.stack.enter_context(patch.object(seo.sb, "publish", return_value={"id": "report-draft", "status": "DRAFT"}))
+        insert = self.stack.enter_context(patch.object(seo.sb, "blogger", return_value={"id": "report-draft", "status": "DRAFT"}))
         state = {"reports": []}
         seo._reports_loop(state, [f], 1)
         return state, model, image, insert
@@ -241,9 +245,11 @@ class ReportGenerationTests(OfflineCase):
     def test_eligible_report_is_only_draft_with_citations_brand_and_original_prose(self):
         state, model, image, insert = self.run_report(report_data())
         insert.assert_called_once()
-        self.assertIs(insert.call_args.kwargs["draft"], True)
-        body = insert.call_args.args[1]
-        policy.validate_article({"title": insert.call_args.args[0], "content": body, "labels": insert.call_args.args[2]})
+        self.assertEqual(insert.call_args.kwargs["isDraft"], "true")
+        self.assertEqual(insert.call_args.kwargs["article_kind"], "important_match_report")
+        payload = insert.call_args.args[2]
+        body = payload["content"]
+        policy.validate_article(payload)
         self.assertIn("Footballcia", body)
         self.assertNotIn("عالم المستديرة", body)
         self.assertIn("https://v3.football.api-sports.io/fixtures/statistics?fixture=101", body)
@@ -305,7 +311,7 @@ class NewsGenerationTests(OfflineCase):
         self.stack.enter_context(patch.object(seo.Q, "proofread", side_effect=lambda value: value))
         model = self.stack.enter_context(patch.object(seo.sb, "claude", side_effect=[json.dumps(extracted), json.dumps(data)]))
         image = self.stack.enter_context(patch.object(seo, "news_image", return_value=(photo(), photo().photo_credit)))
-        insert = self.stack.enter_context(patch.object(seo.sb, "publish", return_value={"id": "news-draft", "status": "DRAFT"}))
+        insert = self.stack.enter_context(patch.object(seo.sb, "blogger", return_value={"id": "news-draft", "status": "DRAFT"}))
         state = {"reports": [], "news": [], "daily": {seo.Q.today(): {"rep": count, "pub": 0, "draft": 0}}}
         seen = set()
         seo._news_loop(seen, state)
@@ -314,12 +320,14 @@ class NewsGenerationTests(OfflineCase):
     def test_normal_news_is_original_cited_and_draft_despite_live_overrides(self):
         state, seen, model, image, insert = self.run_news()
         insert.assert_called_once()
-        self.assertIs(insert.call_args.kwargs["draft"], True)
-        body = insert.call_args.args[1]
-        policy.validate_article({"title": insert.call_args.args[0], "content": body, "labels": insert.call_args.args[2]})
+        self.assertEqual(insert.call_args.kwargs["isDraft"], "true")
+        self.assertEqual(insert.call_args.kwargs["article_kind"], "standard")
+        payload = insert.call_args.args[2]
+        body = payload["content"]
+        policy.validate_article(payload)
         self.assertIn("المصدر [F1]", body)
         self.assertIn("قراءة Footballcia", body)
-        self.assertTrue(3 <= len(insert.call_args.args[2]) <= 5)
+        self.assertTrue(3 <= len(payload["labels"]) <= 5)
         self.assertEqual(seen, {"key"})
         self.assertEqual(seo.Q.day_counts(state)["draft"], 1)
         self.assertEqual(seo.Q.day_counts(state)["pub"], 0)
@@ -329,7 +337,8 @@ class NewsGenerationTests(OfflineCase):
     def test_forced_news_is_not_a_live_or_quality_exception(self):
         _, _, _, _, insert = self.run_news(forced=True)
         insert.assert_called_once()
-        self.assertIs(insert.call_args.kwargs["draft"], True)
+        self.assertEqual(insert.call_args.kwargs["isDraft"], "true")
+        self.assertEqual(insert.call_args.args[2]["status"], "DRAFT")
 
     def test_short_forced_news_is_held_and_not_consumed_even_with_large_lists(self):
         _, seen, _, image, insert = self.run_news(forced=True, short=True)
@@ -364,17 +373,19 @@ class NewsGenerationTests(OfflineCase):
         image.assert_not_called()
         insert.assert_not_called()
 
-    def test_zero_global_budget_and_local_three_limit_apply_to_forced_news(self):
+    def test_zero_standard_budget_applies_to_forced_ordinary_news(self):
         _, _, model, image, insert = self.run_news(forced=True, budget=0)
         model.assert_not_called()
         image.assert_not_called()
         insert.assert_not_called()
 
-    def test_existing_three_articles_prevent_even_forced_generation(self):
-        _, _, model, image, insert = self.run_news(forced=True, count=3)
-        model.assert_not_called()
-        image.assert_not_called()
-        insert.assert_not_called()
+    def test_legacy_three_articles_do_not_override_typed_budget(self):
+        state, seen, model, image, insert = self.run_news(forced=True, count=3)
+        self.assertEqual(model.call_count, 2)
+        image.assert_called_once()
+        insert.assert_called_once()
+        self.assertEqual(seen, {"key"})
+        self.assertEqual(seo.Q.day_counts(state), {"rep": 3, "pub": 0, "draft": 1})
 
 
 class HeldPreviewTests(OfflineCase):

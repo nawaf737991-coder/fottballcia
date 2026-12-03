@@ -74,7 +74,7 @@ class EgyptAfricaIntegrationTests(unittest.TestCase):
                 patch.dict(os.environ, {'MAX_REPORTS': '6', 'DAILY_REPORTS': '10', 'DAILY_LIVE_TOTAL': '60'}):
             seo_poster.run_reports()
         self.assertEqual(reports.call_args.args[1], [f])
-        self.assertEqual(reports.call_args.args[2], 3)
+        self.assertEqual(reports.call_args.args[2], 6)
 
     def test_next_ahly_fixture_is_not_eligible_for_a_prematch_page_on_december_2(self):
         f = fixture(1647729, 'NS', '2026-12-06T19:00:00+03:00')

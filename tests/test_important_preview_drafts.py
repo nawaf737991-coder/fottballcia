@@ -20,8 +20,8 @@ import important_preview_registry as registry
 NOW = datetime(2026, 12, 3, 12, tzinfo=engine.RUH)
 TITLE = 'الهلال ضد النصر: قراءة قبل المواجهة'
 URL = 'https://www.fottballcia.com/2026/12/preview-100.html'
-REAL_PUBLISH = engine.sb.publish
 REAL_BUDGET = engine.sb.editorial_budget
+EXEMPT_BUDGET = {'remaining': float('inf'), 'limit': None, 'quota_exempt': True}
 
 
 def fixture(fid=100):
@@ -83,8 +83,9 @@ class PreviewDraftTests(unittest.TestCase):
         self.model = self.patch(engine.sb, 'claude', side_effect=AssertionError('No model'))
         self.api = self.patch(engine.sb, 'football', side_effect=self.football)
         self.blogger = self.patch(engine.sb, 'blogger', side_effect=self.blog)
-        self.publish = self.patch(engine.sb, 'publish', side_effect=self.insert)
-        self.budget = self.patch(engine.sb, 'editorial_budget', return_value={'remaining': 3})
+        self.publish = self.patch(engine.sb, 'publish', side_effect=AssertionError('No unclassified publisher'))
+        self.new_post = mock.Mock(side_effect=self.insert)
+        self.budget = self.patch(engine.sb, 'editorial_budget', return_value=EXEMPT_BUDGET.copy())
         self.find = self.patch(engine, 'find_existing', return_value=None)
         self.collect = self.patch(engine.content, 'collect', side_effect=lambda f: {'fixture': f})
         self.render = self.patch(engine.content, 'render_preview', return_value=candidate())
@@ -112,6 +113,11 @@ class PreviewDraftTests(unittest.TestCase):
                 if engine.policy.kickoff(f).date().isoformat() == params.get('date')]
 
     def blog(self, path, method='GET', data=None, **params):
+        if method == 'POST':
+            self.assertEqual(path, '/posts/')
+            self.assertEqual(params, {'isDraft': 'true', 'article_kind': 'important_match_preview'})
+            self.assertEqual(data['status'], 'DRAFT')
+            return self.new_post(data)
         self.assertEqual(method, 'GET', 'No PATCH, publish, revert, DELETE or direct insert')
         self.assertEqual(params.get('view'), 'ADMIN')
         if path == '/posts':
@@ -119,12 +125,12 @@ class PreviewDraftTests(unittest.TestCase):
             return {'items': [copy.deepcopy(p) for p in self.posts.values() if p.get('status') == 'DRAFT']}
         return copy.deepcopy(self.posts[path.rsplit('/', 1)[-1]])
 
-    def insert(self, title, body, labels, draft=True, *, description=None):
-        self.assertTrue(draft)
-        self.assertEqual(title, TITLE)
-        editorial.validate_article({'title': title, 'content': body, 'labels': labels}, description=description)
+    def insert(self, data):
+        self.assertEqual(data['title'], TITLE)
+        self.assertEqual(data['status'], 'DRAFT')
+        editorial.validate_article(data)
         pid = 'post-' + str(len(self.posts) + 1)
-        post = {'id': pid, 'title': title, 'content': body, 'status': 'DRAFT', 'url': URL}
+        post = {**copy.deepcopy(data), 'id': pid, 'url': URL}
         self.posts[pid] = post
         return copy.deepcopy(post)
 
@@ -200,7 +206,7 @@ class PreviewDraftTests(unittest.TestCase):
     def test_prepare_checks_actual_remaining_before_collection_or_media(self):
         self.budget.return_value = {'remaining': 0}
         result = engine.prepare(self.state, NOW)
-        self.budget.assert_called_once_with()
+        self.budget.assert_called_once_with(article_kind='important_match_preview')
         self.collect.assert_not_called()
         self.render.assert_not_called()
         self.image.assert_not_called()
@@ -208,7 +214,7 @@ class PreviewDraftTests(unittest.TestCase):
         self.assertEqual(len(result['skipped']), 1)
 
     def test_bad_or_unavailable_budget_fails_closed_before_expensive_calls(self):
-        for report in ({'remaining': True}, {'remaining': -1}, {'remaining': 4}, {'remaining': '3'}, {}):
+        for report in ({'remaining': True}, {'remaining': -1}, {'remaining': 4.0}, {'remaining': '3'}, {}):
             with self.subTest(report=report):
                 self.budget.return_value = report
                 with self.assertRaises((editorial.PolicyError, KeyError)):
@@ -236,7 +242,7 @@ class PreviewDraftTests(unittest.TestCase):
         self.assertEqual(result['prepared'], [])
         self.assertEqual(len(result['skipped']), 1)
 
-    def test_pending_slots_prevent_overpreparation_and_drafts_freeze_plan(self):
+    def test_finite_pending_slots_fail_closed_but_drafts_no_longer_freeze_top_three(self):
         self.add_pending(101)
         self.budget.return_value = {'remaining': 1}
         result = engine.prepare(self.state, NOW)
@@ -247,13 +253,15 @@ class PreviewDraftTests(unittest.TestCase):
         self.state['plans'][day] = {'fixtures': old}
         self.state['posts']['999'] = {'match_day': day, 'status': 'draft'}
         result = engine.prepare(self.state, NOW, dry=True)
-        self.assertEqual([row['fid'] for row in result['plans'][day]], [200, 201, 202])
+        self.assertEqual([row['fid'] for row in result['plans'][day]], [100, 101])
 
     def test_dry_remains_read_only_without_budget_or_artifacts(self):
         before = copy.deepcopy(self.state)
         result = engine.prepare(self.state, NOW, dry=True)
         self.assertEqual(self.state, before)
-        self.assertEqual(result['total_article_limit'], 3)
+        self.assertIsNone(result['total_article_limit'])
+        self.assertTrue(result['quota_exempt'])
+        self.assertEqual(result['article_kind'], 'important_match_preview')
         self.budget.assert_not_called()
         self.collect.assert_not_called()
         self.image.assert_not_called()
@@ -280,7 +288,8 @@ class PreviewDraftTests(unittest.TestCase):
         self.assertEqual([r['action'] for r in result], ['held', 'draft'])
         self.assertIn('100', self.state['held'])
         self.assertEqual(self.state['posts']['101']['status'], 'draft')
-        self.publish.assert_called_once()
+        self.new_post.assert_called_once()
+        self.publish.assert_not_called()
         self.assertEqual(self.counts, {'pub': 8, 'draft': 3, 'rep': 1})
 
     def test_repeated_padding_and_embeds_cannot_pass_pending_gate(self):
@@ -296,8 +305,9 @@ class PreviewDraftTests(unittest.TestCase):
         item = self.add_pending()
         result = engine.publish_pending(self.state, NOW)
         self.assertEqual(result, [{'fid': '100', 'action': 'draft', 'post_id': 'post-1'}])
-        self.publish.assert_called_once_with(TITLE, item['body'], item['labels'], draft=True,
-                                             description=item['description'])
+        self.new_post.assert_called_once_with({'title': TITLE, 'content': item['body'],
+                                               'labels': item['labels'], 'status': 'DRAFT'})
+        self.publish.assert_not_called()
         record = self.state['posts']['100']
         self.assertEqual(record['status'], 'draft')
         self.assertEqual(record['creation_status'], 'DRAFT')
@@ -309,7 +319,7 @@ class PreviewDraftTests(unittest.TestCase):
         self.assertEqual(engine.update_owned(self.state, NOW + timedelta(hours=13)), [])
         self.reports.assert_not_called()
         engine.publish_pending(self.state, NOW)
-        self.publish.assert_called_once()
+        self.new_post.assert_called_once()
         receipt = json.loads((self.artifacts / 'receipt-100.json').read_text())
         self.assertEqual(receipt['post_id'], 'post-1')
         self.assertEqual(receipt['creation_status'], 'DRAFT')
@@ -326,21 +336,22 @@ class PreviewDraftTests(unittest.TestCase):
 
     def test_guard_quota_race_does_not_create_receipt_or_repeat_insert(self):
         self.add_pending()
-        self.publish.side_effect = editorial.QuotaExceeded('Shared daily quota used by another writer')
+        self.new_post.side_effect = editorial.QuotaExceeded('Shared daily quota used by another writer')
         with self.assertRaises(editorial.QuotaExceeded):
             engine.publish_pending(self.state, NOW)
         self.assertEqual(self.state['posts'], {})
         self.assertIn('100', self.state['pending'])
-        self.publish.assert_called_once()
+        self.new_post.assert_called_once()
         self.assertFalse((self.artifacts / 'receipt-100.json').exists())
 
-    def test_three_existing_drafts_count_for_local_fixture_day(self):
+    def test_three_existing_drafts_do_not_cap_exempt_fixture_day(self):
         item = self.add_pending()
         for fid in ('101', '102', '103'):
             self.state['posts'][fid] = {'match_day': item['match_day'], 'status': 'draft'}
         result = engine.publish_pending(self.state, NOW)
-        self.assertEqual(result[0]['action'], 'three-important-previews-already-exist')
-        self.public_image.assert_not_called()
+        self.assertEqual(result[0]['action'], 'draft')
+        self.public_image.assert_called_once()
+        self.new_post.assert_called_once()
         self.publish.assert_not_called()
 
     def test_existing_live_draft_scheduled_owned_or_foreign_never_modified(self):
@@ -363,7 +374,11 @@ class PreviewDraftTests(unittest.TestCase):
     def test_unverified_insert_receipt_survives_and_resumes_after_window(self):
         self.add_pending()
         real_blog = self.blogger.side_effect
-        self.blogger.side_effect = RuntimeError('interrupted authenticated GET')
+        def interrupt_verification(path, method='GET', data=None, **params):
+            if method == 'POST':
+                return real_blog(path, method, data, **params)
+            raise RuntimeError('interrupted authenticated GET')
+        self.blogger.side_effect = interrupt_verification
         with self.assertRaisesRegex(RuntimeError, 'interrupted'):
             engine.publish_pending(self.state, NOW)
         persisted = json.loads(registry.STATE.read_text())
@@ -375,7 +390,7 @@ class PreviewDraftTests(unittest.TestCase):
         self.public_image.reset_mock()
         result = engine.publish_pending(persisted, NOW + timedelta(hours=13))
         self.assertEqual(result[0]['action'], 'draft')
-        self.publish.assert_called_once()
+        self.new_post.assert_called_once()
         self.public_image.assert_not_called()
         self.assertEqual(persisted['posts']['100']['status'], 'draft')
         self.assertEqual(self.counts['draft'], 3)
@@ -385,13 +400,14 @@ class PreviewDraftTests(unittest.TestCase):
             with self.subTest(status=status):
                 self.state = {'plans': {}, 'posts': {}, 'pending': {}}
                 self.add_pending()
-                self.publish.side_effect = None
-                self.publish.return_value = {'id': 'unexpected', 'status': status, 'url': URL}
+                self.new_post.side_effect = None
+                self.new_post.return_value = {'id': 'unexpected', 'status': status, 'url': URL}
                 with self.assertRaisesRegex(RuntimeError, 'explicitly confirm DRAFT'):
                     engine.publish_pending(self.state, NOW)
                 self.assertEqual(self.state['posts']['100']['status'], 'inserted')
                 self.assertEqual(self.state['posts']['100']['creation_status'], 'DRAFT')
-        self.blogger.assert_not_called()
+        self.assertTrue(all(c.args[1] == 'POST' for c in self.blogger.call_args_list))
+        self.publish.assert_not_called()
         self.assertEqual(self.counts['pub'], 8)
 
     def test_verify_requires_explicit_draft_get_and_authenticated_draft_listing(self):
@@ -497,8 +513,8 @@ class PreviewDraftTests(unittest.TestCase):
             return copy.deepcopy(post)
         self.patch(engine.sb, '_blogger_request', side_effect=transport)
         self.patch(engine.sb, 'env', side_effect=lambda name: 'offline-blog' if name == 'BLOGGER_BLOG_ID' else None)
-        self.publish.side_effect = REAL_PUBLISH
-        # Keep the fake ADMIN reads but route REAL_PUBLISH's POST into the real
+        self.patch(editorial, '_now', side_effect=lambda value=None: value or NOW)
+        # Keep the fake ADMIN reads but route the explicitly classified POST into the real
         # Blogger guard. No external transport or credentials are ever used.
         real_blogger = REAL_BLOGGER
         self.blogger.side_effect = lambda path, method='GET', data=None, **query: (
@@ -513,6 +529,7 @@ class PreviewDraftTests(unittest.TestCase):
         ledger = json.loads((self.root / 'data/editorial_draft_ledger.json').read_text())
         self.assertEqual(ledger['entries'][0]['state'], 'succeeded')
         self.assertEqual(ledger['entries'][0]['post_id'], 'guarded')
+        self.assertEqual(ledger['entries'][0]['article_kind'], 'important_match_preview')
         self.assertEqual(self.counts['pub'], 8)
         self.network.assert_not_called()
         self.model.assert_not_called()

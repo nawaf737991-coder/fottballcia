@@ -93,7 +93,7 @@ def slug_words(text, n=8):
     words = [w for w in words if w not in stop and (len(w) > 1 or w.isdigit())][:n]
     return " ".join(words) if len(words) >= 2 else ""
 _last = {}
-def publish(title, content, labels, slug="", draft=None, *, description=None):
+def publish(title, content, labels, slug="", draft=None, *, description=None, article_kind="standard"):
     # New posts only: validate before DRY or any Blogger call. Never migrate old posts.
     title, content, desc = prepare_content(title, content, description)
     if len(desc) > 150:
@@ -112,7 +112,9 @@ def publish(title, content, labels, slug="", draft=None, *, description=None):
     # A permalink is never worth a transient LIVE article. Blogger may choose the
     # eventual slug on manual publication: insert the final title as DRAFT only.
     # No title PATCH, publish action or /revert is needed, even for English slugs.
-    post = sb.publish(title, content, labels, draft=True)
+    post = sb.blogger("/posts/", "POST",
+                      {"title": title, "content": content, "labels": labels, "status": "DRAFT"},
+                      isDraft="true", article_kind=article_kind)
     _last["post"] = post
     print("حُفظت مسودة للمراجعة:", title, post.get("url", ""))
 
@@ -551,13 +553,24 @@ def source_links(sources):
     return " · ".join(links)
 
 
-def remaining_articles():
+ORDINARY_DAILY_LIMIT = 10
+EXEMPT_ARTICLE_KINDS = frozenset({"important_match_report", "important_match_preview", "important_news"})
+
+
+def remaining_articles(kind="standard"):
     """Verified sports_bot contract; advisory only, insertion reserves again."""
+    if kind not in EXEMPT_ARTICLE_KINDS and kind != "standard":
+        raise ValueError("نوع مقال غير معروف؛ حُجب التوليد")
     if DRY or os.environ.get("REPORT_DRY") == "1":
-        return 3  # Local inspection never consumes or reconciles a real ledger.
-    report = sb.editorial_budget()
+        # Local inspection never consumes or reconciles a real ledger.
+        return float("inf") if kind in EXEMPT_ARTICLE_KINDS else ORDINARY_DAILY_LIMIT
+    report = sb.editorial_budget(article_kind=kind)
     remaining = report["remaining"]
-    if type(remaining) is not int or not 0 <= remaining <= 3:
+    if (kind in EXEMPT_ARTICLE_KINDS and remaining == float("inf")
+            and report.get("quota_exempt") is True and report.get("limit") is None):
+        return remaining
+    # A finite lower budget remains a conservative compatibility response.
+    if type(remaining) is not int or not 0 <= remaining <= ORDINARY_DAILY_LIMIT:
         raise ValueError("استجابة حصة مشتركة غير صالحة؛ حُجب التوليد")
     return remaining
 
@@ -1045,16 +1058,9 @@ def report_reasons(f):
 def run_reports():
     st = load()
     done = {str(fid) for fid in st["reports"]}
-    dc = Q.day_counts(st)
-    # This local counter can only narrow the shared low-level all-source limit.
-    cap = min(3, max(0, int(os.environ.get("DAILY_REPORTS", "3"))))
-    limit = min(max(0, int(os.environ.get("MAX_REPORTS", "1"))), cap - dc["rep"],
-                3 - sum(dc.get(key, 0) for key in ("rep", "pub", "draft")))
-    if limit <= 0:
-        print("اكتملت حصة تقارير اليوم")
-        return
-    made = 0
-    fails = 0
+    # A bounded batch is not a daily quota: fresh FT reports remain eligible even
+    # after ten ordinary drafts, or any number of earlier important reports.
+    limit = max(1, int(os.environ.get("MAX_REPORTS", "1")))
     now = datetime.now(sb.TZ)
     cands = []
     for d in (now, now - timedelta(days=1)):
@@ -1151,8 +1157,8 @@ def _reports_loop(st, cands, limit, pages=None):
                                          "https://v3.football.api-sports.io/standings?" + urllib.parse.urlencode(
                                              {"league": league["id"], "season": league["season"]})})
             league_ar = LEAGUES.get(league.get("id")) or _ar_name(league.get("name") or "كرة القدم")
-            if remaining_articles() <= 0:
-                print("اكتملت حصة 3 مقالات لجميع المصادر؛ لا توليد إضافي", flush=True)
+            if remaining_articles("important_match_report") <= 0:
+                print("ميزانية التقارير المهمة غير متاحة؛ نؤجل التوليد", flush=True)
                 break
             raw = sb.claude(
                 ANALYSIS_BRIEF +
@@ -1264,7 +1270,8 @@ def _reports_loop(st, cands, limit, pages=None):
                 continue
             big = th.get("name") in Q.BIG_TEAMS_API and ta.get("name") in Q.BIG_TEAMS_API
             publish(title, body, ["تقارير المباريات", league_ar] + (["أخبار مهمة"] if big else [])
-                    + clean_tags([home_ar, away_ar]), slug=slug, draft=True)
+                    + clean_tags([home_ar, away_ar]), slug=slug, draft=True,
+                    article_kind="important_match_report")
             st["reports"].append(fid)
             print("حُفظ تقرير جديد كمسودة للمراجعة:", title, (_last.get("post") or {}).get("url"), flush=True)
             if pg:
@@ -1367,7 +1374,7 @@ def ai_dup(title, intro, titles):
         print("تعذر فحص التكرار بالذكاء الاصطناعي", e)
         return False
 def _forced(urls):
-    """Manual candidates still obey every quality gate and the shared daily cap."""
+    """Manual candidates obey the same classification, quota and quality gates."""
     items = {}
     for feed in sb.NEWS_FEEDS:
         try:
@@ -1382,8 +1389,29 @@ def _forced(urls):
         it = items.get(Q.norm_link(u))
         title = (it.findtext("title") if it is not None else "") or u
         desc = re.sub(r"<[^>]+>", "", (it.findtext("description") if it is not None else "") or "").strip()
-        out.append((9, u, hashlib.md5(Q.norm_link(u).encode()).hexdigest(), title, desc))
+        out.append((Q.news_score(title, desc), u, hashlib.md5(Q.norm_link(u).encode()).hexdigest(), title, desc))
     return out
+
+
+IMPORTANT_NEWS_SCORE = 3  # Existing editorial importance threshold, not the RSS admission score of 1.
+
+
+def news_article_kind(title, desc=""):
+    """Classify source metadata BEFORE generation, never model flags or labels.
+
+    Reuse Q's >=3 importance threshold plus its concrete BUZZ event signals.
+    Generic club mentions and matchday/speculation packages are not exemptions;
+    the full evidence, originality, duplicate and rights gates still run below.
+    Manual URLs receive no synthetic score boost.
+    """
+    text = f"{title} {desc}"
+    if (not Q.is_women(text) and not Q.MATCHDAY_RE.search(text)
+            and Q.news_score(title, desc) >= IMPORTANT_NEWS_SCORE
+            and Q.BUZZ_RE.search(text)):
+        return "important_news"
+    return "standard"
+
+
 def _pending_important(st):
     """حجز التقارير للمباريات الكبرى اليوم فقط، لا لمجرد وجود صفحة أو فريق كبير."""
     try:
@@ -1415,17 +1443,14 @@ def _news_loop(seen, st):
     from news_match_gate import FixtureNewsGate, score_in_title
     fixture_gate = FixtureNewsGate()
     made = 0
+    made_by_kind = {"standard": 0, "important_news": 0}
+    ordinary_attempts = 0
     dc = Q.day_counts(st)
-    available = max(0, 3 - sum(dc.get(key, 0) for key in ("rep", "pub", "draft")))
-    if not available:
-        print("اكتملت الحصة المحلية؛ كل المصادر تخضع أيضًا لحراسة 3 مسودات يوميًا", flush=True)
-        return
-    available = min(available, remaining_articles())
-    if not available:
-        print("اكتملت حصة 3 مقالات المشتركة؛ لا توليد أخبار", flush=True)
-        return
-    print(f"مرشحو مسودات الأخبار المتاحون محليًا: {available}؛ لا نشر حي", flush=True)
-    per_run = min(available, max(0, int(os.environ.get("MAX_NEWS", "1"))))
+    per_run = max(0, int(os.environ.get("MAX_NEWS", "1")))
+    run_limits = {"standard": min(ORDINARY_DAILY_LIMIT, per_run),
+                  "important_news": max(1, per_run)}
+    # Legacy rep/pub/draft counters are telemetry, never a quota for exemptions.
+    # Do not return on a full standard budget: later candidates may be important.
     recent = st.setdefault("titles", [])
     force = [u.strip() for u in os.environ.get("FORCE_URLS", "").split() if u.strip()]
     cands = _forced(force) if force else _collect(seen, recent)
@@ -1434,15 +1459,32 @@ def _news_loop(seen, st):
     mine = [t for t, ts in st.get("ar_titles", []) if time.time() - ts < 3 * 86400]
     on_site += mine
     for sc, link, key, title, desc in cands:
-        if made >= min(available, len(force) if force else per_run):
-            break
         want_draft = True
         if True:
             try:
+                if (key in seen or hashlib.md5(Q.norm_link(link).encode()).hexdigest() in seen
+                        or hashlib.md5(link.encode()).hexdigest() in seen or Q.is_dup(title, recent)):
+                    print("تخطي مرشح مكرر؛ الرابط القسري ليس استثناءً", flush=True)
+                    continue
                 if Q.is_women(title, desc, link):
                     print("تخطي محتوى نسائي؛ الروابط القسرية ليست استثناءً", flush=True)
                     continue
+                if not _https_source(link):
+                    print("تخطي مصدر بلا HTTPS موثق", flush=True)
+                    continue
+                article_kind = news_article_kind(title, desc)
+                attempted = ordinary_attempts if article_kind == "standard" else made_by_kind[article_kind]
+                if attempted >= run_limits[article_kind]:
+                    continue  # Keep scanning: an ordinary batch cannot starve important news.
+                if remaining_articles(article_kind) <= 0:
+                    print("اكتملت حصة المرشح العادي؛ نتابع فحص الأخبار المهمة", flush=True)
+                    continue
+                if article_kind == "standard":
+                    ordinary_attempts += 1
                 src = source_text(link, 7000)
+                if Q.is_women(src):
+                    print("تخطي مصدر عن كرة القدم النسائية", flush=True)
+                    continue
                 if len(src or "") < 900:
                     print("تخطي خبر بمصدر قصير:", title, flush=True)
                     continue
@@ -1504,7 +1546,7 @@ def _news_loop(seen, st):
                     continue
                 if str(data.get("confirmed", "")).strip().startswith("لا") and not re.search(r"تقارير|تقرير|أنباء|مصادر", data["title"]):
                     data["title"] = "تقارير: " + data["title"].strip()
-                important = sc >= 3 or str(data.get("important", "")).strip().startswith("نعم")
+                important = article_kind == "important_news"
                 fixture_meta = {k: data.get(k) for k in ("category", "article_type", "teams_en")}
                 for k in ("talk_today", "category", "confirmed", "important", "article_type"):
                     data.pop(k, None)
@@ -1579,7 +1621,7 @@ def _news_loop(seen, st):
                 if not fixture_gate.allow(fixture_meta, title, desc):
                     print("تخطي خبر مباراة لم يعد مؤهلًا عند النشر:", ar_title, flush=True)
                     continue
-                publish(ar_title, body, labels, slug=slug, draft=want_draft)
+                publish(ar_title, body, labels, slug=slug, draft=want_draft, article_kind=article_kind)
                 seen.add(key)
                 dc["draft"] += 1
                 on_site.append(ar_title)
@@ -1588,6 +1630,7 @@ def _news_loop(seen, st):
                 recent.append(title)
                 del recent[:-300]
                 made += 1
+                made_by_kind[article_kind] += 1
             except Exception as e:
                 check_billing(e)
                 print("فشل خبر", why(e), flush=True)

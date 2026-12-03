@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draft-only important-match candidates; existing articles remain untouched.
 
-prepare persists the top three and prepares only the 12-hour candidate window.
+prepare persists eligible fixtures and prepares only the 12-hour candidate window.
 apply inserts new DRAFTs only, retaining authenticated verification receipts.
 Legacy published previews retain their separately owned match-tracking updates.
 """
@@ -30,6 +30,7 @@ ARTIFACTS = ROOT / 'artifacts/important-previews'
 SITE = 'https://www.fottballcia.com'
 WINDOW = timedelta(minutes=45)
 LIVE = {'1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE', 'INT'}
+ARTICLE_KIND = 'important_match_preview'
 
 
 def write_json(path, value):
@@ -44,20 +45,78 @@ def save(state):
     write_json(registry.STATE, state)
 
 
-def remaining_budget():
-    """Advisory only: sports_bot reserves/rechecks the shared quota at insertion."""
-    remaining = sb.editorial_budget()['remaining']
-    if type(remaining) is not int or not 0 <= remaining <= 3:
-        raise editorial.PolicyError('Invalid shared editorial budget; no expensive work allowed')
+def _new_draft_budget():
+    """Advisory only; the shared insert boundary owns the exemption and guard."""
+    budget = sb.editorial_budget(article_kind=ARTICLE_KIND)
+    remaining = budget['remaining']
+    if budget.get('quota_exempt') is True:
+        if type(remaining) is not float or remaining != float('inf') or budget.get('limit', False) is not None:
+            raise editorial.PolicyError('Invalid exempt editorial budget; no expensive work allowed')
+        return remaining
+    # Finite reports remain fail-closed, without encoding an obsolete limit of 3.
+    limit = budget.get('limit', remaining)
+    if type(remaining) is not int or type(limit) is not int or not 0 <= remaining <= limit:
+        raise editorial.PolicyError('Invalid editorial budget; no expensive work allowed')
     return remaining
+
+
+def _generator_version():
+    """Content-owner source fingerprint; no imports, model or provider work."""
+    root = Path(content.__file__).resolve().parent
+    digest = hashlib.sha256()
+    for name in ('important_preview_content.py', 'important_preview_analysis.py'):
+        path = root / name
+        digest.update(name.encode('utf-8'))
+        digest.update(path.read_bytes() if path.is_file() else b'<absent>')
+    return 'sha256:' + digest.hexdigest()
+
+
+def _retry_content_hold(state, f, version):
+    """Only a changed generator may retry a content hold with matching identity.
+
+    Receipt/pending dedup and all fresh timing, evidence, review and image gates
+    remain in prepare(). A saved attempt also prevents crash-loop regeneration.
+    """
+    fid = str(f['fixture']['id'])
+    held = state.get('held', {}).get(fid)
+    if not isinstance(held, dict) or held.get('status') not in {'held', 'held_content_review'}:
+        return False
+    if any(held.get(key) != value for key, value in registry.identity(f).items()):
+        return False
+    reasons = held.get('reasons', [])
+    if not isinstance(reasons, list) or any(not isinstance(reason, str) for reason in reasons):
+        return False
+    content_hold = held.get('status') == 'held_content_review' or any(
+        token in reason.lower() for reason in reasons for token in (
+            'held_content_review', 'insufficient-original-analysis', 'insufficient-content',
+            'insufficient_content', 'short-original-analysis',
+            'fewer than 600', 'at least 600 original prose words'))
+    attempt = state.get('generation_attempts', {}).get(fid, {})
+    return bool(content_hold and held.get('generator_version') != version
+                and attempt.get('generator_version') != version)
+
+
+def _record_generation_attempt(state, f, facts, version, now):
+    """Persist the attempt BEFORE generation; store only a hash of its facts."""
+    attempt = {**registry.identity(f), 'generator_version': version,
+               'facts_sha256': hashlib.sha256(json.dumps(
+                   facts, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest(),
+               'attempted_at': now.isoformat()}
+    state.setdefault('generation_attempts', {})[str(f['fixture']['id'])] = attempt
+    save(state)
+    return attempt
 
 
 def hold_candidate(state, f, candidate, reasons, now, *, source):
     """Keep inspectable editorial work locally, never a pending insert or live URL."""
     fid = str(f['fixture']['id'])
+    attempt = state.get('generation_attempts', {}).get(fid)
     held = {**registry.identity(f), 'fixture': fixture_copy(f), 'status': 'held',
             'candidate': fixture_copy(candidate), 'reasons': list(reasons),
-            'held_at': now.isoformat(), 'source': source}
+            'held_at': now.isoformat(), 'source': source,
+            'generator_version': attempt['generator_version'] if attempt else _generator_version()}
+    if attempt:
+        held['generation_attempt'] = fixture_copy(attempt)
     state.setdefault('held', {})[fid] = held
     state['pending'].pop(fid, None)
     write_json(ARTIFACTS / ('held-' + fid + '.json'), held)
@@ -203,25 +262,26 @@ def find_existing(f):
 
 
 def prepare(state, now, *, dry=False):
-    summary = {'mode': 'dry' if dry else 'prepare', 'plans': {}, 'prepared': [], 'held': [], 'skipped': [], 'total_article_limit': 3}
+    summary = {'mode': 'dry' if dry else 'prepare', 'plans': {}, 'prepared': [], 'held': [], 'skipped': [],
+               'total_article_limit': None, 'limit': None, 'article_kind': ARTICLE_KIND, 'quota_exempt': True}
     if dry:
         state = fixture_copy(state)
+    generator_version = _generator_version()
     for day in (now.date(), (now + timedelta(days=1)).date()):
         key = day.isoformat()
         fixtures = sb.football('fixtures', date=key, timezone='Asia/Riyadh')
         selected = policy.select_day(fixtures, day)
-        prior = state['plans'].get(key) or {}
-        active = [record for record in state['posts'].values() if record.get('match_day') == key and record.get('status') in {'inserted', 'draft', 'published'}]
-        if active and prior.get('fixtures'):
-            selected = prior['fixtures']  # No fourth fixture after the first insertion.
-        else:
-            state['plans'][key] = {'fixtures': selected, 'selected_at': now.isoformat()}
+        # A previous top-3 plan cannot freeze out newly eligible fixtures. The
+        # per-fixture posts/pending/held receipts below still enforce once-only.
+        state['plans'][key] = {'fixtures': selected, 'selected_at': now.isoformat()}
         summary['plans'][key] = [{'fid': f['fixture']['id'], 'home': f['teams']['home']['name'], 'away': f['teams']['away']['name'],
                                 'kickoff': policy.kickoff(f).isoformat(), 'reasons': policy.important_reasons(f),
                                 'publish_at': (policy.kickoff(f) - timedelta(hours=12)).isoformat()} for f in selected]
         for f in selected:
             fid = str(f['fixture']['id'])
-            if not due(f, now) or fid in state['posts'] or fid in state['pending'] or fid in state.get('held', {}):
+            if not due(f, now) or fid in state['posts'] or fid in state['pending']:
+                continue
+            if fid in state.get('held', {}) and not _retry_content_hold(state, f, generator_version):
                 continue
             if legacy_preview(f):
                 summary['skipped'].append({'fid': fid, 'reason': 'existing-preview-preserved'})
@@ -229,7 +289,7 @@ def prepare(state, now, *, dry=False):
             if dry:
                 summary['prepared'].append({'fid': fid, 'action': 'would-prepare'})
                 continue
-            if remaining_budget() <= len(state['pending']):
+            if _new_draft_budget() <= len(state['pending']):
                 summary['skipped'].append({'fid': fid, 'reason': 'shared-daily-budget-unavailable-or-pending'})
                 continue
             fresh = sb.football('fixtures', id=int(fid))
@@ -241,6 +301,7 @@ def prepare(state, now, *, dry=False):
                 summary['skipped'].append({'fid': fid, 'reason': 'existing-Blogger-preview-preserved'})
                 continue
             facts = content.collect(f)
+            attempt = _record_generation_attempt(state, f, facts, generator_version, now)
             try:
                 prepared = content.render_preview(facts, policy.important_reasons(f), now)
             except content.PreviewPolicyBlocked as blocked:
@@ -252,7 +313,7 @@ def prepare(state, now, *, dry=False):
             except editorial.PolicyError as blocked:
                 summary['held'].append(hold_candidate(state, f, prepared, [str(blocked)], now, source='prepare-validation'))
                 continue
-            if remaining_budget() <= len(state['pending']):
+            if _new_draft_budget() <= len(state['pending']):
                 summary['skipped'].append({'fid': fid, 'reason': 'shared-daily-budget-unavailable-or-pending'})
                 continue
             slug = _slug(f)
@@ -273,13 +334,14 @@ def prepare(state, now, *, dry=False):
                     'description': description, 'slug': slug, 'image': image, 'image_sha256': image_evidence(image),
                     'home_ar': prepared['home_ar'], 'away_ar': prepared['away_ar'], 'league_ar': prepared['league_ar'],
                     'labels': labels,
-                    'prepared_at': now.isoformat(), 'match_day': key}
+                    'prepared_at': now.isoformat(), 'match_day': key, 'generation_attempt': fixture_copy(attempt)}
             try:
                 validate_candidate(item)
             except editorial.PolicyError as blocked:
                 summary['held'].append(hold_candidate(state, f, item, [str(blocked)], now, source='wrapped-validation'))
                 continue
             state['pending'][fid] = item
+            state.get('held', {}).pop(fid, None)
             save(state)  # Prepared image and article are retained before any Blogger insert.
             ARTIFACTS.mkdir(parents=True, exist_ok=True)
             (ARTIFACTS / ('preview-' + fid + '.html')).write_text(full, encoding='utf-8')
@@ -376,24 +438,21 @@ def publish_pending(state, now):
                 del state['pending'][fid]
                 save(state)
                 continue
-            day_posts = [r for r in state['posts'].values() if r.get('match_day') == item['match_day']
-                         and r.get('status') in {'inserted', 'draft', 'published'}]
-            if len(day_posts) >= 3:
-                results.append({'fid': fid, 'action': 'three-important-previews-already-exist'})
-                continue
             if find_existing(fresh[0]):
                 results.append({'fid': fid, 'action': 'existing-live-draft-or-scheduled-preview-preserved'})
                 del state['pending'][fid]
                 save(state)
                 continue
-            if remaining_budget() <= 0:
+            if _new_draft_budget() <= 0:
                 results.append({'fid': fid, 'action': 'shared-daily-budget-exhausted'})
                 continue
             verify_public_image(item)
             # Final Arabic title in the single draft insert: no transient LIVE,
             # English-slug insert, title PATCH, publish or revert operation.
-            created = sb.publish(item['title'], item['body'], item['labels'], draft=True,
-                                 description=item.get('description'))
+            created = sb.blogger('/posts/', 'POST',
+                                 {'title': item['title'], 'content': item['body'],
+                                  'labels': item['labels'], 'status': 'DRAFT'},
+                                 isDraft='true', article_kind=ARTICLE_KIND)
             state['posts'][fid] = {**registry.identity(item['fixture']), 'owner': registry.OWNER, 'status': 'inserted',
                                    'post_id': str(created['id']), 'url': created.get('url', ''), 'match_day': item['match_day'],
                                    'creation_status': 'DRAFT', 'inserted_at': now.isoformat(),
@@ -515,7 +574,7 @@ def run(mode, now=None):
         summary = prepare(state, now, dry=mode == 'dry')
     else:
         summary = {'mode': mode, 'drafts': publish_pending(state, now), 'updates': update_owned(state, now),
-                   'total_article_limit': 3}
+                   'total_article_limit': None, 'limit': None, 'article_kind': ARTICLE_KIND, 'quota_exempt': True}
     write_json(ARTIFACTS / ('summary-' + mode + '.json'), summary)
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     return summary

@@ -14,7 +14,8 @@
   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / GOOGLE_REFRESH_TOKEN   لصلاحية النشر على بلوقر
 اختياري:
   جميع المقالات الجديدة مسودات دائمًا؛ متغيرات النشر القديمة لا تتجاوز السياسة.
-  الحد المشترك 3 مقالات جديدة في يوم الرياض، و600 كلمة نثرية أصلية على الأقل.
+  الحد المشترك 10 مسودات عادية في يوم الرياض؛ المقالات المهمة مستثناة من العدد فقط.
+  جميع الأنواع تحتاج إلى 600 كلمة نثرية أصلية على الأقل وبقية فحوص الجودة.
 """
 import hashlib
 import html
@@ -226,14 +227,15 @@ def blogger_token():
     return _token["t"]
 
 
-def blogger(path, method="GET", data=None, **params):
+def blogger(path, method="GET", data=None, *, article_kind="standard", **params):
     create = editorial.guard_operation(path, method, data, params)
+    editorial.validate_article_kind(article_kind)
     if create:
         # Validate BEFORE even reading credentials or listing posts. Caller flags
         # (SEO_DRAFT=0, draft=False, isDraft=false, status=LIVE) cannot make it live.
         payload, query = editorial.prepare_new_post(data, params)
         return editorial.insert_draft(
-            payload, query, blog_id=env("BLOGGER_BLOG_ID"),
+            payload, query, blog_id=env("BLOGGER_BLOG_ID"), article_kind=article_kind,
             list_page=lambda **query: _blogger_request("/posts", **query),
             insert=lambda payload, query: _blogger_request("/posts", "POST", payload, **query),
         )
@@ -252,15 +254,18 @@ def _blogger_request(path, method="GET", data=None, **params):
     )
 
 
-def editorial_budget():
+def editorial_budget(*, article_kind="standard"):
     """Higher engines: inspect remaining shared slots before expensive work.
 
     This is advisory; publish()/blogger() rechecks under a durable reservation.
-    A missing creation timestamp or incomplete API pagination raises, never opens
-    the gate. Persist data/editorial_draft_ledger.json in every writer workflow.
+    Standard drafts require proven creation bounds. Important kinds bypass only
+    quota and report numeric infinity, not a JSON-safe budget. All kinds require
+    complete API pagination. Persist the ledger in every writer workflow.
     """
+    editorial.validate_article_kind(article_kind)
     return editorial.remaining_budget(
-        lambda **query: _blogger_request("/posts", **query), blog_id=env("BLOGGER_BLOG_ID"))
+        lambda **query: _blogger_request("/posts", **query), blog_id=env("BLOGGER_BLOG_ID"),
+        article_kind=article_kind)
 
 
 def publish(title, content, labels, draft=True, *, description=None):

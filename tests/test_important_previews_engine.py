@@ -86,7 +86,8 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         self.publish = self.patch(engine.sb, "publish", side_effect=AssertionError("No real publication"))
         self.patch(engine.sb, "http", side_effect=AssertionError("No real HTTP"))
         self.patch(engine.sb, "claude", side_effect=AssertionError("No real LLM"))
-        self.budget = self.patch(engine.sb, "editorial_budget", return_value={"remaining": 3})
+        self.budget = self.patch(engine.sb, "editorial_budget", return_value={
+            "remaining": float("inf"), "limit": None, "quota_exempt": True})
         self.patch(engine, "urlopen", side_effect=AssertionError("No real image/X network"))
         self.image = self.patch(engine.sp, "match_image", side_effect=AssertionError("No real media"))
         self.collect = self.patch(engine.content, "collect", side_effect=AssertionError("No real facts collection"))
@@ -154,7 +155,10 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         before = copy.deepcopy(self.state)
         result = engine.prepare(self.state, NOW, dry=True)
         self.assertEqual(result["prepared"], [{"fid": "100", "action": "would-prepare"}])
-        self.assertEqual(result["total_article_limit"], 3)
+        self.assertIsNone(result["total_article_limit"])
+        self.assertIsNone(result["limit"])
+        self.assertEqual(result["article_kind"], "important_match_preview")
+        self.assertTrue(result["quota_exempt"])
         self.assertEqual(self.state, before)
         saver.assert_not_called()
         writer.assert_not_called()
@@ -166,30 +170,67 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         self.old_reports.assert_not_called()
         self.seo_save.assert_not_called()
 
-    def test_top_three_plan_freezes_after_inserted_or_published_receipt(self):
+    def test_all_eligible_plan_includes_new_fixtures_after_inserted_or_published_receipt(self):
         original = [fixture(i) for i in (100, 101, 102)]
-        revised = [fixture(i) for i in (200, 201, 202, 203)]
+        revised = original + [fixture(i) for i in (200, 201, 202, 203)]
         self.api.side_effect = lambda path, **kw: revised if kw.get("date") == "2026-12-03" else []
         for status in ("inserted", "published"):
             with self.subTest(status=status):
                 state = {"plans": {"2026-12-03": {"fixtures": original}},
                          "posts": {"100": record(self.f, status=status)}, "pending": {}}
+                before = copy.deepcopy(state)
                 result = engine.prepare(state, NOW, dry=True)
-                self.assertEqual([r["fid"] for r in result["plans"]["2026-12-03"]], [100, 101, 102])
-                self.assertEqual(state["plans"]["2026-12-03"]["fixtures"], original)
+                self.assertEqual([r["fid"] for r in result["plans"]["2026-12-03"]],
+                                 [100, 101, 102, 200, 201, 202, 203])
+                self.assertEqual(result["prepared"], [
+                    {"fid": str(fid), "action": "would-prepare"}
+                    for fid in (101, 102, 200, 201, 202, 203)])
+                self.assertEqual(state, before, "Dry planning must preserve receipts and stored plans")
         fresh = {"plans": {}, "posts": {}, "pending": {}}
-        self.assertEqual(len(engine.prepare(fresh, NOW, dry=True)["plans"]["2026-12-03"]), 3)
+        self.assertEqual(len(engine.prepare(fresh, NOW, dry=True)["plans"]["2026-12-03"]), 7)
 
-    def test_three_new_previews_per_fixture_day_no_fourth_and_old_drafts_unchanged(self):
-        self.add_pending()
+    def test_fourth_preview_is_inserted_as_exempt_draft_and_old_drafts_unchanged(self):
+        item = self.add_pending()
         self.state["posts"] = {str(i): record(fixture(i), status="inserted" if i == 101 else "published") for i in (101, 102, 103)}
+        old_posts = copy.deepcopy(self.state["posts"])
         old = self.write("data/seo_state.json", {"drafts": [{"id": str(i)} for i in range(3)]})
         original = old.read_bytes()
+        verify_image = self.patch(engine, "verify_public_image")
+        self.seo_save.side_effect = None
+        counts = {"pub": 10, "rep": 0, "draft": 3}
+        self.patch(engine.sp.Q, "day_counts", return_value=counts)
+        post = {"id": "post-100", "title": TITLE, "content": item["body"], "status": "DRAFT"}
+        inserted = False
+
+        def blogger(path, method="GET", data=None, **kw):
+            nonlocal inserted
+            if method == "POST":
+                self.assertFalse(inserted, "Only one new draft may be inserted")
+                self.assertEqual((path, data, kw), ("/posts/", {
+                    "title": TITLE, "content": item["body"], "labels": item["labels"], "status": "DRAFT"
+                }, {"isDraft": "true", "article_kind": "important_match_preview"}))
+                inserted = True
+                return copy.deepcopy(post)
+            self.assertEqual(method, "GET", "Old drafts must never be patched or published")
+            self.assertEqual(kw["view"], "ADMIN")
+            if path == "/posts":
+                return {"items": [copy.deepcopy(post)] if inserted and kw["status"] == "draft" else []}
+            self.assertEqual(path, "/posts/post-100")
+            return copy.deepcopy(post)
+
+        self.blogger.side_effect = blogger
         result = engine.publish_pending(self.state, NOW)
-        self.assertEqual(result, [{"fid": "100", "action": "three-important-previews-already-exist"}])
-        self.assertIn("100", self.state["pending"])
+        self.assertEqual(result, [{"fid": "100", "action": "draft", "post_id": "post-100"}])
+        self.assertEqual(self.state["pending"], {})
+        self.assertEqual(self.state["posts"]["100"]["status"], "draft")
+        self.assertEqual({fid: self.state["posts"][fid] for fid in old_posts}, old_posts)
+        self.assertEqual(counts, {"pub": 10, "rep": 0, "draft": 4})
+        self.budget.assert_called_once_with(article_kind="important_match_preview")
+        verify_image.assert_called_once_with(item)
+        self.assertEqual(sum(c.args[1:2] == ("POST",) for c in self.blogger.call_args_list), 1)
+        self.assertEqual([c.kwargs["status"] for c in self.blogger.call_args_list
+                          if c.args == ("/posts",)], ["live", "draft", "scheduled", "draft"])
         self.publish.assert_not_called()
-        self.blogger.assert_not_called()
         self.assertEqual(old.read_bytes(), original)
 
     def test_section_replacement_preserves_cover_outside_footer_and_other_sections(self):
@@ -474,14 +515,17 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         item = self.add_pending()
         self.patch(engine, "find_existing", return_value=None)
         self.patch(engine, "verify_public_image")
-        self.publish.side_effect = None
-        self.publish.return_value = {"id": "post-100", "status": "DRAFT"}
         post = {"id": "post-100", "title": TITLE, "content": item["body"], "status": "DRAFT"}
-        self.blogger.side_effect = RuntimeError("ADMIN verification interrupted")
+        self.blogger.side_effect = [{"id": "post-100", "status": "DRAFT"},
+                                    RuntimeError("ADMIN verification interrupted")]
         with self.assertRaisesRegex(RuntimeError, "ADMIN verification interrupted"):
             engine.publish_pending(self.state, NOW)
-        self.publish.assert_called_once_with(TITLE, item["body"], item["labels"], draft=True,
-                                             description=item["description"])
+        insert_call = mock.call("/posts/", "POST", {
+            "title": TITLE, "content": item["body"], "labels": item["labels"], "status": "DRAFT"
+        }, isDraft="true", article_kind="important_match_preview")
+        self.assertEqual(self.blogger.call_args_list, [
+            insert_call, mock.call("/posts/post-100", view="ADMIN")])
+        self.publish.assert_not_called()
         self.assertEqual(self.state["posts"]["100"]["status"], "inserted")
         self.assertEqual(self.state["posts"]["100"]["creation_status"], "DRAFT")
         receipt = self.artifacts / "receipt-100.json"
@@ -505,7 +549,8 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         self.clock.now.return_value = NOW + timedelta(hours=13)
         result = engine.publish_pending(persisted, NOW + timedelta(hours=13))
         self.assertEqual(result, [{"fid": "100", "action": "draft", "post_id": "post-100"}])
-        self.publish.assert_called_once()
+        self.assertEqual(self.blogger.call_args_list.count(insert_call), 1)
+        self.publish.assert_not_called()
         self.assertEqual(persisted["posts"]["100"]["status"], "draft")
         self.assertTrue(persisted["posts"]["100"]["draft_counted"])
         self.assertIn("draft_verified_at", persisted["posts"]["100"])
@@ -513,7 +558,8 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         self.assertEqual(counts, {"pub": 12, "rep": 0, "draft": 1})
         self.assertTrue(receipt.exists(), "Identity receipt remains for audit/recovery")
         engine.publish_pending(persisted, NOW + timedelta(hours=13))
-        self.publish.assert_called_once()
+        self.assertEqual(self.blogger.call_args_list.count(insert_call), 1)
+        self.publish.assert_not_called()
         self.old_publish.assert_not_called()
         self.old_reports.assert_not_called()
 

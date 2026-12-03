@@ -1,4 +1,4 @@
-"""New-article safety boundary approved 2026-12-03 09:30 Asia/Riyadh.
+"""Draft-only editorial boundary approved 2026-12-03 23:53:38 Asia/Riyadh.
 
 There are deliberately no environment-variable overrides. Higher engines may call
 ``validate_article`` before generation/upload and ``remaining_budget`` before
@@ -20,7 +20,11 @@ recovered after a crash. Successful inserts use the local immediate response
 clock, not Blogger's possibly missing/backdated ``published`` field. Unmarked
 posts with a past published timestamp are a conservative historical lower bound;
 a today's published timestamp consumes a slot even if actually created earlier.
-Missing/future timestamps without ledger/marker evidence block new creation.
+Missing/future timestamps without ledger/marker evidence block standard creation.
+The ten-draft quota and midnight quota window apply only to standard articles;
+approved important kinds bypass only quota, not validation, reconciliation, locks
+or deduplication. Unknown creation bounds are audited but do not block important
+articles solely because their creation day cannot be proved.
 No existing post is modified, reverted, deleted or published by this module.
 """
 from __future__ import annotations
@@ -30,6 +34,7 @@ import fcntl
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import tempfile
@@ -45,6 +50,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 POLICY_PATH = ROOT / "content" / "editorial_policy.json"
 RIYADH = ZoneInfo("Asia/Riyadh")
+ARTICLE_KINDS = ("standard", "important_match_preview", "important_match_report", "important_news")
+QUOTA_EXEMPT_KINDS = frozenset(ARTICLE_KINDS[1:])
 MARKER_RE = re.compile(r"<!--fc-editorial-v1:(\{[^<>]*\})-->")
 ARTICLE_PATH = re.compile(r"^/\d{4}/(?:0[1-9]|1[0-2])/[^/]+\.html$")
 WOMEN_RE = re.compile(
@@ -75,25 +82,40 @@ class ReconciliationError(PolicyError):
     pass
 
 
+def validate_article_kind(article_kind="standard"):
+    """Internal routing metadata, never an extra Blogger Post/query field."""
+    if not isinstance(article_kind, str) or article_kind not in ARTICLE_KINDS:
+        raise PolicyError("Unknown editorial article_kind")
+    return article_kind
+
+
+def _record_kind(record):
+    """Legacy/missing/unrecognized recorded categories consume standard quota."""
+    kind = record.get("article_kind", "standard")
+    return kind if isinstance(kind, str) and kind in ARTICLE_KINDS else "standard"
+
+
 def _normalize(text):
     return " ".join("".join(c for c in unicodedata.normalize("NFKC", html.unescape(text))
                             if unicodedata.category(c) not in {"Mn", "Cf"}).split()).casefold()
 
 
 def load_policy():
-    """Read the single canonical file; fail closed if absent, corrupt or weakened."""
+    """Read the canonical owner-approved policy; reject an unexpected contract."""
     try:
         policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
         exact = {
-            "version": 1, "timezone": "Asia/Riyadh", "new_post_status": "DRAFT",
+            "version": 2, "timezone": "Asia/Riyadh", "new_post_status": "DRAFT",
             "automatic_live_publishing": False,
-            "max_new_articles_per_riyadh_day": 3, "min_original_prose_words": 600,
+            "max_new_articles_per_riyadh_day": 10, "min_original_prose_words": 600,
+            "article_kinds": list(ARTICLE_KINDS),
+            "quota_exempt_article_kinds": list(ARTICLE_KINDS[1:]),
             "title_max_chars": 60, "description_max_chars": 150,
             "labels_min": 3, "labels_max": 5, "min_https_internal_article_links": 2,
             "require_h2_or_h3": True, "exclude_womens_content": True,
             "exclude_timetable_only": True,
             "ledger_path": "data/editorial_draft_ledger.json",
-            "unknown_creation_timestamp": "refuse_new_insert",
+            "unknown_creation_timestamp": "refuse_standard_insert_audit_quota_exempt",
             "ambiguous_insert_failure": "retain_reservation",
             "workflow_concurrency_group": "seo-posts",
         }
@@ -286,6 +308,8 @@ def prepare_new_post(payload, params=None):
     if "description" in payload or "searchDescription" in payload:
         raise PolicyError("Blogger v3 has no native description field; pass editorial metadata separately")
     result, query = copy.deepcopy(payload), dict(params or {})
+    if "article_kind" in result or "article_kind" in query:
+        raise PolicyError("article_kind must be an internal keyword, not a Blogger Post/query field")
     result["status"] = "DRAFT"
     query["isDraft"] = "true"
     for key in ("status", "publishDate", "revert", "publish"):
@@ -421,9 +445,9 @@ def _marker(post):
         raise ReconciliationError("Invalid editorial creation marker") from None
 
 
-def _snapshot(ledger, posts, now):
+def _snapshot(ledger, posts, now, *, article_kind="standard"):
     day = riyadh_day(now)
-    used = set()
+    used, exempt_used = set(), set()
     entries = ledger["entries"]
     by_reservation = {e["reservation_id"]: e for e in entries}
     by_id = {str(e["post_id"]): e for e in entries if e.get("post_id")}
@@ -440,11 +464,22 @@ def _snapshot(ledger, posts, now):
             if entry is None:
                 if _stamp(marker["reserved_at"]) > now:
                     raise ReconciliationError("Creation marker has a future timestamp")
-                entry = dict(marker, state="succeeded", post_id=post_id, recovered_from_api=True)
+                entry = dict(marker, article_kind=_record_kind(marker), state="succeeded",
+                             post_id=post_id, recovered_from_api=True)
                 entries.append(entry)
                 by_reservation[entry["reservation_id"]] = entry
             elif entry.get("post_id") not in (None, post_id):
                 raise ReconciliationError("Reservation matches more than one Blogger post")
+            else:
+                if _stamp(marker["reserved_at"]) != _stamp(entry["reserved_at"]):
+                    raise ReconciliationError("Creation marker disagrees with ledger timestamp")
+                ledger_kind, marker_kind = _record_kind(entry), _record_kind(marker)
+                if ledger_kind != marker_kind:
+                    # Unrecognized/legacy evidence never grants an exemption.
+                    if (entry.get("article_kind") in ARTICLE_KINDS
+                            and marker.get("article_kind") in ARTICLE_KINDS):
+                        raise ReconciliationError("Creation marker disagrees with ledger article kind")
+                    entry["article_kind"] = "standard"
             # API evidence resolves an ambiguous/reserved request, but never releases
             # its original day. A missing completed_at is intentionally conservative.
             entry.update(post_id=post_id, state="succeeded")
@@ -466,8 +501,6 @@ def _snapshot(ledger, posts, now):
             unknown += 1
         elif riyadh_day(published) == day:
             used.add("api:" + post_id)
-    if unknown:
-        raise ReconciliationError(f"{unknown} untracked Blogger post(s) lack a meaningful creation bound; manual reconciliation required")
     for entry in entries:
         if entry["state"] == "rejected":
             continue
@@ -483,8 +516,24 @@ def _snapshot(ledger, posts, now):
             # across rollover until an operator/API evidence resolves it.
             days.add(day)
         if day in days:
-            used.add("reservation:" + entry["reservation_id"])
-    return {"riyadh_day": day, "used": len(used), "remaining": max(0, 3 - len(used)), "limit": 3}
+            counter = exempt_used if _record_kind(entry) in QUOTA_EXEMPT_KINDS else used
+            counter.add("reservation:" + entry["reservation_id"])
+    ledger["last_reconciliation"] = {
+        "riyadh_day": day, "reconciled_at": now.isoformat(),
+        "standard_used": len(used), "quota_exempt_used": len(exempt_used),
+        "untracked_unknown_creation_count": unknown,
+    }
+    quota_exempt = article_kind in QUOTA_EXEMPT_KINDS
+    return {"riyadh_day": day, "used": len(used),
+            "remaining": math.inf if quota_exempt else max(0, 10 - len(used)),
+            "limit": None if quota_exempt else 10, "quota_exempt": quota_exempt,
+            "quota_exempt_used": len(exempt_used), "untracked_unknown_creation_count": unknown}
+
+
+def _require_creation_bounds(budget):
+    unknown = budget["untracked_unknown_creation_count"]
+    if unknown and not budget["quota_exempt"]:
+        raise ReconciliationError(f"{unknown} untracked Blogger post(s) lack a meaningful creation bound; manual reconciliation required")
 
 
 def _ledger_path(ledger_path=None):
@@ -492,13 +541,20 @@ def _ledger_path(ledger_path=None):
     return Path(ledger_path) if ledger_path is not None else ROOT / policy["ledger_path"]
 
 
-def remaining_budget(list_page, *, blog_id, ledger_path=None, now=None):
-    """Advisory shared budget; all statuses/pages, never a per-engine counter."""
+def remaining_budget(list_page, *, blog_id, ledger_path=None, now=None, article_kind="standard"):
+    """Advisory shared budget; all statuses/pages, never a per-engine counter.
+
+    ``used`` always counts standard reservations/posts only. Standard ``remaining``
+    is an integer 0..10. Exempt kinds return Python ``math.inf`` and ``limit=None``;
+    callers exporting strict JSON must explicitly serialize that budget contract.
+    """
+    validate_article_kind(article_kind)
     path, instant = _ledger_path(ledger_path), _now(now)
     with _locked(path):
         ledger = _read_ledger(path, blog_id)
-        result = _snapshot(ledger, _all_posts(list_page), instant)
+        result = _snapshot(ledger, _all_posts(list_page), instant, article_kind=article_kind)
         _write_ledger(path, ledger)
+        _require_creation_bounds(result)
         return result
 
 
@@ -508,13 +564,15 @@ def _definite_rejection(error):
     return isinstance(code, int) and 400 <= code < 500 and code not in {408, 425, 499}
 
 
-def insert_draft(payload, params, *, insert, list_page, blog_id, ledger_path=None, now=None):
+def insert_draft(payload, params, *, insert, list_page, blog_id, ledger_path=None, now=None,
+                 article_kind="standard"):
     """Validate before HTTP, reserve durably, insert once, record immediate success.
 
     No retries: on an ambiguous failure the reservation survives (including a crash
     between POST and receipt/persistence). A proved HTTP rejection consumes zero.
     Never infer failure merely because a subsequent API list omits the draft.
     """
+    validate_article_kind(article_kind)
     prepared, query = prepare_new_post(payload, params)
     report = validate_article(prepared)
     path = _ledger_path(ledger_path)
@@ -522,12 +580,13 @@ def insert_draft(payload, params, *, insert, list_page, blog_id, ledger_path=Non
         ledger = _read_ledger(path, blog_id)
         posts = _all_posts(list_page)
         instant = _now(now)
-        budget = _snapshot(ledger, posts, instant)
+        budget = _snapshot(ledger, posts, instant, article_kind=article_kind)
         _write_ledger(path, ledger)
+        _require_creation_bounds(budget)
         if budget["remaining"] <= 0:
-            raise QuotaExceeded("Daily shared quota exhausted: at most 3 new articles per Riyadh day")
+            raise QuotaExceeded("Daily shared quota exhausted: at most 10 standard drafts per Riyadh day")
         local = instant.astimezone(RIYADH)
-        if local.hour == 23 and local.minute >= 58:
+        if not budget["quota_exempt"] and local.hour == 23 and local.minute >= 58:
             raise PolicyError("Creation paused in the Riyadh midnight safety window; retry after rollover")
         fingerprint = report["prose_sha256"]
         if any(e.get("prose_sha256") == fingerprint and e["state"] != "rejected" for e in ledger["entries"]):
@@ -537,7 +596,8 @@ def insert_draft(payload, params, *, insert, list_page, blog_id, ledger_path=Non
                 existing_hash = hashlib.sha256(" ".join(_Article(post["content"]).tokens).encode()).hexdigest()
                 if existing_hash == fingerprint:
                     raise PolicyError("New article duplicates existing Blogger prose")
-        reservation = {"reservation_id": str(uuid.uuid4()), "reserved_at": instant.isoformat()}
+        reservation = {"reservation_id": str(uuid.uuid4()), "reserved_at": instant.isoformat(),
+                       "article_kind": article_kind}
         entry = dict(reservation, state="reserved", prose_sha256=fingerprint)
         ledger["entries"].append(entry)
         _write_ledger(path, ledger)  # MUST precede the first insert HTTP request.

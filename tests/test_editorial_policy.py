@@ -196,10 +196,10 @@ class PolicyTests(OfflineFixture):
         self.assertEqual(self.entries()[0]["state"], "succeeded")
         self.assertEqual(self.entries()[0]["completed_at"], NOW.isoformat())
 
-    def test_limit_two_then_three_across_engine_calls(self):
+    def test_limit_nine_then_ten_across_engine_calls(self):
         def listing(**params):
-            return {"items": [{"id": "old1", "published": NOW.isoformat()},
-                              {"id": "old2", "published": NOW.isoformat()}]} if params["status"] == "live" else {}
+            return {"items": [{"id": f"old{i}", "published": NOW.isoformat()}
+                              for i in range(9)]} if params["status"] == "live" else {}
         self.assertEqual(self.budget(listing)["remaining"], 1)
         self.create(listing=listing)
         self.assertEqual(self.budget(listing)["remaining"], 0)
@@ -208,12 +208,12 @@ class PolicyTests(OfflineFixture):
             self.create(article(offset=1000), insert=insert, listing=listing)
         insert.assert_not_called()
 
-    def test_global_three_not_three_per_engine(self):
-        for i in range(3):
+    def test_global_ten_not_ten_per_engine(self):
+        for i in range(10):
             self.create(article(offset=i * 1000))
         with self.assertRaises(ep.QuotaExceeded):
-            self.create(article(offset=4000))
-        self.assertEqual(self.budget()["used"], 3)
+            self.create(article(offset=11000))
+        self.assertEqual(self.budget()["used"], 10)
 
     def test_paginated_all_statuses_count_four_preexisting_today(self):
         seen = []
@@ -225,7 +225,7 @@ class PolicyTests(OfflineFixture):
                 return {"items": [{"id": "two", "published": NOW.isoformat()}]}
             return {"items": [{"id": params["status"], "published": NOW.isoformat()}]}
         result = self.budget(listing)
-        self.assertEqual((result["used"], result["remaining"]), (4, 0))
+        self.assertEqual((result["used"], result["remaining"]), (4, 6))
         self.assertEqual([x["status"] for x in seen], ["live", "live", "draft", "scheduled"])
         self.assertTrue(all(x["view"] == "ADMIN" and x["fetchBodies"] == "true" for x in seen))
         self.assertTrue(all(x["orderBy"] == "updated" for x in seen))
@@ -247,7 +247,7 @@ class PolicyTests(OfflineFixture):
     def test_old_published_stamp_is_not_updated_today(self):
         def listing(**params):
             return {"items": [{"id": "old", "published": "2026-12-01T00:00:00Z", "updated": NOW.isoformat()}]}
-        self.assertEqual(self.budget(listing)["remaining"], 3)
+        self.assertEqual(self.budget(listing)["remaining"], 10)
 
     def test_definite_insert_failure_does_not_count(self):
         def rejected(body, query):
@@ -255,7 +255,7 @@ class PolicyTests(OfflineFixture):
         with self.assertRaisesRegex(ep.PolicyError, "no quota consumed"):
             self.create(insert=rejected)
         self.assertEqual(self.entries()[0]["state"], "rejected")
-        self.assertEqual(self.budget()["remaining"], 3)
+        self.assertEqual(self.budget()["remaining"], 10)
         self.create()  # A proved rejection may be tried again safely.
 
     def test_ambiguous_timeout_and_server_failure_retain_reservation(self):
@@ -265,7 +265,7 @@ class PolicyTests(OfflineFixture):
             with self.assertRaisesRegex(ep.PolicyError, "reservation retained") as caught:
                 self.create(article(offset=i * 1000), insert=ambiguous)
             self.assertNotIn("secret-token", str(caught.exception))
-        self.assertEqual(self.budget()["remaining"], 1)
+        self.assertEqual(self.budget()["remaining"], 8)
         self.assertTrue(all(e["state"] == "ambiguous" for e in self.entries()))
 
     def test_ambiguous_reservation_does_not_vanish_at_midnight(self):
@@ -305,7 +305,7 @@ class PolicyTests(OfflineFixture):
 
     def test_quota_rollover_uses_riyadh_not_utc(self):
         self.create(now=datetime(2026, 12, 3, 20, 57, tzinfo=timezone.utc))
-        self.assertEqual(self.budget(now=datetime(2026, 12, 3, 21, 1, tzinfo=timezone.utc))["remaining"], 3)
+        self.assertEqual(self.budget(now=datetime(2026, 12, 3, 21, 1, tzinfo=timezone.utc))["remaining"], 10)
         self.assertEqual(ep.riyadh_day(datetime(2026, 12, 3, 21, 1, tzinfo=timezone.utc)), "2026-12-04")
 
     def test_midnight_safety_window_does_not_insert_or_reserve(self):
@@ -342,6 +342,10 @@ class PolicyTests(OfflineFixture):
 class TransportTests(OfflineFixture):
     def setUp(self):
         super().setUp()
+        real_now = ep._now
+        self.clock = patch.object(ep, "_now", side_effect=lambda value=None: real_now(NOW if value is None else value))
+        self.clock.start()
+        self.addCleanup(self.clock.stop)
         self.environment = patch.dict(os.environ, {"BLOGGER_BLOG_ID": "blog-test", "SEO_DRAFT": "0", "PUBLISH_AS_DRAFT": "0"})
         self.environment.start()
         self.addCleanup(self.environment.stop)

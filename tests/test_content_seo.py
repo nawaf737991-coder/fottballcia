@@ -276,15 +276,15 @@ class NewPublisherIntegrationTests(unittest.TestCase):
     def test_new_post_prepared_before_provider_and_cache_preserves_post(self):
         post = {'id': 'new-only', 'url': 'https://www.fottballcia.com/2026/12/new.html'}
         with patch.object(sp, 'DRY', False), patch.object(sp.sb, 'publish', return_value=post) as publish, \
-                patch.object(sp.sb, 'blogger') as api, patch.dict(sp._last, {'unrelated': 'keep'}, clear=True):
+                patch.object(sp.sb, 'blogger', return_value=post) as api, patch.dict(sp._last, {'unrelated': 'keep'}, clear=True):
             result = sp.publish('عاجل: الهلال يستعد للمباراة', '<p>واصل الهلال العمل.</p><a href="/p/match.html">مباراة</a>', ['الهلال'], draft=True)
             self.assertIsNone(result)
             self.assertEqual(sp._last['description'], 'واصل الهلال العمل.')
             self.assertFalse(sp._last['native_search_description_supported'])
             self.assertIs(sp._last['post'], post)
             self.assertEqual(sp._last['unrelated'], 'keep')
-        publish.assert_called_once_with('الهلال يستعد للمباراة', '<p>واصل الهلال العمل.</p><a href="https://www.fottballcia.com/p/match.html">مباراة</a>', ['الهلال'], draft=True)
-        api.assert_not_called()
+        publish.assert_not_called()
+        api.assert_called_once_with('/posts/', 'POST', {'title': 'الهلال يستعد للمباراة', 'content': '<p>واصل الهلال العمل.</p><a href="https://www.fottballcia.com/p/match.html">مباراة</a>', 'labels': ['الهلال'], 'status': 'DRAFT'}, isDraft='true', article_kind='standard')
 
     def test_dry_run_is_prepared_and_never_changes_last_post_or_publishes(self):
         out = io.StringIO()
@@ -313,10 +313,10 @@ class NewPublisherIntegrationTests(unittest.TestCase):
         for draft in (True, False):
             with self.subTest(draft=draft), patch.object(sp, 'DRY', False), \
                     patch.object(sp.sb, 'publish', return_value=post) as publish, \
-                    patch.object(sp.sb, 'blogger') as api, patch.dict(sp._last, {}, clear=True):
+                    patch.object(sp.sb, 'blogger', return_value=post) as api, patch.dict(sp._last, {}, clear=True):
                 sp.publish('الهلال يستعد للمباراة', '<p>واصل الهلال العمل.</p>', ['الهلال'], slug='al hilal prepares', draft=draft)
-            publish.assert_called_once_with('الهلال يستعد للمباراة', '<p>واصل الهلال العمل.</p>', ['الهلال'], draft=True)
-            api.assert_not_called()
+            publish.assert_not_called()
+            api.assert_called_once_with('/posts/', 'POST', {'title': 'الهلال يستعد للمباراة', 'content': '<p>واصل الهلال العمل.</p>', 'labels': ['الهلال'], 'status': 'DRAFT'}, isDraft='true', article_kind='standard')
             self.assertNotIn('customMetaData', repr(api.call_args_list))
             self.assertNotIn('searchDescription', repr(api.call_args_list))
 
@@ -325,8 +325,9 @@ class NewPublisherIntegrationTests(unittest.TestCase):
                 patch.object(sp.sb, 'publish', return_value={'id': 'new', 'url': 'https://example.invalid/new'}) as publish, \
                 patch.object(sp.sb, 'blogger') as api, patch.dict(sp._last, {}, clear=True):
             sp.publish('الهلال يستعد للمباراة', '<p>واصل الهلال العمل.</p>', [])
-        self.assertIs(publish.call_args.kwargs['draft'], True)
-        api.assert_not_called()
+        publish.assert_not_called()
+        self.assertEqual(api.call_args.args[2]['status'], 'DRAFT')
+        self.assertEqual(api.call_args.kwargs, {'isDraft': 'true', 'article_kind': 'standard'})
 
 
 if __name__ == '__main__':

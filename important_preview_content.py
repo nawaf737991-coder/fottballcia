@@ -1,8 +1,10 @@
-"""Additive, factual Footballcia preview content; no publication, LLM or media.
+"""Factual Footballcia previews; no publication or media.
 
 collect returns JSON-compatible facts: fixture, injuries, recent/lineups/standings/
 scorers keyed by canonical team ID strings, h2h, channel_registry and unavailable.
 The parent owns eligibility, image/schema, persistence and replacement of markers.
+Only render_preview's real preparation path may call the production text provider;
+collect/build_analysis and the parent's dry plan remain deterministic.
 """
 import copy
 import html
@@ -23,6 +25,9 @@ RUH = ZoneInfo("Asia/Riyadh")
 SITE = "https://www.fottballcia.com"
 DONE = {"FT", "AET", "PEN"}
 LIVE = {"1H", "2H", "HT", "ET", "BT", "P", "LIVE", "INT"}
+# Shared with the preview worker: one held-candidate retry per generator version,
+# never a timestamp/poll counter. Bump only when the generation contract changes.
+ANALYSIS_GENERATOR_VERSION = "api-evidence-conditional-v1"
 
 
 def _copy(template, **values):
@@ -296,7 +301,7 @@ def build_analysis(facts):
     """
     f = facts["fixture"]
     cache = pv.names()
-    paragraphs, basis = [], []
+    paragraphs, basis, sample_sizes = [], [], []
     cutoff = min(_when(f) or _now(), _now())
     fid = _id((f.get("fixture") or {}).get("id"))
     for team in _teams(f):
@@ -304,6 +309,7 @@ def build_analysis(facts):
         if tid is None:
             continue
         rows = _history(facts.get("recent", {}).get(tid, []), cutoff, {tid}, fid, official=True)
+        sample_sizes.append(len(rows))
         if not rows:
             continue
         scores = [(_score(row) if _id(_teams(row)[0].get("id")) == tid else _score(row)[::-1]) for row in rows]
@@ -320,17 +326,63 @@ def build_analysis(facts):
     reasons = ["insufficient-original-analysis: fewer than 600 original Arabic prose words"]
     if not basis:
         reasons.append("missing-verified-analysis-basis")
+    if len(sample_sizes) != 2 or any(size < 3 for size in sample_sizes):
+        reasons.append("missing-analysis-evidence: need three completed official results per team")
     return {"paragraphs": paragraphs, "basis": basis, "original_prose_words": count,
             "blocked": True, "blocked_reasons": reasons}
 
 
-def render_preview(facts, reasons, now):
-    """Prepare factual context, then fail closed with a held candidate.
+def _analysis_evidence(facts, names, league_ar, now):
+    """Only verified completed official matches can open the paid writer gate.
 
-    The caller may persist PreviewPolicyBlocked.candidate for editorial work,
-    but must not select/upload images or insert it. No LLM is available in this
-    deterministic module, so context is never inflated into a publishable article.
+    The model never receives unverified lineup/tactical observations. These exact
+    statements, not a bag of permitted digits, are the numeric claim authority.
     """
+    f = facts["fixture"]
+    fid, stamp = _id((f.get("fixture") or {}).get("id")), _when(f)
+    if (not fid or not stamp or stamp <= now or not is_senior_fixture(f)
+            or (f.get("fixture", {}).get("status") or {}).get("short") not in {"NS", "TBD"}):
+        return []
+    ids = [_id(team.get("id")) for team in _teams(f)]
+    if None in ids or len(set(ids)) != 2 or any(not name for name in names):
+        return []
+    cutoff = min(stamp, now)
+    samples = [_history(facts.get("recent", {}).get(tid, []), cutoff, {tid}, fid, official=True)
+               for tid in ids]
+    if any(len(rows) < 3 for rows in samples):
+        return []
+    basis = []
+
+    def add(statement, url):
+        basis.append({"id": "F" + str(len(basis) + 1), "statement": statement, "url": url})
+
+    add(f"المواجهة المقررة بين {names[0]} و{names[1]} في {league_ar} بتاريخ "
+        + stamp.astimezone(RUH).strftime("%Y-%m-%d الساعة %H:%M") + " بتوقيت السعودية؛ لم تبدأ بعد.",
+        "https://v3.football.api-sports.io/fixtures?id=" + fid)
+    for tid, name, rows in zip(ids, names, samples):
+        scores = [(_score(row) if _id(_teams(row)[0].get("id")) == tid else _score(row)[::-1]) for row in rows]
+        add(f"عينة {name}: {len(rows)} مباريات رسمية منتهية؛ الانتصارات: {sum(a > b for a, b in scores)}؛ "
+            f"التعادلات: {sum(a == b for a, b in scores)}؛ الخسائر: {sum(a < b for a, b in scores)}؛ "
+            f"الأهداف المسجلة: {sum(a for a, _ in scores)}؛ الأهداف المستقبلة: {sum(b for _, b in scores)}. "
+            "العينة المحدودة لا تثبت مستوى الفرص أو التحركات أو الضغط.",
+            "https://v3.football.api-sports.io/fixtures?team=" + tid + "&last=5")
+        for row, (scored, conceded) in zip(rows, scores):
+            row_id = _id(row["fixture"]["id"])
+            add(f"{name}: سجل {scored} هدفًا واستقبل {conceded} في المباراة الرسمية المنتهية بتاريخ "
+                + _when(row).astimezone(RUH).strftime("%Y-%m-%d") + ".",
+                "https://v3.football.api-sports.io/fixtures?id=" + row_id)
+    return basis
+
+
+def render_preview(facts, reasons, now, *, dry=False):
+    """Prepare original analysis when evidence suffices; otherwise hold safely.
+
+    Writer/review failures never cause deterministic padding, media generation or
+    insertion. The parent must still enforce licensing, draft-only and policy.
+    """
+    import important_preview_analysis as writer
+    import editorial_policy as editorial
+
     f, cache = facts["fixture"], pv.names()
     names = [_ar(t.get("name"), cache) for t in _teams(f)]
     home, away = names
@@ -340,18 +392,33 @@ def render_preview(facts, reasons, now):
         raise ValueError("Both complete team names cannot fit a factual 60-character title")
     league = f.get("league") or {}
     league_ar = seo.LEAGUES.get(league.get("id")) or _text(league.get("name"))
+    analysis = build_analysis(facts)
+    basis = _analysis_evidence(facts, names, league_ar, now)
+    if basis:
+        if dry or writer.dry_mode():
+            analysis["blocked_reasons"] = ["dry-run-analysis-generation-disabled"]
+        else:
+            try:
+                analysis = writer.generate_analysis(basis, names=names, league_ar=league_ar)
+            except writer.AnalysisBlocked as blocked:
+                analysis["blocked_reasons"] = [str(blocked)]
     kickoff = _when(f)
     timing = kickoff.astimezone(RUH).strftime("%Y-%m-%d الساعة %H:%M") + " بتوقيت السعودية (التاريخ الميلادي)" if kickoff else "لم يتوفر موعد مؤكد في البيانات"
     description = _copy("سياق موثق قبل مباراة {home} ضد {away} في {league} عبر Footballcia: النتائج والغيابات والتشكيل المحتمل وحدود البيانات المتاحة للتحليل.", home=home, away=away, league=league_ar)
-    intro = _copy("يجمع Footballcia الوقائع المتاحة قبل مواجهة {home} ضد {away} في {league}. هذا سياق تحضيري، لا تحليل مكتمل ولا توقع نتيجة.", home=home, away=away, league=league_ar)
+    while len(description) > 150:
+        description = description.rsplit(" ", 1)[0]
+    intro = _copy("يجمع Footballcia الوقائع المتاحة قبل مواجهة {home} ضد {away} في {league}. "
+                  + ("نفصل الوقائع الموثقة عن القراءة التحليلية المشروطة، دون ادعاء مشاهدة تفاصيل تكتيكية أو ضمان نتيجة." if not analysis["blocked"] else "هذا سياق تحضيري، لا تحليل مكتمل ولا توقع نتيجة."),
+                  home=home, away=away, league=league_ar)
     blocks = [f'<div dir="rtl" class="important-preview"><p>{_esc(intro)}</p>', f"<h2>موعد المباراة والملعب</h2><p>{_esc(timing)}.</p>"]
     venue = f.get("fixture", {}).get("venue") or {}
     blocks.append(f"<p>الملعب: {_esc(venue['name'])}" + (f" — {_esc(venue['city'])}" if _text(venue.get("city")) else "") + ".</p>" if _text(venue.get("name")) else "<p>لم يتوفر اسم الملعب في البيانات المتاحة.</p>")
     reasons = [reasons] if isinstance(reasons, str) else reasons or []
     if reasons:
         blocks.append("<h2>أهمية المباراة</h2><ul>" + "".join(f"<li>{_esc(r)}</li>" for r in reasons if _text(r)) + "</ul>")
-    analysis = build_analysis(facts)
-    if analysis["paragraphs"]:
+    if analysis.get("html"):
+        blocks.append(analysis["html"])
+    elif analysis["paragraphs"]:
         blocks.append("<h2>ما الذي تثبته النتائج وما الذي لا تثبته؟</h2>")
         blocks.extend(f"<p>{_esc(paragraph)}</p>" for paragraph in analysis["paragraphs"])
         blocks.append('<aside class="article-sources"><h3>مصادر عينة النتائج</h3><p>'
@@ -396,6 +463,12 @@ def render_preview(facts, reasons, now):
                  "away_ar": away, "league_ar": league_ar, "blocked": analysis["blocked"],
                  "blocked_reasons": analysis["blocked_reasons"],
                  "original_prose_words": analysis["original_prose_words"], "analysis_basis": analysis["basis"]}
+    if not candidate["blocked"]:
+        try:
+            labels = list(dict.fromkeys(["ما قبل المباريات", league_ar, home, away]))
+            editorial.validate_article({"title": title, "content": body, "labels": labels}, description=description)
+        except editorial.PolicyError:
+            candidate.update(blocked=True, blocked_reasons=["generated-preview-final-editorial-policy-rejected"])
     if candidate["blocked"]:
         raise PreviewPolicyBlocked(candidate)
     return candidate

@@ -1,8 +1,8 @@
 """Additive policy for the NEW important-match pre-match feature only.
 
 This module does not change legacy major/report/CAF coverage or article quotas.
-Only this feature's selected fixtures are capped at three per Riyadh kickoff date.
-Timing, publication state, schedule freezing and the twelve-hour due window belong
+All eligible important fixtures are selected per Riyadh kickoff date, without a cap.
+Timing, publication state, once-fixture receipts and the twelve-hour due window belong
 in the caller. All functions here are deterministic, read-only and offline.
 """
 from collections.abc import Mapping
@@ -14,7 +14,6 @@ from zoneinfo import ZoneInfo
 from match_policy import is_senior_fixture
 
 RUH = ZoneInfo("Asia/Riyadh")
-MAX_FIXTURES_PER_DAY = 3
 
 
 def _key(value):
@@ -336,7 +335,7 @@ def _fixture_id(f):
 
 
 def select_day(fixtures, day: date | str) -> list:
-    """Select <=3 eligible unique fixtures on one Riyadh kickoff calendar date.
+    """Select all eligible unique fixtures on one Riyadh kickoff calendar date.
 
     Accept a date or YYYY-MM-DD string, returning [] for an invalid day. The
     output contains original fixture objects, ranked descending, then kickoff
@@ -367,6 +366,4 @@ def select_day(fixtures, day: date | str) -> list:
         if fid not in seen:
             seen.add(fid)
             selected.append(f)
-            if len(selected) == MAX_FIXTURES_PER_DAY:
-                break
     return selected
