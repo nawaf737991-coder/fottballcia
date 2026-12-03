@@ -479,7 +479,7 @@ def update_official(st):
     """قبل المباراة بساعة تقريبًا: نستبدل التشكيلة المتوقعة بالرسمية"""
     now = datetime.now(sb.TZ)
     for e in st["posts"]:
-        if e.get("official") or not e.get("post_id"):
+        if e.get("official") or (not e.get("post_id") and e.get("src") != "social"):
             continue
         ko = datetime.fromisoformat(e["kickoff"])
         mins = (ko - now).total_seconds() / 60
@@ -492,12 +492,18 @@ def update_official(st):
             if len(res) < 2 or not all(t.get("startXI") for t in res[:2]):
                 print("التشكيلة الرسمية لم تُعلن بعد:", e["fid"])
                 continue
+            if e.get("src") == "social":
+                sides = {(t.get("team") or {}).get("id"): t for t in res}
+                if e.get("home_id") not in sides or e.get("away_id") not in sides:
+                    print("هوية فريق التشكيلة غير مطابقة؛ نؤجل الفيديو:", e["fid"])
+                    continue
+                res = [sides[e["home_id"]], sides[e["away_id"]]]
             pa = e.get("players_ar") or {}
             teams = []
             for t, nm in zip(res[:2], (e["home_ar"], e["away_ar"])):
                 teams.append({"name": nm, "formation": t.get("formation"), "coach": (t.get("coach") or {}).get("name"),
                               "xi": [(x.get("player") or {}).get("name") for x in t.get("startXI") or []]})
-            if e.get("src") == "page":
+            if e.get("src") in ("page", "social"):
                 e["official"] = True
                 if e.get("tk"):
                     miss = [n for t in teams for n in t["xi"] if n and n not in pa]
@@ -512,6 +518,9 @@ def update_official(st):
                     if nv:
                         e["video"] = nv
                         e["video_official"] = True
+                    elif e.get("src") == "social":
+                        e["official"] = False
+                        continue
                     print("فيديو التشكيلة الرسمية جاهز:", e["home_ar"], "×", e["away_ar"], flush=True)
                 continue
             block = lineup_block({}, {"home_ar": e["home_ar"], "away_ar": e["away_ar"], "players_ar": pa}, official=teams)
@@ -545,6 +554,26 @@ def update_official(st):
 
 
 def sync_match_pages(st):
+    """اكتشاف بطاقات اجتماعية مستقلة عن ناشر صفحات/مقالات المباريات القديم."""
+    from social_match_sync import fixture_dates, sync_social_matches
+    from matches_page import NAMES, LNAME
+    clock = datetime.now(sb.TZ)
+    fixtures = []
+    for day in fixture_dates(clock):
+        try:
+            fixtures.extend(sb.football("fixtures", date=day, timezone="Asia/Riyadh"))
+        except Exception as ex:
+            sp.check_billing(ex)
+            print("::warning::SOCIAL fixtures:", day, sp.why(ex), flush=True)
+    summary = sync_social_matches(
+        st, fixtures, now=clock, ar_team=lambda name: NAMES["teams"].get(name) or sp._ar_name(name),
+        leagues={**LEAGUE_AR, **LNAME},
+        tv=TV, make_tiktok=make_tiktok, slug_words=sp.slug_words,
+        report_ids=sp.load().get("reports", ()))
+    print("SOCIAL match sync:", summary, flush=True)
+
+
+def _sync_legacy_match_pages(st):
     """سياسة 27-28 نوفمبر أوقفت مقالات ما قبل المباراة، فصارت التغريدات وفيديو تيك توك
     تُبنى من صفحات المباريات الكبيرة (match_pages_state). لا يُعدَّل أي مقال هنا."""
     try:
@@ -665,13 +694,17 @@ def run_results(st):
     """بعد المباريات الكبيرة: فيديو تيك توك بالنتيجة والأهداف"""
     import tiktok_results as R
     now = datetime.now(sb.TZ)
+    social_made = 0
     for e in st["posts"]:
-        if e.get("result_video") or e.get("result_done") or not e.get("post_id") or not e.get("tk"):
+        social = e.get("src") == "social"
+        if e.get("result_video") or e.get("result_done") or (not e.get("post_id") and not social) or not e.get("tk"):
+            continue
+        if social and social_made >= 4:
             continue
         hrs = (now - datetime.fromisoformat(e["kickoff"])).total_seconds() / 3600
         if hrs < 1.8:
             continue
-        if hrs > 10:
+        if hrs > (48 if social else 10):
             e["result_done"] = "gaveup"
             continue
         try:
@@ -686,7 +719,22 @@ def run_results(st):
             if s not in ("FT", "AET", "PEN"):
                 print("المباراة لم تنته بعد:", e["fid"], s)
                 continue
+            if not sp.confirmed_finished(fx):
+                print("النتيجة النهائية غير مكتملة؛ نؤجل فيديو النتيجة:", e["fid"])
+                continue
+            if social and str((fx.get("fixture") or {}).get("id")) != str(e["fid"]):
+                print("رقم المباراة لا يطابق البطاقة؛ نؤجل فيديو النتيجة:", e["fid"])
+                continue
+            if social and any(e.get(side + "_id") != fx["teams"][side]["id"] for side in ("home", "away")):
+                print("هوية المباراة لا تطابق البطاقة؛ نؤجل فيديو النتيجة:", e["fid"])
+                continue
+            if social:
+                social_made += 1
             v = result_data(e, fx)
+            if social and (sum(g.get("side") == "home" for g in v.get("goals", [])),
+                           sum(g.get("side") == "away" for g in v.get("goals", []))) != (v["gh"], v["ga"]):
+                print("أحداث الأهداف غير مكتملة؛ نؤجل فيديو النتيجة:", e["fid"])
+                continue
             slug = sp.slug_words((e.get("url") or "x y").split("/")[-1].replace(".html", "").replace("-", " "), 10)
             name = sp.image_name(slug, f"rs{e['fid']}").replace(".jpg", "-result-tiktok.mp4")
             R.make_result_video(os.path.join(ROOT, "img", name), v)
@@ -694,6 +742,8 @@ def run_results(st):
             e["result"]["pens"] = v.get("pens", "")
             e["result_caption"] = R.caption(v)
             e["result_video"] = sp.IMG_BASE + name
+            if social:
+                e["fixture_status"] = s
             print("فيديو النتيجة جاهز:", e["home_ar"], v["gh"], "-", v["ga"], e["away_ar"], flush=True)
         except Exception as ex:
             sp.check_billing(ex)
@@ -720,6 +770,13 @@ def tweets_page(st, *, social_feed=None):
         badge = ('<span class="new">🎬 فيديو النتيجة جاهز</span>' if e.get("result_video") else
                  '<span class="old">انتهت</span>' if ko < now else '<span class="new">قادمة</span>')
         res = ""
+        if e.get("src") == "social" and not e.get("result_video"):
+            status = e.get("fixture_status", "")
+            label = ("انتهت — فيديو النتيجة قيد التجهيز" if status in ("FT", "AET", "PEN") else
+                     "مؤجلة أو ملغاة" if status in ("PST", "CANC", "ABD", "AWD", "WO") else
+                     "قادمة" if status in ("NS", "TBD") and ko > now else "لم تُعتمد النهاية بعد")
+            badge = '<span class="new">' + esc(label) + '</span>'
+            past = status in ("PST", "CANC", "ABD", "AWD", "WO")
         score = ""
         result = e.get("result") or {}
         if e.get("result_video") and all(type(result.get(k)) is int and result[k] >= 0 for k in ("gh", "ga")):

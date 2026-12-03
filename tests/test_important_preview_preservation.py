@@ -79,8 +79,9 @@ class ImportantPreviewPreservation(unittest.TestCase):
                     digest = '19fd56294f9036f9c8da535df5ca7c0a8a52c020b4e5041df58b7e914371e4af'
                 if name == 'previews.py':
                     # 3 Dec 02:02: owner restored match/result cards above news.
-                    # Only this manual-page renderer is authorized to change;
-                    # every byte outside it retains the prior worker digest.
+                    # 4 Dec 01:43: owner requested repair of stalled SOCIAL sync.
+                    # Reviewed fixture bridge/result/lineup guards are now pinned;
+                    # article publisher, disabled caps and theme remain unchanged.
                     text = source.decode()
                     renderer = next(n for n in ast.parse(text).body
                                     if isinstance(n, ast.FunctionDef) and n.name == 'tweets_page')
@@ -88,7 +89,7 @@ class ImportantPreviewPreservation(unittest.TestCase):
                     source = (''.join(lines[:renderer.lineno - 1])
                               + '# MANUAL_SOCIAL_PAGE_RENDERER\n'
                               + ''.join(lines[renderer.end_lineno:])).encode()
-                    digest = 'f0e8d93ce9675eaaebf6632ceccff784ce4b1908bc3c9b018d9696c14c618927'
+                    digest = '6a35ac1292cf09a2bca8c3181c88a5f75e8c5d502c0d9edaaabd34ee2b258083'
                 self.assertEqual(hashlib.sha256(source).hexdigest(), digest)
 
     def test_separate_schedule_uses_same_publication_lock(self):
