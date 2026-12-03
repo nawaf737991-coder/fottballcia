@@ -52,7 +52,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install image tools
-        run: pip install -q pillow arabic-reshaper python-bidi
+        run: pip install -q pillow arabic-reshaper python-bidi beautifulsoup4
       - name: Install article cover runtime
         run: bash tools/install_cover_runtime.sh
       - name: Verify reporting and language gates

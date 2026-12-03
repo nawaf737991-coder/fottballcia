@@ -32,6 +32,9 @@ class WorkflowSafetyTests(unittest.TestCase):
                 self.assertIn('cancel-in-progress: false', text)
                 self.assertIn('ref: main', text)
                 self.assertLess(text.index('concurrency:'), text.index('actions/checkout@'))
+        seo = self.text('seo')
+        self.assertIn('pip install -q pillow arabic-reshaper python-bidi beautifulsoup4', seo)
+        self.assertLess(seo.index('beautifulsoup4'), seo.index('python3 -m unittest discover'))
 
     def test_every_guarded_writer_always_saves_ledger_before_state_reset(self):
         for name in WRITERS:
