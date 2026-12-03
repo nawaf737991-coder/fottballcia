@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T18:00:21+03:00",
- "ts": 1796310021,
+ "updated": "2026-12-03T18:10:32+03:00",
+ "ts": 1796310632,
  "matches": [
   {
    "id": 1603095,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-12-03T14:40:00+00:00",
    "ev": []
   },
@@ -23,11 +23,57 @@
    "away": "Abha",
    "hl": "https://media.api-sports.io/football/teams/2936.png",
    "al": "https://media.api-sports.io/football/teams/2951.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 25,
+   "time": "2026-12-03T14:45:00+00:00",
+   "ev": [
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Abderrazak Hamdallah"
+    }
+   ]
+  },
+  {
+   "id": 1617108,
+   "league": "Spain - Tercera División RFEF - Group 15",
+   "home": "Huarte",
+   "away": "Izarra",
+   "hl": "https://media.api-sports.io/football/teams/9851.png",
+   "al": "https://media.api-sports.io/football/teams/9583.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-03T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1640309,
+   "league": "Egypt - League Cup",
+   "home": "Asyut Petrol",
+   "away": "El Mokawloon",
+   "hl": "https://media.api-sports.io/football/teams/18021.png",
+   "al": "https://media.api-sports.io/football/teams/1575.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 16,
-   "time": "2026-12-03T14:45:00+00:00",
+   "minute": 7,
+   "time": "2026-12-03T15:00:00+00:00",
    "ev": []
   },
   {
@@ -40,7 +86,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 39,
    "time": "2026-12-03T14:30:00+00:00",
    "ev": [
     {
@@ -63,7 +109,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-03T14:30:00+00:00",
    "ev": [
     {
@@ -84,13 +130,29 @@
    "hl": "https://media.api-sports.io/football/teams/20800.png",
    "al": "https://media.api-sports.io/football/teams/5398.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 3,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-03T14:30:00+00:00",
    "ev": [
     {
      "m": 23,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 33,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -106,104 +168,49 @@
    "away": "Sporty",
    "hl": "https://media.api-sports.io/football/teams/3544.png",
    "al": "https://media.api-sports.io/football/teams/26630.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "1H",
-   "minute": 37,
+   "minute": 45,
    "time": "2026-12-03T14:20:00+00:00",
    "ev": []
   },
   {
-   "id": 1647213,
-   "league": "Kuwait - Division 1",
-   "home": "Ittihad Al-Shorta",
-   "away": "Al Jazira",
-   "hl": "https://media.api-sports.io/football/teams/28487.png",
-   "al": "https://media.api-sports.io/football/teams/26631.png",
+   "id": 1649086,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Ankaragücü",
+   "away": "Gençlerbirliği S.K.",
+   "hl": "https://media.api-sports.io/football/teams/1010.png",
+   "al": "https://media.api-sports.io/football/teams/997.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T15:00:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "G. Erdem"
+    }
+   ]
+  },
+  {
+   "id": 1653633,
+   "league": "World - World Cup - U17",
+   "home": "Brazil U17",
+   "away": "Morocco U17",
+   "hl": "https://media.api-sports.io/football/teams/12502.png",
+   "al": "https://media.api-sports.io/football/teams/21302.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
-   "time": "2026-12-03T14:20:00+00:00",
+   "minute": 11,
+   "time": "2026-12-03T15:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1642134,
-   "league": "Oman - Professional League",
-   "home": "Dhofar",
-   "away": "Al-Shabab",
-   "hl": "https://media.api-sports.io/football/teams/5330.png",
-   "al": "https://media.api-sports.io/football/teams/5329.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T13:05:00+00:00",
-   "ev": [
-    {
-     "m": 66,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Al Marzouq"
-    }
-   ]
-  },
-  {
-   "id": 1650307,
-   "league": "Qatar - Stars League",
-   "home": "Al Shamal",
-   "away": "Al-Arabi SC",
-   "hl": "https://media.api-sports.io/football/teams/2916.png",
-   "al": "https://media.api-sports.io/football/teams/2905.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Abdullah Abdulsalam"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Musab Khoder"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Riyad Mahrez"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Goal cancelled",
-     "p": "Michael Olunga"
-    },
-    {
-     "m": 90,
-     "x": 8,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Alex Collado"
-    }
-   ]
   },
   {
    "id": 1653632,
@@ -214,8 +221,8 @@
    "al": "https://media.api-sports.io/football/teams/12500.png",
    "gh": 2,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 50,
    "time": "2026-12-03T14:00:00+00:00",
    "ev": [
     {
@@ -299,6 +306,20 @@
      "p": "Matheo Benitez Machuca"
     }
    ]
+  },
+  {
+   "id": 1647213,
+   "league": "Kuwait - Division 1",
+   "home": "Ittihad Al-Shorta",
+   "away": "Al Jazira",
+   "hl": "https://media.api-sports.io/football/teams/28487.png",
+   "al": "https://media.api-sports.io/football/teams/26631.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T14:20:00+00:00",
+   "ev": []
   }
  ]
 }
