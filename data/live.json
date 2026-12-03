@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T15:20:24+03:00",
- "ts": 1796300424,
+ "updated": "2026-12-03T15:30:31+03:00",
+ "ts": 1796301031,
  "matches": [
   {
    "id": 1630425,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": []
   },
@@ -40,7 +40,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 30,
    "time": "2026-12-03T12:00:00+00:00",
    "ev": []
   },
@@ -51,12 +51,44 @@
    "away": "Tripoli SC",
    "hl": "https://media.api-sports.io/football/teams/4576.png",
    "al": "https://media.api-sports.io/football/teams/4578.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 2,
+   "minute": 13,
    "time": "2026-12-03T12:15:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "E. Edidiong"
+    }
+   ]
+  },
+  {
+   "id": 1642081,
+   "league": "Lebanon - Premier League",
+   "home": "Al Nejmeh",
+   "away": "Reyady Abaseya",
+   "hl": "https://media.api-sports.io/football/teams/4570.png",
+   "al": "https://media.api-sports.io/football/teams/22812.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T12:15:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "K. El Zein"
+    }
+   ]
   },
   {
    "id": 1648399,
@@ -68,9 +100,54 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-03T12:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1649094,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Eyüpspor",
+   "away": "Muş Sport Klübü",
+   "hl": "https://media.api-sports.io/football/teams/3588.png",
+   "al": "https://media.api-sports.io/football/teams/6536.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 2,
+   "time": "2026-12-03T12:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1516201,
+   "league": "Uzbekistan - Super League",
+   "home": "Bunyodkor",
+   "away": "Qizilqum",
+   "hl": "https://media.api-sports.io/football/teams/4210.png",
+   "al": "https://media.api-sports.io/football/teams/4221.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-03T11:15:00+00:00",
+   "ev": [
+    {
+     "m": 18,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Bukrin"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Jurakuziev"
+    }
+   ]
   },
   {
    "id": 1516202,
@@ -82,7 +159,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 47,
+   "minute": 58,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -128,138 +205,6 @@
    ]
   },
   {
-   "id": 1617104,
-   "league": "Spain - Tercera División RFEF - Group 15",
-   "home": "Aoiz",
-   "away": "Beti Onak",
-   "hl": "https://media.api-sports.io/football/teams/26553.png",
-   "al": "https://media.api-sports.io/football/teams/9845.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 66,
-   "time": "2026-12-03T11:00:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1617106,
-   "league": "Spain - Tercera División RFEF - Group 15",
-   "home": "Avance Ezcabarte",
-   "away": "Bidezarra",
-   "hl": "https://media.api-sports.io/football/teams/17609.png",
-   "al": "https://media.api-sports.io/football/teams/15320.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 67,
-   "time": "2026-12-03T11:00:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "X. Zabalza"
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1648203,
-   "league": "Poland - Cup",
-   "home": "Górnik Łęczna",
-   "away": "Wisla Plock",
-   "hl": "https://media.api-sports.io/football/teams/6941.png",
-   "al": "https://media.api-sports.io/football/teams/341.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 62,
-   "time": "2026-12-03T11:00:00+00:00",
-   "ev": [
-    {
-     "m": 22,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Radwanski"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Deja"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Deja"
-    }
-   ]
-  },
-  {
-   "id": 1516201,
-   "league": "Uzbekistan - Super League",
-   "home": "Bunyodkor",
-   "away": "Qizilqum",
-   "hl": "https://media.api-sports.io/football/teams/4210.png",
-   "al": "https://media.api-sports.io/football/teams/4221.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T11:15:00+00:00",
-   "ev": [
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "I. Bukrin"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Jurakuziev"
-    }
-   ]
-  },
-  {
    "id": 1516203,
    "league": "Uzbekistan - Super League",
    "home": "Lokomotiv",
@@ -268,8 +213,8 @@
    "al": "https://media.api-sports.io/football/teams/4211.png",
    "gh": 1,
    "ga": 2,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 50,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -307,8 +252,8 @@
    "al": "https://media.api-sports.io/football/teams/4212.png",
    "gh": 1,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 55,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -362,8 +307,8 @@
    "al": "https://media.api-sports.io/football/teams/4209.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 56,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -393,8 +338,8 @@
    "al": "https://media.api-sports.io/football/teams/4215.png",
    "gh": 0,
    "ga": 2,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 54,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -428,6 +373,123 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Gulomov"
+    }
+   ]
+  },
+  {
+   "id": 1617104,
+   "league": "Spain - Tercera División RFEF - Group 15",
+   "home": "Aoiz",
+   "away": "Beti Onak",
+   "hl": "https://media.api-sports.io/football/teams/26553.png",
+   "al": "https://media.api-sports.io/football/teams/9845.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 77,
+   "time": "2026-12-03T11:00:00+00:00",
+   "ev": [
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1617106,
+   "league": "Spain - Tercera División RFEF - Group 15",
+   "home": "Avance Ezcabarte",
+   "away": "Bidezarra",
+   "hl": "https://media.api-sports.io/football/teams/17609.png",
+   "al": "https://media.api-sports.io/football/teams/15320.png",
+   "gh": 2,
+   "ga": 1,
+   "status": "2H",
+   "minute": 77,
+   "time": "2026-12-03T11:00:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "X. Zabalza"
+    },
+    {
+     "m": 58,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1648203,
+   "league": "Poland - Cup",
+   "home": "Górnik Łęczna",
+   "away": "Wisla Plock",
+   "hl": "https://media.api-sports.io/football/teams/6941.png",
+   "al": "https://media.api-sports.io/football/teams/341.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 73,
+   "time": "2026-12-03T11:00:00+00:00",
+   "ev": [
+    {
+     "m": 22,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Radwanski"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Deja"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Deja"
     }
    ]
   }
