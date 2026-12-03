@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T03:20:28+03:00",
- "ts": 1796257228,
+ "updated": "2026-12-03T03:30:23+03:00",
+ "ts": 1796257823,
  "matches": [
   {
    "id": 1653394,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T00:00:00+00:00",
    "ev": [
     {
@@ -22,6 +22,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Jack Harrison"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Matt Polster"
     }
    ]
   },
@@ -33,112 +41,18 @@
    "hl": "https://media.api-sports.io/football/teams/4647.png",
    "al": "https://media.api-sports.io/football/teams/4644.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-03T00:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1645562,
-   "league": "Bolivia - Primera División",
-   "home": "The Strongest",
-   "away": "Nacional Potosí",
-   "hl": "https://media.api-sports.io/football/teams/3711.png",
-   "al": "https://media.api-sports.io/football/teams/3706.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-02T22:30:00+00:00",
    "ev": [
     {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "juan orellana"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gabriel Sotomayor"
-    },
-    {
-     "m": 44,
+     "m": 23,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Tommy Tobar"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Tommy Tobar"
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jaime Arrascaita"
-    },
-    {
-     "m": 64,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jaime Arrascaita"
-    },
-    {
-     "m": 66,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "José Dayler Gutiérrez Solares"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Oscar Baldomar"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Penalty confirmed",
-     "p": "Óscar Damián Villalba"
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Óscar Damián Villalba"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Weslen Junior"
+     "p": null
     }
    ]
   },
@@ -152,7 +66,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 58,
+   "minute": 68,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -182,6 +96,37 @@
    ]
   },
   {
+   "id": 1651157,
+   "league": "Colombia - Primera A",
+   "home": "Once Caldas",
+   "away": "Independiente Medellin",
+   "hl": "https://media.api-sports.io/football/teams/1136.png",
+   "al": "https://media.api-sports.io/football/teams/1128.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-12-02T23:20:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Baldomero Perlaza"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Michael Barrios"
+    }
+   ]
+  },
+  {
    "id": 1653366,
    "league": "Argentina - Primera Nacional",
    "home": "Colon Santa Fe",
@@ -191,7 +136,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 65,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -201,6 +146,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "F. Lertora"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -211,10 +164,10 @@
    "away": "Atlanta",
    "hl": "https://media.api-sports.io/football/teams/1929.png",
    "al": "https://media.api-sports.io/football/teams/1948.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -240,37 +193,38 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Peinipil"
-    }
-   ]
-  },
-  {
-   "id": 1651157,
-   "league": "Colombia - Primera A",
-   "home": "Once Caldas",
-   "away": "Independiente Medellin",
-   "hl": "https://media.api-sports.io/football/teams/1136.png",
-   "al": "https://media.api-sports.io/football/teams/1128.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-02T23:20:00+00:00",
-   "ev": [
+    },
     {
-     "m": 38,
+     "m": 56,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Baldomero Perlaza"
+     "p": null
     },
     {
-     "m": 39,
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 59,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Penalty",
-     "p": "Michael Barrios"
+     "p": "N. Solis"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Solis"
     }
    ]
   }
