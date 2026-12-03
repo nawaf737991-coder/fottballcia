@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T12:40:21+03:00",
- "ts": 1796290821,
+ "updated": "2026-12-03T12:50:29+03:00",
+ "ts": 1796291429,
  "matches": [
   {
    "id": 1507513,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-03T09:30:00+00:00",
    "ev": [
     {
@@ -26,6 +26,61 @@
    ]
   },
   {
+   "id": 1648398,
+   "league": "Indonesia - League Cup Indonesia",
+   "home": "PSBS Biak Numfor",
+   "away": "Tornado Pekanbaru",
+   "hl": "https://media.api-sports.io/football/teams/4232.png",
+   "al": "https://media.api-sports.io/football/teams/26648.png",
+   "gh": 0,
+   "ga": 3,
+   "status": "1H",
+   "minute": 45,
+   "time": "2026-12-03T09:00:00+00:00",
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Fatchu Rochman"
+    },
+    {
+     "m": 25,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Rizky"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Maheswara"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Dall'Oca"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Dall'Oca"
+    }
+   ]
+  },
+  {
    "id": 1516207,
    "league": "Uzbekistan - Super League",
    "home": "Pakhtakor",
@@ -34,8 +89,8 @@
    "al": "https://media.api-sports.io/football/teams/4223.png",
    "gh": 1,
    "ga": 0,
-   "status": "1H",
-   "minute": 39,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -65,8 +120,8 @@
    "al": "https://media.api-sports.io/football/teams/8015.png",
    "gh": 0,
    "ga": 5,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -107,7 +162,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Sone Phyo Pyae"
     }
    ]
   },
@@ -120,8 +175,8 @@
    "al": "https://media.api-sports.io/football/teams/2447.png",
    "gh": 0,
    "ga": 0,
-   "status": "1H",
-   "minute": 39,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -139,37 +194,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "F. Sokoy"
-    }
-   ]
-  },
-  {
-   "id": 1648398,
-   "league": "Indonesia - League Cup Indonesia",
-   "home": "PSBS Biak Numfor",
-   "away": "Tornado Pekanbaru",
-   "hl": "https://media.api-sports.io/football/teams/4232.png",
-   "al": "https://media.api-sports.io/football/teams/26648.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-03T09:00:00+00:00",
-   "ev": [
-    {
-     "m": 13,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Fatchu Rochman"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Rizky"
     }
    ]
   }
