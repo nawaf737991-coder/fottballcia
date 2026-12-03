@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T00:22:20+03:00",
- "ts": 1796332940,
+ "updated": "2026-12-04T00:30:31+03:00",
+ "ts": 1796333431,
  "matches": [
   {
    "id": 1651873,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 28,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
     {
@@ -22,6 +22,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "C. Aranguiz"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Gazzolo"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -35,7 +51,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 27,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
     {
@@ -44,7 +60,23 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "S. Colon"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 24,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "R. Folleco"
     }
    ]
   },
@@ -58,7 +90,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 64,
+   "minute": 72,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -103,9 +135,9 @@
    "hl": "https://media.api-sports.io/football/teams/88.png",
    "al": "https://media.api-sports.io/football/teams/9932.png",
    "gh": 0,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 78,
+   "minute": 86,
    "time": "2026-12-03T19:45:00+00:00",
    "ev": [
     {
@@ -123,6 +155,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "O. Sidibe"
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "O. Sidibe"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Gerbeaud"
     }
    ]
   },
@@ -136,7 +184,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 70,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -191,7 +239,7 @@
    "gh": 4,
    "ga": 2,
    "status": "2H",
-   "minute": 62,
+   "minute": 71,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -262,7 +310,7 @@
    "gh": 0,
    "ga": 3,
    "status": "2H",
-   "minute": 64,
+   "minute": 72,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -317,7 +365,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 66,
+   "minute": 74,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -338,13 +386,21 @@
    "hl": "https://media.api-sports.io/football/teams/5274.png",
    "al": "https://media.api-sports.io/football/teams/532.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 62,
+   "minute": 70,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
      "m": 47,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Elliott"
+    },
+    {
+     "m": 68,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -363,7 +419,7 @@
    "gh": 4,
    "ga": 0,
    "status": "2H",
-   "minute": 64,
+   "minute": 72,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -417,8 +473,8 @@
    "al": "https://media.api-sports.io/football/teams/1238.png",
    "gh": 2,
    "ga": 2,
-   "status": "ET",
-   "minute": 114,
+   "status": "BT",
+   "minute": null,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -460,6 +516,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "P. Plugboer"
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Runderkamp"
     }
    ]
   }
