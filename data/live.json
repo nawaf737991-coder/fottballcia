@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T23:20:29+03:00",
- "ts": 1796329229,
+ "updated": "2026-12-03T23:30:17+03:00",
+ "ts": 1796329817,
  "matches": [
   {
    "id": 1557496,
@@ -10,9 +10,9 @@
    "hl": "https://media.api-sports.io/football/teams/47.png",
    "al": "https://media.api-sports.io/football/teams/36.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -22,6 +22,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Jan Paul van Hecke"
+    },
+    {
+     "m": 21,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Rodrigo Muniz"
     }
    ]
   },
@@ -35,7 +43,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-12-03T19:45:00+00:00",
    "ev": []
   },
@@ -47,9 +55,9 @@
    "hl": "https://media.api-sports.io/football/teams/496.png",
    "al": "https://media.api-sports.io/football/teams/488.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -59,6 +67,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Douglas Luiz Soares"
+    },
+    {
+     "m": 21,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "Juan Cabal"
     }
    ]
   },
@@ -69,10 +85,10 @@
    "away": "Den Bosch",
    "hl": "https://media.api-sports.io/football/teams/194.png",
    "al": "https://media.api-sports.io/football/teams/421.png",
-   "gh": 0,
-   "ga": 0,
+   "gh": 2,
+   "ga": 1,
    "status": "1H",
-   "minute": 18,
+   "minute": 27,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -82,6 +98,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "S. Barglan"
+    },
+    {
+     "m": 19,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Berghuis"
+    },
+    {
+     "m": 23,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "K. Monzialo"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Klaassen"
     }
    ]
   },
@@ -95,7 +135,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": []
   },
@@ -109,7 +149,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": []
   },
@@ -123,7 +163,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 27,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": []
   },
@@ -134,12 +174,29 @@
    "away": "Burgos",
    "hl": "https://media.api-sports.io/football/teams/732.png",
    "al": "https://media.api-sports.io/football/teams/9580.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T20:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Karrikaburu"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Y. Saidu"
+    }
+   ]
   },
   {
    "id": 1615888,
@@ -151,7 +208,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 77,
+   "minute": 86,
    "time": "2026-12-03T18:45:00+00:00",
    "ev": [
     {
@@ -212,37 +269,6 @@
    ]
   },
   {
-   "id": 1617112,
-   "league": "Spain - Tercera División RFEF - Group 15",
-   "home": "Cirbonero",
-   "away": "San Juan",
-   "hl": "https://media.api-sports.io/football/teams/9847.png",
-   "al": "https://media.api-sports.io/football/teams/9855.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T18:30:00+00:00",
-   "ev": [
-    {
-     "m": 3,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1623292,
    "league": "World - Premier League International Cup",
    "home": "Middlesbrough U21",
@@ -252,7 +278,7 @@
    "gh": 3,
    "ga": 3,
    "status": "2H",
-   "minute": 57,
+   "minute": 66,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -315,7 +341,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 71,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -365,6 +391,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Wagner Lima Vidal"
+    },
+    {
+     "m": 68,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Guimer Justiniano"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Adalid Terrazas"
     }
    ]
   },
@@ -378,7 +420,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -417,7 +459,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 60,
+   "minute": 69,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
