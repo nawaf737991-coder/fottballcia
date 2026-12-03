@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T16:00:25+03:00",
- "ts": 1796302825,
+ "updated": "2026-12-03T16:10:28+03:00",
+ "ts": 1796303428,
  "matches": [
   {
    "id": 1594922,
@@ -10,9 +10,9 @@
    "hl": "https://media.api-sports.io/football/teams/16432.png",
    "al": "https://media.api-sports.io/football/teams/18031.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 24,
+   "minute": 34,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -25,6 +25,14 @@
     },
     {
      "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 29,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -43,7 +51,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": []
   },
@@ -54,12 +62,29 @@
    "away": "Ismaily SC",
    "hl": "https://media.api-sports.io/football/teams/15736.png",
    "al": "https://media.api-sports.io/football/teams/1030.png",
-   "gh": 0,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 24,
+   "minute": 34,
    "time": "2026-12-03T12:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1594925,
@@ -71,7 +96,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": []
   },
@@ -85,125 +110,23 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 2,
+   "minute": 12,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": []
   },
   {
-   "id": 1630425,
-   "league": "World - AFC Champions League Two",
-   "home": "Kitchee",
-   "away": "Kuching FA",
-   "hl": "https://media.api-sports.io/football/teams/4453.png",
-   "al": "https://media.api-sports.io/football/teams/10108.png",
+   "id": 1635349,
+   "league": "Uganda - Premier League",
+   "home": "KCCA",
+   "away": "Blacks Power",
+   "hl": "https://media.api-sports.io/football/teams/6422.png",
+   "al": "https://media.api-sports.io/football/teams/20297.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 45,
-   "time": "2026-12-03T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ryan Lambert"
-    }
-   ]
-  },
-  {
-   "id": 1630426,
-   "league": "World - AFC Champions League Two",
-   "home": "Phnom Penh Crown",
-   "away": "Gangwon FC",
-   "hl": "https://media.api-sports.io/football/teams/5394.png",
-   "al": "https://media.api-sports.io/football/teams/2746.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-03T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Valeriy Gryshyn"
-    },
-    {
-     "m": 24,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Shin Min-Ha"
-    }
-   ]
-  },
-  {
-   "id": 1642080,
-   "league": "Lebanon - Premier League",
-   "home": "Shabab Al Sahel",
-   "away": "Tripoli SC",
-   "hl": "https://media.api-sports.io/football/teams/4576.png",
-   "al": "https://media.api-sports.io/football/teams/4578.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 42,
-   "time": "2026-12-03T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Edidiong"
-    }
-   ]
-  },
-  {
-   "id": 1642081,
-   "league": "Lebanon - Premier League",
-   "home": "Al Nejmeh",
-   "away": "Reyady Abaseya",
-   "hl": "https://media.api-sports.io/football/teams/4570.png",
-   "al": "https://media.api-sports.io/football/teams/22812.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-03T12:15:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. El Zein"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ibrahim"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Kassas"
-    }
-   ]
+   "minute": 8,
+   "time": "2026-12-03T13:00:00+00:00",
+   "ev": []
   },
   {
    "id": 1642082,
@@ -215,8 +138,22 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-03T12:45:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1642134,
+   "league": "Oman - Professional League",
+   "home": "Dhofar",
+   "away": "Al-Shabab",
+   "hl": "https://media.api-sports.io/football/teams/5330.png",
+   "al": "https://media.api-sports.io/football/teams/5329.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-12-03T13:05:00+00:00",
    "ev": []
   },
   {
@@ -229,9 +166,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 14,
+   "minute": 24,
    "time": "2026-12-03T12:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Mobin Dehghan"
+    }
+   ]
   },
   {
    "id": 1645712,
@@ -243,7 +189,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": []
   },
@@ -255,9 +201,9 @@
    "hl": "https://media.api-sports.io/football/teams/3588.png",
    "al": "https://media.api-sports.io/football/teams/6536.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 31,
+   "minute": 42,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -283,6 +229,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "H. Kilic"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Kilic"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -296,8 +266,59 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-12-03T12:45:00+00:00",
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Masharipov"
+    }
+   ]
+  },
+  {
+   "id": 1649634,
+   "league": "Jordan - League",
+   "home": "Al Salt",
+   "away": "Al Arabi",
+   "hl": "https://media.api-sports.io/football/teams/4535.png",
+   "al": "https://media.api-sports.io/football/teams/17472.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T13:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1650307,
+   "league": "Qatar - Stars League",
+   "home": "Al Shamal",
+   "away": "Al-Arabi SC",
+   "hl": "https://media.api-sports.io/football/teams/2916.png",
+   "al": "https://media.api-sports.io/football/teams/2905.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T13:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1653631,
+   "league": "World - World Cup - U17",
+   "home": "Italy U17",
+   "away": "Belgium U17",
+   "hl": "https://media.api-sports.io/football/teams/12510.png",
+   "al": "https://media.api-sports.io/football/teams/17942.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 11,
+   "time": "2026-12-03T13:00:00+00:00",
    "ev": []
   },
   {
@@ -310,7 +331,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -348,71 +369,16 @@
    ]
   },
   {
-   "id": 1516202,
-   "league": "Uzbekistan - Super League",
-   "home": "Dinamo Samarqand",
-   "away": "Surkhon",
-   "hl": "https://media.api-sports.io/football/teams/4224.png",
-   "al": "https://media.api-sports.io/football/teams/4225.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-12-03T11:15:00+00:00",
-   "ev": [
-    {
-     "m": 4,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Abdullazhonov"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "H. Hajdarevic"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Ramazonov"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Merganov"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Dumbuya"
-    }
-   ]
-  },
-  {
    "id": 1516203,
    "league": "Uzbekistan - Super League",
    "home": "Lokomotiv",
    "away": "Buxoro",
    "hl": "https://media.api-sports.io/football/teams/3695.png",
    "al": "https://media.api-sports.io/football/teams/4211.png",
-   "gh": 2,
+   "gh": 4,
    "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -454,6 +420,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Yakhshiboev"
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Mirzaev"
+    },
+    {
+     "m": 88,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -467,7 +449,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -525,92 +507,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "D. Komilov"
-    }
-   ]
-  },
-  {
-   "id": 1516206,
-   "league": "Uzbekistan - Super League",
-   "home": "Olmaliq",
-   "away": "Andijan",
-   "hl": "https://media.api-sports.io/football/teams/4219.png",
-   "al": "https://media.api-sports.io/football/teams/4209.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 85,
-   "time": "2026-12-03T11:15:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Kholmurodov"
     },
     {
-     "m": 35,
+     "m": 90,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "D. Akhmadaliev"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Kholmurodov"
-    }
-   ]
-  },
-  {
-   "id": 1516208,
-   "league": "Uzbekistan - Super League",
-   "home": "Xorazm",
-   "away": "Nasaf",
-   "hl": "https://media.api-sports.io/football/teams/16381.png",
-   "al": "https://media.api-sports.io/football/teams/4215.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 84,
-   "time": "2026-12-03T11:15:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Abdunazarov"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Murtazoyev"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Abdikholikov"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Gulomov"
+     "p": "R. Jiyanov"
     }
    ]
   },
@@ -623,8 +527,8 @@
    "al": "https://media.api-sports.io/football/teams/5211.png",
    "gh": 0,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 50,
    "time": "2026-12-03T12:00:00+00:00",
    "ev": []
   },
@@ -636,11 +540,176 @@
    "hl": "https://media.api-sports.io/football/teams/2456.png",
    "al": "https://media.api-sports.io/football/teams/4236.png",
    "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-03T12:00:00+00:00",
+   "ev": [
+    {
+     "m": 51,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1630425,
+   "league": "World - AFC Champions League Two",
+   "home": "Kitchee",
+   "away": "Kuching FA",
+   "hl": "https://media.api-sports.io/football/teams/4453.png",
+   "al": "https://media.api-sports.io/football/teams/10108.png",
+   "gh": 1,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-03T12:00:00+00:00",
-   "ev": []
+   "time": "2026-12-03T12:15:00+00:00",
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ryan Lambert"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Koldo Obieta"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Kaishu Yamazaki"
+    }
+   ]
+  },
+  {
+   "id": 1630426,
+   "league": "World - AFC Champions League Two",
+   "home": "Phnom Penh Crown",
+   "away": "Gangwon FC",
+   "hl": "https://media.api-sports.io/football/teams/5394.png",
+   "al": "https://media.api-sports.io/football/teams/2746.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T12:15:00+00:00",
+   "ev": [
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Valeriy Gryshyn"
+    },
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Shin Min-Ha"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Seo Min-woo"
+    }
+   ]
+  },
+  {
+   "id": 1642080,
+   "league": "Lebanon - Premier League",
+   "home": "Shabab Al Sahel",
+   "away": "Tripoli SC",
+   "hl": "https://media.api-sports.io/football/teams/4576.png",
+   "al": "https://media.api-sports.io/football/teams/4578.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T12:15:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "E. Edidiong"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1642081,
+   "league": "Lebanon - Premier League",
+   "home": "Al Nejmeh",
+   "away": "Reyady Abaseya",
+   "hl": "https://media.api-sports.io/football/teams/4570.png",
+   "al": "https://media.api-sports.io/football/teams/22812.png",
+   "gh": 3,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T12:15:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "K. El Zein"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ibrahim"
+    },
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Kassas"
+    }
+   ]
   }
  ]
 }
