@@ -1,7 +1,30 @@
 {
- "updated": "2026-12-03T03:10:19+03:00",
- "ts": 1796256619,
+ "updated": "2026-12-03T03:20:28+03:00",
+ "ts": 1796257228,
  "matches": [
+  {
+   "id": 1653394,
+   "league": "USA - Major League Soccer",
+   "home": "New England Revolution",
+   "away": "Philadelphia Union",
+   "hl": "https://media.api-sports.io/football/teams/1609.png",
+   "al": "https://media.api-sports.io/football/teams/1599.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T00:00:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jack Harrison"
+    }
+   ]
+  },
   {
    "id": 1653640,
    "league": "Nicaragua - Primera Division",
@@ -12,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 12,
+   "minute": 21,
    "time": "2026-12-03T00:00:00+00:00",
    "ev": []
   },
@@ -26,7 +49,7 @@
    "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-02T22:30:00+00:00",
    "ev": [
     {
@@ -108,6 +131,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Óscar Damián Villalba"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Weslen Junior"
     }
    ]
   },
@@ -121,7 +152,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -139,6 +170,76 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Villa"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Amarfil"
+    }
+   ]
+  },
+  {
+   "id": 1653366,
+   "league": "Argentina - Primera Nacional",
+   "home": "Colon Santa Fe",
+   "away": "Tristan Suarez",
+   "hl": "https://media.api-sports.io/football/teams/448.png",
+   "al": "https://media.api-sports.io/football/teams/1965.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-12-02T23:00:00+00:00",
+   "ev": [
+    {
+     "m": 53,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Lertora"
+    }
+   ]
+  },
+  {
+   "id": 1653367,
+   "league": "Argentina - Primera Nacional",
+   "home": "Deportivo Madryn",
+   "away": "Atlanta",
+   "hl": "https://media.api-sports.io/football/teams/1929.png",
+   "al": "https://media.api-sports.io/football/teams/1948.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-02T23:00:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Quintana"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Rodriguez"
+    },
+    {
+     "m": 47,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Peinipil"
     }
    ]
   },
@@ -170,51 +271,6 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Michael Barrios"
-    }
-   ]
-  },
-  {
-   "id": 1653366,
-   "league": "Argentina - Primera Nacional",
-   "home": "Colon Santa Fe",
-   "away": "Tristan Suarez",
-   "hl": "https://media.api-sports.io/football/teams/448.png",
-   "al": "https://media.api-sports.io/football/teams/1965.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-02T23:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1653367,
-   "league": "Argentina - Primera Nacional",
-   "home": "Deportivo Madryn",
-   "away": "Atlanta",
-   "hl": "https://media.api-sports.io/football/teams/1929.png",
-   "al": "https://media.api-sports.io/football/teams/1948.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-02T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Quintana"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
     }
    ]
   }
