@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T23:10:20+03:00",
- "ts": 1796328620,
+ "updated": "2026-12-03T23:20:29+03:00",
+ "ts": 1796329229,
  "matches": [
   {
    "id": 1557496,
@@ -12,9 +12,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T20:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jan Paul van Hecke"
+    }
+   ]
   },
   {
    "id": 1574797,
@@ -26,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 36,
    "time": "2026-12-03T19:45:00+00:00",
    "ev": []
   },
@@ -37,49 +46,19 @@
    "away": "Sassuolo",
    "hl": "https://media.api-sports.io/football/teams/496.png",
    "al": "https://media.api-sports.io/football/teams/488.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T20:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1646673,
-   "league": "Switzerland - Schweizer Cup",
-   "home": "Neuchatel Xamax FC",
-   "away": "Servette FC",
-   "hl": "https://media.api-sports.io/football/teams/1015.png",
-   "al": "https://media.api-sports.io/football/teams/2184.png",
-   "gh": 0,
-   "ga": 3,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-03T19:30:00+00:00",
    "ev": [
     {
-     "m": 13,
+     "m": 11,
      "x": null,
-     "s": "a",
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "S. Mraz"
-    },
-    {
-     "m": 24,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Mraz"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Karlsson"
+     "p": "Douglas Luiz Soares"
     }
    ]
   },
@@ -93,9 +72,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 18,
    "time": "2026-12-03T20:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Barglan"
+    }
+   ]
   },
   {
    "id": 1651658,
@@ -107,7 +95,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": []
   },
@@ -121,7 +109,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": []
   },
@@ -135,7 +123,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 18,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": []
   },
@@ -149,7 +137,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": []
   },
@@ -160,16 +148,24 @@
    "away": "Andratx",
    "hl": "https://media.api-sports.io/football/teams/9789.png",
    "al": "https://media.api-sports.io/football/teams/8151.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 66,
+   "minute": 77,
    "time": "2026-12-03T18:45:00+00:00",
    "ev": [
     {
      "m": 51,
      "x": null,
      "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 67,
+     "x": null,
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -184,9 +180,9 @@
    "hl": "https://media.api-sports.io/football/teams/28121.png",
    "al": "https://media.api-sports.io/football/teams/9849.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-03T18:30:00+00:00",
    "ev": [
     {
@@ -196,6 +192,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "F. Iribarren"
+    },
+    {
+     "m": 88,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 1,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
   },
@@ -209,7 +221,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-03T18:30:00+00:00",
    "ev": [
     {
@@ -240,7 +252,7 @@
    "gh": 3,
    "ga": 3,
    "status": "2H",
-   "minute": 46,
+   "minute": 57,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -303,7 +315,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 62,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -363,10 +375,10 @@
    "away": "RKAV Volendam",
    "hl": "https://media.api-sports.io/football/teams/414.png",
    "al": "https://media.api-sports.io/football/teams/1238.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -384,6 +396,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Schokker"
+    },
+    {
+     "m": 62,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Bentoumi"
     }
    ]
   },
@@ -397,7 +417,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 60,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -431,6 +451,61 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "N. Markmann"
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Gytkjaer"
+    },
+    {
+     "m": 55,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Jespersen"
+    }
+   ]
+  },
+  {
+   "id": 1646673,
+   "league": "Switzerland - Schweizer Cup",
+   "home": "Neuchatel Xamax FC",
+   "away": "Servette FC",
+   "hl": "https://media.api-sports.io/football/teams/1015.png",
+   "al": "https://media.api-sports.io/football/teams/2184.png",
+   "gh": 0,
+   "ga": 3,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T19:30:00+00:00",
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Mraz"
+    },
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Mraz"
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Karlsson"
     }
    ]
   }
