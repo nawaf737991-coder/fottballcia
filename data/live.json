@@ -1,7 +1,30 @@
 {
- "updated": "2026-12-04T00:50:33+03:00",
- "ts": 1796334633,
+ "updated": "2026-12-04T01:00:40+03:00",
+ "ts": 1796335240,
  "matches": [
+  {
+   "id": 1652985,
+   "league": "Argentina - Reserve League",
+   "home": "Independiente Res.",
+   "away": "Boca Juniors Res.",
+   "hl": "https://media.api-sports.io/football/teams/18689.png",
+   "al": "https://media.api-sports.io/football/teams/18681.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 29,
+   "time": "2026-12-03T21:30:00+00:00",
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
   {
    "id": 1651873,
    "league": "Chile - Copa Chile",
@@ -11,7 +34,7 @@
    "al": "https://media.api-sports.io/football/teams/2323.png",
    "gh": 0,
    "ga": 1,
-   "status": "1H",
+   "status": "HT",
    "minute": 45,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
@@ -58,20 +81,6 @@
    ]
   },
   {
-   "id": 1652985,
-   "league": "Argentina - Reserve League",
-   "home": "Independiente Res.",
-   "away": "Boca Juniors Res.",
-   "hl": "https://media.api-sports.io/football/teams/18689.png",
-   "al": "https://media.api-sports.io/football/teams/18681.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 19,
-   "time": "2026-12-03T21:30:00+00:00",
-   "ev": []
-  },
-  {
    "id": 1653361,
    "league": "Guatemala - Liga Nacional",
    "home": "Deportivo San Pedro",
@@ -80,7 +89,7 @@
    "al": "https://media.api-sports.io/football/teams/3645.png",
    "gh": 1,
    "ga": 0,
-   "status": "1H",
+   "status": "HT",
    "minute": 45,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
@@ -93,7 +102,7 @@
      "p": "S. Colon"
     },
     {
-     "m": 24,
+     "m": 25,
      "x": null,
      "s": "h",
      "t": "Card",
@@ -101,7 +110,7 @@
      "p": "R. Folleco"
     },
     {
-     "m": 28,
+     "m": 29,
      "x": null,
      "s": "h",
      "t": "Card",
@@ -139,265 +148,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Navas"
-    }
-   ]
-  },
-  {
-   "id": 1557496,
-   "league": "England - Premier League",
-   "home": "Tottenham",
-   "away": "Fulham",
-   "hl": "https://media.api-sports.io/football/teams/47.png",
-   "al": "https://media.api-sports.io/football/teams/36.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jan Paul van Hecke"
-    },
-    {
-     "m": 21,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Rodrigo Muniz"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "David Affengruber"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Lucas Bergvall"
-    }
-   ]
-  },
-  {
-   "id": 1638134,
-   "league": "Italy - Coppa Italia",
-   "home": "Juventus",
-   "away": "Sassuolo",
-   "hl": "https://media.api-sports.io/football/teams/496.png",
-   "al": "https://media.api-sports.io/football/teams/488.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Douglas Luiz Soares"
-    },
-    {
-     "m": 21,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "Juan Cabal"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Randal Kolo Muani"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Sebastiano Esposito"
-    },
-    {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Edon Zhegrova"
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Cas Odenthal"
-    }
-   ]
-  },
-  {
-   "id": 1648189,
-   "league": "Netherlands - KNVB Beker",
-   "home": "Ajax",
-   "away": "Den Bosch",
-   "hl": "https://media.api-sports.io/football/teams/194.png",
-   "al": "https://media.api-sports.io/football/teams/421.png",
-   "gh": 5,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Barglan"
-    },
-    {
-     "m": 19,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Berghuis"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Monzialo"
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Klaassen"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Arokodare"
-    },
-    {
-     "m": 50,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Gaaei"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. van Schuppen"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Karlsson Grach"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Arokodare"
-    }
-   ]
-  },
-  {
-   "id": 1651662,
-   "league": "Spain - Copa del Rey",
-   "home": "CD Coria",
-   "away": "Malaga",
-   "hl": "https://media.api-sports.io/football/teams/9827.png",
-   "al": "https://media.api-sports.io/football/teams/535.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 48,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Juani"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Juani"
-    }
-   ]
-  },
-  {
-   "id": 1651670,
-   "league": "Spain - Copa del Rey",
-   "home": "Real Jaén",
-   "away": "Valencia",
-   "hl": "https://media.api-sports.io/football/teams/5274.png",
-   "al": "https://media.api-sports.io/football/teams/532.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 47,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Elliott"
-    },
-    {
-     "m": 68,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "J. Pol"
     }
    ]
   }
