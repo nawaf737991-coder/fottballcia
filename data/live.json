@@ -1,62 +1,7 @@
 {
- "updated": "2026-12-03T06:00:31+03:00",
- "ts": 1796266831,
+ "updated": "2026-12-03T06:10:18+03:00",
+ "ts": 1796267418,
  "matches": [
-  {
-   "id": 1648056,
-   "league": "World - CONCACAF Central American Cup",
-   "home": "CS Cartagines",
-   "away": "LD Alajuelense",
-   "hl": "https://media.api-sports.io/football/teams/820.png",
-   "al": "https://media.api-sports.io/football/teams/822.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T01:00:00+00:00",
-   "ev": [
-    {
-     "m": 66,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Barahona"
-    },
-    {
-     "m": 75,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Gonzalez"
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Villatoro"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Hernandez"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Y. Molina"
-    }
-   ]
-  },
   {
    "id": 1651158,
    "league": "Colombia - Primera A",
@@ -64,10 +9,10 @@
    "away": "Santa Fe",
    "hl": "https://media.api-sports.io/football/teams/1137.png",
    "al": "https://media.api-sports.io/football/teams/1139.png",
-   "gh": 2,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-03T01:30:00+00:00",
    "ev": [
     {
@@ -103,35 +48,12 @@
      "p": "Helibelton Palacios"
     },
     {
-     "m": 69,
+     "m": 70,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
+     "t": "Var",
+     "d": "Goal cancelled",
      "p": "Andrés Román"
-    }
-   ]
-  },
-  {
-   "id": 1653395,
-   "league": "USA - Major League Soccer",
-   "home": "St. Louis City",
-   "away": "Los Angeles FC",
-   "hl": "https://media.api-sports.io/football/teams/20787.png",
-   "al": "https://media.api-sports.io/football/teams/1616.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 63,
-   "time": "2026-12-03T01:30:00+00:00",
-   "ev": [
-    {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Alexandru Măţan"
     }
    ]
   },
@@ -144,8 +66,8 @@
    "al": "https://media.api-sports.io/football/teams/3667.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 47,
    "time": "2026-12-03T02:00:00+00:00",
    "ev": [
     {
@@ -159,6 +81,37 @@
    ]
   },
   {
+   "id": 1653395,
+   "league": "USA - Major League Soccer",
+   "home": "St. Louis City",
+   "away": "Los Angeles FC",
+   "hl": "https://media.api-sports.io/football/teams/20787.png",
+   "al": "https://media.api-sports.io/football/teams/1616.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 72,
+   "time": "2026-12-03T01:30:00+00:00",
+   "ev": [
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Alexandru Măţan"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Sergio Vasquez"
+    }
+   ]
+  },
+  {
    "id": 1653454,
    "league": "Mexico - Liga MX",
    "home": "Toluca",
@@ -167,8 +120,8 @@
    "al": "https://media.api-sports.io/football/teams/2295.png",
    "gh": 2,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 48,
    "time": "2026-12-03T02:00:00+00:00",
    "ev": [
     {
@@ -222,8 +175,8 @@
    "al": "https://media.api-sports.io/football/teams/4641.png",
    "gh": 2,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 46,
    "time": "2026-12-03T02:00:00+00:00",
    "ev": [
     {
