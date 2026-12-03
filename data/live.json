@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T17:50:31+03:00",
- "ts": 1796309431,
+ "updated": "2026-12-03T18:00:21+03:00",
+ "ts": 1796310021,
  "matches": [
   {
    "id": 1603095,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-03T14:40:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 6,
+   "minute": 16,
    "time": "2026-12-03T14:45:00+00:00",
    "ev": []
   },
@@ -40,7 +40,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T14:30:00+00:00",
    "ev": [
     {
@@ -60,12 +60,21 @@
    "away": "Union Abong-Mbang",
    "hl": "https://media.api-sports.io/football/teams/16524.png",
    "al": "https://media.api-sports.io/football/teams/25430.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-03T14:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1645900,
@@ -75,11 +84,20 @@
    "hl": "https://media.api-sports.io/football/teams/20800.png",
    "al": "https://media.api-sports.io/football/teams/5398.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-03T14:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 23,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1647212,
@@ -91,7 +109,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 27,
+   "minute": 37,
    "time": "2026-12-03T14:20:00+00:00",
    "ev": []
   },
@@ -105,9 +123,87 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-03T14:20:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1642134,
+   "league": "Oman - Professional League",
+   "home": "Dhofar",
+   "away": "Al-Shabab",
+   "hl": "https://media.api-sports.io/football/teams/5330.png",
+   "al": "https://media.api-sports.io/football/teams/5329.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 90,
+   "time": "2026-12-03T13:05:00+00:00",
+   "ev": [
+    {
+     "m": 66,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Al Marzouq"
+    }
+   ]
+  },
+  {
+   "id": 1650307,
+   "league": "Qatar - Stars League",
+   "home": "Al Shamal",
+   "away": "Al-Arabi SC",
+   "hl": "https://media.api-sports.io/football/teams/2916.png",
+   "al": "https://media.api-sports.io/football/teams/2905.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 90,
+   "time": "2026-12-03T13:00:00+00:00",
+   "ev": [
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Abdullah Abdulsalam"
+    },
+    {
+     "m": 49,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Musab Khoder"
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Riyad Mahrez"
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Goal cancelled",
+     "p": "Michael Olunga"
+    },
+    {
+     "m": 90,
+     "x": 8,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Alex Collado"
+    }
+   ]
   },
   {
    "id": 1653632,
@@ -118,7 +214,7 @@
    "al": "https://media.api-sports.io/football/teams/12500.png",
    "gh": 2,
    "ga": 1,
-   "status": "1H",
+   "status": "HT",
    "minute": 45,
    "time": "2026-12-03T14:00:00+00:00",
    "ev": [
@@ -173,18 +269,18 @@
     {
      "m": 40,
      "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Marcos Ortiz"
-    },
-    {
-     "m": 40,
-     "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
      "p": "Marin Modric"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Marcos Ortiz"
     },
     {
      "m": 41,
@@ -201,296 +297,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Matheo Benitez Machuca"
-    }
-   ]
-  },
-  {
-   "id": 1628063,
-   "league": "Iraq - Iraqi League",
-   "home": "Al Quwa Al Jawiya",
-   "away": "Zakho",
-   "hl": "https://media.api-sports.io/football/teams/8009.png",
-   "al": "https://media.api-sports.io/football/teams/15547.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 24,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Sherzod Temirov"
-    },
-    {
-     "m": 57,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mohammed Ali Abbood"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mustafa Saadoon"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Muqtada Hassan"
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Haron Ahmed Zubair"
-    }
-   ]
-  },
-  {
-   "id": 1635349,
-   "league": "Uganda - Premier League",
-   "home": "KCCA",
-   "away": "Blacks Power",
-   "hl": "https://media.api-sports.io/football/teams/6422.png",
-   "al": "https://media.api-sports.io/football/teams/20297.png",
-   "gh": 5,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 29,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ahimbisibwe Ivan"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ahimbisibwe Ivan"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Ssebaduka"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ahimbisibwe Ivan"
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ahimbisibwe Ivan"
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1642134,
-   "league": "Oman - Professional League",
-   "home": "Dhofar",
-   "away": "Al-Shabab",
-   "hl": "https://media.api-sports.io/football/teams/5330.png",
-   "al": "https://media.api-sports.io/football/teams/5329.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 85,
-   "time": "2026-12-03T13:05:00+00:00",
-   "ev": [
-    {
-     "m": 66,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Al Marzouq"
-    }
-   ]
-  },
-  {
-   "id": 1649634,
-   "league": "Jordan - League",
-   "home": "Al Salt",
-   "away": "Al Arabi",
-   "hl": "https://media.api-sports.io/football/teams/4535.png",
-   "al": "https://media.api-sports.io/football/teams/17472.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Diatta"
-    },
-    {
-     "m": 66,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Aburiziq"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Al Razem"
-    }
-   ]
-  },
-  {
-   "id": 1650307,
-   "league": "Qatar - Stars League",
-   "home": "Al Shamal",
-   "away": "Al-Arabi SC",
-   "hl": "https://media.api-sports.io/football/teams/2916.png",
-   "al": "https://media.api-sports.io/football/teams/2905.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 31,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Abdullah Abdulsalam"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Musab Khoder"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Riyad Mahrez"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Var",
-     "d": "Goal cancelled",
-     "p": "Michael Olunga"
-    }
-   ]
-  },
-  {
-   "id": 1653631,
-   "league": "World - World Cup - U17",
-   "home": "Italy U17",
-   "away": "Belgium U17",
-   "hl": "https://media.api-sports.io/football/teams/12510.png",
-   "al": "https://media.api-sports.io/football/teams/17942.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 21,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Federico Croci"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Goal confirmed",
-     "p": "giampaolo bonifazi"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "giampaolo bonifazi"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Lorenzo Costoli"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "giampaolo bonifazi"
-    },
-    {
-     "m": 90,
-     "x": 1,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Preben Blondeel"
     }
    ]
   }
