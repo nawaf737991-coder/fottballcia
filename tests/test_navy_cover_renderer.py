@@ -19,7 +19,8 @@ class NavyCoverSourceTests(unittest.TestCase):
         for colour in ('#12223D', '#2A4470', '#F2C230', '#E03C31', '#FFFFFF', '#B9C7E0'):
             self.assertIn(colour, template)
         self.assertIn('padding:64px', template)
-        self.assertIn('تابع آخر الأخبار والنتائج على عالم المستديرة', template)
+        self.assertIn('تابع آخر الأخبار والنتائج على Footballcia', template)
+        self.assertNotIn('عالم المستديرة', template)
         self.assertIn('fottballcia.com', template)
         self.assertIn('dir="rtl"', template)
         html = ac.build_html('عنوان اختبار', 'الدوري السعودي', 'تحليل', '2026-12-02')

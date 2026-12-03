@@ -1,0 +1,64 @@
+name: brand-identity
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '1 = read-only full backup and brand-only plan; 0 = apply exact content-only replacements'
+        type: choice
+        required: true
+        default: '1'
+        options: ['1', '0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline brand-only safety tests
+        run: python3 -m unittest discover -s tests -p 'test_brand_identity_repair.py' -v
+      - name: Read-only ADMIN full Posts and Pages inventory and exact-source brand plan
+        run: python3 -u tools/repair_brand_identity.py plan --out artifacts/brand-identity
+      - name: Upload complete original JSON and HTML snapshot BEFORE any content PATCH
+        id: backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: brand-identity-before-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/brand-identity
+          retention-days: 30
+          if-no-files-found: error
+      - name: Bind confirmed backup artifact to the exact plan and run attempt
+        if: success() && inputs.dry == '0' && steps.backup.outputs.artifact-id != ''
+        run: python3 tools/repair_brand_identity.py backup-uploaded --out artifacts/brand-identity --artifact-id '${{ steps.backup.outputs.artifact-id }}'
+      - name: Apply only exact legacy-brand content replacements with fresh status and If-Match
+        if: success() && inputs.dry == '0' && steps.backup.outputs.artifact-id != ''
+        run: python3 -u tools/repair_brand_identity.py apply --out artifacts/brand-identity
+      - name: Save private backups, plan, durable receipts and verified result JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brand-identity-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/brand-identity
+          retention-days: 30
+          if-no-files-found: warn

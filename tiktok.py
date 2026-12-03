@@ -194,7 +194,7 @@ def make_video(path, v, slides=None):
 
 
 def caption(v):
-    tags = " ".join(t for t in (_tag(v["home"]), _tag(v["away"]), _tag(v["league"]), "#كرة_القدم", "#عالم_المستديرة", "#اكسبلور") if t)
+    tags = " ".join(t for t in (_tag(v["home"]), _tag(v["away"]), _tag(v["league"]), "#كرة_القدم", "#Footballcia", "#اكسبلور") if t)
     return (f"{v['home']} × {v['away']} 🔥\n{v['league']} - {v['when']}\n"
             + ("القنوات الناقلة والتشكيلة المتوقعة وتوقعنا 👆 وش توقعك؟\n" if v.get("pred") else "القنوات الناقلة والتوقيت 👆 وش توقعك؟\n") +
             "التفاصيل كاملة على موقع Footballcia - ابحث في قوقل: Footballcia أو fottballcia.com\n" + tags)

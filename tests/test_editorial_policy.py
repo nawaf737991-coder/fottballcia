@@ -228,6 +228,7 @@ class PolicyTests(OfflineFixture):
         self.assertEqual((result["used"], result["remaining"]), (4, 0))
         self.assertEqual([x["status"] for x in seen], ["live", "live", "draft", "scheduled"])
         self.assertTrue(all(x["view"] == "ADMIN" and x["fetchBodies"] == "true" for x in seen))
+        self.assertTrue(all(x["orderBy"] == "updated" for x in seen))
 
     def test_missing_draft_published_never_uses_updated_as_creation(self):
         def listing(**params):

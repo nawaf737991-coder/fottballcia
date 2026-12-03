@@ -378,7 +378,11 @@ def _all_posts(list_page):
     for status in ("live", "draft", "scheduled"):
         token, seen = None, set()
         while True:
-            params = {"status": status, "view": "ADMIN", "maxResults": 100, "fetchBodies": "true"}
+            # A legacy batch shares one published timestamp; Blogger's default
+            # published-order pagination omitted twelve IDs at that boundary.
+            # Sorting is not creation evidence: _snapshot still never uses updated.
+            params = {"status": status, "view": "ADMIN", "maxResults": 100,
+                      "fetchBodies": "true", "orderBy": "updated"}
             if token:
                 params["pageToken"] = token
             try:
