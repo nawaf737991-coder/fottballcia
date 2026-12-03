@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T20:30:17+03:00",
- "ts": 1796319017,
+ "updated": "2026-12-03T20:40:26+03:00",
+ "ts": 1796319626,
  "matches": [
   {
    "id": 1548504,
@@ -9,10 +9,10 @@
    "away": "Dinamo Zagreb",
    "hl": "https://media.api-sports.io/football/teams/561.png",
    "al": "https://media.api-sports.io/football/teams/620.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-03T17:00:00+00:00",
    "ev": [
     {
@@ -30,31 +30,58 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Ante Majstorović"
-    }
-   ]
-  },
-  {
-   "id": 1560225,
-   "league": "Hungary - NB I",
-   "home": "Ferencvarosi TC",
-   "away": "Budapest Honved",
-   "hl": "https://media.api-sports.io/football/teams/651.png",
-   "al": "https://media.api-sports.io/football/teams/576.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-03T16:45:00+00:00",
-   "ev": [
+    },
     {
-     "m": 10,
+     "m": 34,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "marius corbu"
+     "p": "Samuele Vignato"
     }
    ]
+  },
+  {
+   "id": 1590105,
+   "league": "Albania - Superliga",
+   "home": "AF Elbasani",
+   "away": "Tirana",
+   "hl": "https://media.api-sports.io/football/teams/20406.png",
+   "al": "https://media.api-sports.io/football/teams/694.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-03T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1590107,
+   "league": "Albania - Superliga",
+   "home": "Partizani",
+   "away": "Egnatia Rrogozhinë",
+   "hl": "https://media.api-sports.io/football/teams/708.png",
+   "al": "https://media.api-sports.io/football/teams/3327.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-12-03T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1603091,
+   "league": "Saudi-Arabia - Pro League",
+   "home": "Al-Hilal Saudi FC",
+   "away": "Al Diriyah",
+   "hl": "https://media.api-sports.io/football/teams/2932.png",
+   "al": "https://media.api-sports.io/football/teams/26738.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-03T17:30:00+00:00",
+   "ev": []
   },
   {
    "id": 1603624,
@@ -64,9 +91,9 @@
    "hl": "https://media.api-sports.io/football/teams/3424.png",
    "al": "https://media.api-sports.io/football/teams/3401.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-03T17:00:00+00:00",
    "ev": [
     {
@@ -84,6 +111,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Grandsir"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -97,9 +132,26 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-12-03T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Montnor"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Y. Zague"
+    }
+   ]
   },
   {
    "id": 1621403,
@@ -109,11 +161,20 @@
    "hl": "https://media.api-sports.io/football/teams/6164.png",
    "al": "https://media.api-sports.io/football/teams/20101.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-03T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1621404,
@@ -125,9 +186,82 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-03T17:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1649097,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Göztepe",
+   "away": "Talasgücü Belediyespor",
+   "hl": "https://media.api-sports.io/football/teams/994.png",
+   "al": "https://media.api-sports.io/football/teams/21995.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 11,
+   "time": "2026-12-03T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1653644,
+   "league": "Mauritania - Premier League",
+   "home": "Gendrim",
+   "away": "Pompiers",
+   "hl": "https://media.api-sports.io/football/teams/20470.png",
+   "al": "https://media.api-sports.io/football/teams/21987.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-03T17:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1551112,
+   "league": "Bulgaria - First League",
+   "home": "Levski Sofia",
+   "away": "Ludogorets",
+   "hl": "https://media.api-sports.io/football/teams/646.png",
+   "al": "https://media.api-sports.io/football/teams/566.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-12-03T16:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1557995,
+   "league": "Slovenia - 1. SNL",
+   "home": "Celje",
+   "away": "Radomlje",
+   "hl": "https://media.api-sports.io/football/teams/4360.png",
+   "al": "https://media.api-sports.io/football/teams/4378.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-03T16:30:00+00:00",
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Y. Dukuly"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Calusic"
+    }
+   ]
   },
   {
    "id": 1603622,
@@ -139,7 +273,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -181,6 +315,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "S. Yago"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "C. Charalampous"
     }
    ]
   },
@@ -194,7 +336,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 56,
+   "minute": 66,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -217,7 +359,7 @@
    "gh": 1,
    "ga": 3,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -250,7 +392,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "A. Aldeda"
     }
    ]
   },
@@ -264,7 +406,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 72,
+   "minute": 81,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -287,7 +429,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -301,6 +443,37 @@
    ]
   },
   {
+   "id": 1648208,
+   "league": "Poland - Cup",
+   "home": "Nieciecza",
+   "away": "Jagiellonia",
+   "hl": "https://media.api-sports.io/football/teams/3487.png",
+   "al": "https://media.api-sports.io/football/teams/336.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-12-03T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 3,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "M. Synos"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Imaz"
+    }
+   ]
+  },
+  {
    "id": 1649635,
    "league": "Jordan - League",
    "home": "Al Jazeera",
@@ -308,9 +481,9 @@
    "hl": "https://media.api-sports.io/football/teams/4533.png",
    "al": "https://media.api-sports.io/football/teams/4532.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 2,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -320,117 +493,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Al Harahsheh"
-    }
-   ]
-  },
-  {
-   "id": 1650308,
-   "league": "Qatar - Stars League",
-   "home": "Al Ahli Doha",
-   "away": "Al Sadd",
-   "hl": "https://media.api-sports.io/football/teams/2896.png",
-   "al": "https://media.api-sports.io/football/teams/2895.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mohamed Camara"
     },
     {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Younis Hussein Abdelrahman"
-    },
-    {
-     "m": 53,
+     "m": 73,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Akram Afif"
+     "p": "A. Al Haj"
     },
     {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Suhaib Gannan"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Alessio Romagnoli"
-    },
-    {
-     "m": 74,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Youcef Atal"
-    },
-    {
-     "m": 77,
+     "m": 76,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Roberto Firmino"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Marcelo Brozović"
-    },
-    {
-     "m": 90,
-     "x": 1,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Marcelo Brozović"
-    },
-    {
-     "m": 90,
-     "x": 6,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Younis Hussein Abdelrahman"
-    },
-    {
-     "m": 90,
-     "x": 6,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Paulo Otávio"
-    },
-    {
-     "m": 90,
-     "x": 7,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Akram Afif"
+     "p": "M. Shawkat"
     }
    ]
   },
@@ -444,7 +522,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -475,7 +553,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -501,6 +579,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
     }
    ]
   },
@@ -514,7 +600,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 75,
+   "minute": 81,
    "time": "2026-12-03T16:00:00+00:00",
    "ev": [
     {
@@ -568,78 +654,25 @@
    ]
   },
   {
-   "id": 1551112,
-   "league": "Bulgaria - First League",
-   "home": "Levski Sofia",
-   "away": "Ludogorets",
-   "hl": "https://media.api-sports.io/football/teams/646.png",
-   "al": "https://media.api-sports.io/football/teams/566.png",
-   "gh": 0,
+   "id": 1560225,
+   "league": "Hungary - NB I",
+   "home": "Ferencvarosi TC",
+   "away": "Budapest Honved",
+   "hl": "https://media.api-sports.io/football/teams/651.png",
+   "al": "https://media.api-sports.io/football/teams/576.png",
+   "gh": 1,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-03T16:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1557995,
-   "league": "Slovenia - 1. SNL",
-   "home": "Celje",
-   "away": "Radomlje",
-   "hl": "https://media.api-sports.io/football/teams/4360.png",
-   "al": "https://media.api-sports.io/football/teams/4378.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T16:30:00+00:00",
+   "time": "2026-12-03T16:45:00+00:00",
    "ev": [
     {
-     "m": 11,
+     "m": 10,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Y. Dukuly"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "I. Calusic"
-    }
-   ]
-  },
-  {
-   "id": 1648208,
-   "league": "Poland - Cup",
-   "home": "Nieciecza",
-   "away": "Jagiellonia",
-   "hl": "https://media.api-sports.io/football/teams/3487.png",
-   "al": "https://media.api-sports.io/football/teams/336.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T16:00:00+00:00",
-   "ev": [
-    {
-     "m": 3,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "M. Synos"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Imaz"
+     "p": "marius corbu"
     }
    ]
   }
