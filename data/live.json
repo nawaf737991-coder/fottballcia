@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T03:50:38+03:00",
- "ts": 1796259038,
+ "updated": "2026-12-03T04:00:25+03:00",
+ "ts": 1796259625,
  "matches": [
   {
    "id": 1492480,
@@ -9,12 +9,29 @@
    "away": "Sao Paulo",
    "hl": "https://media.api-sports.io/football/teams/134.png",
    "al": "https://media.api-sports.io/football/teams/126.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Lucca Marques Alencar"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kerwin Vargas"
+    }
+   ]
   },
   {
    "id": 1492481,
@@ -26,7 +43,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": [
     {
@@ -36,6 +53,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Mateo Naín Sanabria"
+    },
+    {
+     "m": 19,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Caio Alexandre"
     }
    ]
   },
@@ -49,7 +74,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": []
   },
@@ -61,11 +86,28 @@
    "hl": "https://media.api-sports.io/football/teams/135.png",
    "al": "https://media.api-sports.io/football/teams/119.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Felipe Morais"
+    },
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Alerrandro"
+    }
+   ]
   },
   {
    "id": 1492484,
@@ -77,7 +119,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": []
   },
@@ -91,7 +133,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 16,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": []
   },
@@ -105,7 +147,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": []
   },
@@ -119,7 +161,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": []
   },
@@ -130,14 +172,22 @@
    "away": "Botafogo",
    "hl": "https://media.api-sports.io/football/teams/128.png",
    "al": "https://media.api-sports.io/football/teams/120.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": [
     {
      "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Everton"
+    },
+    {
+     "m": 17,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -156,7 +206,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": [
     {
@@ -179,7 +229,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": [
     {
@@ -189,53 +239,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Robson Matheus"
-    }
-   ]
-  },
-  {
-   "id": 1653394,
-   "league": "USA - Major League Soccer",
-   "home": "New England Revolution",
-   "away": "Philadelphia Union",
-   "hl": "https://media.api-sports.io/football/teams/1609.png",
-   "al": "https://media.api-sports.io/football/teams/1599.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-03T00:00:00+00:00",
-   "ev": [
+    },
     {
-     "m": 6,
+     "m": 27,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Jack Harrison"
-    },
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Matt Polster"
-    },
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jack Harrison"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Danley Jean Jacques"
+     "p": "Juergueen Lev Vaca Ferreira"
     }
    ]
   },
@@ -249,7 +260,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T00:30:00+00:00",
    "ev": [
     {
@@ -258,70 +269,15 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": "B. Hurtado"
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1650306,
-   "league": "Argentina - Copa Argentina",
-   "home": "Boca Juniors",
-   "away": "Platense",
-   "hl": "https://media.api-sports.io/football/teams/451.png",
-   "al": "https://media.api-sports.io/football/teams/1064.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-12-02T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Delgado"
-    },
-    {
-     "m": 19,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Villa"
-    },
-    {
-     "m": 49,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Amarfil"
-    },
-    {
-     "m": 70,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "P. Ferreira"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Bareiro"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Velasco"
     }
    ]
   },
@@ -332,10 +288,10 @@
    "away": "Independiente Medellin",
    "hl": "https://media.api-sports.io/football/teams/1136.png",
    "al": "https://media.api-sports.io/football/teams/1128.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-12-02T23:20:00+00:00",
    "ev": [
     {
@@ -377,6 +333,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Michael Barrios"
+    },
+    {
+     "m": 72,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Felipe Gomez"
     }
    ]
   },
@@ -390,7 +354,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -437,7 +401,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -476,16 +440,16 @@
      "m": 59,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
+     "t": "Goal",
+     "d": "Penalty",
      "p": "N. Solis"
     },
     {
      "m": 59,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": "N. Solis"
     },
     {
@@ -511,6 +475,61 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "M. Garcia"
+    },
+    {
+     "m": 90,
+     "x": 2,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "I. Rodriguez"
+    }
+   ]
+  },
+  {
+   "id": 1653394,
+   "league": "USA - Major League Soccer",
+   "home": "New England Revolution",
+   "away": "Philadelphia Union",
+   "hl": "https://media.api-sports.io/football/teams/1609.png",
+   "al": "https://media.api-sports.io/football/teams/1599.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T00:00:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jack Harrison"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Matt Polster"
+    },
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jack Harrison"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Danley Jean Jacques"
     }
    ]
   },
