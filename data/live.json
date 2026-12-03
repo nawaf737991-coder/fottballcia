@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T00:10:33+03:00",
- "ts": 1796332233,
+ "updated": "2026-12-04T00:20:21+03:00",
+ "ts": 1796332821,
  "matches": [
   {
    "id": 1651873,
@@ -10,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/2330.png",
    "al": "https://media.api-sports.io/football/teams/2323.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 8,
+   "minute": 17,
    "time": "2026-12-03T21:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "C. Aranguiz"
+    }
+   ]
   },
   {
    "id": 1653361,
@@ -26,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 16,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": []
   },
@@ -37,10 +46,10 @@
    "away": "Fulham",
    "hl": "https://media.api-sports.io/football/teams/47.png",
    "al": "https://media.api-sports.io/football/teams/36.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -66,6 +75,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "David Affengruber"
+    },
+    {
+     "m": 60,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Lucas Bergvall"
     }
    ]
   },
@@ -77,9 +94,9 @@
    "hl": "https://media.api-sports.io/football/teams/88.png",
    "al": "https://media.api-sports.io/football/teams/9932.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-12-03T19:45:00+00:00",
    "ev": [
     {
@@ -88,7 +105,15 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "L. Hervieu"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Sidibe"
     }
    ]
   },
@@ -102,7 +127,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -128,6 +153,22 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Randal Kolo Muani"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Sebastiano Esposito"
+    },
+    {
+     "m": 57,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Edon Zhegrova"
     }
    ]
   },
@@ -141,7 +182,7 @@
    "gh": 0,
    "ga": 3,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-03T19:30:00+00:00",
    "ev": [
     {
@@ -175,6 +216,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "A. Azemi"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Wood"
     }
    ]
   },
@@ -186,9 +235,9 @@
    "hl": "https://media.api-sports.io/football/teams/194.png",
    "al": "https://media.api-sports.io/football/teams/421.png",
    "gh": 4,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 51,
+   "minute": 60,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -238,93 +287,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Gaaei"
-    }
-   ]
-  },
-  {
-   "id": 1648692,
-   "league": "Denmark - DBU Pokalen",
-   "home": "Lyngby",
-   "away": "FC Nordsjaelland",
-   "hl": "https://media.api-sports.io/football/teams/625.png",
-   "al": "https://media.api-sports.io/football/teams/398.png",
-   "gh": 4,
-   "ga": 0,
-   "status": "2H",
-   "minute": 46,
-   "time": "2026-12-03T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Buur"
     },
     {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Colyn"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Hojer"
-    },
-    {
-     "m": 44,
+     "m": 54,
      "x": null,
      "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "N. Markmann"
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "F. Gytkjaer"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Jespersen"
-    },
-    {
-     "m": 71,
-     "x": null,
-     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "R. Tytens"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Heyde"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Janssen"
+     "p": "B. van Schuppen"
     }
    ]
   },
@@ -336,9 +306,9 @@
    "hl": "https://media.api-sports.io/football/teams/9380.png",
    "al": "https://media.api-sports.io/football/teams/727.png",
    "gh": 0,
-   "ga": 2,
+   "ga": 3,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -372,6 +342,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "L. Torro"
+    },
+    {
+     "m": 53,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Garcia"
     }
    ]
   },
@@ -385,7 +363,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -408,7 +386,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -428,10 +406,10 @@
    "away": "Burgos",
    "hl": "https://media.api-sports.io/football/teams/732.png",
    "al": "https://media.api-sports.io/football/teams/9580.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-03T20:00:00+00:00",
    "ev": [
     {
@@ -465,6 +443,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "P. Sans"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Y. Saidu"
     }
    ]
   },
@@ -478,7 +464,7 @@
    "gh": 2,
    "ga": 2,
    "status": "ET",
-   "minute": 107,
+   "minute": 112,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
