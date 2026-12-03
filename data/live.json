@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T04:30:30+03:00",
- "ts": 1796261430,
+ "updated": "2026-12-03T04:40:15+03:00",
+ "ts": 1796262015,
  "matches": [
   {
    "id": 1648056,
@@ -12,8 +12,22 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 24,
+   "minute": 32,
    "time": "2026-12-03T01:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1651158,
+   "league": "Colombia - Primera A",
+   "home": "Atletico Nacional",
+   "away": "Santa Fe",
+   "hl": "https://media.api-sports.io/football/teams/1137.png",
+   "al": "https://media.api-sports.io/football/teams/1139.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-03T01:30:00+00:00",
    "ev": []
   },
   {
@@ -26,9 +40,86 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 38,
    "time": "2026-12-03T01:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1492484,
+   "league": "Brazil - Serie A",
+   "home": "Flamengo",
+   "away": "Chapecoense-sc",
+   "hl": "https://media.api-sports.io/football/teams/127.png",
+   "al": "https://media.api-sports.io/football/teams/132.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 49,
+   "time": "2026-12-03T00:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1645563,
+   "league": "Bolivia - Primera División",
+   "home": "Oriente Petrolero",
+   "away": "Bolívar",
+   "hl": "https://media.api-sports.io/football/teams/3707.png",
+   "al": "https://media.api-sports.io/football/teams/3702.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 51,
+   "time": "2026-12-03T00:30:00+00:00",
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Robson Matheus"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Juergueen Lev Vaca Ferreira"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nahuel Roldán"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Luiz Fernando Paz Vargas"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jeferson Virreira Cossio"
+    },
+    {
+     "m": 45,
+     "x": 1,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ervin vaca"
+    }
+   ]
   },
   {
    "id": 1653394,
@@ -40,7 +131,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 61,
+   "minute": 70,
    "time": "2026-12-03T00:00:00+00:00",
    "ev": [
     {
@@ -74,6 +165,53 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Danley Jean Jacques"
+    },
+    {
+     "m": 68,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Danley Jean Jacques"
+    }
+   ]
+  },
+  {
+   "id": 1653474,
+   "league": "Chile - Primera B",
+   "home": "San Marcos de Arica",
+   "away": "Antofagasta",
+   "hl": "https://media.api-sports.io/football/teams/2345.png",
+   "al": "https://media.api-sports.io/football/teams/2327.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 48,
+   "time": "2026-12-03T00:30:00+00:00",
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Hurtado"
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "C. Rencoret"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Gallegos Panozzo"
     }
    ]
   },
@@ -87,7 +225,7 @@
    "gh": 1,
    "ga": 3,
    "status": "2H",
-   "minute": 74,
+   "minute": 82,
    "time": "2026-12-03T00:00:00+00:00",
    "ev": [
     {
@@ -288,20 +426,6 @@
    ]
   },
   {
-   "id": 1492484,
-   "league": "Brazil - Serie A",
-   "home": "Flamengo",
-   "away": "Chapecoense-sc",
-   "hl": "https://media.api-sports.io/football/teams/127.png",
-   "al": "https://media.api-sports.io/football/teams/132.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T00:30:00+00:00",
-   "ev": []
-  },
-  {
    "id": 1492485,
    "league": "Brazil - Serie A",
    "home": "Gremio",
@@ -460,108 +584,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Thiago Mendes"
-    }
-   ]
-  },
-  {
-   "id": 1645563,
-   "league": "Bolivia - Primera División",
-   "home": "Oriente Petrolero",
-   "away": "Bolívar",
-   "hl": "https://media.api-sports.io/football/teams/3707.png",
-   "al": "https://media.api-sports.io/football/teams/3702.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T00:30:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Robson Matheus"
-    },
-    {
-     "m": 27,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Juergueen Lev Vaca Ferreira"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nahuel Roldán"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Luiz Fernando Paz Vargas"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jeferson Virreira Cossio"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ervin vaca"
-    }
-   ]
-  },
-  {
-   "id": 1653474,
-   "league": "Chile - Primera B",
-   "home": "San Marcos de Arica",
-   "away": "Antofagasta",
-   "hl": "https://media.api-sports.io/football/teams/2345.png",
-   "al": "https://media.api-sports.io/football/teams/2327.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-03T00:30:00+00:00",
-   "ev": [
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Hurtado"
-    },
-    {
-     "m": 29,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "C. Rencoret"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Gallegos Panozzo"
     }
    ]
   }
