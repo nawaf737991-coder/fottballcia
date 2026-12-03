@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T22:20:29+03:00",
- "ts": 1796325629,
+ "updated": "2026-12-03T22:30:17+03:00",
+ "ts": 1796326217,
  "matches": [
   {
    "id": 1615888,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 34,
+   "minute": 43,
    "time": "2026-12-03T18:45:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 29,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -54,19 +54,27 @@
    "away": "Gualberto Villarroel SJ",
    "hl": "https://media.api-sports.io/football/teams/17760.png",
    "al": "https://media.api-sports.io/football/teams/22266.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
-     "m": 6,
+     "m": 25,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Walter Araujo"
+    },
+    {
+     "m": 27,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Adalid Terrazas"
     }
    ]
   },
@@ -77,12 +85,21 @@
    "away": "RKAV Volendam",
    "hl": "https://media.api-sports.io/football/teams/414.png",
    "al": "https://media.api-sports.io/football/teams/1238.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-12-03T19:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. van den Hurk"
+    }
+   ]
   },
   {
    "id": 1648692,
@@ -94,7 +111,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 30,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -117,7 +134,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 57,
+   "minute": 67,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -188,7 +205,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 78,
+   "minute": 88,
    "time": "2026-12-03T17:45:00+00:00",
    "ev": [
     {
@@ -250,171 +267,6 @@
    ]
   },
   {
-   "id": 1590105,
-   "league": "Albania - Superliga",
-   "home": "AF Elbasani",
-   "away": "Tirana",
-   "hl": "https://media.api-sports.io/football/teams/20406.png",
-   "al": "https://media.api-sports.io/football/teams/694.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-12-03T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 27,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "O. Qerimaj"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Nikaj"
-    },
-    {
-     "m": 79,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Kis"
-    }
-   ]
-  },
-  {
-   "id": 1590107,
-   "league": "Albania - Superliga",
-   "home": "Partizani",
-   "away": "Egnatia Rrogozhinë",
-   "hl": "https://media.api-sports.io/football/teams/708.png",
-   "al": "https://media.api-sports.io/football/teams/3327.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-12-03T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Albanese"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "E. Bitri"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Goal Disallowed - video review",
-     "p": null
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "V. Murataj"
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Albanese"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Jovicic"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1603091,
-   "league": "Saudi-Arabia - Pro League",
-   "home": "Al-Hilal Saudi FC",
-   "away": "Al Diriyah",
-   "hl": "https://media.api-sports.io/football/teams/2932.png",
-   "al": "https://media.api-sports.io/football/teams/26738.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Taher Wadi"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nasser Al-Dawsari"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gabriel Martinelli"
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ollie Watkins"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Gabriel Martinelli"
-    }
-   ]
-  },
-  {
    "id": 1632281,
    "league": "Romania - Cupa României",
    "home": "FC Bacau",
@@ -424,7 +276,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 61,
+   "minute": 70,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -466,6 +318,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 67,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -479,7 +339,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 59,
+   "minute": 69,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -497,6 +357,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "I. Rosu"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -510,7 +378,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -578,10 +446,10 @@
    "away": "Al Ittihad",
    "hl": "https://media.api-sports.io/football/teams/1039.png",
    "al": "https://media.api-sports.io/football/teams/1572.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 57,
+   "minute": 67,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -615,6 +483,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Riga"
+    },
+    {
+     "m": 61,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Tarek"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Tarek"
     }
    ]
   },
@@ -626,9 +510,9 @@
    "hl": "https://media.api-sports.io/football/teams/208.png",
    "al": "https://media.api-sports.io/football/teams/207.png",
    "gh": 2,
-   "ga": 4,
+   "ga": 5,
    "status": "2H",
-   "minute": 78,
+   "minute": 87,
    "time": "2026-12-03T17:45:00+00:00",
    "ev": [
     {
@@ -702,77 +586,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "T. Rhein"
-    }
-   ]
-  },
-  {
-   "id": 1649097,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Göztepe",
-   "away": "Talasgücü Belediyespor",
-   "hl": "https://media.api-sports.io/football/teams/994.png",
-   "al": "https://media.api-sports.io/football/teams/21995.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Andre Henrique"
     },
     {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Armstrong"
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Armstrong"
-    },
-    {
-     "m": 62,
+     "m": 78,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "S. Kahya"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Kahya"
-    },
-    {
-     "m": 82,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Ozcelik"
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Tosun"
+     "p": "D. de Wit"
     }
    ]
   },
@@ -784,9 +605,9 @@
    "hl": "https://media.api-sports.io/football/teams/9791.png",
    "al": "https://media.api-sports.io/football/teams/536.png",
    "gh": 1,
-   "ga": 3,
+   "ga": 5,
    "status": "2H",
-   "minute": 56,
+   "minute": 66,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -828,6 +649,38 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "F. Rivera"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "C. Ejuke"
+    },
+    {
+     "m": 62,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Hernandez"
+    },
+    {
+     "m": 64,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Peque"
+    },
+    {
+     "m": 66,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -841,7 +694,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 72,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -896,7 +749,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 71,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -929,30 +782,15 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1653644,
-   "league": "Mauritania - Premier League",
-   "home": "Gendrim",
-   "away": "Pompiers",
-   "hl": "https://media.api-sports.io/football/teams/20470.png",
-   "al": "https://media.api-sports.io/football/teams/21987.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T17:00:00+00:00",
-   "ev": [
+     "p": "Lucas Sibelius"
+    },
     {
-     "m": 79,
+     "m": 63,
      "x": null,
      "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Owen Parker-Price"
     }
    ]
   },
