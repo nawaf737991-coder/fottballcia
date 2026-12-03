@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T15:40:20+03:00",
- "ts": 1796301620,
+ "updated": "2026-12-03T15:50:29+03:00",
+ "ts": 1796302229,
  "matches": [
   {
    "id": 1594922,
@@ -9,12 +9,21 @@
    "away": "El Seka El Hadid",
    "hl": "https://media.api-sports.io/football/teams/16432.png",
    "al": "https://media.api-sports.io/football/teams/18031.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 4,
+   "minute": 14,
    "time": "2026-12-03T12:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1594923,
@@ -26,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": []
   },
@@ -40,7 +49,21 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 4,
+   "minute": 14,
+   "time": "2026-12-03T12:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1594925,
+   "league": "Egypt - Second League",
+   "home": "Team",
+   "away": "AL Nasr SC",
+   "hl": "https://media.api-sports.io/football/teams/25472.png",
+   "al": "https://media.api-sports.io/football/teams/2617.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": []
   },
@@ -54,7 +77,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -77,7 +100,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -87,22 +110,16 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Valeriy Gryshyn"
+    },
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Shin Min-Ha"
     }
    ]
-  },
-  {
-   "id": 1630586,
-   "league": "Zambia - Super League",
-   "home": "Kansanshi Dynamos",
-   "away": "Power Dynamos",
-   "hl": "https://media.api-sports.io/football/teams/7455.png",
-   "al": "https://media.api-sports.io/football/teams/5211.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 39,
-   "time": "2026-12-03T12:00:00+00:00",
-   "ev": []
   },
   {
    "id": 1642080,
@@ -114,7 +131,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 22,
+   "minute": 33,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -134,10 +151,10 @@
    "away": "Reyady Abaseya",
    "hl": "https://media.api-sports.io/football/teams/4570.png",
    "al": "https://media.api-sports.io/football/teams/22812.png",
-   "gh": 1,
+   "gh": 3,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -147,21 +164,51 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "K. El Zein"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ibrahim"
+    },
+    {
+     "m": 23,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Kassas"
     }
    ]
   },
   {
-   "id": 1648399,
-   "league": "Indonesia - League Cup Indonesia",
-   "home": "Semen Padang",
-   "away": "PSPS",
-   "hl": "https://media.api-sports.io/football/teams/2456.png",
-   "al": "https://media.api-sports.io/football/teams/4236.png",
+   "id": 1642082,
+   "league": "Lebanon - Premier League",
+   "home": "Al Ansar",
+   "away": "Jwaaya FC",
+   "hl": "https://media.api-sports.io/football/teams/4569.png",
+   "al": "https://media.api-sports.io/football/teams/26399.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
-   "time": "2026-12-03T12:00:00+00:00",
+   "minute": 1,
+   "time": "2026-12-03T12:45:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1643069,
+   "league": "United-Arab-Emirates - Pro League",
+   "home": "Al Wahda FC",
+   "away": "Al-Wasl FC",
+   "hl": "https://media.api-sports.io/football/teams/2875.png",
+   "al": "https://media.api-sports.io/football/teams/2872.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 4,
+   "time": "2026-12-03T12:45:00+00:00",
    "ev": []
   },
   {
@@ -172,9 +219,9 @@
    "hl": "https://media.api-sports.io/football/teams/3588.png",
    "al": "https://media.api-sports.io/football/teams/6536.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 11,
+   "minute": 22,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -191,9 +238,31 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "B. Budak"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Kilic"
     }
    ]
+  },
+  {
+   "id": 1649603,
+   "league": "Iran - Persian Gulf Pro League",
+   "home": "ZOB Ahan",
+   "away": "Esteghlal FC",
+   "hl": "https://media.api-sports.io/football/teams/2738.png",
+   "al": "https://media.api-sports.io/football/teams/2733.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-12-03T12:45:00+00:00",
+   "ev": []
   },
   {
    "id": 1516201,
@@ -205,7 +274,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -239,14 +308,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "G. Rizakulov"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
     }
    ]
   },
@@ -260,7 +321,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 67,
+   "minute": 78,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -315,7 +376,7 @@
    "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -356,7 +417,7 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "J. Yakhshiboev"
     }
    ]
   },
@@ -370,7 +431,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 64,
+   "minute": 75,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -430,10 +491,10 @@
    "away": "Andijan",
    "hl": "https://media.api-sports.io/football/teams/4219.png",
    "al": "https://media.api-sports.io/football/teams/4209.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 65,
+   "minute": 76,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -451,6 +512,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "D. Akhmadaliev"
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Kholmurodov"
     }
    ]
   },
@@ -464,7 +533,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-12-03T11:15:00+00:00",
    "ev": [
     {
@@ -502,84 +571,6 @@
    ]
   },
   {
-   "id": 1617104,
-   "league": "Spain - Tercera División RFEF - Group 15",
-   "home": "Aoiz",
-   "away": "Beti Onak",
-   "hl": "https://media.api-sports.io/football/teams/26553.png",
-   "al": "https://media.api-sports.io/football/teams/9845.png",
-   "gh": 2,
-   "ga": 0,
-   "status": "2H",
-   "minute": 86,
-   "time": "2026-12-03T11:00:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1617106,
-   "league": "Spain - Tercera División RFEF - Group 15",
-   "home": "Avance Ezcabarte",
-   "away": "Bidezarra",
-   "hl": "https://media.api-sports.io/football/teams/17609.png",
-   "al": "https://media.api-sports.io/football/teams/15320.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-12-03T11:00:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "X. Zabalza"
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1648203,
    "league": "Poland - Cup",
    "home": "Górnik Łęczna",
@@ -587,9 +578,9 @@
    "hl": "https://media.api-sports.io/football/teams/6941.png",
    "al": "https://media.api-sports.io/football/teams/341.png",
    "gh": 2,
-   "ga": 1,
+   "ga": 3,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-03T11:00:00+00:00",
    "ev": [
     {
@@ -631,8 +622,60 @@
      "t": "Goal",
      "d": "Own Goal",
      "p": "K. Kruk"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Prsir"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Walski"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "P. Kun"
     }
    ]
+  },
+  {
+   "id": 1630586,
+   "league": "Zambia - Super League",
+   "home": "Kansanshi Dynamos",
+   "away": "Power Dynamos",
+   "hl": "https://media.api-sports.io/football/teams/7455.png",
+   "al": "https://media.api-sports.io/football/teams/5211.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T12:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1648399,
+   "league": "Indonesia - League Cup Indonesia",
+   "home": "Semen Padang",
+   "away": "PSPS",
+   "hl": "https://media.api-sports.io/football/teams/2456.png",
+   "al": "https://media.api-sports.io/football/teams/4236.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T12:00:00+00:00",
+   "ev": []
   }
  ]
 }
