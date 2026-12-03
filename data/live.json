@@ -1,54 +1,7 @@
 {
- "updated": "2026-12-04T01:40:25+03:00",
- "ts": 1796337625,
+ "updated": "2026-12-04T01:50:30+03:00",
+ "ts": 1796338230,
  "matches": [
-  {
-   "id": 1632079,
-   "league": "Paraguay - Division Profesional - Clausura",
-   "home": "Rubio NU",
-   "away": "Cerro Porteno",
-   "hl": "https://media.api-sports.io/football/teams/1185.png",
-   "al": "https://media.api-sports.io/football/teams/1176.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-03T22:00:00+00:00",
-   "ev": [
-    {
-     "m": 9,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Pablo Vegetti"
-    },
-    {
-     "m": 23,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jorge Morel"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Octavio Alfonso"
-    },
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jorge Morel"
-    }
-   ]
-  },
   {
    "id": 1651873,
    "league": "Chile - Copa Chile",
@@ -59,7 +12,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
     {
@@ -125,6 +78,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Arce"
+    },
+    {
+     "m": 75,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Salinas"
     }
    ]
   },
@@ -138,7 +99,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 48,
+   "minute": 59,
    "time": "2026-12-03T21:30:00+00:00",
    "ev": [
     {
@@ -169,7 +130,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 77,
+   "minute": 88,
    "time": "2026-12-03T21:00:00+00:00",
    "ev": [
     {
@@ -191,18 +152,18 @@
     {
      "m": 29,
      "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "S. Colon"
-    },
-    {
-     "m": 29,
-     "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
      "p": "J. Bolanos"
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Colon"
     },
     {
      "m": 33,
@@ -237,12 +198,67 @@
      "p": "L. Garcia"
     },
     {
-     "m": 50,
+     "m": 67,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Moreno"
+    },
+    {
+     "m": 86,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1632079,
+   "league": "Paraguay - Division Profesional - Clausura",
+   "home": "Rubio NU",
+   "away": "Cerro Porteno",
+   "hl": "https://media.api-sports.io/football/teams/1185.png",
+   "al": "https://media.api-sports.io/football/teams/1176.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T22:00:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Pablo Vegetti"
+    },
+    {
+     "m": 23,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jorge Morel"
+    },
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Octavio Alfonso"
+    },
+    {
+     "m": 32,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jorge Morel"
     }
    ]
   }
