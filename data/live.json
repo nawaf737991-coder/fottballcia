@@ -1,30 +1,7 @@
 {
- "updated": "2026-12-03T13:10:26+03:00",
- "ts": 1796292626,
+ "updated": "2026-12-03T13:20:19+03:00",
+ "ts": 1796293219,
  "matches": [
-  {
-   "id": 1507513,
-   "league": "Georgia - Liga 3",
-   "home": "WIT Georgia",
-   "away": "Betlemi",
-   "hl": "https://media.api-sports.io/football/teams/3504.png",
-   "al": "https://media.api-sports.io/football/teams/13860.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 38,
-   "time": "2026-12-03T09:30:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Abakelia"
-    }
-   ]
-  },
   {
    "id": 1581906,
    "league": "Ukraine - Persha Liga",
@@ -33,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/14433.png",
    "al": "https://media.api-sports.io/football/teams/3625.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 19,
    "time": "2026-12-03T10:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Tymofiy·Khussin"
+    }
+   ]
   },
   {
    "id": 1611804,
@@ -49,7 +35,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 33,
+   "minute": 42,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -72,7 +58,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T10:00:00+00:00",
    "ev": [
     {
@@ -82,6 +68,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Chanathip Songkrasin"
+    },
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Edin Osmanović"
     }
    ]
   },
@@ -95,7 +89,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T10:00:00+00:00",
    "ev": []
   },
@@ -107,11 +101,20 @@
    "hl": "https://media.api-sports.io/football/teams/303.png",
    "al": "https://media.api-sports.io/football/teams/4206.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T10:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1630424,
@@ -123,7 +126,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
    "time": "2026-12-03T10:00:00+00:00",
    "ev": []
   },
@@ -135,11 +138,59 @@
    "hl": "https://media.api-sports.io/football/teams/6513.png",
    "al": "https://media.api-sports.io/football/teams/1004.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 9,
+   "minute": 18,
    "time": "2026-12-03T10:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "G. Yalcin"
+    }
+   ]
+  },
+  {
+   "id": 1516207,
+   "league": "Uzbekistan - Super League",
+   "home": "Pakhtakor",
+   "away": "Sogdiana",
+   "hl": "https://media.api-sports.io/football/teams/4220.png",
+   "al": "https://media.api-sports.io/football/teams/4223.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 55,
+   "time": "2026-12-03T09:00:00+00:00",
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Karimov"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Flamarion"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1634852,
@@ -148,10 +199,10 @@
    "away": "Shan United",
    "hl": "https://media.api-sports.io/football/teams/12526.png",
    "al": "https://media.api-sports.io/football/teams/8015.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 6,
    "status": "2H",
-   "minute": 55,
+   "minute": 64,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -195,20 +246,28 @@
      "p": "Sone Phyo Pyae"
     },
     {
-     "m": 47,
+     "m": 46,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Efrain Rintaro"
     },
     {
-     "m": 48,
+     "m": 47,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Poh Ci Yan"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. N. Mar"
     }
    ]
   },
@@ -220,9 +279,9 @@
    "hl": "https://media.api-sports.io/football/teams/26647.png",
    "al": "https://media.api-sports.io/football/teams/2447.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -240,6 +299,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "F. Sokoy"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "M. Lestusen"
     }
    ]
   },
@@ -253,7 +320,7 @@
    "gh": 0,
    "ga": 4,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -297,35 +364,59 @@
      "p": "Dall'Oca"
     },
     {
-     "m": 48,
+     "m": 47,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "D. Rizky"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "D. Nofiansyah"
     }
    ]
   },
   {
-   "id": 1516207,
-   "league": "Uzbekistan - Super League",
-   "home": "Pakhtakor",
-   "away": "Sogdiana",
-   "hl": "https://media.api-sports.io/football/teams/4220.png",
-   "al": "https://media.api-sports.io/football/teams/4223.png",
-   "gh": 1,
+   "id": 1507513,
+   "league": "Georgia - Liga 3",
+   "home": "WIT Georgia",
+   "away": "Betlemi",
+   "hl": "https://media.api-sports.io/football/teams/3504.png",
+   "al": "https://media.api-sports.io/football/teams/13860.png",
+   "gh": 5,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-03T09:00:00+00:00",
+   "time": "2026-12-03T09:30:00+00:00",
    "ev": [
     {
-     "m": 20,
+     "m": 7,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Karimov"
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Abakelia"
+    },
+    {
+     "m": 11,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Abakelia"
+    },
+    {
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     },
     {
      "m": 33,
@@ -333,7 +424,15 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Flamarion"
+     "p": null
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
