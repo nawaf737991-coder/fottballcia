@@ -104,6 +104,7 @@ class FakeAPI:
         self.out = None
         self.count_delta = 0
         self.limit = 100
+        self.labels_after_patch = None
 
     def __call__(self, path='', method='GET', data=None, etag='', **params):
         self.calls.append((path, method, copy.deepcopy(data), etag, params))
@@ -136,6 +137,8 @@ class FakeAPI:
         if method == 'PATCH':
             assert set(data) <= {'content', 'title', 'labels'}
             self.rows[ident].update(copy.deepcopy(data))
+            if self.labels_after_patch is not None:
+                self.rows[ident]['labels'] = copy.deepcopy(self.labels_after_patch)
             self.rows[ident]['etag'] = 'new-' + ident
             result = copy.deepcopy(self.rows[ident])
             if self.omit_status:
@@ -311,6 +314,141 @@ class RemediationTests(unittest.TestCase):
         self.assertEqual(api.rows['1']['title'], 'قراءة فنية للمباراة')
         self.assertNotIn('description', api.rows['1'])
         self.assertNotIn('published', [c for c in api.calls if c[1] == 'PATCH'][0][2])
+
+    def test_patch_readback_accepts_server_label_order_without_mutating_request(self):
+        requested = ['إيفرتون', 'الدوري الإنجليزي الممتاز', 'تحليل كروي', 'ليفربول']
+        returned = [requested[1], requested[0], *requested[2:]]
+        self.assertNotEqual(sorted(requested), returned)
+        for omit_status in (False, True):
+            with self.subTest(omit_status=omit_status), tempfile.TemporaryDirectory() as d:
+                self.out = Path(d) / 'out'
+                row = post()
+                api, planned = self.prepare(FakeAPI([row], omit_status=omit_status), [operation(
+                    row, 'update', maintenance_kind='correction', content=correction_article(),
+                    title='قراءة فنية للمباراة', labels=requested)])
+                api.labels_after_patch = returned
+                m.apply(self.out, api)
+                m.apply(self.out, api)
+                writes = [c for c in api.calls if c[1] == 'PATCH']
+                self.assertEqual(len(writes), 1)
+                self.assertEqual(writes[0][2], planned['entries'][0]['patch'])
+                self.assertEqual(writes[0][2]['labels'], requested)
+                self.assertEqual(api.rows['1']['labels'], returned)
+                receipt = m.load(self.out / 'apply-receipt.json')
+                self.assertTrue(receipt['complete'])
+                self.assertNotIn('pending', receipt)
+                self.assertEqual(receipt['writes'][0]['response']['labels'], returned)
+                self.assertEqual(m.load(self.out / 'verified/posts/1.json')['labels'], returned)
+
+    def test_reordered_labels_lost_response_reconciles_pending_without_second_write(self):
+        requested = ['إيفرتون', 'الدوري الإنجليزي الممتاز', 'تحليل كروي', 'ليفربول']
+        returned = [requested[1], requested[0], *requested[2:]]
+        row = post()
+        api, _ = self.prepare(FakeAPI([row]), [operation(
+            row, 'update', maintenance_kind='correction', content=correction_article(), labels=requested)])
+        api.labels_after_patch = returned
+        api.fail, api.fail_after = 'PATCH', True
+        with self.assertRaisesRegex(RuntimeError, 'lost response'):
+            m.apply(self.out, api)
+        receipt = m.load(self.out / 'apply-receipt.json')
+        self.assertEqual(receipt['pending']['id'], '1')
+        self.assertEqual(receipt['writes'], [])
+        api.fail = None
+        m.apply(self.out, api)
+        self.assertEqual(len([c for c in api.calls if c[1] == 'PATCH']), 1)
+        receipt = m.load(self.out / 'apply-receipt.json')
+        self.assertTrue(receipt['complete'])
+        self.assertNotIn('pending', receipt)
+        self.assertEqual([(r['id'], r['outcome']) for r in receipt['reconciled']], [('1', 'desired-proved')])
+
+    def test_patch_label_addition_deletion_and_duplicate_are_rejected(self):
+        requested = ['إيفرتون', 'الدوري الإنجليزي الممتاز', 'تحليل كروي', 'ليفربول']
+        changed = [requested + ['تصنيف إضافي'], requested[:-1], requested + [requested[0]],
+                   [requested[0], requested[0], *requested[2:]]]
+        for returned in changed:
+            with self.subTest(returned=returned), tempfile.TemporaryDirectory() as d:
+                self.out = Path(d) / 'out'
+                row = post()
+                api, _ = self.prepare(FakeAPI([row]), [operation(
+                    row, 'update', maintenance_kind='correction', content=correction_article(), labels=requested)])
+                api.labels_after_patch = returned
+                with self.assertRaisesRegex(m.Refused, 'METADATA_STATUS_OR_CONTENT_MISMATCH'):
+                    m.apply(self.out, api)
+                receipt = m.load(self.out / 'apply-receipt.json')
+                self.assertFalse(receipt['complete'])
+                self.assertEqual(receipt['pending']['id'], '1')
+                self.assertEqual(receipt['writes'][0]['response']['labels'], returned)
+                self.assertEqual(len([c for c in api.calls if c[1] == 'PATCH']), 1)
+                with self.assertRaises(m.Refused):
+                    m.apply(self.out, api)
+                self.assertEqual(len([c for c in api.calls if c[1] == 'PATCH']), 1)
+
+    def test_concurrent_label_addition_deletion_and_duplicate_block_all_writes(self):
+        labels = post()['labels']
+        for changed in (labels + ['تصنيف إضافي'], labels[:-1], labels + [labels[0]],
+                        [labels[0], labels[0], labels[2]]):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as d:
+                self.out = Path(d) / 'out'
+                api, _ = self.prepare(FakeAPI([post('1'), post('2')]))
+                api.rows['2']['labels'] = changed
+                with self.assertRaises(m.Refused):
+                    m.apply(self.out, api)
+                self.assertTrue(all(c[1] == 'GET' for c in api.calls))
+
+    def test_label_comparison_keeps_exact_strings_and_duplicate_multiplicity(self):
+        row = post()
+        row['labels'] = ['Analysis', 'é', 'تحليل', 'تحليل']
+        entry = {'id': row['id'], 'status': row['status'], 'patch': {}}
+        actual = copy.deepcopy(row)
+        actual['labels'].reverse()
+        before = copy.deepcopy(actual)
+        m.check_row(entry, actual, row)
+        self.assertEqual(actual, before)
+        for labels in (['analysis', 'é', 'تحليل', 'تحليل'],
+                       ['Analysis ', 'é', 'تحليل', 'تحليل'],
+                       ['Analysis', 'e\u0301', 'تحليل', 'تحليل'],
+                       ['Analysis', 'é', 'تحليل'],
+                       ['Analysis', 'é', 'é', 'تحليل'],
+                       ['Analysis', 'é', 'تحليل', 'تحليل', 'تحليل']):
+            with self.subTest(labels=labels), self.assertRaises(m.Refused):
+                m.check_row(entry, dict(actual, labels=labels), row)
+
+    def test_reordered_labels_do_not_relax_other_readback_fields(self):
+        row = post()
+        entry = {'id': row['id'], 'status': row['status'], 'patch': {}}
+        actual = copy.deepcopy(row)
+        actual['labels'].reverse()
+        m.check_row(entry, actual, row)
+        for changes in ({'title': row['title'] + ' '}, {'content': row['content'] + ' '},
+                        {'url': row['url'] + '?changed=1'}, {'status': 'DRAFT'},
+                        {'published': '2026-11-01T12:00:00+00:00'}, {'author': {'id': '45'}},
+                        {'blog': {'id': '999'}}, {'customMetaData': 'changed'},
+                        {'location': {'name': 'changed'}}, {'trashed': 'changed'},
+                        {'unrelated': 'added'}):
+            with self.subTest(changes=changes), self.assertRaises(m.Refused):
+                m.check_row(entry, dict(actual, **changes), row)
+
+    def test_unknown_pending_not_cleared_by_desired_reordered_labels_blocks_unrelated_patch(self):
+        requested = ['إيفرتون', 'الدوري الإنجليزي الممتاز', 'تحليل كروي', 'ليفربول']
+        row = post('1')
+        api, _ = self.prepare(FakeAPI([row, post('2')]), [operation(
+            row, 'update', maintenance_kind='correction', content=correction_article(), labels=requested)])
+        api.labels_after_patch = [requested[1], requested[0], *requested[2:]]
+        api.fail, api.fail_after = 'PATCH', True
+        with self.assertRaises(RuntimeError):
+            m.apply(self.out, api)
+        receipt = m.load(self.out / 'apply-receipt.json')
+        receipt['pending']['id'] = '999'
+        m.dump(self.out / 'apply-receipt.json', receipt)
+        api.fail = None
+        with self.assertRaisesRegex(m.Refused, 'AMBIGUOUS_WRITE_NO_AUTOMATIC_RETRY'):
+            m.apply(self.out, api)
+        self.assertEqual([(c[0], c[1]) for c in api.calls if c[1] != 'GET'], [('/posts/1', 'PATCH')])
+        self.assertEqual(api.rows['2'], post('2'))
+        receipt = m.load(self.out / 'apply-receipt.json')
+        self.assertEqual(receipt['pending']['id'], '999')
+        self.assertFalse(receipt['complete'])
+        self.assertNotIn('reconciled', receipt)
 
     def test_short_update_refused_no_padding(self):
         row = post()

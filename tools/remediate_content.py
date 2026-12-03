@@ -823,10 +823,20 @@ def expected(entry, original):
     return row
 
 
+def labels_for_comparison(value):
+    """Ignore only list order; preserve exact strings, multiplicity and non-lists."""
+    return sorted(value) if isinstance(value, list) else value
+
+
 def check_row(entry, actual, original, desired=False):
     row = expected(entry, original) if desired else original
     try:
-        same(metadata(row, entry['status']), actual, entry['status'], digest(row['content']))
+        expected_metadata = metadata(row, entry['status'])
+        expected_metadata['labels'] = labels_for_comparison(expected_metadata['labels'])
+        comparable_actual = dict(actual)
+        if 'labels' in comparable_actual:
+            comparable_actual['labels'] = labels_for_comparison(comparable_actual['labels'])
+        same(expected_metadata, comparable_actual, entry['status'], digest(row['content']))
     except ValueError:
         raise Refused('METADATA_STATUS_OR_CONTENT_MISMATCH_/posts/' + entry['id']) from None
     # Preserve all unrelated returned fields except server-managed read metadata.
@@ -889,7 +899,9 @@ def apply(out=DEFAULT_OUT, api=None):
             current = api('/posts/' + ident, view='ADMIN')
             prove_status(api, 'posts', current, entry['status'])
             desired = expected(entry, originals[ident])
-            if digest(current['content']) == digest(desired['content']) and all(current.get(k) == v for k, v in entry['patch'].items()):
+            if digest(current['content']) == digest(desired['content']) and all(
+                    labels_for_comparison(current.get(k)) == labels_for_comparison(v)
+                    if k == 'labels' else current.get(k) == v for k, v in entry['patch'].items()):
                 check_row(entry, current, originals[ident], True)
                 if receipt.get('pending', {}).get('id') == ident:
                     receipt.setdefault('reconciled', []).append({'id': ident, 'outcome': 'desired-proved', 'at': now()})
