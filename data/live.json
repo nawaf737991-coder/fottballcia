@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T12:10:29+03:00",
- "ts": 1796289029,
+ "updated": "2026-12-03T12:20:22+03:00",
+ "ts": 1796289622,
  "matches": [
   {
    "id": 1516207,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": []
   },
@@ -24,9 +24,9 @@
    "hl": "https://media.api-sports.io/football/teams/12526.png",
    "al": "https://media.api-sports.io/football/teams/8015.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T09:00:00+00:00",
    "ev": [
     {
@@ -35,7 +35,15 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Efrain Rintaro"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Edson"
     }
    ]
   },
@@ -49,9 +57,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-03T09:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 18,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1648398,
@@ -61,11 +78,43 @@
    "hl": "https://media.api-sports.io/football/teams/4232.png",
    "al": "https://media.api-sports.io/football/teams/26648.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 21,
    "time": "2026-12-03T09:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Fatchu Rochman"
+    }
+   ]
+  },
+  {
+   "id": 1611784,
+   "league": "Ukraine - U19 League",
+   "home": "Dynamo Kyiv U19",
+   "away": "Obolon' Kyiv U19",
+   "hl": "https://media.api-sports.io/football/teams/7898.png",
+   "al": "https://media.api-sports.io/football/teams/23080.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 63,
+   "time": "2026-12-03T09:00:00+00:00",
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   }
  ]
 }
