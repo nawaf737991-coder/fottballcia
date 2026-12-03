@@ -1,37 +1,20 @@
 {
- "updated": "2026-12-03T03:00:33+03:00",
- "ts": 1796256033,
+ "updated": "2026-12-03T03:10:19+03:00",
+ "ts": 1796256619,
  "matches": [
   {
-   "id": 1651157,
-   "league": "Colombia - Primera A",
-   "home": "Once Caldas",
-   "away": "Independiente Medellin",
-   "hl": "https://media.api-sports.io/football/teams/1136.png",
-   "al": "https://media.api-sports.io/football/teams/1128.png",
-   "gh": 1,
+   "id": 1653640,
+   "league": "Nicaragua - Primera Division",
+   "home": "UNAN Managua",
+   "away": "Managua",
+   "hl": "https://media.api-sports.io/football/teams/4647.png",
+   "al": "https://media.api-sports.io/football/teams/4644.png",
+   "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 40,
-   "time": "2026-12-02T23:20:00+00:00",
-   "ev": [
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Baldomero Perlaza"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Michael Barrios"
-    }
-   ]
+   "minute": 12,
+   "time": "2026-12-03T00:00:00+00:00",
+   "ev": []
   },
   {
    "id": 1645562,
@@ -41,9 +24,9 @@
    "hl": "https://media.api-sports.io/football/teams/3711.png",
    "al": "https://media.api-sports.io/football/teams/3706.png",
    "gh": 2,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-02T22:30:00+00:00",
    "ev": [
     {
@@ -101,6 +84,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "José Dayler Gutiérrez Solares"
+    },
+    {
+     "m": 72,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Oscar Baldomar"
+    },
+    {
+     "m": 74,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Óscar Damián Villalba"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Óscar Damián Villalba"
     }
    ]
   },
@@ -113,8 +120,8 @@
    "al": "https://media.api-sports.io/football/teams/1064.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 48,
    "time": "2026-12-02T23:00:00+00:00",
    "ev": [
     {
@@ -132,6 +139,37 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "S. Villa"
+    }
+   ]
+  },
+  {
+   "id": 1651157,
+   "league": "Colombia - Primera A",
+   "home": "Once Caldas",
+   "away": "Independiente Medellin",
+   "hl": "https://media.api-sports.io/football/teams/1136.png",
+   "al": "https://media.api-sports.io/football/teams/1128.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-02T23:20:00+00:00",
+   "ev": [
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Baldomero Perlaza"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Michael Barrios"
     }
    ]
   },
