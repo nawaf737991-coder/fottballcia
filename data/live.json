@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-03T22:40:26+03:00",
- "ts": 1796326826,
+ "updated": "2026-12-03T22:50:16+03:00",
+ "ts": 1796327416,
  "matches": [
+  {
+   "id": 1574797,
+   "league": "France - Ligue 3",
+   "home": "Caen",
+   "away": "Cannes",
+   "hl": "https://media.api-sports.io/football/teams/88.png",
+   "al": "https://media.api-sports.io/football/teams/9932.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 5,
+   "time": "2026-12-03T19:45:00+00:00",
+   "ev": []
+  },
   {
    "id": 1623292,
    "league": "World - Premier League International Cup",
@@ -9,10 +23,10 @@
    "away": "Monaco U21",
    "hl": "https://media.api-sports.io/football/teams/11910.png",
    "al": "https://media.api-sports.io/football/teams/22419.png",
-   "gh": 1,
+   "gh": 3,
    "ga": 3,
    "status": "1H",
-   "minute": 40,
+   "minute": 45,
    "time": "2026-12-03T19:00:00+00:00",
    "ev": [
     {
@@ -46,37 +60,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "N. Haddani"
-    }
-   ]
-  },
-  {
-   "id": 1645564,
-   "league": "Bolivia - Primera División",
-   "home": "San Antonio Bulo Bulo",
-   "away": "Gualberto Villarroel SJ",
-   "hl": "https://media.api-sports.io/football/teams/17760.png",
-   "al": "https://media.api-sports.io/football/teams/22266.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-03T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Walter Araujo"
     },
     {
-     "m": 27,
+     "m": 43,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Adalid Terrazas"
+     "p": "E. Tika-Lemba"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "C. Ibeh"
     }
    ]
   },
@@ -88,79 +87,18 @@
    "hl": "https://media.api-sports.io/football/teams/1015.png",
    "al": "https://media.api-sports.io/football/teams/2184.png",
    "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 10,
-   "time": "2026-12-03T19:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1648199,
-   "league": "Netherlands - KNVB Beker",
-   "home": "Roda",
-   "away": "RKAV Volendam",
-   "hl": "https://media.api-sports.io/football/teams/414.png",
-   "al": "https://media.api-sports.io/football/teams/1238.png",
-   "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 41,
-   "time": "2026-12-03T19:00:00+00:00",
+   "minute": 20,
+   "time": "2026-12-03T19:30:00+00:00",
    "ev": [
     {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. van den Hurk"
-    },
-    {
-     "m": 33,
+     "m": 13,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "S. Schokker"
-    }
-   ]
-  },
-  {
-   "id": 1648692,
-   "league": "Denmark - DBU Pokalen",
-   "home": "Lyngby",
-   "away": "FC Nordsjaelland",
-   "hl": "https://media.api-sports.io/football/teams/625.png",
-   "al": "https://media.api-sports.io/football/teams/398.png",
-   "gh": 3,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-03T19:00:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Buur"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Colyn"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Hojer"
+     "p": "S. Mraz"
     }
    ]
   },
@@ -171,10 +109,10 @@
    "away": "Maccabi Netanya",
    "hl": "https://media.api-sports.io/football/teams/4501.png",
    "al": "https://media.api-sports.io/football/teams/4505.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 1,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -240,8 +178,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Daniel Dappa"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Lucas de Oliveira Teodoro Falcão"
     }
    ]
+  },
+  {
+   "id": 1615888,
+   "league": "Spain - Tercera División RFEF - Group 11",
+   "home": "Santanyí",
+   "away": "Andratx",
+   "hl": "https://media.api-sports.io/football/teams/9789.png",
+   "al": "https://media.api-sports.io/football/teams/8151.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 46,
+   "time": "2026-12-03T18:45:00+00:00",
+   "ev": []
   },
   {
    "id": 1617107,
@@ -253,7 +213,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 62,
    "time": "2026-12-03T18:30:00+00:00",
    "ev": [
     {
@@ -276,7 +236,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-12-03T18:30:00+00:00",
    "ev": [
     {
@@ -307,7 +267,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -364,12 +324,20 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "L. Agapi"
     },
     {
      "m": 79,
      "x": null,
      "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "h",
      "t": "Card",
      "d": "Yellow Card",
      "p": null
@@ -383,10 +351,10 @@
    "away": "Chindia Targoviste",
    "hl": "https://media.api-sports.io/football/teams/6899.png",
    "al": "https://media.api-sports.io/football/teams/2586.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 3,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -428,6 +396,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -438,10 +414,10 @@
    "away": "Dinamo Bucuresti",
    "hl": "https://media.api-sports.io/football/teams/632.png",
    "al": "https://media.api-sports.io/football/teams/635.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -513,6 +489,14 @@
      "x": null,
      "s": "h",
      "t": "Goal",
+     "d": "Penalty",
+     "p": "A. Al Hamlawi"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
      "d": "Normal Goal",
      "p": null
     }
@@ -528,7 +512,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -591,7 +575,7 @@
    "gh": 1,
    "ga": 6,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -689,6 +673,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "N. Guillen"
+    },
+    {
+     "m": 79,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Pezzolesi"
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Peque"
     }
    ]
   },
@@ -702,7 +702,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -744,6 +744,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Ndiaye"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 2,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "D. Gonzalez"
     }
    ]
   },
@@ -757,7 +773,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-03T18:00:00+00:00",
    "ev": [
     {
@@ -803,18 +819,137 @@
    ]
   },
   {
-   "id": 1615888,
-   "league": "Spain - Tercera División RFEF - Group 11",
-   "home": "Santanyí",
-   "away": "Andratx",
-   "hl": "https://media.api-sports.io/football/teams/9789.png",
-   "al": "https://media.api-sports.io/football/teams/8151.png",
-   "gh": 0,
+   "id": 1645564,
+   "league": "Bolivia - Primera División",
+   "home": "San Antonio Bulo Bulo",
+   "away": "Gualberto Villarroel SJ",
+   "hl": "https://media.api-sports.io/football/teams/17760.png",
+   "al": "https://media.api-sports.io/football/teams/22266.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T19:00:00+00:00",
+   "ev": [
+    {
+     "m": 25,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Walter Araujo"
+    },
+    {
+     "m": 27,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Adalid Terrazas"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Walter Araujo"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Roler Ferrufino"
+    },
+    {
+     "m": 45,
+     "x": 3,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "lider yanarico"
+    }
+   ]
+  },
+  {
+   "id": 1648199,
+   "league": "Netherlands - KNVB Beker",
+   "home": "Roda",
+   "away": "RKAV Volendam",
+   "hl": "https://media.api-sports.io/football/teams/414.png",
+   "al": "https://media.api-sports.io/football/teams/1238.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T19:00:00+00:00",
+   "ev": [
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. van den Hurk"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Schokker"
+    }
+   ]
+  },
+  {
+   "id": 1648692,
+   "league": "Denmark - DBU Pokalen",
+   "home": "Lyngby",
+   "away": "FC Nordsjaelland",
+   "hl": "https://media.api-sports.io/football/teams/625.png",
+   "al": "https://media.api-sports.io/football/teams/398.png",
+   "gh": 3,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-03T18:45:00+00:00",
-   "ev": []
+   "time": "2026-12-03T19:00:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Buur"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Colyn"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Hojer"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Markmann"
+    }
+   ]
   }
  ]
 }
