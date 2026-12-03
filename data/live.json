@@ -1,7 +1,49 @@
 {
- "updated": "2026-12-03T17:20:24+03:00",
- "ts": 1796307624,
+ "updated": "2026-12-03T17:30:37+03:00",
+ "ts": 1796308237,
  "matches": [
+  {
+   "id": 1645898,
+   "league": "Cameroon - Elite One",
+   "home": "Dynamo de Douala",
+   "away": "Union Abong-Mbang",
+   "hl": "https://media.api-sports.io/football/teams/16524.png",
+   "al": "https://media.api-sports.io/football/teams/25430.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 1,
+   "time": "2026-12-03T14:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1647212,
+   "league": "Kuwait - Division 1",
+   "home": "Burgan",
+   "away": "Sporty",
+   "hl": "https://media.api-sports.io/football/teams/3544.png",
+   "al": "https://media.api-sports.io/football/teams/26630.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 8,
+   "time": "2026-12-03T14:20:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1647213,
+   "league": "Kuwait - Division 1",
+   "home": "Ittihad Al-Shorta",
+   "away": "Al Jazira",
+   "hl": "https://media.api-sports.io/football/teams/28487.png",
+   "al": "https://media.api-sports.io/football/teams/26631.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-03T14:20:00+00:00",
+   "ev": []
+  },
   {
    "id": 1653632,
    "league": "World - World Cup - U17",
@@ -12,7 +54,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-03T14:00:00+00:00",
    "ev": [
     {
@@ -46,6 +88,22 @@
      "t": "Var",
      "d": "Goal confirmed",
      "p": "Juraj Frigan"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Mateo Mendizabal"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Marin Modric"
     }
    ]
   },
@@ -56,10 +114,10 @@
    "away": "El Seka El Hadid",
    "hl": "https://media.api-sports.io/football/teams/16432.png",
    "al": "https://media.api-sports.io/football/teams/18031.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -85,6 +143,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -98,7 +164,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -129,7 +195,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -160,7 +226,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -183,7 +249,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -214,7 +280,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -253,7 +319,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
@@ -276,7 +342,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 65,
    "time": "2026-12-03T13:05:00+00:00",
    "ev": []
   },
@@ -288,9 +354,9 @@
    "hl": "https://media.api-sports.io/football/teams/2875.png",
    "al": "https://media.api-sports.io/football/teams/2872.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
@@ -340,93 +406,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Facundo Kruspzky"
-    }
-   ]
-  },
-  {
-   "id": 1649094,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Eyüpspor",
-   "away": "Muş Sport Klübü",
-   "hl": "https://media.api-sports.io/football/teams/3588.png",
-   "al": "https://media.api-sports.io/football/teams/6536.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "H. Solak"
     },
     {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "B. Budak"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Kilic"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Kilic"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "H. Solak"
-    },
-    {
-     "m": 40,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "H. Solak"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Y. Gumus"
-    },
-    {
-     "m": 72,
+     "m": 74,
      "x": null,
      "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Yavuz"
-    },
-    {
-     "m": 85,
-     "x": null,
-     "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "S. Can Koc"
+     "p": "Mohammad Ghorbani"
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ali Saleh"
     }
    ]
   },
@@ -437,10 +432,10 @@
    "away": "Esteghlal FC",
    "hl": "https://media.api-sports.io/football/teams/2738.png",
    "al": "https://media.api-sports.io/football/teams/2733.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
@@ -482,6 +477,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "O. Latifi"
     }
    ]
   },
@@ -492,10 +495,10 @@
    "away": "Al Arabi",
    "hl": "https://media.api-sports.io/football/teams/4535.png",
    "al": "https://media.api-sports.io/football/teams/17472.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -505,6 +508,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "B. Diatta"
+    },
+    {
+     "m": 66,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Aburiziq"
     }
    ]
   },
@@ -518,7 +529,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
@@ -549,7 +560,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 58,
+   "minute": 68,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": [
     {
