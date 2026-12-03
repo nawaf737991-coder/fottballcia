@@ -571,6 +571,9 @@ def sync_match_pages(st):
         tv=TV, make_tiktok=make_tiktok, slug_words=sp.slug_words,
         report_ids=sp.load().get("reports", ()))
     print("SOCIAL match sync:", summary, flush=True)
+    from social_match_images import sync_social_images
+    images = sync_social_images(st, root=ROOT, image_base=sp.IMG_BASE, now=clock)
+    print("SOCIAL team images:", images, flush=True)
 
 
 def _sync_legacy_match_pages(st):

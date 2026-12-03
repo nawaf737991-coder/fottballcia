@@ -80,6 +80,7 @@ class ImportantPreviewPreservation(unittest.TestCase):
                 if name == 'previews.py':
                     # 3 Dec 02:02: owner restored match/result cards above news.
                     # 4 Dec 01:43: owner requested repair of stalled SOCIAL sync.
+                    # 4 Dec 02:10: owner restored two-team images for match tweets.
                     # Reviewed fixture bridge/result/lineup guards are now pinned;
                     # article publisher, disabled caps and theme remain unchanged.
                     text = source.decode()
@@ -89,7 +90,7 @@ class ImportantPreviewPreservation(unittest.TestCase):
                     source = (''.join(lines[:renderer.lineno - 1])
                               + '# MANUAL_SOCIAL_PAGE_RENDERER\n'
                               + ''.join(lines[renderer.end_lineno:])).encode()
-                    digest = '6a35ac1292cf09a2bca8c3181c88a5f75e8c5d502c0d9edaaabd34ee2b258083'
+                    digest = '9973c05b943d9ab12049397d6b9b3f24785f6d0475e79228b558dca56a1363e5'
                 self.assertEqual(hashlib.sha256(source).hexdigest(), digest)
 
     def test_separate_schedule_uses_same_publication_lock(self):
