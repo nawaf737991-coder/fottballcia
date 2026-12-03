@@ -102,7 +102,7 @@ class SocialMatchImagesTests(unittest.TestCase):
         filename = f'{post["fid"]}-{post["home_id"]}-{post["away_id"]}.jpg'
         matches = list(self.root.rglob(filename))
         self.assertEqual(len(matches), 1)
-        self.assertEqual(matches[0].parent.name, "social-matches")
+        self.assertEqual(matches[0].parent.name, "social-matches-blue-v1")
         return matches[0]
 
     def assert_no_assets(self):
@@ -126,7 +126,7 @@ class SocialMatchImagesTests(unittest.TestCase):
         result = self.sync(state, renderer=checking_renderer)
         self.assertEqual(result["made"], [100])
         self.assertEqual(result["warnings"], [])
-        self.assertEqual(post["img"], IMAGE_BASE + "social-matches/100-2932-26738.jpg")
+        self.assertEqual(post["img"], IMAGE_BASE + "social-matches-blue-v1/100-2932-26738.jpg")
         with Image.open(self.jpg_for(post)) as image:
             self.assertEqual(image.format, "JPEG")
             self.assertEqual(image.size, (1200, 675))
@@ -147,7 +147,7 @@ class SocialMatchImagesTests(unittest.TestCase):
                          {logo_url(2932), logo_url(26738)})
         for post in posts:
             self.assertEqual(post["img"], IMAGE_BASE +
-                             f'social-matches/{post["fid"]}-2932-26738.jpg')
+                             f'social-matches-blue-v1/{post["fid"]}-2932-26738.jpg')
             self.jpg_for(post)
         before = deepcopy(state)
         self.loader.reset_mock()
@@ -358,6 +358,27 @@ class SocialMatchImagesTests(unittest.TestCase):
                 actual = image.convert("RGB").getpixel(point)
                 self.assertTrue(all(abs(a - b) <= 12 for a, b in zip(actual, expected)),
                                 f"Expected both colored synthetic logos, got {actual} at {point}")
+
+    def test_managed_green_image_migrates_but_preserves_videos_and_other_fields(self):
+        post=entry(self.now)
+        post['img']=IMAGE_BASE+'social-matches/100-2932-26738.jpg'
+        before=deepcopy(post)
+        self.assertEqual(self.sync({'posts':[post]})['made'],[100])
+        self.assertEqual(post['img'],IMAGE_BASE+'social-matches-blue-v1/100-2932-26738.jpg')
+        self.assertEqual({k:v for k,v in post.items() if k!='img'},
+                         {k:v for k,v in before.items() if k!='img'})
+        self.assertEqual(self.sync({'posts':[post]})['made'],[])
+
+    def test_palette_is_local_and_restored_even_when_render_fails(self):
+        import cover
+        original={key:getattr(cover,key) for key in social.PALETTE}
+        def failing(*args):
+            self.assertEqual(cover.BG1,(18,34,61))
+            self.assertEqual(cover.ACCENT,(47,128,237))
+            raise RuntimeError('synthetic render failure')
+        with patch.object(cover,'teams_cover',side_effect=failing):
+            with self.assertRaises(RuntimeError):social.navy_teams_cover('unused')
+        self.assertEqual({key:getattr(cover,key) for key in social.PALETTE},original)
 
 
 if __name__ == "__main__":

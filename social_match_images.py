@@ -12,12 +12,32 @@ from zoneinfo import ZoneInfo
 from PIL import Image
 
 RUH = ZoneInfo('Asia/Riyadh')
+STYLE_PATH = 'social-matches-blue-v1'
+PALETTE = {'BG1': (18, 34, 61), 'BG2': (26, 51, 84),
+           'ACCENT': (47, 128, 237), 'INK': (255, 255, 255),
+           'TEXT': (255, 255, 255), 'MUTED': (185, 199, 224)}
 
 
-def _eligible(e, now):
-    if not isinstance(e, dict) or e.get('src') != 'social' or e.get('img'):
+def navy_teams_cover(*args):
+    """Same template and real logos; palette is scoped to this still image only."""
+    import cover
+    original = {key: getattr(cover, key) for key in PALETTE}
+    try:
+        for key, value in PALETTE.items():
+            setattr(cover, key, value)
+        cover.teams_cover(*args)
+    finally:
+        for key, value in original.items():
+            setattr(cover, key, value)
+
+
+def _eligible(e, now, image_base):
+    if not isinstance(e, dict) or e.get('src') != 'social':
         return False
     if any(type(e.get(k)) is not int or e[k] <= 0 for k in ('fid', 'home_id', 'away_id')):
+        return False
+    old_managed = image_base.rstrip('/') + f'/social-matches/{e["fid"]}-{e["home_id"]}-{e["away_id"]}.jpg'
+    if e.get('img') and e['img'] != old_managed:
         return False
     if e['home_id'] == e['away_id']:
         return False
@@ -46,15 +66,15 @@ def sync_social_images(state, *, root, image_base, now=None, max_new_images=24,
         raise ValueError('An aware clock is required')
     import cover
     loader = logo_loader or cover._logo
-    render = renderer or cover.teams_cover
+    render = renderer or navy_teams_cover
     root = Path(root)
     cache = {}
     summary = {'made': [], 'warnings': [], 'attempts': 0}
     for e in state['posts']:
-        if not _eligible(e, now) or summary['attempts'] >= min(max_new_images, 24):
+        if not _eligible(e, now, image_base) or summary['attempts'] >= min(max_new_images, 24):
             continue
         summary['attempts'] += 1
-        name = f'social-matches/{e["fid"]}-{e["home_id"]}-{e["away_id"]}.jpg'
+        name = f'{STYLE_PATH}/{e["fid"]}-{e["home_id"]}-{e["away_id"]}.jpg'
         path = root/'img'/name
         try:
             if path.exists():
