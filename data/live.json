@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T16:10:28+03:00",
- "ts": 1796303428,
+ "updated": "2026-12-03T16:20:17+03:00",
+ "ts": 1796304017,
  "matches": [
   {
    "id": 1594922,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 2,
    "status": "1H",
-   "minute": 34,
+   "minute": 44,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -51,7 +51,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 37,
+   "minute": 45,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": []
   },
@@ -65,7 +65,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 34,
+   "minute": 44,
    "time": "2026-12-03T12:30:00+00:00",
    "ev": [
     {
@@ -94,11 +94,20 @@
    "hl": "https://media.api-sports.io/football/teams/25472.png",
    "al": "https://media.api-sports.io/football/teams/2617.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-03T12:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 29,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1628063,
@@ -110,7 +119,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 12,
+   "minute": 22,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": []
   },
@@ -124,7 +133,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": []
   },
@@ -138,7 +147,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": []
   },
@@ -152,7 +161,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-03T13:05:00+00:00",
    "ev": []
   },
@@ -166,16 +175,24 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 24,
+   "minute": 34,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
-     "m": 22,
+     "m": 21,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
      "p": "Mobin Dehghan"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jadson"
     }
    ]
   },
@@ -189,72 +206,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1649094,
-   "league": "Turkey - Türkiye Kupası",
-   "home": "Eyüpspor",
-   "away": "Muş Sport Klübü",
-   "hl": "https://media.api-sports.io/football/teams/3588.png",
-   "al": "https://media.api-sports.io/football/teams/6536.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "1H",
-   "minute": 42,
-   "time": "2026-12-03T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "H. Solak"
-    },
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "B. Budak"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Kilic"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "H. Kilic"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
   },
   {
    "id": 1649603,
@@ -266,7 +220,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-03T12:45:00+00:00",
    "ev": [
     {
@@ -287,11 +241,20 @@
    "hl": "https://media.api-sports.io/football/teams/4535.png",
    "al": "https://media.api-sports.io/football/teams/17472.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T13:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1650307,
@@ -303,7 +266,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": []
   },
@@ -317,251 +280,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-03T13:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1516201,
-   "league": "Uzbekistan - Super League",
-   "home": "Bunyodkor",
-   "away": "Qizilqum",
-   "hl": "https://media.api-sports.io/football/teams/4210.png",
-   "al": "https://media.api-sports.io/football/teams/4221.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T11:15:00+00:00",
-   "ev": [
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "I. Bukrin"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Jurakuziev"
-    },
-    {
-     "m": 54,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "R. Roziev"
-    },
-    {
-     "m": 59,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Rizakulov"
-    }
-   ]
-  },
-  {
-   "id": 1516203,
-   "league": "Uzbekistan - Super League",
-   "home": "Lokomotiv",
-   "away": "Buxoro",
-   "hl": "https://media.api-sports.io/football/teams/3695.png",
-   "al": "https://media.api-sports.io/football/teams/4211.png",
-   "gh": 4,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T11:15:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "V. Rodic"
-    },
-    {
-     "m": 10,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "T. Mamasidikov"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Yakhshiboev"
-    },
-    {
-     "m": 52,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Mirzaev"
-    },
-    {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Yakhshiboev"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Mirzaev"
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1516205,
-   "league": "Uzbekistan - Super League",
-   "home": "Navbahor",
-   "away": "Kokand-1912",
-   "hl": "https://media.api-sports.io/football/teams/4216.png",
-   "al": "https://media.api-sports.io/football/teams/4212.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-03T11:15:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "R. Nartadzhiev"
-    },
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "G. Gulyamov"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Chichinadze"
-    },
-    {
-     "m": 33,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Kojo"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Khusanov"
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Jaloliddinov"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "D. Komilov"
-    },
-    {
-     "m": 90,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "R. Jiyanov"
-    }
-   ]
-  },
-  {
-   "id": 1630586,
-   "league": "Zambia - Super League",
-   "home": "Kansanshi Dynamos",
-   "away": "Power Dynamos",
-   "hl": "https://media.api-sports.io/football/teams/7455.png",
-   "al": "https://media.api-sports.io/football/teams/5211.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 50,
-   "time": "2026-12-03T12:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1648399,
-   "league": "Indonesia - League Cup Indonesia",
-   "home": "Semen Padang",
-   "away": "PSPS",
-   "hl": "https://media.api-sports.io/football/teams/2456.png",
-   "al": "https://media.api-sports.io/football/teams/4236.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 53,
-   "time": "2026-12-03T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 51,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 53,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
   },
   {
    "id": 1630425,
@@ -572,8 +293,8 @@
    "al": "https://media.api-sports.io/football/teams/10108.png",
    "gh": 1,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 48,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -611,8 +332,8 @@
    "al": "https://media.api-sports.io/football/teams/2746.png",
    "gh": 0,
    "ga": 1,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 49,
    "time": "2026-12-03T12:15:00+00:00",
    "ev": [
     {
@@ -638,6 +359,59 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Seo Min-woo"
+    }
+   ]
+  },
+  {
+   "id": 1630586,
+   "league": "Zambia - Super League",
+   "home": "Kansanshi Dynamos",
+   "away": "Power Dynamos",
+   "hl": "https://media.api-sports.io/football/teams/7455.png",
+   "al": "https://media.api-sports.io/football/teams/5211.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 60,
+   "time": "2026-12-03T12:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1648399,
+   "league": "Indonesia - League Cup Indonesia",
+   "home": "Semen Padang",
+   "away": "PSPS",
+   "hl": "https://media.api-sports.io/football/teams/2456.png",
+   "al": "https://media.api-sports.io/football/teams/4236.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "2H",
+   "minute": 63,
+   "time": "2026-12-03T12:00:00+00:00",
+   "ev": [
+    {
+     "m": 50,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "K. Botan"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "O. Kapisa"
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -708,6 +482,77 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Kassas"
+    }
+   ]
+  },
+  {
+   "id": 1649094,
+   "league": "Turkey - Türkiye Kupası",
+   "home": "Eyüpspor",
+   "away": "Muş Sport Klübü",
+   "hl": "https://media.api-sports.io/football/teams/3588.png",
+   "al": "https://media.api-sports.io/football/teams/6536.png",
+   "gh": 0,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-03T12:30:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "H. Solak"
+    },
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Budak"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Kilic"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "H. Kilic"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "H. Solak"
+    },
+    {
+     "m": 40,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "H. Solak"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   }
