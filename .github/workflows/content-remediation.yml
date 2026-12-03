@@ -1,0 +1,64 @@
+name: content-remediation
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '1 = backup and read-only plan; 0 = apply reviewed updates, exact broken-link removals and allowlisted deletes'
+        type: choice
+        required: true
+        default: '1'
+        options: ['1', '0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-posts
+  cancel-in-progress: false
+
+jobs:
+  remediate:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline fake-API maintenance safety tests
+        run: python3 -m unittest discover -s tests -p 'test_content_remediation.py' -v
+      - name: Full ADMIN Posts backup and exact reviewed maintenance plan (read-only)
+        run: python3 -u tools/remediate_content.py plan --payload content/content_remediation_plan.json --out artifacts/content-remediation
+      - name: Upload private full original snapshot BEFORE any mutation
+        id: backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-remediation-before-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/content-remediation
+          retention-days: 30
+          if-no-files-found: error
+      - name: Bind uploaded artifact ID to exact plan and run attempt
+        if: success() && inputs.dry == '0' && steps.backup.outputs.artifact-id != ''
+        run: python3 tools/remediate_content.py backup-uploaded --out artifacts/content-remediation --artifact-id '${{ steps.backup.outputs.artifact-id }}'
+      - name: Conditional maintenance only (never creates or publishes)
+        if: success() && inputs.dry == '0' && steps.backup.outputs.artifact-id != ''
+        run: python3 -u tools/remediate_content.py apply --out artifacts/content-remediation
+      - name: Always retain private originals, receipts, exact plan and read-backs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-remediation-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/content-remediation
+          retention-days: 30
+          if-no-files-found: warn
