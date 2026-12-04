@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T03:40:48+03:00",
- "ts": 1796344848,
+ "updated": "2026-12-04T03:50:34+03:00",
+ "ts": 1796345434,
  "matches": [
   {
    "id": 1645565,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
+   "minute": 45,
    "time": "2026-12-04T00:00:00+00:00",
    "ev": [
     {
@@ -34,45 +34,6 @@
    ]
   },
   {
-   "id": 1652986,
-   "league": "Argentina - Reserve League",
-   "home": "Talleres Córdoba Res.",
-   "away": "River Plate Res.",
-   "hl": "https://media.api-sports.io/football/teams/18699.png",
-   "al": "https://media.api-sports.io/football/teams/18695.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-04T00:00:00+00:00",
-   "ev": [
-    {
-     "m": 17,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1653400,
    "league": "Uruguay - Primera División",
    "home": "Liverpool Montevideo",
@@ -82,7 +43,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-03T23:00:00+00:00",
    "ev": [
     {
@@ -140,6 +101,53 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Enzo Castillo Sosa"
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Eric Remedi"
+    }
+   ]
+  },
+  {
+   "id": 1652986,
+   "league": "Argentina - Reserve League",
+   "home": "Talleres Córdoba Res.",
+   "away": "River Plate Res.",
+   "hl": "https://media.api-sports.io/football/teams/18699.png",
+   "al": "https://media.api-sports.io/football/teams/18695.png",
+   "gh": 2,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T00:00:00+00:00",
+   "ev": [
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   }
