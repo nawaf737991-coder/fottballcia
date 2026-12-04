@@ -70,7 +70,7 @@ class HTTPRequestError(RuntimeError):
         super().__init__(f"HTTP {status_code} من {host}")
 
 
-def http(url, method="GET", headers=None, data=None):
+def http(url, method="GET", headers=None, data=None, *, timeout=None):
     """Public HTTP helper: Blogger writes cannot bypass the shared boundary."""
     parsed = urllib.parse.urlsplit(url)
     match = re.fullmatch(r"/blogger/v3/blogs/([^/]+)(/.*)", parsed.path)
@@ -82,10 +82,12 @@ def http(url, method="GET", headers=None, data=None):
             if match[1] != env("BLOGGER_BLOG_ID"):
                 raise editorial.PolicyError("Blogger write targets a different blog")
             return blogger(match[2], method, data, **params)
+    if timeout is not None:
+        return _http(url, method=method, headers=headers, data=data, timeout=timeout)
     return _http(url, method=method, headers=headers, data=data)
 
 
-def _http(url, method="GET", headers=None, data=None):
+def _http(url, method="GET", headers=None, data=None, *, timeout=30):
     body = None
     headers = dict(headers or {})
     if data is not None:
@@ -93,7 +95,7 @@ def _http(url, method="GET", headers=None, data=None):
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read()
     except urllib.error.HTTPError as e:
         raise HTTPRequestError(e.code, urllib.parse.urlparse(url).netloc) from None
@@ -167,6 +169,7 @@ def _gemini_once(model, prompt, max_tokens, key):
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"maxOutputTokens": max(4096, max_tokens * 2), "temperature": 0.6},
         },
+        timeout=120,
     )
     cands = data.get("candidates") or []
     if not cands:
