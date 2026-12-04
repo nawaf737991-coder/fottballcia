@@ -5,6 +5,7 @@ import re
 from datetime import datetime
 
 import sports_bot as sb
+import editorial_news_coverage as coverage
 
 WOMEN_RE = re.compile(r"\bwomen\b|\bwomens\b|\bwomen's\b|\bladies\b|\bfemenin\w*\b|\bfeminin\w*\b|\bfrauen\b|\bwsl\b|\bnwsl\b|"
                       r"\bfemmes\b|\(w\)|\bgirls\b|\blionesses\b|\bmatildas\b|\bher side\b|\bher team\b|"
@@ -17,6 +18,12 @@ BIG_EN = ["liverpool", "manchester united", "man utd", "man united", "manchester
           "champions league", "world cup", "ronaldo", "messi", "mbappe", "mbappé", "haaland", "salah", "vinicius", "vinícius",
           "bellingham", "yamal", "kane", "neymar", "benzema", "mahrez", "saint-maximin", "amorim", "guardiola", "slot",
           "arteta", "ancelotti", "flick", "mourinho", "klopp", "xabi alonso", "transfer", "sacked", "injury", "ban"]
+_BIG_EN_LEGACY = tuple(BIG_EN)
+# Public aliases remain additive; new spellings count once per club, with word
+# boundaries and Saudi context for ambiguous short Arabic names.
+BIG_EN += sorted({alias for clubs in coverage.CLUBS.values() for aliases in clubs.values()
+                  for alias in aliases} - set(BIG_EN))
+BIG_EN += list(coverage.SAUDI_SHORT.values())
 BIG_TEAMS_API = {"Al-Hilal Saudi FC", "Al-Nassr", "Al-Ittihad FC", "Al-Ahli Jeddah", "Al-Qadisiyah FC", "Real Madrid", "Barcelona",
                  "Atletico Madrid", "Manchester City", "Arsenal", "Liverpool", "Chelsea", "Manchester United", "Tottenham",
                  "Bayern München", "Borussia Dortmund", "Bayer Leverkusen", "Paris Saint Germain", "Inter", "AC Milan",
@@ -30,9 +37,9 @@ def is_women(*texts):
 
 def news_score(title, desc=""):
     t = f"{title} {desc}".lower()
-    if BANNED_RE.search(t):
+    if BANNED_RE.search(t) or is_women(t) or coverage.exclusion_reason(t):
         return 0
-    s = sum(1 for k in BIG_EN if k in t)
+    s = sum(1 for k in _BIG_EN_LEGACY if k in t) + coverage.additional_score(t, _BIG_EN_LEGACY)
     if MATCHDAY_RE.search(t):
         # مواعيد/قنوات/تشكيلات: نقبلها فقط إذا كانت مباراة مهمة (فريقان أو اسمان كبيران على الأقل)
         return s if s >= 2 else 0
@@ -49,7 +56,7 @@ BANNED_RE = re.compile(
 MATCHDAY_RE = re.compile(
     r"predicted line|possible line|probable line|expected line|team news|\bline-?ups?\b|starting xi|confirmed xi|"
     r"how to watch|where to watch|tv channel|kick-?off time|what time is|\bpreview|\bprediction|"
-    r"موعد مباراة|مواعيد مباريات|القنوات الناقلة|القناة الناقلة|التشكيلة? المتوقع", re.I)
+    r"موعد مباراة|مواعيد مباريات|القنوات الناقلة|القناة الناقلة|التشكيلة? المتوقع|معاينة|توقعات المباراة", re.I)
 # كلمات ممنوعة في العناوين (أدسنس + طلب المالك: بدون «موعد»)
 _TITLE_FIX = [(r"\s*\bموعدا?\b\s*و?", " "), (r"\bمواعيد\b", "جدول"), (r"بث\s+مباشر", "مباشر"),
               (r"\bمشاهدة\b", "متابعة"), (r"\bروابط?\b", ""), (r"\bرابط\b", "")]
@@ -70,7 +77,8 @@ def bad_title(t):
 BUZZ_RE = re.compile(
     r"\brecord\b|stunning|comeback|remontada|wonder ?goal|screamer|goal of the|hat-?trick|\bsacked\b|\bfired\b|"
     r"here we go|\bblasts?\b|\bslams?\b|\brow\b|controvers|furious|historic|\bhistory\b|first time|\bshock|"
-    r"injury blow|ruled out|red card|\bbanned\b|\bsigns?\b|\bagreed\b", re.I)
+    r"injury blow|ruled out|red card|\bbanned\b|\bsigns?\b|\bagreed\b|"
+    r"إصابة|اصابة|إقالة|اقالة|رقم قياسي|هاتريك|بطاقة حمراء|إيقاف|ايقاف|أعلن.{0,30}تعاقد|أعلن.{0,30}انتقال", re.I)
 
 
 def report_notable(full, events=None):
@@ -232,8 +240,8 @@ def norm_link(u):
 
 
 def title_words(t):
-    ws = re.findall(r"[a-z0-9]+", (t or "").lower())
-    return {w for w in ws if w not in _STOP and len(w) > 2}
+    ws = re.findall(r"[a-z0-9]+|[\u0621-\u064a]+", (t or "").lower())
+    return {w for w in ws if w not in _STOP and w not in GENERIC_AR and len(w) > 2}
 
 
 def same_story(a, b):

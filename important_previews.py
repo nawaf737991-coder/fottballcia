@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draft-only important-match candidates; existing articles remain untouched.
 
-prepare persists eligible fixtures and prepares only the 12-hour candidate window.
+prepare targets T-12h, with bounded catch-up strictly before actual kickoff.
 apply inserts new DRAFTs only, retaining authenticated verification receipts.
 Legacy published previews retain their separately owned match-tracking updates.
 """
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 RUH = ZoneInfo('Asia/Riyadh')
 ARTIFACTS = ROOT / 'artifacts/important-previews'
 SITE = 'https://www.fottballcia.com'
-WINDOW = timedelta(minutes=45)
+TARGET_LEAD = timedelta(hours=12)
 LIVE = {'1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE', 'INT'}
 ARTICLE_KIND = 'important_match_preview'
 
@@ -134,9 +134,37 @@ def validate_candidate(item):
 
 
 def due(f, now):
+    """T-12 is the target, not a 45-minute expiry; never start after kickoff."""
+    return _timing_reason(f, now) == 'due'
+
+
+def _timing_reason(f, now):
     start = policy.kickoff(f)
-    return bool(start and (f.get('fixture', {}).get('status') or {}).get('short') in {'NS', 'TBD'}
-                and timedelta(0) <= now - (start - timedelta(hours=12)) <= WINDOW)
+    if not start or getattr(now, 'utcoffset', lambda: None)() is None:
+        return 'invalid-aware-time'
+    if now >= start:
+        return 'deadline-passed'
+    if (f.get('fixture', {}).get('status') or {}).get('short') not in {'NS', 'TBD'}:
+        return 'status-not-prematch'
+    return 'not-yet-due' if now < start - TARGET_LEAD else 'due'
+
+
+def _elapsed_now(now, started):
+    """Advance the supplied aware clock during slow API/generation/image work.
+
+    Monotonic elapsed time also keeps explicit historical/offline clocks usable;
+    a run-start timestamp must not authorize an insert after actual kickoff.
+    """
+    return now + timedelta(seconds=max(0, time.monotonic() - started))
+
+
+def _fresh_candidate(f, now, started):
+    values = sb.football('fixtures', id=int(f['fixture']['id']))
+    if (len(values) != 1 or registry.identity(values[0]) != registry.identity(f)
+            or not policy.important_reasons(values[0])
+            or not due(values[0], _elapsed_now(now, started))):
+        return None
+    return values[0]
 
 
 def section(body, name, value):
@@ -262,7 +290,12 @@ def find_existing(f):
 
 
 def prepare(state, now, *, dry=False):
+    started = time.monotonic()
+    if now.utcoffset() is None:
+        raise ValueError('Naive preview clock')
+    now = now.astimezone(RUH)
     summary = {'mode': 'dry' if dry else 'prepare', 'plans': {}, 'prepared': [], 'held': [], 'skipped': [],
+               'audit': [], 'target_lead_hours': 12, 'catchup_deadline': 'strictly-before-kickoff',
                'total_article_limit': None, 'limit': None, 'article_kind': ARTICLE_KIND, 'quota_exempt': True}
     if dry:
         state = fixture_copy(state)
@@ -276,14 +309,26 @@ def prepare(state, now, *, dry=False):
         state['plans'][key] = {'fixtures': selected, 'selected_at': now.isoformat()}
         summary['plans'][key] = [{'fid': f['fixture']['id'], 'home': f['teams']['home']['name'], 'away': f['teams']['away']['name'],
                                 'kickoff': policy.kickoff(f).isoformat(), 'reasons': policy.important_reasons(f),
-                                'publish_at': (policy.kickoff(f) - timedelta(hours=12)).isoformat()} for f in selected]
+                                'publish_at': (policy.kickoff(f) - TARGET_LEAD).isoformat()} for f in selected]
         for f in selected:
             fid = str(f['fixture']['id'])
-            if not due(f, now) or fid in state['posts'] or fid in state['pending']:
+            timing = _timing_reason(f, _elapsed_now(now, started))
+            audit = {'fid': fid, 'reason': timing, 'kickoff': policy.kickoff(f).isoformat(),
+                     'target_at': (policy.kickoff(f) - TARGET_LEAD).isoformat(),
+                     'status': (f['fixture'].get('status') or {}).get('short')}
+            summary['audit'].append(audit)
+            if fid in state['posts'] or fid in state['pending']:
+                audit.update(reason='covered', coverage='receipt' if fid in state['posts'] else 'pending',
+                             timing_reason=timing)
+                continue
+            if timing != 'due':
                 continue
             if fid in state.get('held', {}) and not _retry_content_hold(state, f, generator_version):
+                audit.update(reason='held', hold_reasons=state['held'][fid].get('reasons', []),
+                             retry='only-after-generator-change-and-matching-identity')
                 continue
             if legacy_preview(f):
+                audit.update(reason='covered', coverage='existing-preview-preserved')
                 summary['skipped'].append({'fid': fid, 'reason': 'existing-preview-preserved'})
                 continue
             if dry:
@@ -292,12 +337,14 @@ def prepare(state, now, *, dry=False):
             if _new_draft_budget() <= len(state['pending']):
                 summary['skipped'].append({'fid': fid, 'reason': 'shared-daily-budget-unavailable-or-pending'})
                 continue
-            fresh = sb.football('fixtures', id=int(fid))
-            if len(fresh) != 1 or registry.identity(fresh[0]) != registry.identity(f) or not due(fresh[0], now) or not policy.important_reasons(fresh[0]):
+            fresh = _fresh_candidate(f, now, started)
+            if fresh is None:
+                audit.update(reason='fresh-check-rejected')
                 summary['skipped'].append({'fid': fid, 'reason': 'fixture-changed-or-window-closed'})
                 continue
-            f = fresh[0]
+            f = fresh
             if find_existing(f):
+                audit.update(reason='covered', coverage='existing-Blogger-preview-preserved')
                 summary['skipped'].append({'fid': fid, 'reason': 'existing-Blogger-preview-preserved'})
                 continue
             facts = content.collect(f)
@@ -305,12 +352,14 @@ def prepare(state, now, *, dry=False):
             try:
                 prepared = content.render_preview(facts, policy.important_reasons(f), now)
             except content.PreviewPolicyBlocked as blocked:
+                audit.update(reason='held', hold_reasons=list(blocked.reasons))
                 summary['held'].append(hold_candidate(state, f, blocked.candidate, blocked.reasons, now, source='render'))
                 continue
             labels = ['ما قبل المباريات', prepared['league_ar'], prepared['home_ar'], prepared['away_ar']]
             try:
                 validate_candidate({**prepared, 'labels': labels})
             except editorial.PolicyError as blocked:
+                audit.update(reason='held', hold_reasons=[str(blocked)])
                 summary['held'].append(hold_candidate(state, f, prepared, [str(blocked)], now, source='prepare-validation'))
                 continue
             if _new_draft_budget() <= len(state['pending']):
@@ -338,7 +387,12 @@ def prepare(state, now, *, dry=False):
             try:
                 validate_candidate(item)
             except editorial.PolicyError as blocked:
+                audit.update(reason='held', hold_reasons=[str(blocked)])
                 summary['held'].append(hold_candidate(state, f, item, [str(blocked)], now, source='wrapped-validation'))
+                continue
+            if _fresh_candidate(f, now, started) is None:
+                audit.update(reason='fresh-check-rejected')
+                summary['skipped'].append({'fid': fid, 'reason': 'fixture-changed-or-window-closed'})
                 continue
             state['pending'][fid] = item
             state.get('held', {}).pop(fid, None)
@@ -384,6 +438,10 @@ def verify_insert(item, created):
 
 def publish_pending(state, now):
     """Historical name; new articles are inserted as DRAFT, never made LIVE."""
+    started = time.monotonic()
+    if now.utcoffset() is None:
+        raise ValueError('Naive preview clock')
+    now = now.astimezone(RUH)
     results = []
     for fid, item in list(state['pending'].items()):
         record = state['posts'].get(fid)
@@ -426,19 +484,18 @@ def publish_pending(state, now):
                 results.append(hold_candidate(state, item['fixture'], item, [str(blocked)], now,
                                               source='pending-validation'))
                 continue
-            fresh = sb.football('fixtures', id=int(fid))
-            if (len(fresh) != 1 or registry.identity(fresh[0]) != registry.identity(item['fixture'])
-                    or not policy.important_reasons(fresh[0]) or not due(fresh[0], now)):
-                results.append({'fid': fid, 'action': 'missed-window-no-late-publication'})
+            fresh = _fresh_candidate(item['fixture'], now, started)
+            if fresh is None:
+                results.append({'fid': fid, 'action': 'fixture-changed-or-deadline-closed-no-insert'})
                 del state['pending'][fid]
                 save(state)
                 continue
-            if legacy_preview(fresh[0]):
+            if legacy_preview(fresh):
                 results.append({'fid': fid, 'action': 'existing-preview-preserved'})
                 del state['pending'][fid]
                 save(state)
                 continue
-            if find_existing(fresh[0]):
+            if find_existing(fresh):
                 results.append({'fid': fid, 'action': 'existing-live-draft-or-scheduled-preview-preserved'})
                 del state['pending'][fid]
                 save(state)
@@ -447,6 +504,13 @@ def publish_pending(state, now):
                 results.append({'fid': fid, 'action': 'shared-daily-budget-exhausted'})
                 continue
             verify_public_image(item)
+            # Image synchronization can be slow. Re-fetch identity/status and
+            # advance the clock at the insert boundary, not just at run start.
+            if _fresh_candidate(item['fixture'], now, started) is None:
+                results.append({'fid': fid, 'action': 'fixture-changed-or-deadline-closed-no-insert'})
+                del state['pending'][fid]
+                save(state)
+                continue
             # Final Arabic title in the single draft insert: no transient LIVE,
             # English-slug insert, title PATCH, publish or revert operation.
             created = sb.blogger('/posts/', 'POST',

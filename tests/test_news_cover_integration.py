@@ -101,7 +101,7 @@ class NewsPhotoIntegration(unittest.TestCase):
             stack.enter_context(patch.object(sp.Q, "is_women", return_value=False))
             stack.enter_context(patch.object(sp.Q, "dup_site", return_value=False))
             stack.enter_context(patch.object(sp, "ai_dup", return_value=False))
-            publish = stack.enter_context(patch.object(sp, "publish"))
+            publish = stack.enter_context(patch.object(sp, "publish", return_value={"id": "offline-draft", "status": "DRAFT"}))
             sp._news_loop(seen, state)
             if not expect_insert:
                 publish.assert_not_called()

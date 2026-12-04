@@ -75,13 +75,23 @@ jobs:
           path: data/editorial_draft_ledger.json
           if-no-files-found: ignore
           retention-days: 90
+      - name: Retain daily RSS coverage and exact SEO state for recovery
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-news-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/news_coverage/*.json
+            data/seo_state.json
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Commit data
         if: always() && steps.editorial_ledger.outcome == 'success' && inputs.report_dry != '1'
         run: |
           git config user.name "fottballcia-bot"
           git config user.email "bot@users.noreply.github.com"
           mkdir -p /tmp/new
-          for f in $(git status --porcelain -uall data/seo_state.json img | awk '{print $2}'); do
+          for f in $(git status --porcelain -uall data/seo_state.json data/news_coverage img | awk '{print $2}'); do
             mkdir -p "/tmp/new/$(dirname "$f")"
             cp "$f" "/tmp/new/$f"
           done
@@ -90,6 +100,7 @@ jobs:
             git reset -q --hard origin/main
             cp -r /tmp/new/. .
             git add data/seo_state.json img 2>/dev/null || git add data/seo_state.json
+            if [ -d data/news_coverage ]; then git add data/news_coverage; fi
             if git diff --staged --quiet; then exit 0; fi
             git commit -q -m "seo state + images"
             if git push -q origin HEAD:main; then exit 0; fi

@@ -126,7 +126,7 @@ class ImportantPreviewEngineTests(unittest.TestCase):
         return post
 
     def test_due_twelve_hour_boundaries_and_midnight_are_riyadh_fixture_day(self):
-        for offset, expected in ((-1, False), (0, True), (45 * 60, True), (45 * 60 + 1, False), (12 * 3600, False)):
+        for offset, expected in ((-1, False), (0, True), (45 * 60, True), (45 * 60 + 1, True), (12 * 3600, False)):
             with self.subTest(seconds=offset):
                 self.assertEqual(engine.due(self.f, NOW + timedelta(seconds=offset)), expected)
         for status in ("1H", "FT", "PST", "CANC"):
@@ -488,12 +488,12 @@ class ImportantPreviewEngineTests(unittest.TestCase):
                 self.assertFalse(self.state["posts"]["100"]["official"])
         self.publish.assert_not_called()
 
-    def test_pending_late_window_never_inserts_or_checks_images(self):
+    def test_pending_at_kickoff_never_inserts_or_checks_images(self):
         self.add_pending()
-        self.clock.now.return_value = NOW + timedelta(minutes=46)
+        self.clock.now.return_value = NOW + timedelta(hours=12)
         verify_image = self.patch(engine, "verify_public_image")
-        result = engine.publish_pending(self.state, NOW + timedelta(minutes=46))
-        self.assertEqual(result, [{"fid": "100", "action": "missed-window-no-late-publication"}])
+        result = engine.publish_pending(self.state, NOW + timedelta(hours=12))
+        self.assertEqual(result, [{"fid": "100", "action": "fixture-changed-or-deadline-closed-no-insert"}])
         self.assertEqual(self.state["pending"], {})
         self.publish.assert_not_called()
         self.blogger.assert_not_called()

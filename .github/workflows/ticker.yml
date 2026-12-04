@@ -26,6 +26,8 @@ jobs:
           fire() { echo "$(date -u +%H:%M) -> $*"; gh workflow run "$@" >/dev/null 2>&1 || echo "  failed $1"; }
           # فحص فوري عند بدء المجدول، ثم كل 5 دقائق. لا أخبار إضافية في هذه التشغيلات.
           fire seo.yml -f mode=reports
+          # Important previews have their own draft-only worker and durable receipts.
+          fire important-previews.yml -f dry=0
           while [ "$(date +%s)" -lt "$end" ]; do
             now=$(date -u +%H:%M)
             if [ "$now" != "$last" ]; then
@@ -36,6 +38,8 @@ jobs:
               { [ $m -eq 47 ] || [ $m -eq 17 ]; } && fire previews.yml
               [ $m -eq 17 ] && fire seo.yml
               [ $((m % 5)) -eq 0 ] && fire seo.yml -f mode=reports
+              # Same minute slots as the existing additive important-preview cron.
+              [ $((m % 10)) -eq 6 ] && fire important-previews.yml -f dry=0
               { [ $m -eq 27 ] || [ $m -eq 57 ]; } && fire match-pages.yml
             fi
             sleep 20

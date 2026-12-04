@@ -57,13 +57,14 @@ class MajorMatchTests(unittest.TestCase):
                 self.assertEqual(policy.major_reasons(f), [])
                 self.assertFalse(policy.is_major_match(f))
 
-    def test_saudi_big_four_remain_major_but_not_every_saudi_fixture(self):
-        clubs = ("Al-Hilal Saudi FC", "Al-Nassr", "Al-Ittihad FC", "Al-Ahli Jeddah")
+    def test_saudi_approved_five_remain_major_but_not_every_saudi_fixture(self):
+        clubs = ("Al-Hilal Saudi FC", "Al-Nassr", "Al-Ittihad FC", "Al-Ahli Jeddah",
+                 "Al-Qadisiyah FC")
         for i, home in enumerate(clubs):
             for away in clubs[i + 1:]:
                 with self.subTest(home=home, away=away):
                     self.assertTrue(policy.is_major_match(fixture(home, away, lid=307)))
-        self.assertFalse(policy.is_major_match(fixture("Al-Qadisiyah FC", "Al-Nassr", lid=307)))
+        self.assertTrue(policy.is_major_match(fixture("Al-Qadisiyah FC", "Al-Nassr", lid=307)))
         self.assertFalse(policy.is_major_match(fixture("Al Shabab", "Al-Ahli Jeddah", lid=307)))
 
     def test_named_derby_is_explainable_not_a_claim_in_metadata(self):
@@ -251,6 +252,50 @@ class MatchPageTests(unittest.TestCase):
             self.assertEqual(len(self.select([f, f, fixture(fid=2)])), 1)
         self.ps["pages"][str(f["fixture"]["id"])] = {"kickoff": f["fixture"]["date"]}
         self.assertEqual(self.select([f, f]), [])
+
+    def test_qadisiyah_prematch_preserves_status_date_existing_page_and_quota_gates(self):
+        for status in ("NS", "TBD"):
+            with self.subTest(status=status):
+                f = fixture("Al-Nassr", "Al-Qadsiah", lid=307, status=status)
+                self.assertTrue(mp.page_reasons(f, now=NOW))
+                self.assertEqual(self.select([f]), [f])
+        for status in ("1H", "2H", "FT", "AET", "PEN", "PST", "CANC"):
+            with self.subTest(status=status):
+                f = fixture("Al-Qadisiyah FC", "Al-Nassr", lid=307, status=status)
+                self.assertEqual(mp.page_reasons(f, now=NOW), [])
+                self.assertEqual(self.select([f]), [])
+        tomorrow = fixture("Al-Nassr", "Al-Qadisiyah FC", lid=307,
+                           date=(NOW + timedelta(days=1)).isoformat())
+        self.assertEqual(self.select([tomorrow]), [])
+        fixtures = [fixture("Al-Nassr", "Al-Qadisiyah FC", lid=307, fid=i)
+                    for i in range(10, 20)]
+        with patch.dict(mp.os.environ, {"PAGES_MAX_DAY": "50", "PAGES_PER_RUN": "50"}):
+            self.assertEqual(len(self.select(fixtures)), 5)
+        f = fixtures[0]
+        self.ps["pages"][str(f["fixture"]["id"])] = {"kickoff": f["fixture"]["date"]}
+        self.assertEqual(self.select([f, f]), [])
+
+    def test_qadisiyah_report_route_still_requires_official_finished_and_complete_score(self):
+        for status, goals, expected in (
+            ("FT", {"home": 1, "away": 0}, True),
+            ("2H", {"home": 1, "away": 0}, False),
+            ("NS", {"home": 1, "away": 0}, False),
+            ("FT", {"home": None, "away": 0}, False),
+        ):
+            with self.subTest(status=status, goals=goals):
+                f = fixture("Al-Nassr", "Al-Qadisiyah FC", lid=307, status=status,
+                            date=(NOW - timedelta(minutes=1)).isoformat())
+                f["goals"] = goals
+                self.ps["pages"][str(f["fixture"]["id"])] = {"kickoff": f["fixture"]["date"]}
+                with patch.object(mp.sb, "football", return_value=[f]), \
+                        patch.object(mp.sp.Q, "day_counts", return_value={"rep": 0, "pub": 0}), \
+                        patch.object(mp.sp, "_reports_loop") as reports:
+                    mp.finish_pages(self.ps, self.st)
+                if expected:
+                    reports.assert_called_once()
+                    self.assertEqual(reports.call_args.args[1], [f])
+                else:
+                    reports.assert_not_called()
 
     def test_templates_are_varied_factual_and_have_no_score_or_live_claim(self):
         titles = [template.format(H="برشلونة", A="أتلتيكو مدريد", L="الدوري الإسباني") for template in mp.TITLES]

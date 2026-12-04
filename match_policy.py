@@ -7,9 +7,10 @@ senior competitions below. Dates are a separate rule:
 only pre-match pages must be on the current Asia/Riyadh calendar day.
 
 The club/nation names below reuse the repository's explicit curation, rather than
-league weights or table position. Saudi membership is deliberately the big four,
-not Al-Qadisiyah/Al Shabab. Keep this module independent of quality/seo_poster to
-allow both workers to import it without a circular import.
+league weights or table position. Saudi membership includes the approved five
+clubs, including Al-Qadisiyah FC, not every Saudi fixture or club (e.g. Al Shabab).
+Keep this module independent of quality/seo_poster to allow both workers to
+import it without a circular import.
 """
 from collections.abc import Mapping
 from datetime import datetime
@@ -28,6 +29,7 @@ def _key(value):
 
 MAJOR_CLUBS = frozenset({
     "Al-Hilal Saudi FC", "Al-Nassr", "Al-Ittihad FC", "Al-Ahli Jeddah",
+    "Al-Qadisiyah FC",
     "Real Madrid", "Barcelona", "Atletico Madrid", "Manchester City", "Arsenal",
     "Liverpool", "Chelsea", "Manchester United", "Tottenham", "Bayern München",
     "Borussia Dortmund", "Bayer Leverkusen", "Paris Saint Germain", "Inter",
@@ -47,6 +49,8 @@ _ALIASES = {
         "Al-Nassr": ("Al Nassr", "Al-Nassr FC"),
         "Al-Ittihad FC": ("Al-Ittihad", "Al Ittihad"),
         "Al-Ahli Jeddah": ("Al-Ahli Saudi FC", "Al Ahli Jeddah", "Al-Ahli Saudi"),
+        "Al-Qadisiyah FC": ("Al Qadisiyah FC", "Al-Qadsiah", "Al Qadsiah",
+                            "Al-Qadsiah Saudi", "Al Qadsiah Saudi", "Al-Qadisiyah Saudi FC"),
         "Atletico Madrid": ("Atlético Madrid", "Atletico de Madrid"),
         "Bayern München": ("Bayern Munich", "FC Bayern München"),
         "Paris Saint Germain": ("Paris Saint-Germain", "PSG"),

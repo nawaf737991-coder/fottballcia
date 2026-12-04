@@ -1316,42 +1316,73 @@ def run_news():
         _news_loop(seen, st)
     finally:
         st["news"] = list(seen)
-        save(st)
-def _collect(seen, recent):
-    cands = []
-    keys_n = set()
+        from editorial_news_coverage import persist
+        try:
+            persist(st, ROOT)
+        finally:
+            save(st)
+
+
+def _read_news_feeds(audit=None):
+    """One RSS fetch per configured URL in this invocation; reused by force mode."""
+    snapshots = []
     for feed in sb.NEWS_FEEDS:
         try:
             req = urllib.request.Request(feed, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 root = ET.fromstring(r.read())
+                status = getattr(r, "status", None)
+            if root.tag != "rss" or root.find("channel") is None:
+                raise ValueError("Expected an RSS channel")
+            items = list(root.iter("item"))
+            snapshots.append((feed, items))
+            if audit:
+                audit.feed(feed, status="ok", items=len(items), http_status=status)
         except Exception as e:
             print("فشل الخلاصة", feed, e)
-            continue
-        for item in root.iter("item"):
+            if audit:
+                audit.feed(feed, status="failed", http_status=getattr(e, "code", None), error=type(e).__name__)
+    return snapshots
+
+
+def _collect(seen, recent, audit=None, snapshots=None):
+    from editorial_news_coverage import football_url_allowed, exclusion_reason
+    cands = []
+    keys_n = set()
+    for feed, items in (_read_news_feeds(audit) if snapshots is None else snapshots):
+        for item in items:
             link = (item.findtext("link") or "").strip()
-            if not re.match(r"^https?://", link):
-                continue
-            if "/live/" in link or not re.search(r"football|soccer", link):
-                continue
-            key = hashlib.md5(Q.norm_link(link).encode()).hexdigest()
-            if key in seen or hashlib.md5(link.encode()).hexdigest() in seen or key in keys_n:
-                continue
             title = (item.findtext("title") or "").strip()
-            desc = re.sub(r"<[^>]+>", "", item.findtext("description") or "").strip()
-            if Q.is_dup(title, recent) or any(Q.same_story(title, c[3]) for c in cands):
+            desc = html.unescape(re.sub(r"<[^>]+>", "", item.findtext("description") or "")).strip()
+            category = " ".join(item.itertext()) if item.find("category") is not None else ""
+            key = hashlib.md5(Q.norm_link(link).encode()).hexdigest()
+            reason = exclusion_reason(title, desc, link, category)
+            sc = Q.news_score(title, desc)
+            if Q.is_women(title, desc, urllib.parse.unquote(link), category):
+                reason = "women"
+            elif Q.BANNED_RE.search(f"{title} {desc}") or "/live/" in link:
+                reason = "banned_live_or_betting"
+            elif not reason and not football_url_allowed(feed, link, title, desc):
+                reason = "unverified_football_url"
+            elif not reason and (key in seen or hashlib.md5(link.encode()).hexdigest() in seen or key in keys_n):
+                reason = "seen_or_duplicate_url"
+            elif not reason and (Q.is_dup(title, recent) or any(Q.same_story(title, c[3]) for c in cands)):
+                reason = "duplicate_story"
                 seen.add(key)
+            elif not reason and len(desc) < 40:
+                reason = "short_description"
+                seen.add(key)
+            elif not reason and sc < 1:
+                reason = "low_importance"
+            if audit:
+                audit.item(feed, link, key, title, desc, reason or "eligible", score=sc,
+                           important=news_article_kind(title, desc) == "important_news",
+                           published_at=item.findtext("pubDate") or "")
+            if reason:
+                if reason == "women":
+                    seen.add(key)
                 continue
             keys_n.add(key)
-            if len(desc) < 40:
-                seen.add(key)
-                continue
-            if Q.is_women(title, desc, link):
-                seen.add(key)
-                continue
-            sc = Q.news_score(title, desc)
-            if sc < 1:
-                continue  # خبر غير مهم: لا نكتب عنه
             cands.append((sc, link, key, title, desc))
     # Regional order only: existing eligibility, duplicate and quota gates remain.
     from gulf_editorial import gulf_priority
@@ -1373,22 +1404,26 @@ def ai_dup(title, intro, titles):
     except Exception as e:
         print("تعذر فحص التكرار بالذكاء الاصطناعي", e)
         return False
-def _forced(urls):
+def _forced(urls, audit=None):
     """Manual candidates obey the same classification, quota and quality gates."""
+    from editorial_news_coverage import football_url_allowed, exclusion_reason
     items = {}
-    for feed in sb.NEWS_FEEDS:
-        try:
-            req = urllib.request.Request(feed, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                for item in ET.fromstring(r.read()).iter("item"):
-                    items[Q.norm_link((item.findtext("link") or "").strip())] = item
-        except Exception as e:
-            print("فشل الخلاصة", feed, e)
+    snapshots = _read_news_feeds(audit)
+    # The scheduled audit still checks all configured feeds in a forced run,
+    # using the same bytes rather than making another set of HTTP requests.
+    _collect(set(), [], audit, snapshots=snapshots)
+    for feed, feed_items in snapshots:
+        for item in feed_items:
+            items[Q.norm_link((item.findtext("link") or "").strip())] = (feed, item)
     out = []
     for u in urls:
-        it = items.get(Q.norm_link(u))
+        feed, it = items.get(Q.norm_link(u), ("", None))
         title = (it.findtext("title") if it is not None else "") or u
         desc = re.sub(r"<[^>]+>", "", (it.findtext("description") if it is not None else "") or "").strip()
+        category = " ".join(it.itertext()) if it is not None and it.find("category") is not None else ""
+        if (not football_url_allowed(feed, u, title, desc) or Q.is_women(title, desc, category)
+                or exclusion_reason(title, desc, u, category)):
+            continue
         out.append((Q.news_score(title, desc), u, hashlib.md5(Q.norm_link(u).encode()).hexdigest(), title, desc))
     return out
 
@@ -1441,6 +1476,7 @@ def _pending_important(st):
     return n
 def _news_loop(seen, st):
     from news_match_gate import FixtureNewsGate, score_in_title
+    from editorial_news_coverage import CoverageAudit, exclusion_reason
     fixture_gate = FixtureNewsGate()
     made = 0
     made_by_kind = {"standard": 0, "important_news": 0}
@@ -1453,7 +1489,8 @@ def _news_loop(seen, st):
     # Do not return on a full standard budget: later candidates may be important.
     recent = st.setdefault("titles", [])
     force = [u.strip() for u in os.environ.get("FORCE_URLS", "").split() if u.strip()]
-    cands = _forced(force) if force else _collect(seen, recent)
+    audit = CoverageAudit(st, mode="forced" if force else "scheduled")
+    cands = _forced(force, audit) if force else _collect(seen, recent, audit)
     print("أخبار مرشحة:", len(cands), flush=True)
     on_site = Q.site_titles(3)
     mine = [t for t, ts in st.get("ar_titles", []) if time.time() - ts < 3 * 86400]
@@ -1465,26 +1502,41 @@ def _news_loop(seen, st):
                 if (key in seen or hashlib.md5(Q.norm_link(link).encode()).hexdigest() in seen
                         or hashlib.md5(link.encode()).hexdigest() in seen or Q.is_dup(title, recent)):
                     print("تخطي مرشح مكرر؛ الرابط القسري ليس استثناءً", flush=True)
+                    audit.outcome(key, "seen_or_duplicate_story")
                     continue
                 if Q.is_women(title, desc, link):
                     print("تخطي محتوى نسائي؛ الروابط القسرية ليست استثناءً", flush=True)
+                    audit.outcome(key, "women")
+                    continue
+                blocked = exclusion_reason(title, desc, link)
+                if blocked or Q.BANNED_RE.search(f"{title} {desc}"):
+                    audit.outcome(key, blocked or "banned_live_or_betting")
                     continue
                 if not _https_source(link):
                     print("تخطي مصدر بلا HTTPS موثق", flush=True)
+                    audit.outcome(key, "source_without_https")
                     continue
                 article_kind = news_article_kind(title, desc)
                 if (made_by_kind[article_kind] >= run_limits[article_kind]
                         or (article_kind == "standard" and ordinary_attempts >= 3 * run_limits["standard"])):
+                    audit.outcome(key, "existing_run_or_attempt_cap")
                     continue  # Keep scanning: an ordinary batch cannot starve important news.
                 if remaining_articles(article_kind) <= 0:
                     print("اكتملت حصة المرشح العادي؛ نتابع فحص الأخبار المهمة", flush=True)
+                    audit.outcome(key, "existing_ordinary_daily_quota")
                     continue
                 src = source_text(link, 7000)
                 if Q.is_women(src):
                     print("تخطي مصدر عن كرة القدم النسائية", flush=True)
+                    audit.outcome(key, "women_in_source")
+                    continue
+                blocked = exclusion_reason(src)
+                if blocked:
+                    audit.outcome(key, blocked + "_in_source")
                     continue
                 if len(src or "") < 900:
                     print("تخطي خبر بمصدر قصير:", title, flush=True)
+                    audit.outcome(key, "short_full_source")
                     continue
                 if article_kind == "standard":
                     ordinary_attempts += 1
@@ -1535,6 +1587,7 @@ def _news_loop(seen, st):
                 data = parse_json(raw)
                 if data.get("blocked"):
                     print("حُجب مرشح لا يكفي لتحليل أصلي:", title, flush=True)
+                    audit.outcome(key, "insufficient_original_analysis")
                     continue
                 if not data.get("title") or not data.get("sections"):
                     raise ValueError("مخرجات ناقصة")
@@ -1544,10 +1597,12 @@ def _news_loop(seen, st):
                         or (not force and str(data.get("talk_today", "")).strip().startswith("لا"))):
                     seen.add(key)
                     print("تخطي خبر غير لافت أو ممنوع:", cat, title, flush=True)
+                    audit.outcome(key, "generated_category_or_route_rejected")
                     continue
                 if not fixture_gate.allow(data, title, desc):
                     # لا نعلّم الخبر كمستهلك: قد يصبح مؤهلًا في يوم المباراة نفسه.
                     print("تخطي تغطية لا تطابق مباراة كبرى مؤكدة اليوم:", title, flush=True)
+                    audit.outcome(key, "fixture_news_gate")
                     continue
                 if str(data.get("confirmed", "")).strip().startswith("لا") and not re.search(r"تقارير|تقرير|أنباء|مصادر", data["title"]):
                     data["title"] = "تقارير: " + data["title"].strip()
@@ -1562,14 +1617,21 @@ def _news_loop(seen, st):
                 if Q.bad_title(ar_title) or score_in_title(ar_title) or len(ar_title) < 15:
                     seen.add(key)
                     print("تخطي: عنوان فيه كلمة ممنوعة:", ar_title, flush=True)
+                    audit.outcome(key, "generated_title_rejected")
                     continue
                 if Q.is_women(json.dumps(data, ensure_ascii=False)):
                     seen.add(key)
                     print("تخطي خبر عن كرة القدم النسائية (فحص النص العربي):", ar_title, flush=True)
+                    audit.outcome(key, "women_in_generated_body")
+                    continue
+                blocked = exclusion_reason(json.dumps(data, ensure_ascii=False))
+                if blocked:
+                    audit.outcome(key, blocked + "_in_generated_body")
                     continue
                 if Q.dup_site(ar_title, on_site) or ai_dup(ar_title, data.get("intro", ""), on_site):
                     seen.add(key)
                     print("تخطي خبر منشور سابقًا في الموقع:", ar_title, flush=True)
+                    audit.outcome(key, "duplicate_on_site")
                     continue
                 if not data.get("analysis_question") or not data.get("reader_benefit"):
                     raise ValueError("المقال بلا سؤال تحليلي وفائدة أصلية محددة")
@@ -1625,8 +1687,18 @@ def _news_loop(seen, st):
                     body = body.replace('<div class="post-cover"', '<div class="post-cover" data-ph="1"', 1)
                 if not fixture_gate.allow(fixture_meta, title, desc):
                     print("تخطي خبر مباراة لم يعد مؤهلًا عند النشر:", ar_title, flush=True)
+                    audit.outcome(key, "fixture_gate_before_insert")
                     continue
-                publish(ar_title, body, labels, slug=slug, draft=want_draft, article_kind=article_kind)
+                # publish() intentionally returns None; its existing _last slot
+                # holds the actual Blogger return. Clear it first so DRY, mocks
+                # or a failed/empty insert cannot count an old post as success.
+                _last.pop("post", None)
+                response = publish(ar_title, body, labels, slug=slug, draft=want_draft, article_kind=article_kind)
+                post = response if isinstance(response, dict) else _last.get("post")
+                if DRY or not isinstance(post, dict) or not post.get("id") or post.get("status") != "DRAFT":
+                    audit.outcome(key, "dry_or_unconfirmed_insert")
+                    continue
+                audit.outcome(key, "confirmed_draft", post=post)
                 seen.add(key)
                 dc["draft"] += 1
                 on_site.append(ar_title)
@@ -1637,8 +1709,10 @@ def _news_loop(seen, st):
                 made += 1
                 made_by_kind[article_kind] += 1
             except Exception as e:
+                audit.outcome(key, "generation_or_insert_error:" + type(e).__name__)
                 check_billing(e)
                 print("فشل خبر", why(e), flush=True)
+    audit.finish()
     print(f"أخبار: {made}")
 
 

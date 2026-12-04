@@ -356,7 +356,7 @@ class SeniorAndPurityTests(unittest.TestCase):
         self.assertEqual(fixtures, [before, before])
         self.assertIs(legacy.MAJOR_CLUBS, clubs)
         self.assertIs(legacy.MAJOR_NATIONS, nations)
-        self.assertNotIn("Al-Qadisiyah FC", legacy.MAJOR_CLUBS)
+        self.assertIn("Al-Qadisiyah FC", legacy.MAJOR_CLUBS)
         self.assertIn("Bayer Leverkusen", legacy.MAJOR_CLUBS)
 
     def test_legacy_caf_chan_and_global_coverage_is_preserved(self):
@@ -374,7 +374,7 @@ class SeniorAndPurityTests(unittest.TestCase):
                 self.assertFalse(policy.important_reasons(f))
                 self.assertEqual(legacy.major_reasons(f), before)
         q = fixture("Al-Qadisiyah FC", "Al-Nassr", lid=307)
-        self.assertFalse(legacy.major_reasons(q))
+        self.assertTrue(legacy.major_reasons(q))
         self.assertTrue(policy.important_reasons(q))
 
     def test_explanations_are_explicit_arabic_content_not_scores(self):

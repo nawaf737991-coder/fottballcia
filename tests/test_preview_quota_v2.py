@@ -129,9 +129,9 @@ class PreviewQuotaV2Tests(unittest.TestCase):
         self.h.collect.assert_not_called()
         self.h.blogger.assert_not_called()
 
-    def test_timing_boundary_remains_t_minus_twelve_hours_plus_45_minutes(self):
+    def test_timing_target_remains_t_minus_twelve_with_pre_kickoff_catchup(self):
         f = drafts.fixture()
-        for seconds, due in ((-1, False), (0, True), (2700, True), (2701, False)):
+        for seconds, due in ((-1, False), (0, True), (2700, True), (2701, True), (43200, False)):
             with self.subTest(seconds=seconds):
                 self.assertEqual(engine.due(f, NOW + timedelta(seconds=seconds)), due)
         self.h.blogger.assert_not_called()
@@ -247,7 +247,7 @@ class PreviewQuotaV2Tests(unittest.TestCase):
         self.h.add_pending()
         self.h.fixtures[100]['teams']['away']['name'] = 'Minor Club'
         result = engine.publish_pending(self.h.state, NOW)
-        self.assertEqual(result[0]['action'], 'missed-window-no-late-publication')
+        self.assertEqual(result[0]['action'], 'fixture-changed-or-deadline-closed-no-insert')
         self.h.public_image.assert_not_called()
         self.h.new_post.assert_not_called()
         self.h.budget.assert_not_called()
