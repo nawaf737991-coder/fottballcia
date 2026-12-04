@@ -28,12 +28,21 @@
       "post_id": "7379499023581716240",
       "recovered_from_api": true,
       "reconciled_at": "2026-12-04T17:18:58.069259+00:00"
+    },
+    {
+      "reservation_id": "1572dea7-ab6a-4b64-b69c-9bed166ad5fb",
+      "reserved_at": "2026-12-04T17:34:14.636145+00:00",
+      "article_kind": "standard",
+      "state": "succeeded",
+      "prose_sha256": "44f77229992a3445e97f1070cd7dce8b2932795bcd1ca99983d750bd3485d601",
+      "post_id": "9175267781789737303",
+      "completed_at": "2026-12-04T17:34:15.707794+00:00"
     }
   ],
   "last_reconciliation": {
     "riyadh_day": "2026-12-04",
-    "reconciled_at": "2026-12-04T17:24:30.717035+00:00",
-    "standard_used": 3,
+    "reconciled_at": "2026-12-04T17:34:15.735210+00:00",
+    "standard_used": 4,
     "quota_exempt_used": 2,
     "untracked_unknown_creation_count": 0
   }
