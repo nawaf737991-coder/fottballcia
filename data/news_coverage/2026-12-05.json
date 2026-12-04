@@ -1,0 +1,2896 @@
+{
+  "schema_version": 1,
+  "date_riyadh": "2026-12-05",
+  "limitation": "Configured RSS and bounded official SPL supplement only; zero fresh candidates does not prove absence of important news.",
+  "fresh_definition": "Eligible normalized URLs not consumed by existing state in this scan; pubDate is recorded, not a new admission gate.",
+  "feeds": {
+    "https://feeds.bbci.co.uk/sport/football/rss.xml": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 75,
+      "requests_today": 1,
+      "http_status": 200
+    },
+    "https://www.skysports.com/rss/12040": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 20,
+      "requests_today": 1,
+      "http_status": 200
+    },
+    "https://www.theguardian.com/football/championsleague/rss": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 20,
+      "requests_today": 1,
+      "http_status": 200
+    },
+    "https://www.skysports.com/rss/11095": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 20,
+      "requests_today": 1,
+      "http_status": 200
+    },
+    "https://www.theguardian.com/football/rss": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 59,
+      "requests_today": 1,
+      "http_status": 200
+    },
+    "https://feeds.bbci.co.uk/sport/football/european/rss.xml": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 26,
+      "requests_today": 1,
+      "http_status": 200
+    },
+    "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 49,
+      "requests_today": 1,
+      "http_status": 200
+    },
+    "https://www.spl.com.sa/en/news": {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "status": "ok",
+      "items": 3,
+      "requests_today": 1,
+      "error": "[{\"url\": \"https://www.spl.com.sa/en/news/back-at-al-hilal-can-darwin-nunez-break-drought-to-lift-cloud-from-diriyah-club\", \"error\": \"stale_publication\", \"http_status\": null}]"
+    }
+  },
+  "candidates": {
+    "df4b61923233bca5a704a830e45c445f": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6jd7jvv0k31o?at_medium=RSS&at_campaign=rss",
+      "title": "Fernandes needs to show calmness and manners - Pochettino",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 15:14:51 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "d7780ae785b3a55273573c2bc2b5cb4a": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6pw4ng7kg15o?at_medium=RSS&at_campaign=rss",
+      "title": "'No plans' to loan out teenager Dowman - Arteta",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 16:00:12 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "youth_in_source",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "4a8ce3290a26027a0065de058c5d8d96": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6zxv1xgyv08o?at_medium=RSS&at_campaign=rss",
+      "title": "Fans will start to trust me when Man Utd win games - Pochettino",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 18:49:00 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
+      }
+    },
+    "97376f87e347f01e2d367bce6fb3b6b0": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6ly5exzvnpzo?at_medium=RSS&at_campaign=rss",
+      "title": "Bergvall rescues a point for Spurs against Fulham",
+      "clubs": {
+        "Tottenham": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 22:34:40 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "0d85f2fa9c0382ce5a7ce3059bb50e9c": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/ckgj3n93wx11o?at_medium=RSS&at_campaign=rss",
+      "title": "Did Szoboszlai keep the ball in play for Liverpool's opening goal?",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:59:19 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "92a687f160b25c2fff9387377d431107": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/ck3rg75gdvjwo?at_medium=RSS&at_campaign=rss",
+      "title": "Are Man Utd genuinely one of the worst three teams in the league?",
+      "clubs": {
+        "Manchester United": "England",
+        "Newcastle": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:59:13 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "0b7f43da89754ddc2ff2c8d0c35ce185": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cvj6l9le4k06o?at_medium=RSS&at_campaign=rss",
+      "title": "Murphy praises 'phenomenal' Haaland after he reaches 100 home goals for City",
+      "clubs": {
+        "Manchester City": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 00:26:35 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "1e86fe30a42c1cc9c3cd18477e228759": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwj3kvxxp4k7o?at_medium=RSS&at_campaign=rss",
+      "title": "Endrick asks to leave Real Madrid  - Friday's gossip",
+      "clubs": {
+        "Real Madrid": "Spain",
+        "Manchester United": "England",
+        "Chelsea": "England",
+        "AC Milan": "Italy"
+      },
+      "score": 4,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 21:46:13 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "fe24b159405e8dddcb24b1445d02a430": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/c64gnkvv7ejlo?at_medium=RSS&at_campaign=rss",
+      "title": "'We have to keep believing' - Pochettino urges Man Utd to 'stay strong'",
+      "clubs": {
+        "Manchester United": "England",
+        "Newcastle": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:38:25 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "short_full_source",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "35cd0236f6cf9f57eecd4d476a1a45a5": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cq0k6dgjzr1go?at_medium=RSS&at_campaign=rss",
+      "title": "'It's what we needed' - Alonso praises Chelsea spirit after victory",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:21:59 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "d2f9f623f8c005d2222d878974d30c5a": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cqrmgdjzdlyyo?at_medium=RSS&at_campaign=rss",
+      "title": "Iraola hails 'big moment' for match-winner Barcola",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 22:46:46 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "378df971dc49d3ce3c2123bac6384eb0": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cm04wvw7qxg3o?at_medium=RSS&at_campaign=rss",
+      "title": "Yamal stars as Barcelona beat Atletico to stay six points clear",
+      "clubs": {
+        "Barcelona": "Spain",
+        "Atletico Madrid": "Spain"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 00:07:20 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "short_full_source",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
+      }
+    },
+    "849a32e0df20be18f24a84797340a00f": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqgm3n3j7ee2o?at_medium=RSS&at_campaign=rss",
+      "title": "Real Madrid thrash Real Sociedad to keep pressure on Barcelona",
+      "clubs": {
+        "Real Madrid": "Spain",
+        "Barcelona": "Spain",
+        "Atletico Madrid": "Spain"
+      },
+      "score": 4,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 00:14:42 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "short_full_source",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
+      }
+    },
+    "0fc90b33802ee7af63e9c8784b6adc4f": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c5n4el4kj237o?at_medium=RSS&at_campaign=rss",
+      "title": "Maresca finds solution to Fernandez problem as Man City's £125m man shines",
+      "clubs": {
+        "Manchester City": "England",
+        "Arsenal": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:05:43 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "generation_or_insert_error:ValueError",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "5b08d7e49138e595433610e29aba156f": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cvgvezj19yyo?at_medium=RSS&at_campaign=rss",
+      "title": "Why Man City can't wear their new kit in Premier League",
+      "clubs": {
+        "Manchester City": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 25 Nov 2026 09:38:16 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url",
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "170cebdb4543db90c66157668a8fbc87": {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zbhcb7h?at_medium=RSS&at_campaign=rss",
+      "title": "Fascinated by the human brain - now working as a psychologist at a Premier League club",
+      "clubs": {
+        "Newcastle": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Tue, 24 Nov 2026 14:20:43 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "youth",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "youth"
+      }
+    },
+    "fe47f9f2963a1130a97bcc1ba50a05b7": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6y4z21xelk4o?at_medium=RSS&at_campaign=rss",
+      "title": "The part-timers who won three Wembley finals in a row",
+      "clubs": {
+        "Manchester City": "England"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Wed, 30 Sep 2026 06:07:28 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "b943fb998bd2db75e42d89b438f79f1c": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cz7z09v9pp1o?at_medium=RSS&at_campaign=rss",
+      "title": "Arsenal had more than 20 players on shortlist to capitalise on title win",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Sat, 05 Sep 2026 19:08:30 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "20f64361946a58ed7eb3ac0ddcd8f747": {
+      "url": "https://www.skysports.com/football/news/12040/13619894/keith-andrews-exclusive-interview-how-fearless-brentford-are-disrupting-the-premier-leagues-elite",
+      "title": "Andrews: How fearless Brentford are disrupting the elite",
+      "clubs": {
+        "Arsenal": "England",
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 19:29:00 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/12040"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.skysports.com/rss/12040": "eligible"
+      }
+    },
+    "71ceb06b8a5d5689de1ed6672c4cc007": {
+      "url": "https://www.skysports.com/football/news/12040/13620070/bruno-fernandes-mauricio-pochettino-tells-man-utd-captain-to-improve-his-manners-with-referees",
+      "title": "Pochettino warns Fernandes to improve his 'manners' with referees",
+      "clubs": {
+        "Manchester United": "England",
+        "Newcastle": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 19:02:00 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/12040"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.skysports.com/rss/12040": "eligible"
+      }
+    },
+    "6a77c5481c05214b5c24686b2d3f4f97": {
+      "url": "https://www.skysports.com/football/news/12040/13620012/tottenham-vs-arsenal-roberto-de-zerbi-aiming-to-earn-spurs-first-win-over-north-london-rivals-in-four-years",
+      "title": "De Zerbi: I was at Spurs' last win over Arsenal - and I want to repeat it",
+      "clubs": {
+        "Arsenal": "England",
+        "Tottenham": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 17:00:00 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/12040"
+      ],
+      "outcome": "held",
+      "reason": "generation_or_insert_error:ValueError",
+      "feed_observations": {
+        "https://www.skysports.com/rss/12040": "eligible"
+      }
+    },
+    "493dafa03ed7b33efb7478fe8ade4f55": {
+      "url": "https://www.skysports.com/football/live-blog/12040/13279280/brentford-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+      "title": "Brentford latest: Thiago  in 'really good place' to return for Man City visit",
+      "clubs": {
+        "Manchester City": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 14:49:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/12040"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/12040": "seen_or_duplicate_url"
+      }
+    },
+    "9b98859be44a945b4148ac9517370ebc": {
+      "url": "https://www.theguardian.com/football/2026/nov/26/champions-league-review-lille-bayern-munich-kevin-de-bruyne-napoli",
+      "title": "Champions League review: Lille monster Bayern, De Bruyne’s sad return and more United chaos",
+      "clubs": {
+        "Bayern München": "Germany"
+      },
+      "score": 4,
+      "important": false,
+      "published_at": "Thu, 26 Nov 2026 15:00:39 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "0cb1c88a10de9b157e1964b378a95d06": {
+      "url": "https://www.theguardian.com/football/audio/2026/nov/26/manchester-united-held-in-lisbon-is-mauricio-pochettino-just-unlucky-football-weekly",
+      "title": "Manchester United held in Lisbon: is Mauricio Pochettino just unlucky? – Football Weekly podcast",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Thu, 26 Nov 2026 12:11:18 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "50b8fca4dd4ffcce7d51f89c98c3fa7a": {
+      "url": "https://www.theguardian.com/football/2026/nov/26/bayern-munich-joshua-kimmich-jamal-musiala",
+      "title": "‘Not Bayern-like’: Joshua Kimmich fumes at club’s treatment of Jamal Musiala",
+      "clubs": {
+        "Bayern München": "Germany"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 26 Nov 2026 10:19:07 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "661625b0896909b306c2b6484726b821": {
+      "url": "https://www.theguardian.com/football/2026/nov/25/mauricio-pochettino-officials-punished-manchester-united-sporting",
+      "title": "Pochettino claims officials ‘punished’ Manchester United in chaotic Sporting draw",
+      "clubs": {
+        "Liverpool": "England",
+        "Manchester United": "England"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Thu, 26 Nov 2026 09:00:56 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "70769c5604bf27c55027ac8c0264071b": {
+      "url": "https://www.theguardian.com/football/2026/nov/25/champions-league-barcelona-psg-roma-lille-bayern-munich-villarreal",
+      "title": "Champions League: Lille comeback adds to Bayern woes, Gordon leads Barcelona rout",
+      "clubs": {
+        "Barcelona": "Spain",
+        "AS Roma": "Italy",
+        "Bayern München": "Germany"
+      },
+      "score": 6,
+      "important": true,
+      "published_at": "Wed, 25 Nov 2026 22:38:19 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "2d24e278b5aeef9d8c7189fb42d55455": {
+      "url": "https://www.theguardian.com/football/live/2026/nov/25/club-brugge-v-liverpool-lille-v-bayern-munich-and-more-champions-league-clockwatch-live",
+      "title": "Club Brugge 0-3 Liverpool, Lille 2-1 Bayern, PSG 2-2 Roma: Champions League clockwatch – as it happened",
+      "clubs": {
+        "Barcelona": "Spain",
+        "Liverpool": "England",
+        "AS Roma": "Italy",
+        "Bayern München": "Germany",
+        "Paris Saint Germain": "France"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Wed, 25 Nov 2026 22:26:21 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "banned_live_or_betting",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "banned_live_or_betting"
+      }
+    },
+    "2e5642b9d12a93e5e32ff4c8eedfc84f": {
+      "url": "https://www.theguardian.com/football/live/2026/nov/25/sporting-v-manchester-united-champions-league-live",
+      "title": "Sporting 2-2 Manchester United: Champions League – as it happened",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Wed, 25 Nov 2026 22:11:36 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "banned_live_or_betting",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "banned_live_or_betting"
+      }
+    },
+    "ae77c1bf491363052a43a986d6032bf3": {
+      "url": "https://www.theguardian.com/football/2026/nov/25/sporting-lisbon-manchester-united-champions-league-match-report",
+      "title": "Lammens errors cost Manchester United victory in frantic finale at Sporting",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 25 Nov 2026 22:05:49 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "01e3e8cc7fa2fbfde9b53d5533680536": {
+      "url": "https://www.theguardian.com/football/2026/nov/25/club-brugge-liverpool-champions-league-match-report",
+      "title": "Isak and Wirtz on target as resurgent Liverpool sweep aside Club Brugge",
+      "clubs": {
+        "Liverpool": "England",
+        "Manchester United": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Wed, 25 Nov 2026 22:04:10 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "0cae1accd36f4bcd152ff4e18dac7b7b": {
+      "url": "https://www.theguardian.com/football/2026/nov/25/jude-bellingham-downplays-comparisons-to-zidane-after-wondergoal",
+      "title": "‘He’s more elegant’: Bellingham downplays Zidane comparisons after wondergoal",
+      "clubs": {
+        "Real Madrid": "Spain"
+      },
+      "score": 5,
+      "important": true,
+      "published_at": "Wed, 25 Nov 2026 12:59:29 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "2c82b5a253e712470bc4f71fceae60c3": {
+      "url": "https://www.theguardian.com/football/live/2026/nov/24/arsenal-v-borussia-dortmund-champions-league-live",
+      "title": "Arsenal 1-1 Borussia Dortmund: Champions League – as it happened",
+      "clubs": {
+        "Arsenal": "England",
+        "Borussia Dortmund": "Germany"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Tue, 24 Nov 2026 22:27:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "banned_live_or_betting",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "banned_live_or_betting"
+      }
+    },
+    "b8bf54bf3f2c9c5ab21743d9b06e30f2": {
+      "url": "https://www.theguardian.com/football/live/2026/nov/24/manchester-city-v-napoli-real-madrid-v-psv-champions-league-clockwatch-live",
+      "title": "Manchester City 2-2 Napoli, Real Madrid 5-1 PSV: Champions League clockwatch – as it happened",
+      "clubs": {
+        "Real Madrid": "Spain",
+        "Manchester City": "England",
+        "Napoli": "Italy"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Tue, 24 Nov 2026 22:26:31 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "banned_live_or_betting",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "banned_live_or_betting"
+      }
+    },
+    "ade4e4db5ddfa56ff3f53b993df7ff33": {
+      "url": "https://www.theguardian.com/football/2026/nov/24/manchester-city-napoli-champions-league-match-report",
+      "title": "Rayan Cherki magic denies Napoli but Manchester City’s struggles continue",
+      "clubs": {
+        "Manchester City": "England",
+        "Napoli": "Italy"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Tue, 24 Nov 2026 22:01:51 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "15aaedeb5517dcda60db604dc57c71fd": {
+      "url": "https://www.theguardian.com/football/2026/nov/24/arsenal-borussia-dortmund-champions-league-match-report",
+      "title": "Dortmund’s Beier halts Arsenal charge after thunderbolt from Gyökeres",
+      "clubs": {
+        "Real Madrid": "Spain",
+        "Arsenal": "England",
+        "Newcastle": "England",
+        "Borussia Dortmund": "Germany"
+      },
+      "score": 7,
+      "important": true,
+      "published_at": "Tue, 24 Nov 2026 22:01:50 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "63517d12126c758a8d3616f28b0d14e6": {
+      "url": "https://www.theguardian.com/football/2026/nov/24/florian-wirtz-hails-iraola-and-klopp-as-he-reaches-new-levels-for-liverpool",
+      "title": "Florian Wirtz hails Iraola and Klopp as he reaches new levels for Liverpool",
+      "clubs": {
+        "Liverpool": "England",
+        "Manchester United": "England"
+      },
+      "score": 4,
+      "important": false,
+      "published_at": "Tue, 24 Nov 2026 19:02:09 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "b678e7c27d71e0316c7db026cfdff302": {
+      "url": "https://www.theguardian.com/football/2026/nov/24/freddie-potts-brugge-champions-league-liverpool-west-ham",
+      "title": "‘I’m loving it at Brugge’: Freddie Potts on going from West Ham’s bench to Champions League",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Tue, 24 Nov 2026 13:00:47 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "6037243a80dc6c6d0f53597fc8adbedd": {
+      "url": "https://www.theguardian.com/football/2026/nov/24/ethan-nwaneri-arsenal-dortmund-mikel-arteta-champions-league",
+      "title": "Nwaneri at risk of becoming Arsenal’s forgotten teenager on return with Dortmund",
+      "clubs": {
+        "Arsenal": "England",
+        "Borussia Dortmund": "Germany"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Tue, 24 Nov 2026 08:00:11 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "youth",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "youth"
+      }
+    },
+    "3416ade758e5902cf9e3b1cd336b142c": {
+      "url": "https://www.theguardian.com/football/2026/nov/24/kevin-de-bruyne-napoli-manchester-city-champions-league",
+      "title": "De Bruyne’s Napoli return will remind Manchester City what they are missing",
+      "clubs": {
+        "Manchester City": "England",
+        "Napoli": "Italy"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Tue, 24 Nov 2026 08:00:10 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/championsleague/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
+      }
+    },
+    "65d1f850459f8cf47bcc2dc5c863398f": {
+      "url": "https://www.skysports.com/football/news/11095/13619573/manchester-united-in-the-spotlight-again-and-two-massive-derbies-on-sunday-premier-league-talking-points",
+      "title": "PL talking points: Man Utd in spotlight with two huge derbies on Sunday",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 13:00:00 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "eligible"
+      }
+    },
+    "148df33094d7534dc4081321ea99ec74": {
+      "url": "https://www.skysports.com/football/news/11095/13620070/bruno-fernandes-mauricio-pochettino-tells-man-utd-captain-to-improve-his-manners-with-referees",
+      "title": "Pochettino warns Fernandes to improve his 'manners' with referees",
+      "clubs": {
+        "Manchester United": "England",
+        "Newcastle": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 19:02:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "44568634e853a1d645c4f93899512f04": {
+      "url": "https://www.skysports.com/football/news/11095/13619517/will-man-utd-be-relegated-opta-and-sky-sports-supercomputers-rate-probability-of-going-down-before-coventry-clash",
+      "title": "What are the actual chances of Man Utd getting relegated?",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 11:00:00 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "eligible"
+      }
+    },
+    "18541917984727ba0c783ae7ed376731": {
+      "url": "https://www.skysports.com/football/live-blog/11095/13025492/man-utd-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "title": "Man Utd latest: Tielemans defends Lammens and says he is being left 'exposed'",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 16:00:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "2b1303a53422f36d95716987c3dc9662": {
+      "url": "https://www.skysports.com/football/news/11095/13619591/man-utd-transfer-dilemmas-ahead-of-january-window-that-could-be-decisive-in-premier-league-relegation-battle",
+      "title": "The big transfer dilemmas facing 'desperate' Man Utd in January window",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 08:00:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "36b9b1e7f189a1e70126675162cfe565": {
+      "url": "https://www.skysports.com/football/live-blog/11095/13025501/liverpool-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "title": "Liverpool latest: Nyoni signs new long-term contract",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 14:05:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "b3bed6fcaa765207ba3836120478339f": {
+      "url": "https://www.skysports.com/football/news/11095/13619677/cole-palmer-struggling-without-joao-pedro-as-estevao-makes-case-to-start-against-liverpool-the-radar",
+      "title": "Have Palmer and Estevao given Alonso selection dilemmas against Liverpool?",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 10:00:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "1183a5caa0a6cbe4442943ca1101fe65": {
+      "url": "https://www.skysports.com/football/live-blog/11095/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "title": "Chelsea latest: Alonso on speculation surrounding his job - ‘It’s paper talk’",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 18:00:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "846fe61a0ea9c304fe0555cdb6b8404a": {
+      "url": "https://www.skysports.com/football/live-blog/11095/13025499/man-city-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "title": "Man City latest: Maresca braced for January exit requests",
+      "clubs": {
+        "Manchester City": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 10:30:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "cd6a5ad36476d574e9ec0e0c8c50fe4e": {
+      "url": "https://www.skysports.com/football/news/11095/13619894/keith-andrews-exclusive-interview-how-fearless-brentford-are-disrupting-the-premier-leagues-elite",
+      "title": "Andrews: How fearless Brentford are disrupting the elite",
+      "clubs": {
+        "Arsenal": "England",
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 19:29:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "459c338f732643df8484dc35400d7f20": {
+      "url": "https://www.skysports.com/football/news/11095/13620012/tottenham-vs-arsenal-roberto-de-zerbi-aiming-to-earn-spurs-first-win-over-north-london-rivals-in-four-years",
+      "title": "De Zerbi: I was at Spurs' last win over Arsenal - and I want to repeat it",
+      "clubs": {
+        "Arsenal": "England",
+        "Tottenham": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 17:00:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "7623a14ca201b9f17dd3e4b4923f7c59": {
+      "url": "https://www.skysports.com/football/live-blog/11095/13025486/arsenal-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "title": "Arsenal latest: No plans to send Dowman on loan, says Arteta",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:20:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "2393d54a1e06590400db8b6447358400": {
+      "url": "https://www.skysports.com/football/live-blog/11095/13025496/newcastle-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "title": "Newcastle latest: Jaissle told by fans about Tyne-Wear derby importance",
+      "clubs": {
+        "Newcastle": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 15:00:00 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/11095"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
+      }
+    },
+    "5789237aed5c12dfa63f5b4f354f116a": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/manchester-united-premier-league-relegation-glazers-pochettino",
+      "title": "Manchester United should be relegated. It would be good for football and good for the world | Barney Ronay",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 20:00:05 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "97fed8b9afe82b4a7ae774ca6850ade1": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/chelsea-coach-xabi-alonso-critics-liverpool-premier-league",
+      "title": "Xabi Alonso struggles to silence critics before Chelsea’s key Liverpool test",
+      "clubs": {
+        "Liverpool": "England",
+        "Chelsea": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 19:00:04 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "nonfootball_in_source",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "0333e384247902e4a2d4b599d6e35e86": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/lucy-bronze-special-150th-england-cap",
+      "title": "How Lucy Bronze uses gadgets and grit to set gold standard before 150th England cap",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 16:08:34 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "women",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "women"
+      }
+    },
+    "3faf4b711b934aa3b8490440ca3d3134": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/newcastle-sunderland-regis-le-bris-matthias-jaissle-premier-league",
+      "title": "Sunderland in choppy waters as Jaissle eyes ‘big chance’ to end Newcastle’s wait",
+      "clubs": {
+        "Newcastle": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 17:40:39 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "db9224902ae22f24abbefbd5d4762650": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-team-news-predicted-lineups-weekend",
+      "title": "Premier League team news: predicted lineups for the weekend action",
+      "clubs": {
+        "Liverpool": "England",
+        "Chelsea": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 18:12:32 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "7fd377da0654852a59ae2975146d837b": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/virgil-van-dijk-club-museum-visit-helps-players-learn-liverpool",
+      "title": "Van Dijk feels club museum visit helps players learn ‘good things and tragedy’ at Liverpool",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 15:32:24 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "f64577321d241a855bb18c0caa64e3c5": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-10-things-to-look-out-for-this-weekend",
+      "title": "Premier League: 10 things to look out for this weekend",
+      "clubs": {
+        "Liverpool": "England",
+        "Chelsea": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 00:01:29 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "generation_or_insert_error:ValueError",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "b63f895999dfd298a65a39d3d01c1eda": {
+      "url": "https://www.theguardian.com/football/2026/dec/03/mauricio-pochettino-personality-former-players-manchester-united",
+      "title": "‘Mauricio has a huge personality’: former players on excelling under Pochettino",
+      "clubs": {
+        "Manchester United": "England",
+        "Tottenham": "England",
+        "Newcastle": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 17:00:20 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "b556bf9697228686868a6839f768a499": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-news-the-talk-manchester-city-arsenal-tottenham",
+      "title": "Premier League news: Maresca tells Pro Ref to release tapes; Dowman not being loaned out",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 14:41:40 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "ef62f3ca02739354fcf38abbdb9e4dfb": {
+      "url": "https://www.theguardian.com/football/2026/dec/03/tottenham-fulham-premier-league-match-report",
+      "title": "Bergvall’s slice of luck salvages point for Tottenham against wasteful Fulham",
+      "clubs": {
+        "Tottenham": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 22:00:21 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "afb87434fcd90b1b9ba3fc847983c4bc": {
+      "url": "https://www.theguardian.com/football/video/2026/dec/03/xabi-alonso-saved-and-manchester-uniteds-relegation-battle-football-weekly-video",
+      "title": "Xabi Alonso saved and Manchester United’s relegation battle | Football Weekly – video",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 13:45:27 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "eligible"
+      }
+    },
+    "3a9239f68a01ed3d6fb680d62e2ede40": {
+      "url": "https://www.theguardian.com/football/2026/sep/02/premier-league-transfer-window-club-analysis-summer-2026",
+      "title": "Transfer window verdict: how every Premier League club fared",
+      "clubs": {
+        "Al-Hilal Saudi FC": "Saudi Arabia",
+        "Real Madrid": "Spain",
+        "Barcelona": "Spain",
+        "Atletico Madrid": "Spain",
+        "Arsenal": "England",
+        "Chelsea": "England",
+        "Borussia Dortmund": "Germany"
+      },
+      "score": 12,
+      "important": true,
+      "published_at": "Wed, 02 Sep 2026 08:30:27 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "0666ddb8238964788c91ff6b03317ca1": {
+      "url": "https://www.theguardian.com/football/2026/nov/30/ligue-1-nice-revival-season-fans-big-games",
+      "title": "Nice are enjoying a revival, but fans are still staying away",
+      "clubs": {
+        "Paris Saint Germain": "France"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Mon, 30 Nov 2026 15:41:20 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "dafeae2641cba9234dbf899db5c9a904": {
+      "url": "https://www.theguardian.com/football/2026/nov/30/frosinone-massimiliano-alvini-serie-a",
+      "title": "Meet the former shoe salesman who is inspiring Serie A’s surprise package",
+      "clubs": {
+        "AS Roma": "Italy"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Mon, 30 Nov 2026 12:56:48 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "b928bea5f5b1ed33fdb23c04a99b298c": {
+      "url": "https://www.theguardian.com/football/2026/nov/29/european-football-barcelona-deportivo-juventus-como-napoli-dortmund",
+      "title": "European football: Barcelona thrash Deportivo, Dortmund slip to Leverkusen loss",
+      "clubs": {
+        "Barcelona": "Spain",
+        "Atletico Madrid": "Spain",
+        "Juventus": "Italy",
+        "Napoli": "Italy",
+        "Borussia Dortmund": "Germany",
+        "Bayer Leverkusen": "Germany"
+      },
+      "score": 8,
+      "important": true,
+      "published_at": "Sun, 29 Nov 2026 23:09:40 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "0e46dda6c3ad8d98a0616cc64bac2979": {
+      "url": "https://www.theguardian.com/football/2026/nov/30/var-is-not-going-to-go-away-and-it-may-have-just-done-manchester-city-a-favour",
+      "title": "VAR is not going to go away and it may have just done Manchester City a favour | Barney Ronay",
+      "clubs": {
+        "Manchester City": "England",
+        "Arsenal": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Mon, 30 Nov 2026 21:00:40 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "nonfootball",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "nonfootball"
+      }
+    },
+    "2c61fc759e77be3ad8f6944997974979": {
+      "url": "https://www.theguardian.com/football/2026/nov/28/manchester-united-mauricio-pochettino-brentford-relegation-threat",
+      "title": "Manchester United need it to be their darkest hour on the pitch to avoid unthinkable | Jonathan Wilson",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Sat, 28 Nov 2026 18:44:38 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "2d0436201fb079feaf5329cadcfd0f4c": {
+      "url": "https://www.theguardian.com/football/2026/nov/28/renee-slegers-arsenal-womens-super-league",
+      "title": "The Renéessance is over but Arsenal’s chaotic cycle will go on without further change | Suzanne Wrack",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Sat, 28 Nov 2026 08:00:33 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "women",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "women"
+      }
+    },
+    "8f70bb2ce841b27899ca6f3bd4cb3e26": {
+      "url": "https://www.theguardian.com/football/picture/2026/dec/01/david-squires-on-drama-arsenal-manchester-city-handball-controversy",
+      "title": "David Squires on … the drama getting out of hand in Arsenal’s grudge draw with City",
+      "clubs": {
+        "Arsenal": "England",
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Tue, 01 Dec 2026 10:48:40 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "nonfootball",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "nonfootball"
+      }
+    },
+    "5a669653b83de3c81b4f6b17e80e8785": {
+      "url": "https://www.theguardian.com/football/2026/nov/26/eric-cantona-interview-new-documentary",
+      "title": "Éric Cantona: ‘If I regret something about the kung fu kick, it’s that I would love to kick him in another place’",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Thu, 26 Nov 2026 20:00:44 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "443689ae10e65712992f481c1ce3b728": {
+      "url": "https://www.theguardian.com/football/2026/dec/04/the-championship-football-daily-newsletter",
+      "title": "Football Daily | The Championship is still absolutely box office – dive in!",
+      "clubs": {
+        "Manchester City": "England",
+        "AS Roma": "Italy"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Fri, 04 Dec 2026 15:59:03 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "ba88669e676d33f5bcbe709c49f9754f": {
+      "url": "https://www.theguardian.com/football/2026/nov/30/manchester-city-arsenal-premier-league-refereeing",
+      "title": "Arsenal, Manchester City and the absurd pursuit of referee conspiracies",
+      "clubs": {
+        "Manchester City": "England",
+        "Arsenal": "England"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Mon, 30 Nov 2026 15:30:07 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "nonfootball",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "nonfootball"
+      }
+    },
+    "5a2259a4abeb07bc9f98f64cd4a7c0c2": {
+      "url": "https://www.theguardian.com/football/2026/nov/30/premier-league-10-talking-points-from-the-weekend-action",
+      "title": "Premier League: 10 talking points from the weekend’s action",
+      "clubs": {
+        "Manchester City": "England",
+        "Arsenal": "England",
+        "Manchester United": "England",
+        "Newcastle": "England"
+      },
+      "score": 5,
+      "important": false,
+      "published_at": "Mon, 30 Nov 2026 08:00:33 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "4ad82edc895e85f8bfc424d6f1a4a931": {
+      "url": "https://www.theguardian.com/football/audio/2026/dec/01/renee-slegers-departs-arsenal-plus-world-cup-playoffs-womens-football-weekly-podcast",
+      "title": "Renée Slegers departs Arsenal plus the World Cup playoffs – Women’s Football Weekly",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Tue, 01 Dec 2026 13:14:30 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "women",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "women"
+      }
+    },
+    "17efa3c12e1bc8c0b4b185d37d488d95": {
+      "url": "https://www.theguardian.com/football/2025/dec/20/ousmane-dembele-quietly-becomes-the-main-man-after-long-journey-to-the-top",
+      "title": "Ousmane Dembélé quietly becomes the main man after long journey to the top",
+      "clubs": {
+        "Paris Saint Germain": "France"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Sat, 20 Dec 2025 08:00:25 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
+      }
+    },
+    "57c64f663c39eb15869ffa50adce95f5": {
+      "url": "https://www.theguardian.com/football/2025/dec/05/aitana-bonmati-guardian-top-100-history-third-straight-title",
+      "title": "Aitana Bonmatí makes Guardian top 100 history with third title in a row",
+      "clubs": {
+        "Barcelona": "Spain"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Fri, 05 Dec 2025 08:00:42 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.theguardian.com/football/rss"
+      ],
+      "outcome": "excluded",
+      "reason": "women",
+      "feed_observations": {
+        "https://www.theguardian.com/football/rss": "women"
+      }
+    },
+    "336543b8bc689e29dedb9ee705725774": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c5y4jg8dymdko?at_medium=RSS&at_campaign=rss",
+      "title": "Lamine Yamal out for a month with hamstring injury",
+      "clubs": {
+        "Barcelona": "Spain"
+      },
+      "score": 4,
+      "important": true,
+      "published_at": "Thu, 03 Dec 2026 14:27:23 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "1ddbda8fbbda0fb4a5746175ef464638": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/crd91zpll9gpo?at_medium=RSS&at_campaign=rss",
+      "title": "Innocent Bellingham 'in prison' after losing appeal - Mourinho",
+      "clubs": {
+        "Real Madrid": "Spain"
+      },
+      "score": 4,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 22:27:57 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "8a93df05407c74b375e5bda99116173b": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cw7v2men5pnyo?at_medium=RSS&at_campaign=rss",
+      "title": "'Bellingham would never lie' - Mourinho defends red card",
+      "clubs": {
+        "Real Madrid": "Spain"
+      },
+      "score": 4,
+      "important": true,
+      "published_at": "Tue, 01 Dec 2026 17:21:50 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "53f35db5c53feb0f6e8fe09b95f64fbe": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqrkglmzxzx2o?at_medium=RSS&at_campaign=rss",
+      "title": "Bayern keeper Neuer to retire at end of season",
+      "clubs": {
+        "Bayern München": "Germany"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Sun, 29 Nov 2026 17:58:44 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "b652c7bd63f881ba959fb318a47f5571": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmly5j49ypzqo?at_medium=RSS&at_campaign=rss",
+      "title": "What happens now for Bayern Munich and Musiala?",
+      "clubs": {
+        "Bayern München": "Germany"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 27 Nov 2026 15:03:12 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "d78864b8425a7507be4de15a63fbd697": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6702wddqz17o?at_medium=RSS&at_campaign=rss",
+      "title": "How to unearth young stars, the Bayern Munich way",
+      "clubs": {
+        "Bayern München": "Germany"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 25 Nov 2026 07:22:27 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "c46c823ba2008a6fabfbdcb347bd6468": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9x2ejnypp8jo?at_medium=RSS&at_campaign=rss",
+      "title": "Bayern hold 'constructive' talks over Musiala's health",
+      "clubs": {
+        "Bayern München": "Germany"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Tue, 24 Nov 2026 19:58:58 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "d73542c18605090c7921b48ab82a09ea": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c84g15r12xn3o?at_medium=RSS&at_campaign=rss",
+      "title": "'We fell behind' - what does new San Siro deal mean for AC Milan and Inter?",
+      "clubs": {
+        "Inter": "Italy",
+        "AC Milan": "Italy"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Sat, 31 Oct 2026 11:18:53 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "8ff8454b4f8ca9b07b99cf6a9915bc27": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cq99zlpzm87ro?at_medium=RSS&at_campaign=rss",
+      "title": "AC Milan v Inter and the tale of an iconic image",
+      "clubs": {
+        "Inter": "Italy",
+        "AC Milan": "Italy"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Sat, 31 Oct 2026 06:44:38 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "7ffeedb5ad5bab8fba2c1936ae51814b": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c8g46nvdd15go?at_medium=RSS&at_campaign=rss",
+      "title": "Neymar 'never wanted to leave' PSG after Mbappe fallout",
+      "clubs": {
+        "Paris Saint Germain": "France"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 00:07:32 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "310da94898ed359ef49995120523cb47": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cw0k6x0764ero?at_medium=RSS&at_campaign=rss",
+      "title": "PSG's Doue to have surgery on ruptured ACL",
+      "clubs": {
+        "Paris Saint Germain": "France"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Sun, 22 Nov 2026 15:50:05 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "d04704c6d95781ba3e7ea87a86fe1b07": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cw8rz3eyn26po?at_medium=RSS&at_campaign=rss",
+      "title": "PSG v Lyon moved as Paris prepares for more protests",
+      "clubs": {
+        "Paris Saint Germain": "France"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Fri, 23 Oct 2026 14:18:41 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "ad5395110a6365c901658fd5d76117c8": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6vg24l724l4o?at_medium=RSS&at_campaign=rss",
+      "title": "More ref frustration as Pochettino's chaotic start at Man Utd continues",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Thu, 26 Nov 2026 00:24:48 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "8e973e786c8ec23529b31209b2b0fa4f": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cvrlg074ld74o?at_medium=RSS&at_campaign=rss",
+      "title": "Divots, howlers and bad decisions - dissecting Man Utd's draw in Lisbon",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Thu, 26 Nov 2026 00:22:28 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "5896a92fa4ee512bcbf0940392a75db3": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqm2l0gelkzxo?at_medium=RSS&at_campaign=rss",
+      "title": "'All coming together' - Isak repaying Liverpool faith",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 25 Nov 2026 23:25:30 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "ef28d9da4a67db86db7dc8642488bf37": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cw4gr5pm7eg9o?at_medium=RSS&at_campaign=rss",
+      "title": "Ex-Spurs midfielder Bissouma completes Ajax move",
+      "clubs": {
+        "Tottenham": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 16 Sep 2026 08:13:42 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "0bc3505c03beeb3c056e9150d5584339": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/c623jrn9k9gjo?at_medium=RSS&at_campaign=rss",
+      "title": "Missing the Maddison X-factor - tinkerman De Zerbi struggles for Spurs fix",
+      "clubs": {
+        "Tottenham": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 22:46:44 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "b39dec73b14aa9d2e7a812a19d2fea6d": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqd01y7zvdp1o?at_medium=RSS&at_campaign=rss",
+      "title": "Liverpool opener included mistake, Pro Ref tells Sunderland",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 22:13:20 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "5fe9b53f56330d542e2baf6e81f6160a": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwq6ev29m383o?at_medium=RSS&at_campaign=rss",
+      "title": "Pro Ref admits VAR error over Gyokeres handball",
+      "clubs": {
+        "Manchester City": "England",
+        "Arsenal": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 11:08:51 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "nonfootball",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "nonfootball"
+      }
+    },
+    "0101eea859b3b53a809f825528d97abb": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwvg2r0jyx1po?at_medium=RSS&at_campaign=rss",
+      "title": "Pochettino makes worst Man Utd start for 105 years - next, a 'must-win' game",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 00:16:50 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "09d7e567bca47427a64ea7a45b6f5d19": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cknv4201ry9no?at_medium=RSS&at_campaign=rss",
+      "title": "Estevao's escape act drags Chelsea's Alonso back from crisis point",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:13:46 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "b3bc1fb5a2c5e10b5d247e99748c3a7a": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/ckn801y02leyo?at_medium=RSS&at_campaign=rss",
+      "title": "Man Utd woes continue with defeat at Newcastle",
+      "clubs": {
+        "Manchester United": "England",
+        "Newcastle": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 22:43:32 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "df07fde230e4e30dbc859f3add12fedc": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cr8948xy92y9o?at_medium=RSS&at_campaign=rss",
+      "title": "Heartbreak for Palace as Chelsea end losing streak in dramatic fashion",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 22:31:21 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "b0817d6ac33ff6a507845cb15bd6ce27": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cwzd9g4017n7o?at_medium=RSS&at_campaign=rss",
+      "title": "Arsenal drop points at Brentford after late Ouattara strike",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 22:38:37 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "1b256c3d788855c8f948b960f4415088": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6wy0pdq9y4wo?at_medium=RSS&at_campaign=rss",
+      "title": "Barcola's stoppage-time winner sinks spirited Sunderland",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 22:31:31 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "3e7803471a2ccffefa88dba869a79d64": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmkg59zr303xo?at_medium=RSS&at_campaign=rss",
+      "title": "Man City end winless run with victory over Leeds",
+      "clubs": {
+        "Manchester City": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 22:31:27 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "b6a475aed1e104de0d03c2989f07dc7b": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cwlym43dxnj7o?at_medium=RSS&at_campaign=rss",
+      "title": "Arsenal and Man City play out controversy-filled draw",
+      "clubs": {
+        "Manchester City": "England",
+        "Arsenal": "England"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Sun, 29 Nov 2026 20:00:10 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "42ee566528c196e6f8fdc5322247aca5": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmn0d262047zo?at_medium=RSS&at_campaign=rss",
+      "title": "Maddison stars in Spurs victory over 10-man Sunderland",
+      "clubs": {
+        "Tottenham": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Sun, 29 Nov 2026 20:00:07 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "6f9cafc33758b3bfc04c4aaaf0cb5c14": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/c52e8n9r7vrko?at_medium=RSS&at_campaign=rss",
+      "title": "Everton hold Liverpool in entertaining Merseyside derby",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Sun, 29 Nov 2026 20:00:29 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "b3f5c99e82774e6b9755d244739d98b1": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6kg7jljrl4eo?at_medium=RSS&at_campaign=rss",
+      "title": "Newcastle earn needed win against high-flying Brighton",
+      "clubs": {
+        "Newcastle": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Sun, 29 Nov 2026 19:59:57 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "91ce03261169d5f03232f5dd95a48471": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/ckj05yl2lzgmo?at_medium=RSS&at_campaign=rss",
+      "title": "Pochettino's Man Utd in crisis after Brentford battering",
+      "clubs": {
+        "Manchester United": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Sat, 28 Nov 2026 20:00:15 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "e9762447e422c25d11c49e281e2d997f": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cm5y10n8e737o?at_medium=RSS&at_campaign=rss",
+      "title": "Gibbs-White scores twice as Forest beat struggling Chelsea",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Fri, 27 Nov 2026 22:30:22 GMT",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "excluded",
+      "reason": "seen_or_duplicate_url",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
+      }
+    },
+    "f83c42ea3ecd01690863c6fc7fd5975e": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/ck24e60gdq1zo?at_medium=RSS&at_campaign=rss",
+      "title": "Change of striker but same story as lack of killer instinct hurts Arsenal",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 00:36:57 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "a459c4e3abc59fd185bfe8419fc32f5a": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm36gzl6g5p1o?at_medium=RSS&at_campaign=rss",
+      "title": "Barcola finally 'arrives' for Liverpool - but Sunderland fury at opener",
+      "clubs": {
+        "Liverpool": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:58:36 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "33b8bc3e91cf058863cb5b15fc1fd3bf": {
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwm2mylmn5m6o?at_medium=RSS&at_campaign=rss",
+      "title": "What are the latest comeback wins in Premier League history?",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 10:38:12 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "a632b94b90103cccd405037c476ecddf": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/ckg5rgem1rlzo?at_medium=RSS&at_campaign=rss",
+      "title": "Spurs improving, but require 'personality' - De Zerbi",
+      "clubs": {
+        "Tottenham": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 22:42:04 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "9d4bfd46f1106bd14ede58d52ba47670": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cx7v201m1q8go?at_medium=RSS&at_campaign=rss",
+      "title": "In-form Muniz is 'amazing' - Arbeloa",
+      "clubs": {
+        "Tottenham": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Thu, 03 Dec 2026 23:05:25 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "104901eb3df26d873a8281dbe1c5f6fd": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmn908qepn0jo?at_medium=RSS&at_campaign=rss",
+      "title": "Mikel Arteta post match interview - Brentford v Arsenal",
+      "clubs": {
+        "Arsenal": "England"
+      },
+      "score": 3,
+      "important": true,
+      "published_at": "Wed, 02 Dec 2026 23:09:46 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "short_full_source",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "1342f903957c0700bc3cd2358330236d": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/cqlyj14ze7rdo?at_medium=RSS&at_campaign=rss",
+      "title": "Crystal Palace 'deserved three points' against Chelsea - Frank",
+      "clubs": {
+        "Chelsea": "England"
+      },
+      "score": 1,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:29:57 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "b638fb6fd8678a7f1fb74754097ed1e3": {
+      "url": "https://www.bbc.co.uk/sport/football/videos/c9vg280kgl44o?at_medium=RSS&at_campaign=rss",
+      "title": "Matthias Jaissle post match interview - Newcastle United v Manchester United",
+      "clubs": {
+        "Manchester United": "England",
+        "Newcastle": "England"
+      },
+      "score": 2,
+      "important": false,
+      "published_at": "Wed, 02 Dec 2026 23:40:40 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "af3305d10d3dfa780ca74916e8e38b81": {
+      "url": "https://www.spl.com.sa/en/news/ronaldo-nacho-felix-quinones-which-battles-decide-al-nassr-title-clash-with-al-qadsiah",
+      "title": "Ronaldo, Nacho, Felix, Quinones: Which battles decide Al Nassr title clash with Al Qadsiah?",
+      "clubs": {
+        "Al-Hilal Saudi FC": "Saudi Arabia",
+        "Al-Nassr": "Saudi Arabia",
+        "Al-Qadisiyah FC": "Saudi Arabia",
+        "Real Madrid": "Spain",
+        "Manchester City": "England"
+      },
+      "score": 8,
+      "important": true,
+      "published_at": "2026-12-04T11:00:12.489Z",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.spl.com.sa/en/news"
+      ],
+      "outcome": "held",
+      "reason": "generation_or_insert_error:ValueError",
+      "feed_observations": {
+        "https://www.spl.com.sa/en/news": "eligible"
+      }
+    },
+    "b5fc9c42b36c42bc9139d653bcefff38": {
+      "url": "https://www.spl.com.sa/en/news/history-maker-hamdallah-draws-level-with-al-somah-as-rsl-s-all-time-top-scorer",
+      "title": "History-maker Hamdallah draws level with Al Somah as RSL all-time top scorer",
+      "clubs": {
+        "Al-Nassr": "Saudi Arabia",
+        "Al-Ittihad FC": "Saudi Arabia",
+        "Al-Ahli Jeddah": "Saudi Arabia"
+      },
+      "score": 5,
+      "important": true,
+      "published_at": "2026-12-04T07:00:09.905Z",
+      "eligible": true,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.spl.com.sa/en/news"
+      ],
+      "outcome": "held",
+      "reason": "generation_or_insert_error:ValueError",
+      "feed_observations": {
+        "https://www.spl.com.sa/en/news": "eligible"
+      }
+    },
+    "b6bf7b4865ecfcee6f7ec28acfa4c3a4": {
+      "url": "https://www.spl.com.sa/en/news/celtic-bhoys-the-postecoglou-rodgers-connection-now-heating-up-rsl-title-race",
+      "title": "Celtic Bhoys: The Postecoglou-Rodgers connection now heating up RSL title race",
+      "clubs": {
+        "Al-Hilal Saudi FC": "Saudi Arabia",
+        "Al-Nassr": "Saudi Arabia",
+        "Al-Qadisiyah FC": "Saudi Arabia",
+        "Liverpool": "England",
+        "Tottenham": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "2026-12-03T12:22:24.032Z",
+      "eligible": false,
+      "last_checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "feeds": [
+        "https://www.spl.com.sa/en/news"
+      ],
+      "outcome": "excluded",
+      "reason": "low_importance",
+      "feed_observations": {
+        "https://www.spl.com.sa/en/news": "low_importance"
+      }
+    }
+  },
+  "exclusions": {
+    "low_importance": 59,
+    "women": 24,
+    "unverified_football_url": 19,
+    "seen_or_duplicate_url": 98,
+    "nonfootball": 13,
+    "youth": 5,
+    "banned_live_or_betting": 8,
+    "betting": 1,
+    "generation_or_insert_error:ValueError": 5,
+    "short_full_source": 4,
+    "youth_in_source": 1,
+    "nonfootball_in_source": 1,
+    "existing_run_or_attempt_cap": 34
+  },
+  "runs": [
+    {
+      "checked_at": "2026-12-05T01:18:31.633455+03:00",
+      "mode": "scheduled",
+      "status": "completed",
+      "feeds_checked": 8,
+      "feeds_ok": 8,
+      "eligible_candidates": 45,
+      "confirmed_drafts": 0,
+      "exclusions": {
+        "low_importance": 59,
+        "women": 24,
+        "unverified_football_url": 19,
+        "seen_or_duplicate_url": 98,
+        "nonfootball": 13,
+        "youth": 5,
+        "banned_live_or_betting": 8,
+        "betting": 1,
+        "generation_or_insert_error:ValueError": 5,
+        "short_full_source": 4,
+        "youth_in_source": 1,
+        "nonfootball_in_source": 1,
+        "existing_run_or_attempt_cap": 34
+      },
+      "zero_fresh_candidates": false
+    }
+  ],
+  "approved_clubs": {
+    "Al-Hilal Saudi FC": {
+      "league": "Saudi Arabia",
+      "scanned_feeds": true,
+      "observed_items": 3,
+      "observed_candidates": 1,
+      "important_candidates": 1,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Al-Nassr": {
+      "league": "Saudi Arabia",
+      "scanned_feeds": true,
+      "observed_items": 3,
+      "observed_candidates": 2,
+      "important_candidates": 2,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Al-Ittihad FC": {
+      "league": "Saudi Arabia",
+      "scanned_feeds": true,
+      "observed_items": 1,
+      "observed_candidates": 1,
+      "important_candidates": 1,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Al-Ahli Jeddah": {
+      "league": "Saudi Arabia",
+      "scanned_feeds": true,
+      "observed_items": 1,
+      "observed_candidates": 1,
+      "important_candidates": 1,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Al-Qadisiyah FC": {
+      "league": "Saudi Arabia",
+      "scanned_feeds": true,
+      "observed_items": 2,
+      "observed_candidates": 1,
+      "important_candidates": 1,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Real Madrid": {
+      "league": "Spain",
+      "scanned_feeds": true,
+      "observed_items": 9,
+      "observed_candidates": 2,
+      "important_candidates": 1,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Barcelona": {
+      "league": "Spain",
+      "scanned_feeds": true,
+      "observed_items": 8,
+      "observed_candidates": 2,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Atletico Madrid": {
+      "league": "Spain",
+      "scanned_feeds": true,
+      "observed_items": 4,
+      "observed_candidates": 2,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Manchester City": {
+      "league": "England",
+      "scanned_feeds": true,
+      "observed_items": 17,
+      "observed_candidates": 4,
+      "important_candidates": 1,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Liverpool": {
+      "league": "England",
+      "scanned_feeds": true,
+      "observed_items": 19,
+      "observed_candidates": 8,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Arsenal": {
+      "league": "England",
+      "scanned_feeds": true,
+      "observed_items": 24,
+      "observed_candidates": 8,
+      "important_candidates": 1,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Manchester United": {
+      "league": "England",
+      "scanned_feeds": true,
+      "observed_items": 32,
+      "observed_candidates": 13,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Chelsea": {
+      "league": "England",
+      "scanned_feeds": true,
+      "observed_items": 13,
+      "observed_candidates": 7,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Tottenham": {
+      "league": "England",
+      "scanned_feeds": true,
+      "observed_items": 11,
+      "observed_candidates": 6,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Newcastle": {
+      "league": "England",
+      "scanned_feeds": true,
+      "observed_items": 13,
+      "observed_candidates": 7,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Inter": {
+      "league": "Italy",
+      "scanned_feeds": true,
+      "observed_items": 2,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "AC Milan": {
+      "league": "Italy",
+      "scanned_feeds": true,
+      "observed_items": 3,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Juventus": {
+      "league": "Italy",
+      "scanned_feeds": true,
+      "observed_items": 1,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Napoli": {
+      "league": "Italy",
+      "scanned_feeds": true,
+      "observed_items": 4,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "AS Roma": {
+      "league": "Italy",
+      "scanned_feeds": true,
+      "observed_items": 4,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Bayern München": {
+      "league": "Germany",
+      "scanned_feeds": true,
+      "observed_items": 8,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Borussia Dortmund": {
+      "league": "Germany",
+      "scanned_feeds": true,
+      "observed_items": 5,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Bayer Leverkusen": {
+      "league": "Germany",
+      "scanned_feeds": true,
+      "observed_items": 1,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Paris Saint Germain": {
+      "league": "France",
+      "scanned_feeds": true,
+      "observed_items": 6,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Al Ahly": {
+      "league": "Egypt/Africa",
+      "scanned_feeds": true,
+      "observed_items": 0,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Zamalek": {
+      "league": "Egypt/Africa",
+      "scanned_feeds": true,
+      "observed_items": 0,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Wydad AC": {
+      "league": "Egypt/Africa",
+      "scanned_feeds": true,
+      "observed_items": 0,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    },
+    "Esperance Sportive De Tunis": {
+      "league": "Egypt/Africa",
+      "scanned_feeds": true,
+      "observed_items": 0,
+      "observed_candidates": 0,
+      "important_candidates": 0,
+      "confirmed_drafts": 0,
+      "status": "no_candidates_observed_not_absence"
+    }
+  }
+}
