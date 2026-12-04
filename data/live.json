@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T11:40:30+03:00",
- "ts": 1796373630,
+ "updated": "2026-12-04T11:50:17+03:00",
+ "ts": 1796374217,
  "matches": [
   {
    "id": 1622853,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T08:30:00+00:00",
    "ev": []
   },
@@ -23,12 +23,21 @@
    "away": "Isenmulang Kalteng",
    "hl": "https://media.api-sports.io/football/teams/4241.png",
    "al": "https://media.api-sports.io/football/teams/24993.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T08:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jose Enrique"
+    }
+   ]
   },
   {
    "id": 1640131,
@@ -40,9 +49,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T08:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "S. Diabate"
+    }
+   ]
   },
   {
    "id": 1650724,
@@ -54,7 +72,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 3,
+   "minute": 13,
    "time": "2026-12-04T08:30:00+00:00",
    "ev": []
   },
@@ -68,7 +86,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-04T08:30:00+00:00",
    "ev": []
   },
@@ -82,7 +100,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T08:30:00+00:00",
    "ev": []
   },
@@ -96,7 +114,35 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
+   "time": "2026-12-04T08:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1650730,
+   "league": "Indonesia - Liga Nusantara",
+   "home": "Putra Sang Fajar",
+   "away": "Persegres Gresik United",
+   "hl": "https://media.api-sports.io/football/teams/28721.png",
+   "al": "https://media.api-sports.io/football/teams/15800.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 20,
+   "time": "2026-12-04T08:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1653365,
+   "league": "Australia - Australian Championship",
+   "home": "Preston Lions",
+   "away": "Sydney United",
+   "hl": "https://media.api-sports.io/football/teams/19705.png",
+   "al": "https://media.api-sports.io/football/teams/3776.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 14,
    "time": "2026-12-04T08:30:00+00:00",
    "ev": []
   },
@@ -109,8 +155,8 @@
    "al": "https://media.api-sports.io/football/teams/28715.png",
    "gh": 1,
    "ga": 1,
-   "status": "1H",
-   "minute": 40,
+   "status": "HT",
+   "minute": 45,
    "time": "2026-12-04T08:00:00+00:00",
    "ev": [
     {
@@ -130,34 +176,6 @@
      "p": "W. Febrianto"
     }
    ]
-  },
-  {
-   "id": 1650730,
-   "league": "Indonesia - Liga Nusantara",
-   "home": "Putra Sang Fajar",
-   "away": "Persegres Gresik United",
-   "hl": "https://media.api-sports.io/football/teams/28721.png",
-   "al": "https://media.api-sports.io/football/teams/15800.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 11,
-   "time": "2026-12-04T08:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1653365,
-   "league": "Australia - Australian Championship",
-   "home": "Preston Lions",
-   "away": "Sydney United",
-   "hl": "https://media.api-sports.io/football/teams/19705.png",
-   "al": "https://media.api-sports.io/football/teams/3776.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 5,
-   "time": "2026-12-04T08:30:00+00:00",
-   "ev": []
   }
  ]
 }
