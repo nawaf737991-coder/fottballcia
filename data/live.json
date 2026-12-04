@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T15:10:19+03:00",
- "ts": 1796386219,
+ "updated": "2026-12-04T15:20:28+03:00",
+ "ts": 1796386828,
  "matches": [
   {
    "id": 1558572,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
@@ -35,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -49,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -63,7 +63,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 20,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -74,12 +74,21 @@
    "away": "Sukhothai FC",
    "hl": "https://media.api-sports.io/football/teams/2797.png",
    "al": "https://media.api-sports.io/football/teams/2783.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-04T12:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "João Felipe Proscinski Giaccomoni"
+    }
+   ]
   },
   {
    "id": 1602763,
@@ -91,7 +100,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
@@ -100,7 +109,7 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "N. Raksachum"
     }
    ]
   },
@@ -111,16 +120,24 @@
    "away": "Hapoel Umm al-Fahm",
    "hl": "https://media.api-sports.io/football/teams/6149.png",
    "al": "https://media.api-sports.io/football/teams/4492.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
-     "m": 8,
+     "m": 7,
      "x": null,
      "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "R. Dhamshe"
+    },
+    {
+     "m": 19,
+     "x": null,
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -137,9 +154,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T12:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "P. Monteiro"
+    }
+   ]
   },
   {
    "id": 1622856,
@@ -151,48 +177,23 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
   {
-   "id": 1642206,
-   "league": "India - Indian Super League",
-   "home": "Odisha",
-   "away": "Bengaluru",
-   "hl": "https://media.api-sports.io/football/teams/7177.png",
-   "al": "https://media.api-sports.io/football/teams/3472.png",
-   "gh": 1,
-   "ga": 2,
+   "id": 1642084,
+   "league": "Lebanon - Premier League",
+   "home": "Shabab Al Ghazieh",
+   "away": "Tadamon Sour",
+   "hl": "https://media.api-sports.io/football/teams/4575.png",
+   "al": "https://media.api-sports.io/football/teams/4577.png",
+   "gh": 0,
+   "ga": 0,
    "status": "1H",
-   "minute": 40,
-   "time": "2026-12-04T11:30:00+00:00",
-   "ev": [
-    {
-     "m": 5,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Martinez"
-    },
-    {
-     "m": 9,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Martinez"
-    },
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Everton"
-    }
-   ]
+   "minute": 5,
+   "time": "2026-12-04T12:15:00+00:00",
+   "ev": []
   },
   {
    "id": 1645713,
@@ -204,7 +205,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 3,
+   "minute": 13,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -216,11 +217,20 @@
    "hl": "https://media.api-sports.io/football/teams/15301.png",
    "al": "https://media.api-sports.io/football/teams/9117.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 3,
+   "minute": 13,
    "time": "2026-12-04T12:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1551164,
@@ -232,7 +242,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": [
     {
@@ -253,9 +263,9 @@
    "hl": "https://media.api-sports.io/football/teams/20087.png",
    "al": "https://media.api-sports.io/football/teams/26198.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": [
     {
@@ -297,6 +307,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -310,7 +328,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 46,
+   "minute": 56,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -333,7 +351,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 65,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -342,6 +360,14 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
      "p": null
     }
    ]
@@ -354,11 +380,20 @@
    "hl": "https://media.api-sports.io/football/teams/6198.png",
    "al": "https://media.api-sports.io/football/teams/4487.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T11:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 58,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1621407,
@@ -370,7 +405,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-12-04T10:35:00+00:00",
    "ev": [
     {
@@ -417,7 +452,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 64,
+   "minute": 74,
    "time": "2026-12-04T10:45:00+00:00",
    "ev": [
     {
@@ -448,7 +483,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": [
     {
@@ -469,9 +504,9 @@
    "hl": "https://media.api-sports.io/football/teams/6155.png",
    "al": "https://media.api-sports.io/football/teams/6169.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": [
     {
@@ -481,6 +516,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. Taktuk"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -494,7 +537,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -533,7 +576,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 86,
+   "minute": 90,
    "time": "2026-12-04T10:25:00+00:00",
    "ev": [
     {
@@ -564,7 +607,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -598,6 +641,45 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1642206,
+   "league": "India - Indian Super League",
+   "home": "Odisha",
+   "away": "Bengaluru",
+   "hl": "https://media.api-sports.io/football/teams/7177.png",
+   "al": "https://media.api-sports.io/football/teams/3472.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T11:30:00+00:00",
+   "ev": [
+    {
+     "m": 5,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Martinez"
+    },
+    {
+     "m": 9,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "B. Martinez"
+    },
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Everton"
     }
    ]
   }
