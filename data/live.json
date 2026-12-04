@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T18:30:25+03:00",
- "ts": 1796398225,
+ "updated": "2026-12-04T18:40:30+03:00",
+ "ts": 1796398830,
  "matches": [
   {
    "id": 1569455,
@@ -12,7 +12,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -29,7 +29,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "F. Terlizzi"
     }
    ]
   },
@@ -43,7 +43,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": []
   },
@@ -55,9 +55,9 @@
    "hl": "https://media.api-sports.io/football/teams/394.png",
    "al": "https://media.api-sports.io/football/teams/7808.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -91,6 +91,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Z. Volkov"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "D. Cleonise"
     }
    ]
   },
@@ -104,7 +112,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": []
   },
@@ -118,7 +126,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 38,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -127,7 +135,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "A. Dutu"
+     "p": "S. A. Dutu"
     },
     {
      "m": 18,
@@ -146,12 +154,52 @@
    "away": "Al-Faisaly FC",
    "hl": "https://media.api-sports.io/football/teams/2929.png",
    "al": "https://media.api-sports.io/football/teams/2930.png",
-   "gh": 0,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 15,
+   "minute": 25,
    "time": "2026-12-04T15:15:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 21,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Ivan Toney"
+    },
+    {
+     "m": 24,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Ivan Toney"
+    }
+   ]
+  },
+  {
+   "id": 1628060,
+   "league": "Iraq - Iraqi League",
+   "home": "Al-Karma",
+   "away": "Al-Jolan SC",
+   "hl": "https://media.api-sports.io/football/teams/25063.png",
+   "al": "https://media.api-sports.io/football/teams/28222.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-04T15:30:00+00:00",
+   "ev": [
+    {
+     "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Amoori Faisal"
+    }
+   ]
   },
   {
    "id": 1628065,
@@ -163,7 +211,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 33,
+   "minute": 43,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -202,7 +250,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-12-04T15:10:00+00:00",
    "ev": [
     {
@@ -214,12 +262,12 @@
      "p": "M. Diop"
     },
     {
-     "m": 13,
+     "m": 12,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Al Ghafri"
     }
    ]
   },
@@ -231,10 +279,33 @@
    "hl": "https://media.api-sports.io/football/teams/10155.png",
    "al": "https://media.api-sports.io/football/teams/2870.png",
    "gh": 0,
+   "ga": 1,
+   "status": "1H",
+   "minute": 15,
+   "time": "2026-12-04T15:25:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Yuri César"
+    }
+   ]
+  },
+  {
+   "id": 1648538,
+   "league": "Burkina-Faso - Ligue 1",
+   "home": "RCK",
+   "away": "SONABEL",
+   "hl": "https://media.api-sports.io/football/teams/8561.png",
+   "al": "https://media.api-sports.io/football/teams/8111.png",
+   "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
-   "time": "2026-12-04T15:25:00+00:00",
+   "minute": 10,
+   "time": "2026-12-04T15:30:00+00:00",
    "ev": []
   },
   {
@@ -244,12 +315,21 @@
    "away": "Al-Duhail SC",
    "hl": "https://media.api-sports.io/football/teams/2898.png",
    "al": "https://media.api-sports.io/football/teams/2904.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 1,
+   "minute": 11,
    "time": "2026-12-04T15:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Anwar El Ghazi"
+    }
+   ]
   },
   {
    "id": 1651263,
@@ -261,7 +341,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -284,7 +364,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": []
   },
@@ -298,7 +378,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": []
   },
@@ -312,7 +392,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -359,7 +439,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -406,7 +486,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-04T14:30:00+00:00",
    "ev": [
     {
@@ -428,53 +508,6 @@
    ]
   },
   {
-   "id": 1627785,
-   "league": "South-Africa - 1st Division",
-   "home": "Highbury",
-   "away": "Venda FC",
-   "hl": "https://media.api-sports.io/football/teams/24758.png",
-   "al": "https://media.api-sports.io/football/teams/17357.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 21,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 55,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 77,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1632552,
    "league": "Rwanda - National Soccer League",
    "home": "Gasogi United",
@@ -484,7 +517,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -507,9 +540,18 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-04T14:20:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 58,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1642085,
@@ -519,9 +561,9 @@
    "hl": "https://media.api-sports.io/football/teams/4567.png",
    "al": "https://media.api-sports.io/football/teams/4573.png",
    "gh": 2,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -547,6 +589,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Nasser"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "E. Kouassi"
     }
    ]
   },
@@ -560,7 +610,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T14:20:00+00:00",
    "ev": [
     {
@@ -569,7 +619,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "H. Al Habsi"
     }
    ]
   },
@@ -583,7 +633,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -606,7 +656,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": []
   },
@@ -620,7 +670,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 65,
+   "minute": 75,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -640,14 +690,14 @@
    "away": "CA Batna",
    "hl": "https://media.api-sports.io/football/teams/10713.png",
    "al": "https://media.api-sports.io/football/teams/922.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
-     "m": 59,
+     "m": 74,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -666,7 +716,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 75,
+   "minute": 85,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": []
   },
@@ -680,7 +730,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -703,7 +753,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 74,
+   "minute": 84,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
