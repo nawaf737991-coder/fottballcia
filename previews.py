@@ -553,7 +553,7 @@ def update_official(st):
             print("فشل تحديث التشكيلة", e["fid"], sp.why(ex))
 
 
-def sync_match_pages(st):
+def sync_match_pages(st, *, images_only=False):
     """اكتشاف بطاقات اجتماعية مستقلة عن ناشر صفحات/مقالات المباريات القديم."""
     from social_match_sync import fixture_dates, sync_social_matches
     from matches_page import NAMES, LNAME
@@ -568,7 +568,7 @@ def sync_match_pages(st):
     summary = sync_social_matches(
         st, fixtures, now=clock, ar_team=lambda name: NAMES["teams"].get(name) or sp._ar_name(name),
         leagues={**LEAGUE_AR, **LNAME},
-        tv=TV, make_tiktok=make_tiktok, slug_words=sp.slug_words,
+        tv=TV, make_tiktok=None if images_only else make_tiktok, slug_words=sp.slug_words,
         report_ids=sp.load().get("reports", ()))
     print("SOCIAL match sync:", summary, flush=True)
     from social_match_images import sync_social_images
@@ -767,6 +767,18 @@ def tweets_page(st, *, social_feed=None):
     items = [e for e in st["posts"] if e.get("tweet")][-30:][::-1]
     cards = []
     for e in items:
+        from social_match_images import verified_final_score
+        final_image_score = verified_final_score(e, now)
+        tweet_text = e["tweet"]
+        if final_image_score:
+            tweet_text = (f'النتيجة النهائية: {e["home_ar"]} {final_image_score["gh"]}-{final_image_score["ga"]} {e["away_ar"]}'
+                          + '\n' + (e.get("tk") or {}).get("league", ""))
+            if final_image_score["status"] == "AET":
+                tweet_text += '\nانتهت بعد التمديد'
+            elif final_image_score["status"] == "PEN":
+                tweet_text += (f'\nركلات الترجيح: {e["home_ar"]} {final_image_score["pen_home"]}'
+                               f'، {e["away_ar"]} {final_image_score["pen_away"]}')
+            tweet_text += '\n' + (e.get("url") or "")
         ko = datetime.fromisoformat(e["kickoff"]).astimezone(ZoneInfo("Asia/Riyadh"))
         past = ko < now and not e.get("result_video")
         when = f"{DAYS[ko.weekday()]} {ko.day} {MONTHS[ko.month - 1]} - {hm(ko)}"
@@ -802,9 +814,9 @@ def tweets_page(st, *, social_feed=None):
             f'<div class="t">{esc(when)}</div>'
             + score + res
             + (f'<img src="{esc(e["img"])}" alt="" loading="lazy">' if e.get("img") else "")
-            + f'<pre>{esc(e["tweet"])}</pre>'
-            + (f'<button class="btn sh" data-img="{esc(e["img"])}" data-text="{esc(e["tweet"])}">📷 انشر مع الصورة</button>' if e.get("img") else "")
-            + f'<a class="btn alt" href="{esc(x_post.intent(e["tweet"]))}" target="_blank" rel="noopener">انشر في X (نص فقط)</a>'
+            + f'<pre>{esc(tweet_text)}</pre>'
+            + (f'<button class="btn sh" data-img="{esc(e["img"])}" data-text="{esc(tweet_text)}">📷 انشر مع الصورة</button>' if e.get("img") else "")
+            + f'<a class="btn alt" href="{esc(x_post.intent(tweet_text))}" target="_blank" rel="noopener">انشر في X (نص فقط)</a>'
             + (('<div class="tk"><div class="tkh">🎵 تيك توك' + (' - بالتشكيلة الرسمية' if e.get("video_official") else '') + '</div>'
                 f'<video src="{esc(e["video"])}#t=0.5" controls playsinline muted preload="metadata"></video>'
                 f'<pre>{esc(tiktok_caption(e))}</pre>'
@@ -853,6 +865,9 @@ def tweets_page(st, *, social_feed=None):
 def main():
     st = load()
     try:
+        if os.environ.get("SOCIAL_IMAGES_ONLY", "0") == "1":
+            sync_match_pages(st, images_only=True)
+            return  # No Blogger calls, articles, lineups, LLM or video generation.
         sync_match_pages(st)
         update_official(st)
         try:
@@ -892,7 +907,8 @@ def main():
 
 if __name__ == "__main__":
     try:
-        sb.blogger_token()
+        if os.environ.get("SOCIAL_IMAGES_ONLY", "0") != "1":
+            sb.blogger_token()
         main()
     except sp.BillingStop as e:
         print("::error::" + str(e), flush=True)

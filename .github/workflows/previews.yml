@@ -7,6 +7,9 @@ on:
       dry:
         description: "1 = تجربة بدون نشر"
         default: "0"
+      images_only:
+        description: "1 = تحديث صور نتائج التغريدات فقط دون مقالات أو فيديوهات"
+        default: "0"
 permissions:
   contents: write
 concurrency:
@@ -27,6 +30,7 @@ jobs:
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       SEO_DRAFT: '1'
       DRY_RUN: ${{ inputs.dry || '0' }}
+      SOCIAL_IMAGES_ONLY: ${{ inputs.images_only || '0' }}
       MAX_PREVIEWS: '0'
       PREVIEWS_ON: '0'
       DAILY_PREVIEWS: '0'
@@ -56,7 +60,7 @@ jobs:
         if: ${{ inputs.dry == '1' }}
         run: cat /tmp/preview_dry.html || true
       - name: Daily index links
-        if: always() && inputs.dry != '1'
+        if: always() && inputs.dry != '1' && inputs.images_only != '1'
         continue-on-error: true
         run: python3 -u index_links.py
       - name: Preserve shared editorial ledger even after an uncertain insert

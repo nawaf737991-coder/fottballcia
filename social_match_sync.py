@@ -291,6 +291,10 @@ def sync_social_matches(state, fixtures, *, now=None, make_tiktok=None, slug_wor
         fresh, f = row["entry"], row["fixture"]
         fid = fresh["fid"]
         entry = existing.get(fid)
+        image_identity_matches = (entry is None or (
+            all(type(entry.get(key)) is int and entry[key] == fresh[key]
+                for key in ("fid", "home_id", "away_id"))
+            and _aware(entry.get("kickoff")) == _aware(fresh["kickoff"])))
         if entry is None:
             entry = deepcopy(fresh)
             state["posts"].append(entry)
@@ -309,6 +313,21 @@ def sync_social_matches(state, fixtures, *, now=None, make_tiktok=None, slug_wor
                 if row["finished"] and not entry.get("tweet_id"):
                     fresh["url"] = entry["url"]  # Never overwrite a known article URL.
                     entry["tweet"] = _text(fresh, f, True)
+        # Image evidence is independent of video/event completeness. Exact ordered
+        # team identity is mandatory; a stale result/video is never final proof.
+        if entry.get("src") == "social":
+            entry.pop("social_final_score", None)
+            if (row["finished"] and image_identity_matches and all(entry.get(key) == fresh[key]
+                    for key in ("fid", "home_id", "away_id", "kickoff"))):
+                proof = {key: fresh[key] for key in ("fid", "home_id", "away_id", "kickoff")}
+                proof.update(status=fresh["fixture_status"], verified_at=fresh["social_verified_at"],
+                             gh=f["goals"]["home"], ga=f["goals"]["away"])
+                penalties = (f.get("score") or {}).get("penalty") or {}
+                if proof["status"] != "PEN" or all(type(penalties.get(s)) is int
+                        and penalties[s] >= 0 for s in ("home", "away")):
+                    if proof["status"] == "PEN":
+                        proof.update(pen_home=penalties["home"], pen_away=penalties["away"])
+                    entry["social_final_score"] = proof
         if row["finished"]:
             if not entry.get("result"):
                 entry["result"] = {"gh": f["goals"]["home"], "ga": f["goals"]["away"]}

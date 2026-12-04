@@ -46,6 +46,14 @@ def prior_worker_policy_baseline(name, text):
         replacements = [("      SEO_DRAFT: '1'\n", "      SEO_DRAFT: ${{ vars.SEO_DRAFT || '0' }}\n")]
     if name == '.github/workflows/previews.yml':
         replacements += [('  group: seo-posts\n', '  group: match-previews\n')]
+        # 5 Dec owner requested result images; exact read-only images mode only.
+        replacements += [(
+            '      images_only:\n'
+            '        description: "1 = تحديث صور نتائج التغريدات فقط دون مقالات أو فيديوهات"\n'
+            '        default: "0"\n', ''),
+            ("      SOCIAL_IMAGES_ONLY: ${{ inputs.images_only || '0' }}\n", ''),
+            ("if: always() && inputs.dry != '1' && inputs.images_only != '1'\n",
+             "if: always() && inputs.dry != '1'\n")]
     if name == '.github/workflows/match-pages.yml':
         replacements += [("      PAGES_MAX_DAY: '0'  # Legacy short match posts suspended by 3 Dec policy\n", "      PAGES_MAX_DAY: '5'\n"),
                          ("      PAGES_PER_RUN: '0'\n", "      PAGES_PER_RUN: '2'\n")]
@@ -93,7 +101,9 @@ class ImportantPreviewPreservation(unittest.TestCase):
                     source = (''.join(lines[:renderer.lineno - 1])
                               + '# MANUAL_SOCIAL_PAGE_RENDERER\n'
                               + ''.join(lines[renderer.end_lineno:])).encode()
-                    digest = '9973c05b943d9ab12049397d6b9b3f24785f6d0475e79228b558dca56a1363e5'
+                    # 5 Dec: images-only read-only branch skips articles/videos;
+                    # exact remaining worker code is pinned, not broadly excluded.
+                    digest = '2afa2ad27a647bb1493715c0792241ca29d0232eb4ea937ca0eae3c7c314ad91'
                 self.assertEqual(hashlib.sha256(source).hexdigest(), digest)
 
     def test_separate_schedule_uses_same_publication_lock(self):
