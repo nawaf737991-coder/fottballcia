@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T21:20:22+03:00",
- "ts": 1796408422,
+ "updated": "2026-12-04T21:30:30+03:00",
+ "ts": 1796409030,
  "matches": [
   {
    "id": 1494824,
@@ -9,10 +9,10 @@
    "away": "Viking",
    "hl": "https://media.api-sports.io/football/teams/329.png",
    "al": "https://media.api-sports.io/football/teams/759.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -27,17 +27,25 @@
      "m": 14,
      "x": null,
      "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Peter Christiansen"
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Erik Botheim"
     },
     {
      "m": 14,
      "x": null,
      "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Erik Botheim"
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Peter Christiansen"
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Oskar Spiten Nysaeter"
     }
    ]
   },
@@ -51,7 +59,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": []
   },
@@ -65,7 +73,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 29,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -104,7 +112,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 30,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -127,7 +135,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 29,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -139,12 +147,12 @@
      "p": "José Manuel Bica Reis"
     },
     {
-     "m": 16,
+     "m": 26,
      "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Lourenço Figueiredo Henriques"
     }
    ]
   },
@@ -158,7 +166,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 31,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -181,7 +189,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -204,7 +212,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 16,
+   "minute": 27,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -227,7 +235,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 30,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": []
   },
@@ -238,12 +246,21 @@
    "away": "Linense",
    "hl": "https://media.api-sports.io/football/teams/28109.png",
    "al": "https://media.api-sports.io/football/teams/9596.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 17,
+   "minute": 27,
    "time": "2026-12-04T18:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1615575,
@@ -255,7 +272,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 30,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": []
   },
@@ -267,9 +284,9 @@
    "hl": "https://media.api-sports.io/football/teams/17115.png",
    "al": "https://media.api-sports.io/football/teams/346.png",
    "gh": 2,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 61,
+   "minute": 72,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -319,6 +336,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Tobias Christensen"
+    },
+    {
+     "m": 67,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Morgan Faßbender"
+    },
+    {
+     "m": 71,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Camilo Mena"
     }
    ]
   },
@@ -332,7 +365,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -381,7 +414,7 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "W. Hajda"
     }
    ]
   },
@@ -395,7 +428,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 86,
+   "minute": 90,
    "time": "2026-12-04T16:30:00+00:00",
    "ev": [
     {
@@ -461,6 +494,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Dani Fernández"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Gamid Agalarov"
+    },
+    {
+     "m": 90,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Mutalip Alibekov"
     }
    ]
   },
@@ -471,10 +520,10 @@
    "away": "Rizespor",
    "hl": "https://media.api-sports.io/football/teams/645.png",
    "al": "https://media.api-sports.io/football/teams/1007.png",
-   "gh": 2,
-   "ga": 0,
+   "gh": 3,
+   "ga": 1,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -500,6 +549,30 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Baris Alper Yilmaz"
+    },
+    {
+     "m": 58,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Qazim Laci"
+    },
+    {
+     "m": 63,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Emrecan Bulut"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Deniz Gül"
     }
    ]
   },
@@ -513,7 +586,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 61,
+   "minute": 72,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -527,7 +600,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-04T16:45:00+00:00",
    "ev": [
     {
@@ -558,7 +631,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-04T16:45:00+00:00",
    "ev": [
     {
@@ -576,28 +649,21 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "moundhir bouzekri"
-    }
-   ]
-  },
-  {
-   "id": 1622673,
-   "league": "Kuwait - Premier League",
-   "home": "Al Qadsia",
-   "away": "Kazma",
-   "hl": "https://media.api-sports.io/football/teams/3537.png",
-   "al": "https://media.api-sports.io/football/teams/3540.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-12-04T16:35:00+00:00",
-   "ev": [
+    },
     {
-     "m": 45,
+     "m": 75,
      "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Yacine Zeghad"
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
      "p": null
     }
    ]
@@ -612,7 +678,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 57,
+   "minute": 68,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -623,12 +689,21 @@
    "away": "Armée",
    "hl": "https://media.api-sports.io/football/teams/26812.png",
    "al": "https://media.api-sports.io/football/teams/16164.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 74,
    "time": "2026-12-04T17:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 71,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1567977,
