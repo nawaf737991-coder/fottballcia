@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T13:45:26+03:00",
- "ts": 1796381126,
+ "updated": "2026-12-04T13:50:14+03:00",
+ "ts": 1796381414,
  "matches": [
   {
    "id": 1551164,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 14,
+   "minute": 19,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": []
   },
@@ -26,9 +26,18 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 16,
+   "minute": 20,
    "time": "2026-12-04T10:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 20,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1581971,
@@ -40,7 +49,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 39,
+   "minute": 44,
    "time": "2026-12-04T10:00:00+00:00",
    "ev": []
   },
@@ -54,7 +63,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 15,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": [
     {
@@ -63,23 +72,9 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "V. Tenzhytskyi"
     }
    ]
-  },
-  {
-   "id": 1621401,
-   "league": "Israel - Liga Alef",
-   "home": "Hapoel Ironi Arraba",
-   "away": "Hapoel Beit Shean",
-   "hl": "https://media.api-sports.io/football/teams/22334.png",
-   "al": "https://media.api-sports.io/football/teams/6330.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-04T10:00:00+00:00",
-   "ev": []
   },
   {
    "id": 1621407,
@@ -91,8 +86,22 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 15,
    "time": "2026-12-04T10:35:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1621686,
+   "league": "Israel - Liga Alef",
+   "home": "Maccabi Ashdod",
+   "away": "Tzeirey Tira",
+   "hl": "https://media.api-sports.io/football/teams/6184.png",
+   "al": "https://media.api-sports.io/football/teams/7609.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 4,
+   "time": "2026-12-04T10:45:00+00:00",
    "ev": []
   },
   {
@@ -103,11 +112,20 @@
    "hl": "https://media.api-sports.io/football/teams/6208.png",
    "al": "https://media.api-sports.io/football/teams/6163.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 15,
+   "minute": 19,
    "time": "2026-12-04T10:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 16,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "I. Benvenisti"
+    }
+   ]
   },
   {
    "id": 1621689,
@@ -119,7 +137,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 43,
+   "minute": 45,
    "time": "2026-12-04T10:00:00+00:00",
    "ev": [
     {
@@ -133,20 +151,6 @@
    ]
   },
   {
-   "id": 1621691,
-   "league": "Israel - Liga Alef",
-   "home": "Nordia Jerusalem",
-   "away": "Maccabi Yavne",
-   "hl": "https://media.api-sports.io/football/teams/6201.png",
-   "al": "https://media.api-sports.io/football/teams/6200.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-04T10:00:00+00:00",
-   "ev": []
-  },
-  {
    "id": 1621902,
    "league": "Israel - Liga Alef",
    "home": "Hapoel Ihud Bnei Jatt",
@@ -156,7 +160,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 13,
+   "minute": 18,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": []
   },
@@ -170,22 +174,8 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 25,
    "time": "2026-12-04T10:25:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1629504,
-   "league": "Turkey - U19 league",
-   "home": "Galatasaray U19",
-   "away": "Rizespor U19",
-   "hl": "https://media.api-sports.io/football/teams/7900.png",
-   "al": "https://media.api-sports.io/football/teams/28252.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-04T10:00:00+00:00",
    "ev": []
   },
   {
@@ -198,7 +188,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 56,
+   "minute": 60,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -221,7 +211,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 57,
+   "minute": 61,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -268,7 +258,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 55,
+   "minute": 60,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -323,7 +313,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 59,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -378,7 +368,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 60,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -427,7 +417,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "T. Zhividze"
     }
    ]
   },
@@ -441,7 +431,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 54,
+   "minute": 58,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -488,7 +478,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 54,
+   "minute": 58,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -521,7 +511,7 @@
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "gela sadghobelashvili"
     }
    ]
   },
@@ -535,7 +525,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 55,
+   "minute": 59,
    "time": "2026-12-04T09:30:00+00:00",
    "ev": [
     {
@@ -571,6 +561,48 @@
      "p": "Motoki Nagakura"
     }
    ]
+  },
+  {
+   "id": 1621401,
+   "league": "Israel - Liga Alef",
+   "home": "Hapoel Ironi Arraba",
+   "away": "Hapoel Beit Shean",
+   "hl": "https://media.api-sports.io/football/teams/22334.png",
+   "al": "https://media.api-sports.io/football/teams/6330.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T10:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1621691,
+   "league": "Israel - Liga Alef",
+   "home": "Nordia Jerusalem",
+   "away": "Maccabi Yavne",
+   "hl": "https://media.api-sports.io/football/teams/6201.png",
+   "al": "https://media.api-sports.io/football/teams/6200.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T10:00:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1629504,
+   "league": "Turkey - U19 league",
+   "home": "Galatasaray U19",
+   "away": "Rizespor U19",
+   "hl": "https://media.api-sports.io/football/teams/7900.png",
+   "al": "https://media.api-sports.io/football/teams/28252.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T10:00:00+00:00",
+   "ev": []
   }
  ]
 }
