@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T20:30:29+03:00",
- "ts": 1796405429,
+ "updated": "2026-12-04T20:40:20+03:00",
+ "ts": 1796406020,
  "matches": [
   {
    "id": 1553251,
@@ -9,10 +9,10 @@
    "away": "Korona Kielce",
    "hl": "https://media.api-sports.io/football/teams/17115.png",
    "al": "https://media.api-sports.io/football/teams/346.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "1H",
-   "minute": 31,
+   "minute": 40,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -38,6 +38,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Dawid Błanik"
+    },
+    {
+     "m": 31,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Efthymios Koulouris"
     }
    ]
   },
@@ -49,9 +57,9 @@
    "hl": "https://media.api-sports.io/football/teams/6947.png",
    "al": "https://media.api-sports.io/football/teams/335.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -77,8 +85,89 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Z. Petrovic"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "D. Stanclik"
     }
    ]
+  },
+  {
+   "id": 1567977,
+   "league": "Austria - 2. Liga",
+   "home": "FC Liefering",
+   "away": "SKU Amstetten",
+   "hl": "https://media.api-sports.io/football/teams/1400.png",
+   "al": "https://media.api-sports.io/football/teams/1404.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1567978,
+   "league": "Austria - 2. Liga",
+   "home": "SKN ST. Polten",
+   "away": "Sturm Graz II",
+   "hl": "https://media.api-sports.io/football/teams/1027.png",
+   "al": "https://media.api-sports.io/football/teams/8251.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 1,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Wanner"
+    },
+    {
+     "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Szerencsi"
+    }
+   ]
+  },
+  {
+   "id": 1576251,
+   "league": "Germany - 2. Bundesliga",
+   "home": "Arminia Bielefeld",
+   "away": "Dynamo Dresden",
+   "hl": "https://media.api-sports.io/football/teams/188.png",
+   "al": "https://media.api-sports.io/football/teams/183.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1576252,
+   "league": "Germany - 2. Bundesliga",
+   "home": "Energie Cottbus",
+   "away": "VfL Osnabrück",
+   "hl": "https://media.api-sports.io/football/teams/1320.png",
+   "al": "https://media.api-sports.io/football/teams/1324.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": []
   },
   {
    "id": 1584488,
@@ -90,7 +179,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 30,
+   "minute": 40,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -120,6 +209,43 @@
    ]
   },
   {
+   "id": 1600385,
+   "league": "South-Africa - Premier Soccer League",
+   "home": "Marumo Gallants",
+   "away": "Chippa United",
+   "hl": "https://media.api-sports.io/football/teams/2682.png",
+   "al": "https://media.api-sports.io/football/teams/2698.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 9,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1603093,
+   "league": "Saudi-Arabia - Pro League",
+   "home": "Al-Nassr",
+   "away": "Al-Qadisiyah FC",
+   "hl": "https://media.api-sports.io/football/teams/2939.png",
+   "al": "https://media.api-sports.io/football/teams/2933.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "1H",
+   "minute": 10,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nawaf Boushal"
+    }
+   ]
+  },
+  {
    "id": 1609570,
    "league": "Cyprus - 2. Division",
    "home": "Spartakos Kitiou",
@@ -129,46 +255,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 41,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1611469,
-   "league": "Algeria - Ligue 1",
-   "home": "ES Setif",
-   "away": "JS El Biar",
-   "hl": "https://media.api-sports.io/football/teams/905.png",
-   "al": "https://media.api-sports.io/football/teams/20699.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 44,
-   "time": "2026-12-04T16:45:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1611473,
-   "league": "Algeria - Ligue 1",
-   "home": "MB Rouisset",
-   "away": "CS Constantine",
-   "hl": "https://media.api-sports.io/football/teams/10777.png",
-   "al": "https://media.api-sports.io/football/teams/911.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 42,
-   "time": "2026-12-04T16:45:00+00:00",
-   "ev": [
-    {
-     "m": 31,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Y. Agbagno"
-    }
-   ]
   },
   {
    "id": 1632553,
@@ -180,7 +269,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 28,
+   "minute": 37,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -194,7 +283,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 31,
+   "minute": 40,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -208,7 +297,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -254,6 +343,45 @@
    ]
   },
   {
+   "id": 1561461,
+   "league": "Russia - Premier League",
+   "home": "Dinamo Makhachkala",
+   "away": "Krylia Sovetov",
+   "hl": "https://media.api-sports.io/football/teams/6813.png",
+   "al": "https://media.api-sports.io/football/teams/1079.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 46,
+   "time": "2026-12-04T16:30:00+00:00",
+   "ev": [
+    {
+     "m": 6,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Valdemiro Pinto Domingos"
+    },
+    {
+     "m": 24,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kirill Stolbov"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Fernando Constanza"
+    }
+   ]
+  },
+  {
    "id": 1565551,
    "league": "Ukraine - Premier League",
    "home": "Shakhtar Donetsk",
@@ -263,7 +391,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 73,
+   "minute": 82,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -279,7 +407,7 @@
      "x": null,
      "s": "h",
      "t": "Card",
-     "d": "Yellow Card",
+     "d": "Red Card",
      "p": "A. Turan"
     },
     {
@@ -287,7 +415,7 @@
      "x": null,
      "s": "h",
      "t": "Card",
-     "d": "Red Card",
+     "d": "Yellow Card",
      "p": "A. Turan"
     },
     {
@@ -297,6 +425,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Newerton"
+    },
+    {
+     "m": 70,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Giovany Herbert"
     }
    ]
   },
@@ -308,11 +444,43 @@
    "hl": "https://media.api-sports.io/football/teams/15348.png",
    "al": "https://media.api-sports.io/football/teams/9702.png",
    "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 80,
+   "time": "2026-12-04T16:00:00+00:00",
+   "ev": [
+    {
+     "m": 73,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1622673,
+   "league": "Kuwait - Premier League",
+   "home": "Al Qadsia",
+   "away": "Kazma",
+   "hl": "https://media.api-sports.io/football/teams/3537.png",
+   "al": "https://media.api-sports.io/football/teams/3540.png",
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 70,
-   "time": "2026-12-04T16:00:00+00:00",
-   "ev": []
+   "minute": 47,
+   "time": "2026-12-04T16:35:00+00:00",
+   "ev": [
+    {
+     "m": 45,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1647728,
@@ -324,7 +492,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -353,9 +521,9 @@
    "hl": "https://media.api-sports.io/football/teams/4531.png",
    "al": "https://media.api-sports.io/football/teams/4537.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 71,
+   "minute": 80,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -372,6 +540,14 @@
      "s": "a",
      "t": "Card",
      "d": "Red Card",
+     "p": "B. Sambou"
+    },
+    {
+     "m": 75,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -384,9 +560,9 @@
    "hl": "https://media.api-sports.io/football/teams/12511.png",
    "al": "https://media.api-sports.io/football/teams/20527.png",
    "gh": 2,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 60,
+   "minute": 69,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -428,6 +604,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Santiago Vallecilla"
+    },
+    {
+     "m": 74,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "jackie munoz"
+    },
+    {
+     "m": 75,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Goal confirmed",
+     "p": "Samuel Martinez"
     }
    ]
   },
@@ -441,69 +633,44 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 71,
+   "minute": 81,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
   },
   {
-   "id": 1561461,
-   "league": "Russia - Premier League",
-   "home": "Dinamo Makhachkala",
-   "away": "Krylia Sovetov",
-   "hl": "https://media.api-sports.io/football/teams/6813.png",
-   "al": "https://media.api-sports.io/football/teams/1079.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-04T16:30:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Valdemiro Pinto Domingos"
-    },
-    {
-     "m": 24,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kirill Stolbov"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Fernando Constanza"
-    }
-   ]
-  },
-  {
-   "id": 1622673,
-   "league": "Kuwait - Premier League",
-   "home": "Al Qadsia",
-   "away": "Kazma",
-   "hl": "https://media.api-sports.io/football/teams/3537.png",
-   "al": "https://media.api-sports.io/football/teams/3540.png",
-   "gh": 1,
+   "id": 1611469,
+   "league": "Algeria - Ligue 1",
+   "home": "ES Setif",
+   "away": "JS El Biar",
+   "hl": "https://media.api-sports.io/football/teams/905.png",
+   "al": "https://media.api-sports.io/football/teams/20699.png",
+   "gh": 0,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-04T16:35:00+00:00",
+   "time": "2026-12-04T16:45:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1611473,
+   "league": "Algeria - Ligue 1",
+   "home": "MB Rouisset",
+   "away": "CS Constantine",
+   "hl": "https://media.api-sports.io/football/teams/10777.png",
+   "al": "https://media.api-sports.io/football/teams/911.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T16:45:00+00:00",
    "ev": [
     {
-     "m": 45,
+     "m": 31,
      "x": null,
-     "s": "h",
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Y. Agbagno"
     }
    ]
   }
