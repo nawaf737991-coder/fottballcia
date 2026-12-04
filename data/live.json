@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T19:10:30+03:00",
- "ts": 1796400630,
+ "updated": "2026-12-04T19:20:20+03:00",
+ "ts": 1796401220,
  "matches": [
   {
    "id": 1560090,
@@ -10,9 +10,9 @@
    "hl": "https://media.api-sports.io/football/teams/3724.png",
    "al": "https://media.api-sports.io/football/teams/560.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -30,6 +30,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Ange N'Guessan"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "David Jurasek"
     }
    ]
   },
@@ -43,7 +51,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 18,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
   },
@@ -57,87 +65,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1628060,
-   "league": "Iraq - Iraqi League",
-   "home": "Al-Karma",
-   "away": "Al-Jolan SC",
-   "hl": "https://media.api-sports.io/football/teams/25063.png",
-   "al": "https://media.api-sports.io/football/teams/28222.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-04T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 4,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Amoori Faisal"
-    },
-    {
-     "m": 13,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Halo Fayaq"
-    },
-    {
-     "m": 14,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Ibrahima Ndiaye"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Youssef Fawzi"
-    }
-   ]
-  },
-  {
-   "id": 1643072,
-   "league": "United-Arab-Emirates - Pro League",
-   "home": "Al Nasr",
-   "away": "Shabab Al Ahli Dubai",
-   "hl": "https://media.api-sports.io/football/teams/10155.png",
-   "al": "https://media.api-sports.io/football/teams/2870.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-04T15:25:00+00:00",
-   "ev": [
-    {
-     "m": 9,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yuri César"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Marius Marin"
-    }
-   ]
   },
   {
    "id": 1647728,
@@ -149,32 +79,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1648538,
-   "league": "Burkina-Faso - Ligue 1",
-   "home": "RCK",
-   "away": "SONABEL",
-   "hl": "https://media.api-sports.io/football/teams/8561.png",
-   "al": "https://media.api-sports.io/football/teams/8111.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-04T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 30,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Sylla"
-    }
-   ]
   },
   {
    "id": 1649637,
@@ -186,56 +93,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1650310,
-   "league": "Qatar - Stars League",
-   "home": "Al-Sailiya",
-   "away": "Al-Duhail SC",
-   "hl": "https://media.api-sports.io/football/teams/2898.png",
-   "al": "https://media.api-sports.io/football/teams/2904.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-04T15:30:00+00:00",
-   "ev": [
-    {
-     "m": 8,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Anwar El Ghazi"
-    },
-    {
-     "m": 13,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Krzysztof Piątek"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Moataz Bostami"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Krzysztof Piątek"
-    }
-   ]
   },
   {
    "id": 1653776,
@@ -244,12 +104,21 @@
    "away": "Colombia U17",
    "hl": "https://media.api-sports.io/football/teams/12511.png",
    "al": "https://media.api-sports.io/football/teams/20527.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-04T16:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Maki Kitahara"
+    }
+   ]
   },
   {
    "id": 1653802,
@@ -261,7 +130,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
   },
@@ -275,7 +144,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 54,
+   "minute": 64,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -306,7 +175,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -337,7 +206,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -386,7 +255,15 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "A. Toure"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Ivanov"
     }
    ]
   },
@@ -400,9 +277,18 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-04T15:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 54,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "A. Seydiyev"
+    }
+   ]
   },
   {
    "id": 1602581,
@@ -414,7 +300,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -448,58 +334,11 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Neicutescu"
-    }
-   ]
-  },
-  {
-   "id": 1611468,
-   "league": "Algeria - Ligue 1",
-   "home": "US Biskra",
-   "away": "Khenchela",
-   "hl": "https://media.api-sports.io/football/teams/909.png",
-   "al": "https://media.api-sports.io/football/teams/10752.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-12-04T14:30:00+00:00",
-   "ev": [
+    },
     {
-     "m": 11,
+     "m": 55,
      "x": null,
      "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Mohamed Belhadj"
-    },
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "abdelhamid driss"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Z. Meddour"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
      "t": "Card",
      "d": "Yellow Card",
      "p": null
@@ -516,7 +355,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -546,72 +385,33 @@
    ]
   },
   {
-   "id": 1634798,
-   "league": "Kuwait - Premier League",
-   "home": "Al Nasar",
-   "away": "Al Sulaibikhat",
-   "hl": "https://media.api-sports.io/football/teams/3536.png",
-   "al": "https://media.api-sports.io/football/teams/3543.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-12-04T14:20:00+00:00",
-   "ev": [
-    {
-     "m": 58,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    },
-    {
-     "m": 62,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1642137,
+   "id": 1642138,
    "league": "Oman - Professional League",
-   "home": "Al Nasr",
-   "away": "Oman Club",
-   "hl": "https://media.api-sports.io/football/teams/2878.png",
-   "al": "https://media.api-sports.io/football/teams/5334.png",
-   "gh": 2,
+   "home": "Sohar",
+   "away": "Al-Nahda",
+   "hl": "https://media.api-sports.io/football/teams/5336.png",
+   "al": "https://media.api-sports.io/football/teams/5327.png",
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T14:20:00+00:00",
+   "minute": 50,
+   "time": "2026-12-04T15:10:00+00:00",
    "ev": [
     {
-     "m": 49,
+     "m": 10,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "H. Al Habsi"
+     "p": "M. Diop"
     },
     {
-     "m": 68,
+     "m": 12,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 79,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Saeed"
+     "p": "M. Al Ghafri"
     }
    ]
   },
@@ -622,12 +422,29 @@
    "away": "Stade Renard",
    "hl": "https://media.api-sports.io/football/teams/5409.png",
    "al": "https://media.api-sports.io/football/teams/5410.png",
-   "gh": 0,
-   "ga": 0,
+   "gh": 1,
+   "ga": 1,
    "status": "2H",
-   "minute": 73,
+   "minute": 83,
    "time": "2026-12-04T14:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 75,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1651263,
@@ -639,7 +456,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -662,7 +479,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": []
   },
@@ -676,7 +493,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 56,
+   "minute": 66,
    "time": "2026-12-04T15:00:00+00:00",
    "ev": [
     {
@@ -729,33 +546,158 @@
    ]
   },
   {
-   "id": 1642138,
-   "league": "Oman - Professional League",
-   "home": "Sohar",
-   "away": "Al-Nahda",
-   "hl": "https://media.api-sports.io/football/teams/5336.png",
-   "al": "https://media.api-sports.io/football/teams/5327.png",
-   "gh": 1,
-   "ga": 1,
+   "id": 1628060,
+   "league": "Iraq - Iraqi League",
+   "home": "Al-Karma",
+   "away": "Al-Jolan SC",
+   "hl": "https://media.api-sports.io/football/teams/25063.png",
+   "al": "https://media.api-sports.io/football/teams/28222.png",
+   "gh": 2,
+   "ga": 2,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-04T15:10:00+00:00",
+   "time": "2026-12-04T15:30:00+00:00",
    "ev": [
     {
-     "m": 10,
+     "m": 4,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "M. Diop"
+     "p": "Amoori Faisal"
     },
     {
-     "m": 12,
+     "m": 13,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Halo Fayaq"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Ibrahima Ndiaye"
+    },
+    {
+     "m": 25,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "M. Al Ghafri"
+     "p": "Youssef Fawzi"
+    }
+   ]
+  },
+  {
+   "id": 1643072,
+   "league": "United-Arab-Emirates - Pro League",
+   "home": "Al Nasr",
+   "away": "Shabab Al Ahli Dubai",
+   "hl": "https://media.api-sports.io/football/teams/10155.png",
+   "al": "https://media.api-sports.io/football/teams/2870.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T15:25:00+00:00",
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Yuri César"
+    },
+    {
+     "m": 18,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Marius Marin"
+    }
+   ]
+  },
+  {
+   "id": 1648538,
+   "league": "Burkina-Faso - Ligue 1",
+   "home": "RCK",
+   "away": "SONABEL",
+   "hl": "https://media.api-sports.io/football/teams/8561.png",
+   "al": "https://media.api-sports.io/football/teams/8111.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T15:30:00+00:00",
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Sylla"
+    }
+   ]
+  },
+  {
+   "id": 1650310,
+   "league": "Qatar - Stars League",
+   "home": "Al-Sailiya",
+   "away": "Al-Duhail SC",
+   "hl": "https://media.api-sports.io/football/teams/2898.png",
+   "al": "https://media.api-sports.io/football/teams/2904.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T15:30:00+00:00",
+   "ev": [
+    {
+     "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Anwar El Ghazi"
+    },
+    {
+     "m": 13,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Krzysztof Piątek"
+    },
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Moataz Bostami"
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Krzysztof Piątek"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Krzysztof Piątek"
     }
    ]
   }
