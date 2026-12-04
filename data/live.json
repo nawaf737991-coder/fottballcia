@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T21:10:33+03:00",
- "ts": 1796407833,
+ "updated": "2026-12-04T21:20:22+03:00",
+ "ts": 1796408422,
  "matches": [
   {
    "id": 1494824,
@@ -10,9 +10,9 @@
    "hl": "https://media.api-sports.io/football/teams/329.png",
    "al": "https://media.api-sports.io/football/teams/759.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -22,6 +22,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Sivert Sira Hansen"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Peter Christiansen"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Erik Botheim"
     }
    ]
   },
@@ -35,7 +51,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 19,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": []
   },
@@ -46,10 +62,10 @@
    "away": "Esbjerg",
    "hl": "https://media.api-sports.io/football/teams/4676.png",
    "al": "https://media.api-sports.io/football/teams/403.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 18,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -59,6 +75,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Hansen"
+    },
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "T. Augustinus-Jensen"
+    },
+    {
+     "m": 17,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "M. Brajanac"
     }
    ]
   },
@@ -72,131 +104,16 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 19,
    "time": "2026-12-04T18:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1567977,
-   "league": "Austria - 2. Liga",
-   "home": "FC Liefering",
-   "away": "SKU Amstetten",
-   "hl": "https://media.api-sports.io/football/teams/1400.png",
-   "al": "https://media.api-sports.io/football/teams/1404.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 39,
-   "time": "2026-12-04T17:30:00+00:00",
    "ev": [
     {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Lipczinski"
-    }
-   ]
-  },
-  {
-   "id": 1567978,
-   "league": "Austria - 2. Liga",
-   "home": "SKN ST. Polten",
-   "away": "Sturm Graz II",
-   "hl": "https://media.api-sports.io/football/teams/1027.png",
-   "al": "https://media.api-sports.io/football/teams/8251.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-04T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 1,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Wanner"
-    },
-    {
-     "m": 4,
+     "m": 14,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "N. Szerencsi"
-    },
-    {
-     "m": 19,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "J. Ploner"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Stendera"
-    }
-   ]
-  },
-  {
-   "id": 1576251,
-   "league": "Germany - 2. Bundesliga",
-   "home": "Arminia Bielefeld",
-   "away": "Dynamo Dresden",
-   "hl": "https://media.api-sports.io/football/teams/188.png",
-   "al": "https://media.api-sports.io/football/teams/183.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-04T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 37,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jakob Lemmer"
-    }
-   ]
-  },
-  {
-   "id": 1576252,
-   "league": "Germany - 2. Bundesliga",
-   "home": "Energie Cottbus",
-   "away": "VfL Osnabrück",
-   "hl": "https://media.api-sports.io/football/teams/1320.png",
-   "al": "https://media.api-sports.io/football/teams/1324.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-04T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Daniel-Kofi Kyereh"
-    },
-    {
-     "m": 37,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Justin Butler"
+     "p": "H. Traore"
     }
    ]
   },
@@ -210,7 +127,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 9,
+   "minute": 18,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -219,6 +136,14 @@
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
+     "p": "José Manuel Bica Reis"
+    },
+    {
+     "m": 16,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
      "p": null
     }
    ]
@@ -230,12 +155,21 @@
    "away": "Waldhof Mannheim",
    "hl": "https://media.api-sports.io/football/teams/187.png",
    "al": "https://media.api-sports.io/football/teams/4268.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
    "time": "2026-12-04T18:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Lex-Tyger Lobinger"
+    }
+   ]
   },
   {
    "id": 1586333,
@@ -247,16 +181,16 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
-     "m": 7,
+     "m": 6,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "M. Spann"
     }
    ]
   },
@@ -270,7 +204,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 16,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": [
     {
@@ -293,62 +227,9 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 19,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": []
-  },
-  {
-   "id": 1600385,
-   "league": "South-Africa - Premier Soccer League",
-   "home": "Marumo Gallants",
-   "away": "Chippa United",
-   "hl": "https://media.api-sports.io/football/teams/2682.png",
-   "al": "https://media.api-sports.io/football/teams/2698.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 40,
-   "time": "2026-12-04T17:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1603093,
-   "league": "Saudi-Arabia - Pro League",
-   "home": "Al-Nassr",
-   "away": "Al-Qadisiyah FC",
-   "hl": "https://media.api-sports.io/football/teams/2939.png",
-   "al": "https://media.api-sports.io/football/teams/2933.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-04T17:30:00+00:00",
-   "ev": [
-    {
-     "m": 7,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Nawaf Boushal"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Abdulelah Al-Amri"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Julián Quiñones"
-    }
-   ]
   },
   {
    "id": 1615574,
@@ -360,7 +241,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 7,
+   "minute": 17,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": []
   },
@@ -374,7 +255,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 19,
    "time": "2026-12-04T18:00:00+00:00",
    "ev": []
   },
@@ -388,7 +269,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 52,
+   "minute": 61,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -451,7 +332,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -493,6 +374,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "C. Demianiuk"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -504,9 +393,9 @@
    "hl": "https://media.api-sports.io/football/teams/6813.png",
    "al": "https://media.api-sports.io/football/teams/1079.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 77,
+   "minute": 86,
    "time": "2026-12-04T16:30:00+00:00",
    "ev": [
     {
@@ -548,6 +437,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Daler Kuzyaev"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Mihajlo Banjac"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nikita Saltykov"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Dani Fernández"
     }
    ]
   },
@@ -561,7 +474,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -600,7 +513,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 61,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -614,7 +527,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 63,
+   "minute": 73,
    "time": "2026-12-04T16:45:00+00:00",
    "ev": [
     {
@@ -624,6 +537,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "mohamed boukerma"
+    },
+    {
+     "m": 66,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
     }
    ]
   },
@@ -635,9 +556,9 @@
    "hl": "https://media.api-sports.io/football/teams/10777.png",
    "al": "https://media.api-sports.io/football/teams/911.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-04T16:45:00+00:00",
    "ev": [
     {
@@ -647,6 +568,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Y. Agbagno"
+    },
+    {
+     "m": 67,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "moundhir bouzekri"
     }
    ]
   },
@@ -660,7 +589,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 78,
+   "minute": 87,
    "time": "2026-12-04T16:35:00+00:00",
    "ev": [
     {
@@ -683,7 +612,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 57,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -697,9 +626,194 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 63,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1567977,
+   "league": "Austria - 2. Liga",
+   "home": "FC Liefering",
+   "away": "SKU Amstetten",
+   "hl": "https://media.api-sports.io/football/teams/1400.png",
+   "al": "https://media.api-sports.io/football/teams/1404.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 37,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "P. Lipczinski"
+    }
+   ]
+  },
+  {
+   "id": 1567978,
+   "league": "Austria - 2. Liga",
+   "home": "SKN ST. Polten",
+   "away": "Sturm Graz II",
+   "hl": "https://media.api-sports.io/football/teams/1027.png",
+   "al": "https://media.api-sports.io/football/teams/8251.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 1,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Wanner"
+    },
+    {
+     "m": 4,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "N. Szerencsi"
+    },
+    {
+     "m": 19,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "J. Ploner"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "M. Stendera"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": 1576251,
+   "league": "Germany - 2. Bundesliga",
+   "home": "Arminia Bielefeld",
+   "away": "Dynamo Dresden",
+   "hl": "https://media.api-sports.io/football/teams/188.png",
+   "al": "https://media.api-sports.io/football/teams/183.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 37,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jakob Lemmer"
+    }
+   ]
+  },
+  {
+   "id": 1576252,
+   "league": "Germany - 2. Bundesliga",
+   "home": "Energie Cottbus",
+   "away": "VfL Osnabrück",
+   "hl": "https://media.api-sports.io/football/teams/1320.png",
+   "al": "https://media.api-sports.io/football/teams/1324.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Daniel-Kofi Kyereh"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Justin Butler"
+    }
+   ]
+  },
+  {
+   "id": 1600385,
+   "league": "South-Africa - Premier Soccer League",
+   "home": "Marumo Gallants",
+   "away": "Chippa United",
+   "hl": "https://media.api-sports.io/football/teams/2682.png",
+   "al": "https://media.api-sports.io/football/teams/2698.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": []
+  },
+  {
+   "id": 1603093,
+   "league": "Saudi-Arabia - Pro League",
+   "home": "Al-Nassr",
+   "away": "Al-Qadisiyah FC",
+   "hl": "https://media.api-sports.io/football/teams/2939.png",
+   "al": "https://media.api-sports.io/football/teams/2933.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T17:30:00+00:00",
+   "ev": [
+    {
+     "m": 7,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Nawaf Boushal"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Abdulelah Al-Amri"
+    },
+    {
+     "m": 39,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Julián Quiñones"
+    }
+   ]
   }
  ]
 }
