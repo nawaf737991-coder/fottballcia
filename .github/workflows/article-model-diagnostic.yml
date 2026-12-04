@@ -1,0 +1,59 @@
+name: article-model-diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect available text models without Blogger credentials or writes
+        run: |
+          python3 -u - <<'PY'
+          import json, os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          import sports_bot as sb
+          key=os.environ['GEMINI_API_KEY'].strip()
+          result={'configured':sb.GEMINI_MODEL,'fallback':sb.GEMINI_FALLBACK,'models':[],'checks':[]}
+          try:
+              request=Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',headers={'x-goog-api-key':key})
+              with urlopen(request,timeout=35) as response: data=json.load(response)
+              result['models']=[{'name':m['name'],'base':m.get('baseModelId'),'methods':m.get('supportedGenerationMethods',[]),'output_limit':m.get('outputTokenLimit')} for m in data.get('models',[])]
+              result['has_next_page']=bool(data.get('nextPageToken'))
+              supported={m['name'].removeprefix('models/') for m in result['models'] if 'generateContent' in m['methods']}
+              for model in dict.fromkeys([sb.GEMINI_MODEL,sb.GEMINI_FALLBACK]):
+                  check={'model':model,'listed_for_text':model in supported}
+                  if model in supported:
+                      try:
+                          answer=sb._gemini_once(model,'اكتب الكلمة التالية فقط: جاهز',32,key)
+                          check.update(nonempty=bool(answer.strip()),answer=answer[:100])
+                      except Exception as error:check.update(error=str(error).replace(key,'[redacted]')[:500])
+                  result['checks'].append(check)
+          except HTTPError as error:
+              result['catalog_http']=error.code
+              result['catalog_error']=error.read().decode(errors='replace').replace(key,'[redacted]')[:800]
+          except Exception as error:result['catalog_error']=str(error).replace(key,'[redacted]')[:500]
+          out=Path('artifacts/article-model-diagnostic/result.json');out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(result,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-model-diagnostic-${{ github.run_id }}
+          path: artifacts/article-model-diagnostic/result.json
+          retention-days: 7
