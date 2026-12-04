@@ -1,102 +1,7 @@
 {
- "updated": "2026-12-05T01:00:22+03:00",
- "ts": 1796421622,
+ "updated": "2026-12-05T01:10:30+03:00",
+ "ts": 1796422230,
  "matches": [
-  {
-   "id": 1570473,
-   "league": "Spain - La Liga",
-   "home": "Alaves",
-   "away": "Espanyol",
-   "hl": "https://media.api-sports.io/football/teams/542.png",
-   "al": "https://media.api-sports.io/football/teams/540.png",
-   "gh": 2,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 9,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty confirmed",
-     "p": "Angel Pérez Hidalgo"
-    },
-    {
-     "m": 11,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Lucas Boyé"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Clemens Riedel"
-    },
-    {
-     "m": 45,
-     "x": 2,
-     "s": "a",
-     "t": "Var",
-     "d": "Goal cancelled",
-     "p": "Roberto Fernández Jaén"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Angel Pérez Hidalgo"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Roberto Fernández Jaén"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ander Guevara"
-    },
-    {
-     "m": 90,
-     "x": 1,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Quilindschy Hartman"
-    },
-    {
-     "m": 90,
-     "x": 3,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Omar El Hilali"
-    },
-    {
-     "m": 90,
-     "x": 4,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Toni Martínez"
-    }
-   ]
-  },
   {
    "id": 1575562,
    "league": "Portugal - Primeira Liga",
@@ -107,7 +12,7 @@
    "gh": 3,
    "ga": 2,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-04T20:15:00+00:00",
    "ev": [
     {
@@ -144,19 +49,19 @@
     },
     {
      "m": 45,
-     "x": 5,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Eduardo Quaresma"
-    },
-    {
-     "m": 45,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Penalty",
      "p": "Vladan Danilović"
+    },
+    {
+     "m": 45,
+     "x": 5,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Eduardo Quaresma"
     },
     {
      "m": 46,
@@ -194,17 +99,17 @@
      "m": 70,
      "x": null,
      "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Gábor Szalai"
+     "t": "Var",
+     "d": "Original decision changed",
+     "p": "Tomas Tavares"
     },
     {
      "m": 70,
      "x": null,
      "s": "a",
-     "t": "Var",
-     "d": "Original decision changed",
-     "p": "Tomas Tavares"
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Gábor Szalai"
     },
     {
      "m": 73,
@@ -229,8 +134,30 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Vladan Danilović"
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Igor Julião"
     }
    ]
+  },
+  {
+   "id": 1616186,
+   "league": "Spain - Tercera División RFEF - Group 12",
+   "home": "Anaza",
+   "away": "Laguna de Duero",
+   "hl": "https://media.api-sports.io/football/teams/28113.png",
+   "al": "https://media.api-sports.io/football/teams/22143.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 55,
+   "time": "2026-12-04T21:00:00+00:00",
+   "ev": []
   },
   {
    "id": 1616191,
@@ -239,10 +166,10 @@
    "away": "Real Unión de Tenerife",
    "hl": "https://media.api-sports.io/football/teams/27623.png",
    "al": "https://media.api-sports.io/football/teams/20375.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-04T20:30:00+00:00",
    "ev": [
     {
@@ -284,6 +211,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": null
+    },
+    {
+     "m": 81,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
   },
@@ -294,10 +229,10 @@
    "away": "Club Sp. San Lorenzo",
    "hl": "https://media.api-sports.io/football/teams/1182.png",
    "al": "https://media.api-sports.io/football/teams/2125.png",
-   "gh": 0,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-04T20:30:00+00:00",
    "ev": [
     {
@@ -339,22 +274,71 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "J. Barrios"
+    },
+    {
+     "m": 79,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Gabriel Ávalos"
     }
    ]
   },
   {
-   "id": 1616186,
-   "league": "Spain - Tercera División RFEF - Group 12",
-   "home": "Anaza",
-   "away": "Laguna de Duero",
-   "hl": "https://media.api-sports.io/football/teams/28113.png",
-   "al": "https://media.api-sports.io/football/teams/22143.png",
+   "id": 1653495,
+   "league": "Colombia - Primera B",
+   "home": "Envigado",
+   "away": "Real Cartagena",
+   "hl": "https://media.api-sports.io/football/teams/1129.png",
+   "al": "https://media.api-sports.io/football/teams/1459.png",
    "gh": 0,
    "ga": 0,
-   "status": "HT",
-   "minute": 45,
+   "status": "2H",
+   "minute": 51,
    "time": "2026-12-04T21:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 36,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    },
+    {
+     "m": 50,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1616193,
@@ -391,53 +375,6 @@
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1653495,
-   "league": "Colombia - Primera B",
-   "home": "Envigado",
-   "away": "Real Cartagena",
-   "hl": "https://media.api-sports.io/football/teams/1129.png",
-   "al": "https://media.api-sports.io/football/teams/1459.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-04T21:00:00+00:00",
-   "ev": [
-    {
-     "m": 25,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
      "p": null
     }
    ]
