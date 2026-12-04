@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T18:50:20+03:00",
- "ts": 1796399420,
+ "updated": "2026-12-04T19:00:29+03:00",
+ "ts": 1796400029,
  "matches": [
   {
    "id": 1603089,
@@ -12,7 +12,7 @@
    "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 35,
+   "minute": 45,
    "time": "2026-12-04T15:15:00+00:00",
    "ev": [
     {
@@ -30,6 +30,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Ivan Toney"
+    },
+    {
+     "m": 34,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Penalty cancelled",
+     "p": "Wenderson Galeno"
     }
    ]
   },
@@ -41,9 +49,9 @@
    "hl": "https://media.api-sports.io/football/teams/25063.png",
    "al": "https://media.api-sports.io/football/teams/28222.png",
    "gh": 1,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-04T15:30:00+00:00",
    "ev": [
     {
@@ -69,37 +77,14 @@
      "t": "Goal",
      "d": "Penalty",
      "p": "Ibrahima Ndiaye"
-    }
-   ]
-  },
-  {
-   "id": 1642138,
-   "league": "Oman - Professional League",
-   "home": "Sohar",
-   "away": "Al-Nahda",
-   "hl": "https://media.api-sports.io/football/teams/5336.png",
-   "al": "https://media.api-sports.io/football/teams/5327.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 38,
-   "time": "2026-12-04T15:10:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Diop"
     },
     {
-     "m": 12,
+     "m": 25,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "M. Al Ghafri"
+     "p": "Youssef Fawzi"
     }
    ]
   },
@@ -113,7 +98,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 25,
+   "minute": 35,
    "time": "2026-12-04T15:25:00+00:00",
    "ev": [
     {
@@ -142,11 +127,20 @@
    "hl": "https://media.api-sports.io/football/teams/8561.png",
    "al": "https://media.api-sports.io/football/teams/8111.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 31,
    "time": "2026-12-04T15:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 30,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1650310,
@@ -158,7 +152,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-04T15:30:00+00:00",
    "ev": [
     {
@@ -176,110 +170,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Krzysztof Piątek"
+    },
+    {
+     "m": 25,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Moataz Bostami"
     }
    ]
   },
   {
-   "id": 1558054,
-   "league": "Slovenia - 1. SNL",
-   "home": "Aluminij",
-   "away": "Mura",
-   "hl": "https://media.api-sports.io/football/teams/4358.png",
-   "al": "https://media.api-sports.io/football/teams/4197.png",
+   "id": 1653802,
+   "league": "Mali - Première Division",
+   "home": "Onze Créateurs",
+   "away": "Bakaridjan",
+   "hl": "https://media.api-sports.io/football/teams/8093.png",
+   "al": "https://media.api-sports.io/football/teams/12668.png",
    "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T14:00:00+00:00",
-   "ev": [
-    {
-     "m": 16,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Vrbanec"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Simunic"
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Zeljkovic"
-    },
-    {
-     "m": 36,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Matic"
-    },
-    {
-     "m": 84,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "B. Proleta"
-    }
-   ]
-  },
-  {
-   "id": 1577615,
-   "league": "Russia - First League",
-   "home": "Spartak Kostroma",
-   "away": "Ska-khabarovsk",
-   "hl": "https://media.api-sports.io/football/teams/19449.png",
-   "al": "https://media.api-sports.io/football/teams/1087.png",
-   "gh": 2,
    "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T14:00:00+00:00",
-   "ev": [
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "ilia rubtsov"
-    },
-    {
-     "m": 31,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Egor Mosin"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "David Karaev"
-    },
-    {
-     "m": 58,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "David Kirakosyan"
-    }
-   ]
+   "status": "1H",
+   "minute": 1,
+   "time": "2026-12-04T16:00:00+00:00",
+   "ev": []
   },
   {
    "id": 1611468,
@@ -291,7 +205,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 68,
+   "minute": 78,
    "time": "2026-12-04T14:30:00+00:00",
    "ev": [
     {
@@ -321,29 +235,6 @@
    ]
   },
   {
-   "id": 1632552,
-   "league": "Rwanda - National Soccer League",
-   "home": "Gasogi United",
-   "away": "AS Kigali",
-   "hl": "https://media.api-sports.io/football/teams/7574.png",
-   "al": "https://media.api-sports.io/football/teams/5310.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T14:00:00+00:00",
-   "ev": [
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1634798,
    "league": "Kuwait - Premier League",
    "home": "Al Nasar",
@@ -353,7 +244,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-12-04T14:20:00+00:00",
    "ev": [
     {
@@ -384,7 +275,7 @@
    "gh": 2,
    "ga": 2,
    "status": "2H",
-   "minute": 83,
+   "minute": 90,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -436,10 +327,10 @@
    "away": "Oman Club",
    "hl": "https://media.api-sports.io/football/teams/2878.png",
    "al": "https://media.api-sports.io/football/teams/5334.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-04T14:20:00+00:00",
    "ev": [
     {
@@ -457,29 +348,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1642207,
-   "league": "India - Indian Super League",
-   "home": "East Bengal II",
-   "away": "Minerva Punjab",
-   "hl": "https://media.api-sports.io/football/teams/21137.png",
-   "al": "https://media.api-sports.io/football/teams/3466.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T14:00:00+00:00",
-   "ev": [
+    },
     {
-     "m": 41,
+     "m": 79,
      "x": null,
-     "s": "a",
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "R. Messi Bouli"
+     "p": null
     }
    ]
   },
@@ -493,22 +369,8 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 63,
    "time": "2026-12-04T14:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1653325,
-   "league": "Algeria - Ligue 2",
-   "home": "Azazga",
-   "away": "Teleghma",
-   "hl": "https://media.api-sports.io/football/teams/10810.png",
-   "al": "https://media.api-sports.io/football/teams/10806.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 88,
-   "time": "2026-12-04T14:00:00+00:00",
    "ev": []
   },
   {
@@ -521,7 +383,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 84,
+   "minute": 90,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -535,43 +397,6 @@
    ]
   },
   {
-   "id": 1653328,
-   "league": "Algeria - Ligue 2",
-   "home": "MO Constantine",
-   "away": "CA Batna",
-   "hl": "https://media.api-sports.io/football/teams/10713.png",
-   "al": "https://media.api-sports.io/football/teams/922.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "2H",
-   "minute": 89,
-   "time": "2026-12-04T14:00:00+00:00",
-   "ev": [
-    {
-     "m": 74,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1653329,
-   "league": "Algeria - Ligue 2",
-   "home": "MSP Batna",
-   "away": "Nrb Beni Oulbene",
-   "hl": "https://media.api-sports.io/football/teams/10712.png",
-   "al": "https://media.api-sports.io/football/teams/26608.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T14:00:00+00:00",
-   "ev": []
-  },
-  {
    "id": 1653330,
    "league": "Algeria - Ligue 2",
    "home": "JSM Skikda",
@@ -581,7 +406,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 86,
+   "minute": 90,
    "time": "2026-12-04T14:00:00+00:00",
    "ev": [
     {
@@ -591,85 +416,6 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1653774,
-   "league": "World - World Cup - U17",
-   "home": "Greece U17",
-   "away": "Senegal U17",
-   "hl": "https://media.api-sports.io/football/teams/17956.png",
-   "al": "https://media.api-sports.io/football/teams/12518.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T14:00:00+00:00",
-   "ev": [
-    {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Konstantinos Papadakis"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Sega Mbodji"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Moussa Cisse"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Konstantinos Souvlatzis"
-    },
-    {
-     "m": 47,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "Konstantinos Souvlatzis"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Red card confirmed",
-     "p": "Konstantinos Souvlatzis"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Athanasios Filippiadis"
-    },
-    {
-     "m": 83,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty cancelled",
-     "p": "Giannis Psyroukis"
     }
    ]
   },
@@ -879,6 +625,37 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Muntadher Adel Namma"
+    }
+   ]
+  },
+  {
+   "id": 1642138,
+   "league": "Oman - Professional League",
+   "home": "Sohar",
+   "away": "Al-Nahda",
+   "hl": "https://media.api-sports.io/football/teams/5336.png",
+   "al": "https://media.api-sports.io/football/teams/5327.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T15:10:00+00:00",
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Diop"
+    },
+    {
+     "m": 12,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Al Ghafri"
     }
    ]
   },
