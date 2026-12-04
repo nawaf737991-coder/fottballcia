@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T16:50:21+03:00",
- "ts": 1796392221,
+ "updated": "2026-12-04T17:00:25+03:00",
+ "ts": 1796392825,
  "matches": [
   {
    "id": 1571646,
@@ -10,13 +10,21 @@
    "hl": "https://media.api-sports.io/football/teams/857.png",
    "al": "https://media.api-sports.io/football/teams/8530.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 34,
+   "minute": 44,
    "time": "2026-12-04T13:15:00+00:00",
    "ev": [
     {
      "m": 27,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 41,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -32,12 +40,29 @@
    "away": "Pamba Jiji",
    "hl": "https://media.api-sports.io/football/teams/12194.png",
    "al": "https://media.api-sports.io/football/teams/24707.png",
-   "gh": 0,
-   "ga": 0,
+   "gh": 1,
+   "ga": 1,
    "status": "1H",
-   "minute": 34,
+   "minute": 44,
    "time": "2026-12-04T13:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 36,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1601164,
@@ -80,7 +105,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-04T13:30:00+00:00",
    "ev": []
   },
@@ -94,7 +119,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 18,
+   "minute": 28,
    "time": "2026-12-04T13:30:00+00:00",
    "ev": [
     {
@@ -108,29 +133,6 @@
    ]
   },
   {
-   "id": 1627787,
-   "league": "South-Africa - 1st Division",
-   "home": "Casric Stars",
-   "away": "Orbit College",
-   "hl": "https://media.api-sports.io/football/teams/19997.png",
-   "al": "https://media.api-sports.io/football/teams/10582.png",
-   "gh": 1,
-   "ga": 0,
-   "status": "1H",
-   "minute": 20,
-   "time": "2026-12-04T13:30:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1628067,
    "league": "Iraq - Iraqi League",
    "home": "Erbil",
@@ -138,9 +140,9 @@
    "hl": "https://media.api-sports.io/football/teams/11070.png",
    "al": "https://media.api-sports.io/football/teams/8010.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "1H",
-   "minute": 33,
+   "minute": 43,
    "time": "2026-12-04T13:15:00+00:00",
    "ev": [
     {
@@ -150,180 +152,44 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Hasan Abdulkareem"
+    },
+    {
+     "m": 37,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Hiran Ahmed"
     }
    ]
   },
   {
-   "id": 1649607,
-   "league": "Iran - Persian Gulf Pro League",
-   "home": "Aluminium Arak",
-   "away": "Paykan",
-   "hl": "https://media.api-sports.io/football/teams/2703.png",
-   "al": "https://media.api-sports.io/football/teams/2741.png",
+   "id": 1653328,
+   "league": "Algeria - Ligue 2",
+   "home": "MO Constantine",
+   "away": "CA Batna",
+   "hl": "https://media.api-sports.io/football/teams/10713.png",
+   "al": "https://media.api-sports.io/football/teams/922.png",
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 45,
-   "time": "2026-12-04T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Mousavi"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "H. Ahmadi"
-    }
-   ]
+   "minute": 1,
+   "time": "2026-12-04T14:00:00+00:00",
+   "ev": []
   },
   {
-   "id": 1650309,
-   "league": "Qatar - Stars League",
-   "home": "Al Shahaniya",
-   "away": "Al-Gharafa",
-   "hl": "https://media.api-sports.io/football/teams/2893.png",
-   "al": "https://media.api-sports.io/football/teams/2903.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "1H",
-   "minute": 45,
-   "time": "2026-12-04T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 3,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yacine Brahimi"
-    },
-    {
-     "m": 20,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ibrahima Diallo"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Francesco Antonucci"
-    },
-    {
-     "m": 45,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Saifeldeen Fadlalla"
-    }
-   ]
-  },
-  {
-   "id": 1653773,
-   "league": "World - World Cup - U17",
-   "home": "Mali U17",
-   "away": "Venezuela U17",
-   "hl": "https://media.api-sports.io/football/teams/21298.png",
-   "al": "https://media.api-sports.io/football/teams/21213.png",
-   "gh": 2,
+   "id": 1653329,
+   "league": "Algeria - Ligue 2",
+   "home": "MSP Batna",
+   "away": "Nrb Beni Oulbene",
+   "hl": "https://media.api-sports.io/football/teams/10712.png",
+   "al": "https://media.api-sports.io/football/teams/26608.png",
+   "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 45,
-   "time": "2026-12-04T13:00:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty cancelled",
-     "p": "Ismall Kamissoko"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Ismall Kamissoko"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yaya Niang"
-    }
-   ]
-  },
-  {
-   "id": 1559365,
-   "league": "Montenegro - Second League",
-   "home": "Kom",
-   "away": "Grbalj",
-   "hl": "https://media.api-sports.io/football/teams/3749.png",
-   "al": "https://media.api-sports.io/football/teams/3737.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 22,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "K. Hosono"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "N. Obradovic"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "N. Obradovic"
-    },
-    {
-     "m": 51,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 68,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Missed Penalty",
-     "p": null
-    }
-   ]
+   "minute": 1,
+   "time": "2026-12-04T14:00:00+00:00",
+   "ev": []
   },
   {
    "id": 1594926,
@@ -335,9 +201,48 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-04T12:30:00+00:00",
    "ev": []
+  },
+  {
+   "id": 1594927,
+   "league": "Egypt - Second League",
+   "home": "El Dakhleya",
+   "away": "Tanta SC",
+   "hl": "https://media.api-sports.io/football/teams/1032.png",
+   "al": "https://media.api-sports.io/football/teams/1045.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-12-04T12:30:00+00:00",
+   "ev": [
+    {
+     "m": 10,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 16,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 26,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1594928,
@@ -349,7 +254,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-04T12:30:00+00:00",
    "ev": [
     {
@@ -372,7 +277,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-04T12:30:00+00:00",
    "ev": [
     {
@@ -395,7 +300,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 63,
    "time": "2026-12-04T12:30:00+00:00",
    "ev": [
     {
@@ -415,10 +320,10 @@
    "away": "Mega Sport",
    "hl": "https://media.api-sports.io/football/teams/25468.png",
    "al": "https://media.api-sports.io/football/teams/28011.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 47,
+   "minute": 57,
    "time": "2026-12-04T12:30:00+00:00",
    "ev": [
     {
@@ -428,178 +333,13 @@
      "t": "Goal",
      "d": "Missed Penalty",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1595315,
-   "league": "Croatia - Second NL",
-   "home": "Uskok Klis",
-   "away": "Križevci",
-   "hl": "https://media.api-sports.io/football/teams/8589.png",
-   "al": "https://media.api-sports.io/football/teams/5711.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T12:00:00+00:00",
-   "ev": [
+    },
     {
-     "m": 53,
+     "m": 56,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "D. Babic"
-    },
-    {
-     "m": 64,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Z. Koscevic"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Zeljkovic"
-    },
-    {
-     "m": 76,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "I. Matyazh"
-    }
-   ]
-  },
-  {
-   "id": 1598092,
-   "league": "Thailand - Thai League 1",
-   "home": "Rayong FC",
-   "away": "Sukhothai FC",
-   "hl": "https://media.api-sports.io/football/teams/2797.png",
-   "al": "https://media.api-sports.io/football/teams/2783.png",
-   "gh": 5,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 12,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "João Felipe Proscinski Giaccomoni"
-    },
-    {
-     "m": 29,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Patipanchai Phothep"
-    },
-    {
-     "m": 30,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "João Felipe Proscinski Giaccomoni"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Rhuan da Silveira Castro"
-    },
-    {
-     "m": 44,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Murilo de Souza Felisberto"
-    },
-    {
-     "m": 45,
-     "x": 4,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Matee Sarakum"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Matee Sarakum"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jefferson Mateus de Assis Estácio"
-    },
-    {
-     "m": 80,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Renan Gorne"
-    },
-    {
-     "m": 85,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "João Felipe Proscinski Giaccomoni"
-    }
-   ]
-  },
-  {
-   "id": 1602763,
-   "league": "Thailand - Thai League 2",
-   "home": "Nakhon Pathom",
-   "away": "Songkhla",
-   "hl": "https://media.api-sports.io/football/teams/6578.png",
-   "al": "https://media.api-sports.io/football/teams/6604.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "N. Raksachum"
-    },
-    {
-     "m": 73,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Red Card",
      "p": null
     }
    ]
@@ -614,7 +354,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T12:40:00+00:00",
    "ev": [
     {
@@ -668,148 +408,6 @@
    ]
   },
   {
-   "id": 1622855,
-   "league": "Indonesia - Liga 1",
-   "home": "Dewa United",
-   "away": "Persepam Madura Utd",
-   "hl": "https://media.api-sports.io/football/teams/17902.png",
-   "al": "https://media.api-sports.io/football/teams/2444.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "P. Monteiro"
-    },
-    {
-     "m": 48,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Freitas Gali"
-    },
-    {
-     "m": 57,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "T. Marukawa"
-    },
-    {
-     "m": 71,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Deni Junior"
-    },
-    {
-     "m": 78,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "E. Febriansyah"
-    },
-    {
-     "m": 87,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "A. Ballah"
-    },
-    {
-     "m": 88,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Jaja"
-    },
-    {
-     "m": 90,
-     "x": 2,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1622856,
-   "league": "Indonesia - Liga 1",
-   "home": "Bhayangkara FC",
-   "away": "Persija",
-   "hl": "https://media.api-sports.io/football/teams/2443.png",
-   "al": "https://media.api-sports.io/football/teams/10134.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T12:00:00+00:00",
-   "ev": [
-    {
-     "m": 50,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Ferarri"
-    },
-    {
-     "m": 51,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "R. Kurnia"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "D. Kolinger"
-    },
-    {
-     "m": 81,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "M. Fahri"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "P. Arhan"
-    },
-    {
-     "m": 90,
-     "x": 2,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1641368,
    "league": "Ethiopia - Premier League",
    "home": "Mebrat Hayl",
@@ -819,7 +417,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-12-04T12:30:00+00:00",
    "ev": [
     {
@@ -842,7 +440,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 74,
+   "minute": 84,
    "time": "2026-12-04T12:15:00+00:00",
    "ev": [
     {
@@ -865,7 +463,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 49,
+   "minute": 59,
    "time": "2026-12-04T12:40:00+00:00",
    "ev": [
     {
@@ -879,6 +477,115 @@
    ]
   },
   {
+   "id": 1643071,
+   "league": "United-Arab-Emirates - Pro League",
+   "home": "Ajman",
+   "away": "Dubai United",
+   "hl": "https://media.api-sports.io/football/teams/2879.png",
+   "al": "https://media.api-sports.io/football/teams/22321.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 54,
+   "time": "2026-12-04T12:45:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Kouame Autonne"
+    },
+    {
+     "m": 21,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Victor Henrique Cardoso Santos"
+    }
+   ]
+  },
+  {
+   "id": 1643138,
+   "league": "United-Arab-Emirates - Pro League U23",
+   "home": "Al Ain U23",
+   "away": "Al Jazira U23",
+   "hl": "https://media.api-sports.io/football/teams/27485.png",
+   "al": "https://media.api-sports.io/football/teams/27488.png",
+   "gh": 1,
+   "ga": 2,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-04T12:45:00+00:00",
+   "ev": [
+    {
+     "m": 18,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Niang"
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Ndiaye"
+    },
+    {
+     "m": 38,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "M. Atiq"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Cruz"
+    }
+   ]
+  },
+  {
+   "id": 1643139,
+   "league": "United-Arab-Emirates - Pro League U23",
+   "home": "Al Wasl U23",
+   "away": "Al Wahda U23",
+   "hl": "https://media.api-sports.io/football/teams/27492.png",
+   "al": "https://media.api-sports.io/football/teams/27491.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "2H",
+   "minute": 55,
+   "time": "2026-12-04T12:45:00+00:00",
+   "ev": [
+    {
+     "m": 14,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Amen"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "S. Matos"
+    }
+   ]
+  },
+  {
    "id": 1644298,
    "league": "United-Arab-Emirates - Division 1",
    "home": "Al Hamriyah",
@@ -888,7 +595,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T12:40:00+00:00",
    "ev": [
     {
@@ -900,12 +607,12 @@
      "p": "S. Baffo"
     },
     {
-     "m": 50,
+     "m": 49,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "A. Conde"
     }
    ]
   },
@@ -916,10 +623,10 @@
    "away": "Ittifaq",
    "hl": "https://media.api-sports.io/football/teams/9140.png",
    "al": "https://media.api-sports.io/football/teams/26612.png",
-   "gh": 2,
+   "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-04T12:40:00+00:00",
    "ev": [
     {
@@ -945,6 +652,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "S. Al Hosani"
+    },
+    {
+     "m": 54,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "M. Lukowicz"
     }
    ]
   },
@@ -958,7 +673,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-04T12:40:00+00:00",
    "ev": [
     {
@@ -979,15 +694,23 @@
    "hl": "https://media.api-sports.io/football/teams/9113.png",
    "al": "https://media.api-sports.io/football/teams/8040.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 89,
+   "minute": 90,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
      "m": 40,
      "x": null,
      "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 90,
+     "x": 1,
+     "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -1004,7 +727,7 @@
    "gh": 3,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
@@ -1051,7 +774,7 @@
    "gh": 3,
    "ga": 0,
    "status": "2H",
-   "minute": 56,
+   "minute": 66,
    "time": "2026-12-04T12:30:00+00:00",
    "ev": [
     {
@@ -1093,6 +816,45 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "A. A. Arabi"
+    }
+   ]
+  },
+  {
+   "id": 1649606,
+   "league": "Iran - Persian Gulf Pro League",
+   "home": "Persepolis FC",
+   "away": "Sepahan FC",
+   "hl": "https://media.api-sports.io/football/teams/2742.png",
+   "al": "https://media.api-sports.io/football/teams/2744.png",
+   "gh": 1,
+   "ga": 0,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-04T12:45:00+00:00",
+   "ev": [
+    {
+     "m": 15,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "P. Shahrabadi"
+    },
+    {
+     "m": 33,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "P. Pourali"
+    },
+    {
+     "m": 45,
+     "x": 2,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "E. Majid"
     }
    ]
   },
@@ -1201,45 +963,6 @@
    ]
   },
   {
-   "id": 1594927,
-   "league": "Egypt - Second League",
-   "home": "El Dakhleya",
-   "away": "Tanta SC",
-   "hl": "https://media.api-sports.io/football/teams/1032.png",
-   "al": "https://media.api-sports.io/football/teams/1045.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-04T12:30:00+00:00",
-   "ev": [
-    {
-     "m": 10,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    },
-    {
-     "m": 26,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1603092,
    "league": "Saudi-Arabia - Pro League",
    "home": "Al Khaleej Saihat",
@@ -1316,115 +1039,6 @@
    "ev": []
   },
   {
-   "id": 1643071,
-   "league": "United-Arab-Emirates - Pro League",
-   "home": "Ajman",
-   "away": "Dubai United",
-   "hl": "https://media.api-sports.io/football/teams/2879.png",
-   "al": "https://media.api-sports.io/football/teams/22321.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-04T12:45:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Kouame Autonne"
-    },
-    {
-     "m": 21,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Victor Henrique Cardoso Santos"
-    }
-   ]
-  },
-  {
-   "id": 1643138,
-   "league": "United-Arab-Emirates - Pro League U23",
-   "home": "Al Ain U23",
-   "away": "Al Jazira U23",
-   "hl": "https://media.api-sports.io/football/teams/27485.png",
-   "al": "https://media.api-sports.io/football/teams/27488.png",
-   "gh": 1,
-   "ga": 2,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-04T12:45:00+00:00",
-   "ev": [
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Niang"
-    },
-    {
-     "m": 28,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "M. Ndiaye"
-    },
-    {
-     "m": 38,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Red Card",
-     "p": "M. Atiq"
-    },
-    {
-     "m": 41,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "J. Cruz"
-    }
-   ]
-  },
-  {
-   "id": 1643139,
-   "league": "United-Arab-Emirates - Pro League U23",
-   "home": "Al Wasl U23",
-   "away": "Al Wahda U23",
-   "hl": "https://media.api-sports.io/football/teams/27492.png",
-   "al": "https://media.api-sports.io/football/teams/27491.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-04T12:45:00+00:00",
-   "ev": [
-    {
-     "m": 14,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Amen"
-    },
-    {
-     "m": 35,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "S. Matos"
-    }
-   ]
-  },
-  {
    "id": 1649605,
    "league": "Iran - Persian Gulf Pro League",
    "home": "Mes Shahr-e Babak",
@@ -1464,41 +1078,33 @@
    ]
   },
   {
-   "id": 1649606,
+   "id": 1649607,
    "league": "Iran - Persian Gulf Pro League",
-   "home": "Persepolis FC",
-   "away": "Sepahan FC",
-   "hl": "https://media.api-sports.io/football/teams/2742.png",
-   "al": "https://media.api-sports.io/football/teams/2744.png",
-   "gh": 1,
+   "home": "Aluminium Arak",
+   "away": "Paykan",
+   "hl": "https://media.api-sports.io/football/teams/2703.png",
+   "al": "https://media.api-sports.io/football/teams/2741.png",
+   "gh": 0,
    "ga": 0,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-04T12:45:00+00:00",
+   "time": "2026-12-04T13:00:00+00:00",
    "ev": [
     {
-     "m": 15,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "P. Shahrabadi"
-    },
-    {
-     "m": 33,
+     "m": 22,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "P. Pourali"
+     "p": "M. Mousavi"
     },
     {
-     "m": 45,
-     "x": 2,
-     "s": "h",
+     "m": 42,
+     "x": null,
+     "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "H. Ahmadi"
     }
    ]
   },
@@ -1522,6 +1128,92 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    }
+   ]
+  },
+  {
+   "id": 1650309,
+   "league": "Qatar - Stars League",
+   "home": "Al Shahaniya",
+   "away": "Al-Gharafa",
+   "hl": "https://media.api-sports.io/football/teams/2893.png",
+   "al": "https://media.api-sports.io/football/teams/2903.png",
+   "gh": 1,
+   "ga": 1,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T13:00:00+00:00",
+   "ev": [
+    {
+     "m": 3,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Yacine Brahimi"
+    },
+    {
+     "m": 20,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ibrahima Diallo"
+    },
+    {
+     "m": 35,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Francesco Antonucci"
+    },
+    {
+     "m": 45,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Saifeldeen Fadlalla"
+    }
+   ]
+  },
+  {
+   "id": 1653773,
+   "league": "World - World Cup - U17",
+   "home": "Mali U17",
+   "away": "Venezuela U17",
+   "hl": "https://media.api-sports.io/football/teams/21298.png",
+   "al": "https://media.api-sports.io/football/teams/21213.png",
+   "gh": 2,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-04T13:00:00+00:00",
+   "ev": [
+    {
+     "m": 12,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Penalty cancelled",
+     "p": "Ismall Kamissoko"
+    },
+    {
+     "m": 30,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Ismall Kamissoko"
+    },
+    {
+     "m": 42,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Yaya Niang"
     }
    ]
   }
