@@ -1,57 +1,64 @@
 {
   "schema_version": 1,
   "date_riyadh": "2026-12-04",
-  "limitation": "RSS-only scan; zero fresh candidates does not prove absence of important news.",
+  "limitation": "Configured RSS and bounded official SPL supplement only; zero fresh candidates does not prove absence of important news.",
   "fresh_definition": "Eligible normalized URLs not consumed by existing state in this scan; pubDate is recorded, not a new admission gate.",
   "feeds": {
     "https://feeds.bbci.co.uk/sport/football/rss.xml": {
-      "checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
       "status": "ok",
       "items": 80,
-      "requests_today": 1,
+      "requests_today": 2,
       "http_status": 200
     },
     "https://www.skysports.com/rss/12040": {
-      "checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
       "status": "ok",
       "items": 20,
-      "requests_today": 1,
+      "requests_today": 2,
       "http_status": 200
     },
     "https://www.theguardian.com/football/championsleague/rss": {
-      "checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
       "status": "ok",
       "items": 20,
-      "requests_today": 1,
+      "requests_today": 2,
       "http_status": 200
     },
     "https://www.skysports.com/rss/11095": {
-      "checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
       "status": "ok",
       "items": 20,
-      "requests_today": 1,
+      "requests_today": 2,
       "http_status": 200
     },
     "https://www.theguardian.com/football/rss": {
-      "checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
       "status": "ok",
       "items": 58,
-      "requests_today": 1,
+      "requests_today": 2,
       "http_status": 200
     },
     "https://feeds.bbci.co.uk/sport/football/european/rss.xml": {
-      "checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
       "status": "ok",
       "items": 26,
-      "requests_today": 1,
+      "requests_today": 2,
       "http_status": 200
     },
     "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": {
-      "checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
       "status": "ok",
       "items": 49,
-      "requests_today": 1,
+      "requests_today": 2,
       "http_status": 200
+    },
+    "https://www.spl.com.sa/en/news": {
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
+      "status": "ok",
+      "items": 3,
+      "requests_today": 1,
+      "error": "[{\"url\": \"https://www.spl.com.sa/en/news/back-at-al-hilal-can-darwin-nunez-break-drought-to-lift-cloud-from-diriyah-club\", \"error\": \"stale_publication\", \"http_status\": null}]"
     }
   },
   "candidates": {
@@ -65,13 +72,13 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 15:14:51 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -87,13 +94,13 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 16:00:12 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -109,13 +116,13 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 22:13:20 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -131,13 +138,13 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 22:34:40 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -153,13 +160,13 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:59:19 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -176,13 +183,13 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:59:13 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -198,13 +205,13 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 00:26:35 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -221,13 +228,13 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:38:25 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -243,13 +250,13 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 22:46:44 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -268,15 +275,16 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 21:46:13 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "confirmed_draft",
+      "reason": "confirmed_draft",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
-      }
+      },
+      "post_id": "9175267781789737303"
     },
     "5fe9b53f56330d542e2baf6e81f6160a": {
       "url": "https://www.bbc.co.uk/sport/football/articles/cwq6ev29m383o?at_medium=RSS&at_campaign=rss",
@@ -289,7 +297,7 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 11:08:51 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
@@ -311,13 +319,13 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:21:59 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -333,13 +341,13 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:46:46 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -356,12 +364,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 00:07:20 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
       }
@@ -378,12 +386,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 00:14:42 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
       }
@@ -399,13 +407,13 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:05:43 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
@@ -421,14 +429,14 @@
       "important": false,
       "published_at": "Tue, 01 Dec 2026 19:34:05 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url"
       }
     },
     "5b08d7e49138e595433610e29aba156f": {
@@ -441,7 +449,7 @@
       "important": false,
       "published_at": "Wed, 25 Nov 2026 09:38:16 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml",
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
@@ -449,7 +457,7 @@
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible",
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url",
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
@@ -463,7 +471,7 @@
       "important": false,
       "published_at": "Tue, 24 Nov 2026 14:20:43 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
@@ -483,14 +491,14 @@
       "important": true,
       "published_at": "Wed, 30 Sep 2026 06:07:28 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url"
       }
     },
     "b943fb998bd2db75e42d89b438f79f1c": {
@@ -503,14 +511,14 @@
       "important": false,
       "published_at": "Sat, 05 Sep 2026 19:08:30 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/rss.xml": "seen_or_duplicate_url"
       }
     },
     "493dafa03ed7b33efb7478fe8ade4f55": {
@@ -523,14 +531,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 14:49:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/12040"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/12040": "short_description"
+        "https://www.skysports.com/rss/12040": "seen_or_duplicate_url"
       }
     },
     "35546161d77de093f02576e32074ff7d": {
@@ -543,14 +551,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 14:05:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/12040"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/12040": "short_description"
+        "https://www.skysports.com/rss/12040": "seen_or_duplicate_url"
       }
     },
     "9b98859be44a945b4148ac9517370ebc": {
@@ -563,14 +571,14 @@
       "important": false,
       "published_at": "Thu, 26 Nov 2026 15:00:39 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "0cb1c88a10de9b157e1964b378a95d06": {
@@ -583,14 +591,14 @@
       "important": false,
       "published_at": "Thu, 26 Nov 2026 12:11:18 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "50b8fca4dd4ffcce7d51f89c98c3fa7a": {
@@ -603,14 +611,14 @@
       "important": false,
       "published_at": "Thu, 26 Nov 2026 10:19:07 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "661625b0896909b306c2b6484726b821": {
@@ -624,14 +632,14 @@
       "important": true,
       "published_at": "Thu, 26 Nov 2026 09:00:56 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "70769c5604bf27c55027ac8c0264071b": {
@@ -646,14 +654,14 @@
       "important": true,
       "published_at": "Wed, 25 Nov 2026 22:38:19 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "2d24e278b5aeef9d8c7189fb42d55455": {
@@ -670,7 +678,7 @@
       "important": false,
       "published_at": "Wed, 25 Nov 2026 22:26:21 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
@@ -690,7 +698,7 @@
       "important": false,
       "published_at": "Wed, 25 Nov 2026 22:11:36 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
@@ -710,14 +718,14 @@
       "important": false,
       "published_at": "Wed, 25 Nov 2026 22:05:49 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "01e3e8cc7fa2fbfde9b53d5533680536": {
@@ -731,14 +739,14 @@
       "important": false,
       "published_at": "Wed, 25 Nov 2026 22:04:10 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "0cae1accd36f4bcd152ff4e18dac7b7b": {
@@ -751,14 +759,14 @@
       "important": true,
       "published_at": "Wed, 25 Nov 2026 12:59:29 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "2c82b5a253e712470bc4f71fceae60c3": {
@@ -772,7 +780,7 @@
       "important": false,
       "published_at": "Tue, 24 Nov 2026 22:27:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
@@ -794,7 +802,7 @@
       "important": false,
       "published_at": "Tue, 24 Nov 2026 22:26:31 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
@@ -815,14 +823,14 @@
       "important": true,
       "published_at": "Tue, 24 Nov 2026 22:01:51 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "15aaedeb5517dcda60db604dc57c71fd": {
@@ -838,14 +846,14 @@
       "important": true,
       "published_at": "Tue, 24 Nov 2026 22:01:50 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "63517d12126c758a8d3616f28b0d14e6": {
@@ -859,14 +867,14 @@
       "important": false,
       "published_at": "Tue, 24 Nov 2026 19:02:09 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "b678e7c27d71e0316c7db026cfdff302": {
@@ -879,14 +887,14 @@
       "important": true,
       "published_at": "Tue, 24 Nov 2026 13:00:47 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "6037243a80dc6c6d0f53597fc8adbedd": {
@@ -900,7 +908,7 @@
       "important": false,
       "published_at": "Tue, 24 Nov 2026 08:00:11 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
@@ -921,14 +929,14 @@
       "important": false,
       "published_at": "Tue, 24 Nov 2026 08:00:10 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/championsleague/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/championsleague/rss": "eligible"
+        "https://www.theguardian.com/football/championsleague/rss": "seen_or_duplicate_url"
       }
     },
     "2b1303a53422f36d95716987c3dc9662": {
@@ -941,14 +949,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 08:00:00 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "eligible"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "44568634e853a1d645c4f93899512f04": {
@@ -961,12 +969,12 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 11:00:00 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://www.skysports.com/rss/11095": "eligible"
       }
@@ -981,14 +989,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 16:00:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "short_description"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "b3bed6fcaa765207ba3836120478339f": {
@@ -1001,14 +1009,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 10:00:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "short_description"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "1183a5caa0a6cbe4442943ca1101fe65": {
@@ -1021,14 +1029,14 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 18:00:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "short_description"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "36b9b1e7f189a1e70126675162cfe565": {
@@ -1041,14 +1049,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 14:05:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "short_description"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "846fe61a0ea9c304fe0555cdb6b8404a": {
@@ -1061,14 +1069,14 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 10:30:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "short_description"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "459c338f732643df8484dc35400d7f20": {
@@ -1082,14 +1090,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 17:00:00 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "eligible"
+        "https://www.skysports.com/rss/11095": "duplicate_story"
       }
     },
     "2393d54a1e06590400db8b6447358400": {
@@ -1102,14 +1110,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 15:00:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "short_description"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "8a3b83c5f4935f92e21ff3cad52452e0": {
@@ -1122,14 +1130,14 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 14:25:00 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "eligible"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "d1120f47c369c793a05f0a42731ec587": {
@@ -1142,14 +1150,14 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 12:00:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "short_description",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "short_description"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "7623a14ca201b9f17dd3e4b4923f7c59": {
@@ -1162,14 +1170,14 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:20:00 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.skysports.com/rss/11095"
       ],
       "outcome": "excluded",
-      "reason": "duplicate_story",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.skysports.com/rss/11095": "duplicate_story"
+        "https://www.skysports.com/rss/11095": "seen_or_duplicate_url"
       }
     },
     "8c485c9673f7db73c11b024788ce3a71": {
@@ -1180,9 +1188,9 @@
       },
       "score": 0,
       "important": false,
-      "published_at": "Fri, 04 Dec 2026 17:04:45 GMT",
+      "published_at": "Fri, 04 Dec 2026 17:25:17 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1202,7 +1210,7 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 16:08:34 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1223,14 +1231,14 @@
       "important": true,
       "published_at": "Fri, 04 Dec 2026 15:59:03 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "b556bf9697228686868a6839f768a499": {
@@ -1243,12 +1251,12 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 14:41:40 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://www.theguardian.com/football/rss": "eligible"
       }
@@ -1263,12 +1271,12 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 15:32:24 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://www.theguardian.com/football/rss": "eligible"
       }
@@ -1284,12 +1292,12 @@
       "important": false,
       "published_at": "Fri, 04 Dec 2026 00:01:29 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://www.theguardian.com/football/rss": "eligible"
       }
@@ -1304,14 +1312,14 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 22:00:21 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "excluded",
-      "reason": "duplicate_story",
+      "reason": "seen_or_duplicate_url",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "duplicate_story"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "b63f895999dfd298a65a39d3d01c1eda": {
@@ -1326,12 +1334,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 17:00:20 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://www.theguardian.com/football/rss": "eligible"
       }
@@ -1348,14 +1356,14 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:20:14 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "06abca9f7031a920c3d4c8385a22f8ea": {
@@ -1368,12 +1376,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 21:53:30 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://www.theguardian.com/football/rss": "eligible"
       }
@@ -1388,12 +1396,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 13:45:27 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://www.theguardian.com/football/rss": "eligible"
       }
@@ -1414,14 +1422,14 @@
       "important": true,
       "published_at": "Wed, 02 Sep 2026 08:30:27 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "dafeae2641cba9234dbf899db5c9a904": {
@@ -1434,14 +1442,14 @@
       "important": false,
       "published_at": "Mon, 30 Nov 2026 12:56:48 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "b928bea5f5b1ed33fdb23c04a99b298c": {
@@ -1459,14 +1467,14 @@
       "important": true,
       "published_at": "Sun, 29 Nov 2026 23:09:40 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "0e46dda6c3ad8d98a0616cc64bac2979": {
@@ -1480,7 +1488,7 @@
       "important": false,
       "published_at": "Mon, 30 Nov 2026 21:00:40 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1500,14 +1508,14 @@
       "important": false,
       "published_at": "Sat, 28 Nov 2026 18:44:38 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "2d0436201fb079feaf5329cadcfd0f4c": {
@@ -1520,7 +1528,7 @@
       "important": false,
       "published_at": "Sat, 28 Nov 2026 08:00:33 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1541,7 +1549,7 @@
       "important": false,
       "published_at": "Tue, 01 Dec 2026 10:48:40 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1561,14 +1569,14 @@
       "important": false,
       "published_at": "Thu, 26 Nov 2026 20:00:44 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "ba88669e676d33f5bcbe709c49f9754f": {
@@ -1582,7 +1590,7 @@
       "important": true,
       "published_at": "Mon, 30 Nov 2026 15:30:07 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1605,14 +1613,14 @@
       "important": false,
       "published_at": "Mon, 30 Nov 2026 08:00:33 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "4ad82edc895e85f8bfc424d6f1a4a931": {
@@ -1625,7 +1633,7 @@
       "important": false,
       "published_at": "Tue, 01 Dec 2026 13:14:30 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1645,14 +1653,14 @@
       "important": false,
       "published_at": "Sat, 20 Dec 2025 08:00:25 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://www.theguardian.com/football/rss": "eligible"
+        "https://www.theguardian.com/football/rss": "seen_or_duplicate_url"
       }
     },
     "57c64f663c39eb15869ffa50adce95f5": {
@@ -1665,7 +1673,7 @@
       "important": false,
       "published_at": "Fri, 05 Dec 2025 08:00:42 GMT",
       "eligible": false,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://www.theguardian.com/football/rss"
       ],
@@ -1685,14 +1693,14 @@
       "important": true,
       "published_at": "Thu, 03 Dec 2026 14:27:23 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "1ddbda8fbbda0fb4a5746175ef464638": {
@@ -1705,14 +1713,14 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:27:57 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "8a93df05407c74b375e5bda99116173b": {
@@ -1725,14 +1733,14 @@
       "important": true,
       "published_at": "Tue, 01 Dec 2026 17:21:50 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "53f35db5c53feb0f6e8fe09b95f64fbe": {
@@ -1745,14 +1753,14 @@
       "important": false,
       "published_at": "Sun, 29 Nov 2026 17:58:44 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "b652c7bd63f881ba959fb318a47f5571": {
@@ -1765,14 +1773,14 @@
       "important": false,
       "published_at": "Fri, 27 Nov 2026 15:03:12 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "d78864b8425a7507be4de15a63fbd697": {
@@ -1785,14 +1793,14 @@
       "important": false,
       "published_at": "Wed, 25 Nov 2026 07:22:27 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "c46c823ba2008a6fabfbdcb347bd6468": {
@@ -1805,14 +1813,14 @@
       "important": false,
       "published_at": "Tue, 24 Nov 2026 19:58:58 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "d73542c18605090c7921b48ab82a09ea": {
@@ -1826,14 +1834,14 @@
       "important": false,
       "published_at": "Sat, 31 Oct 2026 11:18:53 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "8ff8454b4f8ca9b07b99cf6a9915bc27": {
@@ -1847,14 +1855,14 @@
       "important": false,
       "published_at": "Sat, 31 Oct 2026 06:44:38 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "7ffeedb5ad5bab8fba2c1936ae51814b": {
@@ -1867,14 +1875,14 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 00:07:32 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "310da94898ed359ef49995120523cb47": {
@@ -1887,14 +1895,14 @@
       "important": false,
       "published_at": "Sun, 22 Nov 2026 15:50:05 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "d04704c6d95781ba3e7ea87a86fe1b07": {
@@ -1907,14 +1915,14 @@
       "important": false,
       "published_at": "Fri, 23 Oct 2026 14:18:41 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "ad5395110a6365c901658fd5d76117c8": {
@@ -1927,14 +1935,14 @@
       "important": false,
       "published_at": "Thu, 26 Nov 2026 00:24:48 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "8e973e786c8ec23529b31209b2b0fa4f": {
@@ -1947,14 +1955,14 @@
       "important": false,
       "published_at": "Thu, 26 Nov 2026 00:22:28 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "5896a92fa4ee512bcbf0940392a75db3": {
@@ -1967,14 +1975,14 @@
       "important": false,
       "published_at": "Wed, 25 Nov 2026 23:25:30 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "ef28d9da4a67db86db7dc8642488bf37": {
@@ -1987,14 +1995,14 @@
       "important": false,
       "published_at": "Wed, 16 Sep 2026 08:13:42 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/european/rss.xml": "seen_or_duplicate_url"
       }
     },
     "0101eea859b3b53a809f825528d97abb": {
@@ -2007,12 +2015,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 00:16:50 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2027,12 +2035,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:13:46 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2048,12 +2056,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:43:32 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2068,12 +2076,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:31:21 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2088,12 +2096,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:38:37 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2108,12 +2116,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:31:31 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2128,12 +2136,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 22:31:27 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2149,14 +2157,14 @@
       "important": true,
       "published_at": "Sun, 29 Nov 2026 20:00:10 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
       }
     },
     "42ee566528c196e6f8fdc5322247aca5": {
@@ -2169,14 +2177,14 @@
       "important": false,
       "published_at": "Sun, 29 Nov 2026 20:00:07 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
       }
     },
     "6f9cafc33758b3bfc04c4aaaf0cb5c14": {
@@ -2189,14 +2197,14 @@
       "important": false,
       "published_at": "Sun, 29 Nov 2026 20:00:29 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
       }
     },
     "b3f5c99e82774e6b9755d244739d98b1": {
@@ -2209,14 +2217,14 @@
       "important": false,
       "published_at": "Sun, 29 Nov 2026 19:59:57 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
       }
     },
     "91ce03261169d5f03232f5dd95a48471": {
@@ -2229,14 +2237,14 @@
       "important": false,
       "published_at": "Sat, 28 Nov 2026 20:00:15 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
       }
     },
     "e9762447e422c25d11c49e281e2d997f": {
@@ -2249,14 +2257,14 @@
       "important": false,
       "published_at": "Fri, 27 Nov 2026 22:30:22 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
       "outcome": "pending_existing_gates",
       "reason": "eligible",
       "feed_observations": {
-        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+        "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "seen_or_duplicate_url"
       }
     },
     "f83c42ea3ecd01690863c6fc7fd5975e": {
@@ -2269,12 +2277,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 00:36:57 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2289,12 +2297,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:58:36 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2309,12 +2317,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 10:38:12 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2329,12 +2337,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 22:42:04 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2349,12 +2357,12 @@
       "important": false,
       "published_at": "Thu, 03 Dec 2026 23:05:25 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2369,12 +2377,12 @@
       "important": true,
       "published_at": "Wed, 02 Dec 2026 23:09:46 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "short_full_source",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2389,12 +2397,12 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:29:57 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
       }
@@ -2410,27 +2418,122 @@
       "important": false,
       "published_at": "Wed, 02 Dec 2026 23:40:40 GMT",
       "eligible": true,
-      "last_checked_at": "2026-12-04T20:25:36.744935+03:00",
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
       "feeds": [
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
       ],
-      "outcome": "pending_existing_gates",
-      "reason": "eligible",
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
       "feed_observations": {
         "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml": "eligible"
+      }
+    },
+    "6a77c5481c05214b5c24686b2d3f4f97": {
+      "url": "https://www.skysports.com/football/news/12040/13620012/tottenham-vs-arsenal-roberto-de-zerbi-aiming-to-earn-spurs-first-win-over-north-london-rivals-in-four-years",
+      "title": "De Zerbi: I was at Spurs' last win over Arsenal - and I want to repeat it",
+      "clubs": {
+        "Arsenal": "England",
+        "Tottenham": "England"
+      },
+      "score": 3,
+      "important": false,
+      "published_at": "Fri, 04 Dec 2026 17:00:00 GMT",
+      "eligible": true,
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
+      "feeds": [
+        "https://www.skysports.com/rss/12040"
+      ],
+      "outcome": "held",
+      "reason": "existing_run_or_attempt_cap",
+      "feed_observations": {
+        "https://www.skysports.com/rss/12040": "eligible"
+      }
+    },
+    "af3305d10d3dfa780ca74916e8e38b81": {
+      "url": "https://www.spl.com.sa/en/news/ronaldo-nacho-felix-quinones-which-battles-decide-al-nassr-title-clash-with-al-qadsiah",
+      "title": "Ronaldo, Nacho, Felix, Quinones: Which battles decide Al Nassr title clash with Al Qadsiah?",
+      "clubs": {
+        "Al-Hilal Saudi FC": "Saudi Arabia",
+        "Al-Nassr": "Saudi Arabia",
+        "Al-Qadisiyah FC": "Saudi Arabia",
+        "Real Madrid": "Spain",
+        "Manchester City": "England"
+      },
+      "score": 8,
+      "important": true,
+      "published_at": "2026-12-04T11:00:12.489Z",
+      "eligible": true,
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
+      "feeds": [
+        "https://www.spl.com.sa/en/news"
+      ],
+      "outcome": "held",
+      "reason": "fixture_news_gate",
+      "feed_observations": {
+        "https://www.spl.com.sa/en/news": "eligible"
+      }
+    },
+    "b5fc9c42b36c42bc9139d653bcefff38": {
+      "url": "https://www.spl.com.sa/en/news/history-maker-hamdallah-draws-level-with-al-somah-as-rsl-s-all-time-top-scorer",
+      "title": "History-maker Hamdallah draws level with Al Somah as RSL all-time top scorer",
+      "clubs": {
+        "Al-Nassr": "Saudi Arabia",
+        "Al-Ittihad FC": "Saudi Arabia",
+        "Al-Ahli Jeddah": "Saudi Arabia"
+      },
+      "score": 5,
+      "important": true,
+      "published_at": "2026-12-04T07:00:09.905Z",
+      "eligible": true,
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
+      "feeds": [
+        "https://www.spl.com.sa/en/news"
+      ],
+      "outcome": "held",
+      "reason": "generation_or_insert_error:ValueError",
+      "feed_observations": {
+        "https://www.spl.com.sa/en/news": "eligible"
+      }
+    },
+    "b6bf7b4865ecfcee6f7ec28acfa4c3a4": {
+      "url": "https://www.spl.com.sa/en/news/celtic-bhoys-the-postecoglou-rodgers-connection-now-heating-up-rsl-title-race",
+      "title": "Celtic Bhoys: The Postecoglou-Rodgers connection now heating up RSL title race",
+      "clubs": {
+        "Al-Hilal Saudi FC": "Saudi Arabia",
+        "Al-Nassr": "Saudi Arabia",
+        "Al-Qadisiyah FC": "Saudi Arabia",
+        "Liverpool": "England",
+        "Tottenham": "England"
+      },
+      "score": 0,
+      "important": false,
+      "published_at": "2026-12-03T12:22:24.032Z",
+      "eligible": false,
+      "last_checked_at": "2026-12-04T20:30:40.390339+03:00",
+      "feeds": [
+        "https://www.spl.com.sa/en/news"
+      ],
+      "outcome": "excluded",
+      "reason": "low_importance",
+      "feed_observations": {
+        "https://www.spl.com.sa/en/news": "low_importance"
       }
     }
   },
   "exclusions": {
-    "women": 25,
-    "low_importance": 64,
-    "unverified_football_url": 17,
-    "nonfootball": 16,
-    "youth": 5,
+    "women": 50,
+    "low_importance": 125,
+    "unverified_football_url": 34,
+    "nonfootball": 31,
+    "youth": 10,
     "short_description": 17,
-    "banned_live_or_betting": 9,
-    "duplicate_story": 3,
-    "seen_or_duplicate_url": 14
+    "banned_live_or_betting": 17,
+    "duplicate_story": 4,
+    "seen_or_duplicate_url": 117,
+    "fixture_news_gate": 1,
+    "generation_or_insert_error:ValueError": 1,
+    "existing_run_or_attempt_cap": 37,
+    "short_full_source": 1
   },
   "runs": [
     {
@@ -2453,10 +2556,52 @@
         "seen_or_duplicate_url": 14
       },
       "zero_fresh_candidates": false
+    },
+    {
+      "checked_at": "2026-12-04T20:30:40.390339+03:00",
+      "mode": "scheduled",
+      "status": "completed",
+      "feeds_checked": 8,
+      "feeds_ok": 8,
+      "eligible_candidates": 41,
+      "confirmed_drafts": 1,
+      "exclusions": {
+        "women": 25,
+        "low_importance": 61,
+        "unverified_football_url": 17,
+        "seen_or_duplicate_url": 103,
+        "nonfootball": 15,
+        "youth": 5,
+        "banned_live_or_betting": 8,
+        "duplicate_story": 1,
+        "fixture_news_gate": 1,
+        "generation_or_insert_error:ValueError": 1,
+        "existing_run_or_attempt_cap": 37,
+        "short_full_source": 1
+      },
+      "zero_fresh_candidates": false
     }
   ],
   "approved_clubs": {
     "Al-Hilal Saudi FC": {
+      "league": "Saudi Arabia",
+      "scanned_feeds": true,
+      "observed_items": 3,
+      "observed_candidates": 2,
+      "important_candidates": 2,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Al-Nassr": {
+      "league": "Saudi Arabia",
+      "scanned_feeds": true,
+      "observed_items": 3,
+      "observed_candidates": 2,
+      "important_candidates": 2,
+      "confirmed_drafts": 0,
+      "status": "candidates_observed"
+    },
+    "Al-Ittihad FC": {
       "league": "Saudi Arabia",
       "scanned_feeds": true,
       "observed_items": 1,
@@ -2465,49 +2610,31 @@
       "confirmed_drafts": 0,
       "status": "candidates_observed"
     },
-    "Al-Nassr": {
-      "league": "Saudi Arabia",
-      "scanned_feeds": true,
-      "observed_items": 0,
-      "observed_candidates": 0,
-      "important_candidates": 0,
-      "confirmed_drafts": 0,
-      "status": "no_candidates_observed_not_absence"
-    },
-    "Al-Ittihad FC": {
-      "league": "Saudi Arabia",
-      "scanned_feeds": true,
-      "observed_items": 0,
-      "observed_candidates": 0,
-      "important_candidates": 0,
-      "confirmed_drafts": 0,
-      "status": "no_candidates_observed_not_absence"
-    },
     "Al-Ahli Jeddah": {
       "league": "Saudi Arabia",
       "scanned_feeds": true,
-      "observed_items": 0,
-      "observed_candidates": 0,
-      "important_candidates": 0,
+      "observed_items": 1,
+      "observed_candidates": 1,
+      "important_candidates": 1,
       "confirmed_drafts": 0,
-      "status": "no_candidates_observed_not_absence"
+      "status": "candidates_observed"
     },
     "Al-Qadisiyah FC": {
       "league": "Saudi Arabia",
       "scanned_feeds": true,
-      "observed_items": 0,
-      "observed_candidates": 0,
-      "important_candidates": 0,
+      "observed_items": 2,
+      "observed_candidates": 1,
+      "important_candidates": 1,
       "confirmed_drafts": 0,
-      "status": "no_candidates_observed_not_absence"
+      "status": "candidates_observed"
     },
     "Real Madrid": {
       "league": "Spain",
       "scanned_feeds": true,
-      "observed_items": 8,
-      "observed_candidates": 7,
-      "important_candidates": 4,
-      "confirmed_drafts": 0,
+      "observed_items": 9,
+      "observed_candidates": 8,
+      "important_candidates": 5,
+      "confirmed_drafts": 1,
       "status": "candidates_observed"
     },
     "Barcelona": {
@@ -2531,16 +2658,16 @@
     "Manchester City": {
       "league": "England",
       "scanned_feeds": true,
-      "observed_items": 17,
-      "observed_candidates": 11,
-      "important_candidates": 4,
+      "observed_items": 18,
+      "observed_candidates": 12,
+      "important_candidates": 5,
       "confirmed_drafts": 0,
       "status": "candidates_observed"
     },
     "Liverpool": {
       "league": "England",
       "scanned_feeds": true,
-      "observed_items": 19,
+      "observed_items": 20,
       "observed_candidates": 14,
       "important_candidates": 2,
       "confirmed_drafts": 0,
@@ -2549,8 +2676,8 @@
     "Arsenal": {
       "league": "England",
       "scanned_feeds": true,
-      "observed_items": 23,
-      "observed_candidates": 14,
+      "observed_items": 24,
+      "observed_candidates": 15,
       "important_candidates": 4,
       "confirmed_drafts": 0,
       "status": "candidates_observed"
@@ -2561,7 +2688,7 @@
       "observed_items": 26,
       "observed_candidates": 23,
       "important_candidates": 1,
-      "confirmed_drafts": 0,
+      "confirmed_drafts": 1,
       "status": "candidates_observed"
     },
     "Chelsea": {
@@ -2570,14 +2697,14 @@
       "observed_items": 11,
       "observed_candidates": 9,
       "important_candidates": 1,
-      "confirmed_drafts": 0,
+      "confirmed_drafts": 1,
       "status": "candidates_observed"
     },
     "Tottenham": {
       "league": "England",
       "scanned_feeds": true,
-      "observed_items": 10,
-      "observed_candidates": 8,
+      "observed_items": 12,
+      "observed_candidates": 9,
       "important_candidates": 0,
       "confirmed_drafts": 0,
       "status": "candidates_observed"
@@ -2606,7 +2733,7 @@
       "observed_items": 3,
       "observed_candidates": 3,
       "important_candidates": 0,
-      "confirmed_drafts": 0,
+      "confirmed_drafts": 1,
       "status": "candidates_observed"
     },
     "Juventus": {
