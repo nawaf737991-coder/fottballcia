@@ -149,6 +149,156 @@
     "2026-12-03": {
       "fixtures": [],
       "selected_at": "2026-12-02T23:56:27.689251+03:00"
+    },
+    "2026-12-04": {
+      "fixtures": [
+        {
+          "fixture": {
+            "id": 1603093,
+            "referee": null,
+            "timezone": "Asia/Riyadh",
+            "date": "2026-12-04T20:30:00+03:00",
+            "timestamp": 1796405400,
+            "periods": {
+              "first": null,
+              "second": null
+            },
+            "venue": {
+              "id": 19933,
+              "name": "Al-Awwal Park",
+              "city": "Riyadh"
+            },
+            "status": {
+              "long": "Not Started",
+              "short": "NS",
+              "elapsed": null,
+              "extra": null
+            }
+          },
+          "league": {
+            "id": 307,
+            "name": "Pro League",
+            "country": "Saudi-Arabia",
+            "logo": "https://media.api-sports.io/football/leagues/307.png",
+            "flag": "https://media.api-sports.io/flags/sa.svg",
+            "season": 2026,
+            "round": "Regular Season - 14",
+            "standings": true
+          },
+          "teams": {
+            "home": {
+              "id": 2939,
+              "name": "Al-Nassr",
+              "logo": "https://media.api-sports.io/football/teams/2939.png",
+              "winner": null
+            },
+            "away": {
+              "id": 2933,
+              "name": "Al-Qadisiyah FC",
+              "logo": "https://media.api-sports.io/football/teams/2933.png",
+              "winner": null
+            }
+          },
+          "goals": {
+            "home": null,
+            "away": null
+          },
+          "score": {
+            "halftime": {
+              "home": null,
+              "away": null
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          }
+        }
+      ],
+      "selected_at": "2026-12-04T09:47:00.747271+03:00"
+    },
+    "2026-12-05": {
+      "fixtures": [
+        {
+          "fixture": {
+            "id": 1557500,
+            "referee": "Simon Hooper",
+            "timezone": "Asia/Riyadh",
+            "date": "2026-12-05T15:30:00+03:00",
+            "timestamp": 1796473800,
+            "periods": {
+              "first": null,
+              "second": null
+            },
+            "venue": {
+              "id": 519,
+              "name": "Stamford Bridge",
+              "city": "London"
+            },
+            "status": {
+              "long": "Not Started",
+              "short": "NS",
+              "elapsed": null,
+              "extra": null
+            }
+          },
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "logo": "https://media.api-sports.io/football/leagues/39.png",
+            "flag": "https://media.api-sports.io/flags/gb-eng.svg",
+            "season": 2026,
+            "round": "Regular Season - 14",
+            "standings": true
+          },
+          "teams": {
+            "home": {
+              "id": 49,
+              "name": "Chelsea",
+              "logo": "https://media.api-sports.io/football/teams/49.png",
+              "winner": null
+            },
+            "away": {
+              "id": 40,
+              "name": "Liverpool",
+              "logo": "https://media.api-sports.io/football/teams/40.png",
+              "winner": null
+            }
+          },
+          "goals": {
+            "home": null,
+            "away": null
+          },
+          "score": {
+            "halftime": {
+              "home": null,
+              "away": null
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          }
+        }
+      ],
+      "selected_at": "2026-12-04T09:47:00.747271+03:00"
     }
   },
   "posts": {},
