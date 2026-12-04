@@ -71,6 +71,8 @@ class NewsPhotoIntegration(unittest.TestCase):
         self.tmp = self.stack.enter_context(tempfile.TemporaryDirectory())
         self.stack.enter_context(patch.object(sp, "ROOT", self.tmp))
         self.stack.enter_context(patch.object(sp, "datetime", Clock))
+        self.stack.enter_context(patch.object(sp, "supplement_feeds", return_value={
+            "candidates": [], "source_text": {}, "health": {"status": "offline_fixture"}}))
         for obj, name in ((photos.urllib.request, "urlopen"),
                           (photos.urllib.request.OpenerDirector, "open"),
                           (sp.sb, "football"), (sp.sb, "blogger"), (sp.sb, "publish")):

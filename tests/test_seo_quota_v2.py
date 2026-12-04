@@ -39,6 +39,8 @@ class OfflineCase(unittest.TestCase):
         self.stack.enter_context(patch.object(seo, "DRY", False))
         self.stack.enter_context(patch.object(seo.sb, "_http", side_effect=AssertionError("No network")))
         self.stack.enter_context(patch.object(seo.urllib.request, "urlopen", side_effect=AssertionError("No network")))
+        self.saudi = self.stack.enter_context(patch.object(seo, "supplement_feeds", return_value={
+            "candidates": [], "source_text": {}, "health": {"status": "offline_fixture"}}))
 
     def run_news(self, cands=None, *, ordinary_remaining=0, forced=False, data=None,
                  source=None, extracted=None, max_news=1, seen=None, duplicate=False):
@@ -63,7 +65,8 @@ class OfflineCase(unittest.TestCase):
         budget = self.stack.enter_context(patch.object(seo.sb, "editorial_budget", side_effect=lambda *, article_kind:
             {"remaining": ordinary_remaining, "limit": 10, "quota_exempt": False}
             if article_kind == "standard" else copy.deepcopy(EXEMPT)))
-        responses = [json.dumps(value) for _ in cands for value in (extracted, data)]
+        generated_candidates = list(cands) + ([] if forced else self.saudi.return_value["candidates"])
+        responses = [json.dumps(value) for _ in generated_candidates for value in (extracted, data)]
         model = self.stack.enter_context(patch.object(seo.sb, "claude", side_effect=responses))
         image = self.stack.enter_context(patch.object(seo, "news_image", return_value=(fixtures.photo(), fixtures.photo().photo_credit)))
         insert = self.stack.enter_context(patch.object(seo.sb, "blogger", return_value={"id": "new-draft", "status": "DRAFT"}))

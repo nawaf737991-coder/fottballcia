@@ -304,6 +304,7 @@ class NewsGenerationTests(OfflineCase):
         candidates = [(3, "https://source.invalid/football/article", "key", "Club decision", "Official statement")]
         self.stack.enter_context(patch.dict(os.environ, {"FORCE_URLS": candidates[0][1] if forced else "", "DAILY_DRAFTS": "0", "DAILY_LIVE_TOTAL": "999"}))
         for owner, name, value in ((seo, "_collect", candidates), (seo, "_forced", candidates),
+                                   (seo, "supplement_feeds", {"candidates": [], "source_text": {}, "health": {"status": "offline_fixture"}}),
                                    (seo.Q, "site_titles", []), (seo, "source_text", source),
                                    (seo.Q, "dup_site", False), (seo, "ai_dup", False),
                                    (seo, "related_links", INTERNAL), (seo.sb, "editorial_budget", {"remaining": budget})):

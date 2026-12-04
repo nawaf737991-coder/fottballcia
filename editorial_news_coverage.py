@@ -1,4 +1,4 @@
-"""Deterministic RSS coverage telemetry; no model, football API or Blogger calls.
+"""Deterministic source coverage telemetry; no model, football API or Blogger calls.
 
 A checked feed or zero fresh candidates is NOT evidence that no important news
 exists. Club/league labels are curated text context, not verified source facts.
@@ -154,11 +154,12 @@ class CoverageAudit:
             del days[old]
         self.day = days.setdefault(date, {
             "schema_version": 1, "date_riyadh": date,
-            "limitation": "RSS-only scan; zero fresh candidates does not prove absence of important news.",
+            "limitation": "Configured RSS and bounded official SPL supplement only; zero fresh candidates does not prove absence of important news.",
             "fresh_definition": "Eligible normalized URLs not consumed by existing state in this scan; pubDate is recorded, not a new admission gate.",
             "feeds": {}, "candidates": {}, "exclusions": {}, "runs": [],
             "approved_clubs": {club: {"league": league} for league, cs in CLUBS.items() for club in cs},
         })
+        self.day["limitation"] = "Configured RSS and bounded official SPL supplement only; zero fresh candidates does not prove absence of important news."
         self.run = {"checked_at": now.astimezone(TZ).isoformat(), "mode": mode,
                     "status": "running", "feeds_checked": 0, "feeds_ok": 0,
                     "eligible_candidates": 0, "confirmed_drafts": 0, "exclusions": {}}

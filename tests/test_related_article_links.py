@@ -196,6 +196,7 @@ class EngineIntegrationTests(OfflineCase):
         candidates = [(3, "https://source.invalid/football/article", "key", "Club decision", "Official statement")]
         for owner, name, value in (
             (seo, "_collect", candidates), (seo.Q, "site_titles", []), (seo, "source_text", source),
+            (seo, "supplement_feeds", {"candidates": [], "source_text": {}, "health": {"status": "offline_fixture"}}),
             (seo.Q, "dup_site", False), (seo, "ai_dup", False),
             (seo, "news_image", (fixtures.photo(), fixtures.photo().photo_credit)),
         ):

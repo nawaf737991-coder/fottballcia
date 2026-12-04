@@ -409,6 +409,7 @@ class PublisherBoundaryTests(LocalOnlyTests):
         with patch.dict(sp.os.environ, {"FORCE_URLS": "", "MAX_NEWS": "1"}), \
                 patch.object(sp.Q, "day_counts", return_value=counts), \
                 patch.object(sp, "_pending_important", return_value=0), \
+                patch.object(sp, "supplement_feeds", return_value={"candidates": [], "source_text": {}, "health": {"status": "offline_fixture"}}), \
                 patch.object(sp, "_collect", return_value=[(3, "https://example.test/football/news", "key", "Salah news", "source")]), \
                 patch.object(sp.Q, "site_titles", return_value=[]), \
                 patch.object(sp, "source_text", return_value=text), \

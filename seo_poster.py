@@ -35,6 +35,7 @@ import important_preview_registry as ipr
 from match_policy import major_reasons, is_major_match, is_today_fixture
 from match_titles import report_title
 from content_seo import prepare_content, NATIVE_SEARCH_DESCRIPTION_SUPPORTED
+from saudi_official_news import supplement_feeds
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, "data", "seo_state.json")
@@ -1491,6 +1492,14 @@ def _news_loop(seen, st):
     force = [u.strip() for u in os.environ.get("FORCE_URLS", "").split() if u.strip()]
     audit = CoverageAudit(st, mode="forced" if force else "scheduled")
     cands = _forced(force, audit) if force else _collect(seen, recent, audit)
+    # Exact-host, fresh, structured official articles supplement (not replace) RSS.
+    # This adapter admits sources only; every downstream editorial gate still runs.
+    saudi = supplement_feeds(audit, important=lambda t, d: news_article_kind(t, d) == "important_news") if not force else {"candidates": [], "source_text": {}, "health": {"status": "manual_not_supplemented"}}
+    cands = list(cands) + saudi["candidates"]
+    if saudi["candidates"]:
+        from gulf_editorial import gulf_priority
+        cands.sort(key=lambda c: (-gulf_priority(c[3], c[4]), -c[0]))
+    print("Saudi official source health:", saudi["health"], flush=True)
     print("أخبار مرشحة:", len(cands), flush=True)
     on_site = Q.site_titles(3)
     mine = [t for t, ts in st.get("ar_titles", []) if time.time() - ts < 3 * 86400]
@@ -1525,7 +1534,7 @@ def _news_loop(seen, st):
                     print("اكتملت حصة المرشح العادي؛ نتابع فحص الأخبار المهمة", flush=True)
                     audit.outcome(key, "existing_ordinary_daily_quota")
                     continue
-                src = source_text(link, 7000)
+                src = saudi["source_text"].get(link) or source_text(link, 7000)
                 if Q.is_women(src):
                     print("تخطي مصدر عن كرة القدم النسائية", flush=True)
                     audit.outcome(key, "women_in_source")
