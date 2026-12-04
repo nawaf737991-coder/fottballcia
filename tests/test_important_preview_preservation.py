@@ -57,7 +57,7 @@ def prior_worker_policy_baseline(name, text):
             ("      DAILY_NEWS: '10'\n", "      DAILY_NEWS: '3'\n"),
             ("      DAILY_DRAFTS: '10'\n", "      DAILY_DRAFTS: '3'\n"),
             ("      MAX_NEWS: '1'\n", "      MAX_NEWS: '4'\n"),
-            ('        run: pip install -q pillow arabic-reshaper python-bidi beautifulsoup4\n',
+            ('        run: pip install -q pillow arabic-reshaper python-bidi beautifulsoup4 requests\n',
              '        run: pip install -q pillow arabic-reshaper python-bidi\n'),
         ]
     for current, previous in replacements:

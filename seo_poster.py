@@ -328,8 +328,8 @@ def related_links(label, limit=3):
     if not items:
         return ""
     esc = html.escape
-    lis = "".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in items)
-    return f"<h2>اقرأ أيضًا</h2><ul>{lis}</ul>"
+    links = "، ".join(f'<a href="{esc(u)}">{esc(t)}</a>' for t, u in items)
+    return f"<h2>اقرأ أيضًا</h2><p>للمزيد من القراءة في هذا التصنيف: {links}.</p>"
 
 
 def clean_tags(tags, limit=3):

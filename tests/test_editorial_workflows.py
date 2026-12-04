@@ -36,6 +36,9 @@ class WorkflowSafetyTests(unittest.TestCase):
         seo = self.text('seo')
         self.assertIn('pip install -q pillow arabic-reshaper python-bidi beautifulsoup4', seo)
         self.assertLess(seo.index('beautifulsoup4'), seo.index('python3 -m unittest discover'))
+        install = next(line for line in seo.splitlines() if 'pip install' in line)
+        self.assertIn('requests', install.split())
+        self.assertLess(seo.index('requests'), seo.index('python3 -m unittest discover'))
 
     def test_every_guarded_writer_always_saves_ledger_before_state_reset(self):
         for name in WRITERS:
