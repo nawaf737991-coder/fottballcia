@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T03:20:20+03:00",
- "ts": 1796343620,
+ "updated": "2026-12-04T03:30:58+03:00",
+ "ts": 1796344258,
  "matches": [
   {
    "id": 1645565,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 30,
    "time": "2026-12-04T00:00:00+00:00",
    "ev": [
     {
@@ -40,16 +40,24 @@
    "away": "River Plate Res.",
    "hl": "https://media.api-sports.io/football/teams/18699.png",
    "al": "https://media.api-sports.io/football/teams/18695.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-04T00:00:00+00:00",
    "ev": [
     {
      "m": 17,
      "x": null,
      "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
@@ -66,7 +74,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 62,
+   "minute": 73,
    "time": "2026-12-03T23:00:00+00:00",
    "ev": [
     {
@@ -116,6 +124,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Matías Arezo"
+    },
+    {
+     "m": 67,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Enzo Castillo Sosa"
     }
    ]
   }
