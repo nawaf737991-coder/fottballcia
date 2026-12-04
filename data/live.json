@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T20:10:24+03:00",
- "ts": 1796404224,
+ "updated": "2026-12-04T20:20:13+03:00",
+ "ts": 1796404813,
  "matches": [
   {
    "id": 1553251,
@@ -12,7 +12,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -26,7 +26,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -36,6 +36,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Z. Petrovic"
+    },
+    {
+     "m": 11,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "B. Poczobut"
     }
    ]
   },
@@ -49,7 +57,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 39,
+   "minute": 45,
    "time": "2026-12-04T16:30:00+00:00",
    "ev": [
     {
@@ -88,7 +96,7 @@
    "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 10,
+   "minute": 20,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": [
     {
@@ -111,7 +119,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 21,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -125,7 +133,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 24,
+   "minute": 34,
    "time": "2026-12-04T16:45:00+00:00",
    "ev": []
   },
@@ -137,11 +145,20 @@
    "hl": "https://media.api-sports.io/football/teams/10777.png",
    "al": "https://media.api-sports.io/football/teams/911.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 22,
+   "minute": 31,
    "time": "2026-12-04T16:45:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 31,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1622673,
@@ -153,7 +170,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 36,
+   "minute": 45,
    "time": "2026-12-04T16:35:00+00:00",
    "ev": []
   },
@@ -167,7 +184,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 8,
+   "minute": 17,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -181,7 +198,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 11,
+   "minute": 20,
    "time": "2026-12-04T17:00:00+00:00",
    "ev": []
   },
@@ -195,7 +212,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 48,
+   "minute": 58,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -234,7 +251,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 53,
+   "minute": 62,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -255,9 +272,9 @@
    "hl": "https://media.api-sports.io/football/teams/26451.png",
    "al": "https://media.api-sports.io/football/teams/26190.png",
    "gh": 4,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 79,
+   "minute": 88,
    "time": "2026-12-04T10:30:00+00:00",
    "ev": [
     {
@@ -291,53 +308,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "M. Averyanov"
-    }
-   ]
-  },
-  {
-   "id": 1603089,
-   "league": "Saudi-Arabia - Pro League",
-   "home": "Al-Ahli Jeddah",
-   "away": "Al-Faisaly FC",
-   "hl": "https://media.api-sports.io/football/teams/2929.png",
-   "al": "https://media.api-sports.io/football/teams/2930.png",
-   "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T15:15:00+00:00",
-   "ev": [
-    {
-     "m": 21,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Ivan Toney"
     },
     {
-     "m": 24,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Ivan Toney"
-    },
-    {
-     "m": 34,
-     "x": null,
-     "s": "h",
-     "t": "Var",
-     "d": "Penalty cancelled",
-     "p": "Wenderson Galeno"
-    },
-    {
-     "m": 80,
+     "m": 82,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Alexandre Mendy"
+     "p": null
     }
    ]
   },
@@ -351,7 +329,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 50,
+   "minute": 60,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
   },
@@ -365,7 +343,7 @@
    "gh": 2,
    "ga": 3,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-04T15:30:00+00:00",
    "ev": [
     {
@@ -403,37 +381,6 @@
    ]
   },
   {
-   "id": 1643072,
-   "league": "United-Arab-Emirates - Pro League",
-   "home": "Al Nasr",
-   "away": "Shabab Al Ahli Dubai",
-   "hl": "https://media.api-sports.io/football/teams/10155.png",
-   "al": "https://media.api-sports.io/football/teams/2870.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 86,
-   "time": "2026-12-04T15:25:00+00:00",
-   "ev": [
-    {
-     "m": 9,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Yuri César"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Marius Marin"
-    }
-   ]
-  },
-  {
    "id": 1647728,
    "league": "World - CAF Confederation Cup",
    "home": "Durban City",
@@ -443,7 +390,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 52,
+   "minute": 62,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -474,7 +421,7 @@
    "gh": 0,
    "ga": 2,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-04T15:30:00+00:00",
    "ev": [
     {
@@ -502,12 +449,21 @@
    "away": "Al Wihdat",
    "hl": "https://media.api-sports.io/football/teams/4531.png",
    "al": "https://media.api-sports.io/football/teams/4537.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 51,
+   "minute": 60,
    "time": "2026-12-04T16:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 58,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "A. Badawi"
+    }
+   ]
   },
   {
    "id": 1650310,
@@ -519,7 +475,7 @@
    "gh": 1,
    "ga": 2,
    "status": "2H",
-   "minute": 81,
+   "minute": 90,
    "time": "2026-12-04T15:30:00+00:00",
    "ev": [
     {
@@ -590,7 +546,7 @@
    "gh": 2,
    "ga": 0,
    "status": "2H",
-   "minute": 54,
+   "minute": 49,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": [
     {
@@ -616,6 +572,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Simon Rojas"
+    },
+    {
+     "m": 52,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "Penalty cancelled",
+     "p": "Maki Kitahara"
     }
    ]
   },
@@ -629,7 +593,7 @@
    "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 51,
+   "minute": 61,
    "time": "2026-12-04T16:00:00+00:00",
    "ev": []
   }
