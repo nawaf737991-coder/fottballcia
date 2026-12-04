@@ -298,7 +298,82 @@
           }
         }
       ],
-      "selected_at": "2026-12-04T23:57:09.986956+03:00"
+      "selected_at": "2026-12-05T00:07:03.914726+03:00"
+    },
+    "2026-12-06": {
+      "fixtures": [
+        {
+          "fixture": {
+            "id": 1557506,
+            "referee": "Michael Oliver",
+            "timezone": "Asia/Riyadh",
+            "date": "2026-12-06T19:30:00+03:00",
+            "timestamp": 1796574600,
+            "periods": {
+              "first": null,
+              "second": null
+            },
+            "venue": {
+              "id": 593,
+              "name": "Tottenham Hotspur Stadium",
+              "city": "London"
+            },
+            "status": {
+              "long": "Not Started",
+              "short": "NS",
+              "elapsed": null,
+              "extra": null
+            }
+          },
+          "league": {
+            "id": 39,
+            "name": "Premier League",
+            "country": "England",
+            "logo": "https://media.api-sports.io/football/leagues/39.png",
+            "flag": "https://media.api-sports.io/flags/gb-eng.svg",
+            "season": 2026,
+            "round": "Regular Season - 14",
+            "standings": true
+          },
+          "teams": {
+            "home": {
+              "id": 47,
+              "name": "Tottenham",
+              "logo": "https://media.api-sports.io/football/teams/47.png",
+              "winner": null
+            },
+            "away": {
+              "id": 42,
+              "name": "Arsenal",
+              "logo": "https://media.api-sports.io/football/teams/42.png",
+              "winner": null
+            }
+          },
+          "goals": {
+            "home": null,
+            "away": null
+          },
+          "score": {
+            "halftime": {
+              "home": null,
+              "away": null
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          }
+        }
+      ],
+      "selected_at": "2026-12-05T00:07:03.914726+03:00"
     }
   },
   "posts": {
