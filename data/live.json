@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T15:20:28+03:00",
- "ts": 1796386828,
+ "updated": "2026-12-04T15:30:16+03:00",
+ "ts": 1796387416,
  "matches": [
   {
    "id": 1558572,
@@ -9,14 +9,22 @@
    "away": "Bokelj",
    "hl": "https://media.api-sports.io/football/teams/16749.png",
    "al": "https://media.api-sports.io/football/teams/3744.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 19,
+   "minute": 29,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
      "m": 8,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 26,
      "x": null,
      "s": "h",
      "t": "Goal",
@@ -32,12 +40,29 @@
    "away": "Grbalj",
    "hl": "https://media.api-sports.io/football/teams/3749.png",
    "al": "https://media.api-sports.io/football/teams/3737.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-04T12:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 22,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
+    },
+    {
+     "m": 28,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Red Card",
+     "p": null
+    }
+   ]
   },
   {
    "id": 1590236,
@@ -49,7 +74,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -63,7 +88,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 29,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -74,10 +99,10 @@
    "away": "Sukhothai FC",
    "hl": "https://media.api-sports.io/football/teams/2797.png",
    "al": "https://media.api-sports.io/football/teams/2783.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 0,
    "status": "1H",
-   "minute": 21,
+   "minute": 31,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
@@ -87,6 +112,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "João Felipe Proscinski Giaccomoni"
+    },
+    {
+     "m": 29,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Patipanchai Phothep"
     }
    ]
   },
@@ -100,7 +133,7 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
@@ -123,7 +156,7 @@
    "gh": 1,
    "ga": 1,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
@@ -154,7 +187,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
@@ -177,7 +210,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 20,
+   "minute": 30,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -191,7 +224,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-04T12:15:00+00:00",
    "ev": []
   },
@@ -205,7 +238,7 @@
    "gh": 0,
    "ga": 0,
    "status": "1H",
-   "minute": 13,
+   "minute": 23,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": []
   },
@@ -219,97 +252,11 @@
    "gh": 0,
    "ga": 1,
    "status": "1H",
-   "minute": 13,
+   "minute": 23,
    "time": "2026-12-04T12:00:00+00:00",
    "ev": [
     {
      "m": 13,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
-   "id": 1551164,
-   "league": "Bulgaria - First League",
-   "home": "Slavia Sofia",
-   "away": "Botev Vratsa",
-   "hl": "https://media.api-sports.io/football/teams/854.png",
-   "al": "https://media.api-sports.io/football/teams/859.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T10:30:00+00:00",
-   "ev": [
-    {
-     "m": 73,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Boyanov"
-    }
-   ]
-  },
-  {
-   "id": 1581580,
-   "league": "Armenia - Premier League",
-   "home": "Syunik",
-   "away": "Sardarapat",
-   "hl": "https://media.api-sports.io/football/teams/20087.png",
-   "al": "https://media.api-sports.io/football/teams/26198.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T10:30:00+00:00",
-   "ev": [
-    {
-     "m": 20,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "G. Kalu"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 63,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 66,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": null
-    },
-    {
-     "m": 83,
      "x": null,
      "s": "a",
      "t": "Goal",
@@ -328,7 +275,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 56,
+   "minute": 65,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -351,7 +298,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 65,
+   "minute": 74,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -380,9 +327,9 @@
    "hl": "https://media.api-sports.io/football/teams/6198.png",
    "al": "https://media.api-sports.io/football/teams/4487.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -392,53 +339,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1621407,
-   "league": "Israel - Liga Alef",
-   "home": "Tira",
-   "away": "Ironi Baka El Garbiya",
-   "hl": "https://media.api-sports.io/football/teams/6210.png",
-   "al": "https://media.api-sports.io/football/teams/6175.png",
-   "gh": 3,
-   "ga": 1,
-   "status": "2H",
-   "minute": 87,
-   "time": "2026-12-04T10:35:00+00:00",
-   "ev": [
+    },
     {
-     "m": 27,
+     "m": 66,
      "x": null,
      "s": "a",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "O. Bonder"
-    },
-    {
-     "m": 39,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Younes"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Own Goal",
-     "p": "O. Bonder"
-    },
-    {
-     "m": 60,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "O. Younes"
+     "p": null
     }
    ]
   },
@@ -452,7 +360,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 74,
+   "minute": 83,
    "time": "2026-12-04T10:45:00+00:00",
    "ev": [
     {
@@ -474,60 +382,6 @@
    ]
   },
   {
-   "id": 1621687,
-   "league": "Israel - Liga Alef",
-   "home": "Shimshon Tel Aviv",
-   "away": "Hapoel Mahane Yehuda",
-   "hl": "https://media.api-sports.io/football/teams/6208.png",
-   "al": "https://media.api-sports.io/football/teams/6163.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T10:30:00+00:00",
-   "ev": [
-    {
-     "m": 16,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "I. Benvenisti"
-    }
-   ]
-  },
-  {
-   "id": 1621902,
-   "league": "Israel - Liga Alef",
-   "home": "Hapoel Ihud Bnei Jatt",
-   "away": "Hapoel Tirat HaCarmel",
-   "hl": "https://media.api-sports.io/football/teams/6155.png",
-   "al": "https://media.api-sports.io/football/teams/6169.png",
-   "gh": 0,
-   "ga": 2,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T10:30:00+00:00",
-   "ev": [
-    {
-     "m": 32,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Taktuk"
-    },
-    {
-     "m": 89,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": null
-    }
-   ]
-  },
-  {
    "id": 1628064,
    "league": "Iraq - Iraqi League",
    "home": "Al Shorta",
@@ -537,7 +391,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 58,
+   "minute": 68,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -567,37 +421,6 @@
    ]
   },
   {
-   "id": 1628907,
-   "league": "Israel - Liga Alef",
-   "home": "Ironi Beit Shemesh",
-   "away": "Hapoel Herzliya",
-   "hl": "https://media.api-sports.io/football/teams/22856.png",
-   "al": "https://media.api-sports.io/football/teams/6153.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T10:25:00+00:00",
-   "ev": [
-    {
-     "m": 59,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "L. Ramot"
-    },
-    {
-     "m": 69,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "A. Hanun"
-    }
-   ]
-  },
-  {
    "id": 1633949,
    "league": "Vietnam - V.League 1",
    "home": "Ho Chi Minh",
@@ -607,7 +430,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 61,
+   "minute": 71,
    "time": "2026-12-04T11:00:00+00:00",
    "ev": [
     {
@@ -635,12 +458,12 @@
      "p": "T. Crawford"
     },
     {
-     "m": 22,
+     "m": 21,
      "x": null,
      "s": "h",
      "t": "Card",
      "d": "Yellow Card",
-     "p": null
+     "p": "Khong Minh Gia"
     }
    ]
   },
