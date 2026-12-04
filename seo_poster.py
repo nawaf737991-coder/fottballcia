@@ -1473,14 +1473,12 @@ def _news_loop(seen, st):
                     print("تخطي مصدر بلا HTTPS موثق", flush=True)
                     continue
                 article_kind = news_article_kind(title, desc)
-                attempted = ordinary_attempts if article_kind == "standard" else made_by_kind[article_kind]
-                if attempted >= run_limits[article_kind]:
+                if (made_by_kind[article_kind] >= run_limits[article_kind]
+                        or (article_kind == "standard" and ordinary_attempts >= 3 * run_limits["standard"])):
                     continue  # Keep scanning: an ordinary batch cannot starve important news.
                 if remaining_articles(article_kind) <= 0:
                     print("اكتملت حصة المرشح العادي؛ نتابع فحص الأخبار المهمة", flush=True)
                     continue
-                if article_kind == "standard":
-                    ordinary_attempts += 1
                 src = source_text(link, 7000)
                 if Q.is_women(src):
                     print("تخطي مصدر عن كرة القدم النسائية", flush=True)
@@ -1488,6 +1486,8 @@ def _news_loop(seen, st):
                 if len(src or "") < 900:
                     print("تخطي خبر بمصدر قصير:", title, flush=True)
                     continue
+                if article_kind == "standard":
+                    ordinary_attempts += 1
                 basis = verified_news_basis(src, link)
                 raw = sb.claude(
                     ANALYSIS_BRIEF +

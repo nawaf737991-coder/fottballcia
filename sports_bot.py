@@ -157,7 +157,7 @@ def matches_table(fixtures, show_minute=False):
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "") or "gemini-3.5-flash-lite"
 
 
-GEMINI_FALLBACK = "gemini-2.5-flash-lite"
+GEMINI_FALLBACK = "gemini-3.5-flash"
 def _gemini_once(model, prompt, max_tokens, key):
     data = http(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",

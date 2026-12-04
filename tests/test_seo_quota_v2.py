@@ -202,8 +202,8 @@ class NewsQuotaTests(OfflineCase):
         cands = [candidate("Liverpool bulletin Alpha", "Training", key="first"),
                  candidate("Liverpool bulletin Beta", "Training", key="second"), candidate()]
         _, _, budget, model, _, insert = self.run_news(cands, ordinary_remaining=10, source="Too short")
-        self.assertEqual([c.kwargs["article_kind"] for c in budget.call_args_list], ["standard", "important_news"])
-        self.assertEqual(seo.source_text.call_count, 2)
+        self.assertEqual([c.kwargs["article_kind"] for c in budget.call_args_list], ["standard", "standard", "important_news"])
+        self.assertEqual(seo.source_text.call_count, 3)
         model.assert_not_called()
         insert.assert_not_called()
 
