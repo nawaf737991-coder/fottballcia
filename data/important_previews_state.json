@@ -246,7 +246,7 @@
             "status": {
               "long": "First Half",
               "short": "1H",
-              "elapsed": 17,
+              "elapsed": 26,
               "extra": null
             }
           },
@@ -265,22 +265,22 @@
               "id": 49,
               "name": "Chelsea",
               "logo": "https://media.api-sports.io/football/teams/49.png",
-              "winner": null
+              "winner": true
             },
             "away": {
               "id": 40,
               "name": "Liverpool",
               "logo": "https://media.api-sports.io/football/teams/40.png",
-              "winner": null
+              "winner": false
             }
           },
           "goals": {
-            "home": 0,
+            "home": 1,
             "away": 0
           },
           "score": {
             "halftime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "fulltime": {
@@ -298,7 +298,7 @@
           }
         }
       ],
-      "selected_at": "2026-12-05T15:46:46.925798+03:00"
+      "selected_at": "2026-12-05T15:56:40.488681+03:00"
     },
     "2026-12-06": {
       "fixtures": [
@@ -373,7 +373,7 @@
           }
         }
       ],
-      "selected_at": "2026-12-05T15:46:46.925798+03:00"
+      "selected_at": "2026-12-05T15:56:40.488681+03:00"
     }
   },
   "posts": {
