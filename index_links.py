@@ -19,7 +19,9 @@ esc = html.escape
 PAGES = {"/p/matches-today.html": "صفحة مباريات اليوم", "/p/saudi-league-table.html": "ترتيب الدوري السعودي",
          "/p/premier-league-table.html": "ترتيب الدوري الإنجليزي", "/p/laliga-table.html": "ترتيب الدوري الإسباني",
          "/p/serie-table.html": "ترتيب الدوري الإيطالي", "/p/bundesliga-table.html": "ترتيب الدوري الألماني",
-         "/p/ligue1-table.html": "ترتيب الدوري الفرنسي"}
+         "/p/ligue1-table.html": "ترتيب الدوري الفرنسي",
+         "/p/uae-pro-league-table.html": "ترتيب الدوري الإماراتي",
+         "/p/qatar-stars-league-table.html": "ترتيب الدوري القطري"}
 
 
 def feed(n=150):
