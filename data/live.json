@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-05T04:00:27+03:00",
- "ts": 1796432427,
+ "updated": "2026-12-05T04:10:17+03:00",
+ "ts": 1796433017,
  "matches": [
+  {
+   "id": 1653402,
+   "league": "USA - USL Super League",
+   "home": "Carolina Ascent W",
+   "away": "Lexington W",
+   "hl": "https://media.api-sports.io/football/teams/24658.png",
+   "al": "https://media.api-sports.io/football/teams/24664.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 46,
+   "time": "2026-12-05T00:00:00+00:00",
+   "ev": []
+  },
   {
    "id": 1652987,
    "league": "Brazil - Copa do Brasil U20",
@@ -11,7 +25,7 @@
    "al": "https://media.api-sports.io/football/teams/12952.png",
    "gh": 2,
    "ga": 2,
-   "status": "BT",
+   "status": "P",
    "minute": null,
    "time": "2026-12-04T23:00:00+00:00",
    "ev": [
@@ -46,22 +60,32 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": null
+    },
+    {
+     "m": 120,
+     "x": 2,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": null
     }
    ]
-  },
-  {
-   "id": 1653402,
-   "league": "USA - USL Super League",
-   "home": "Carolina Ascent W",
-   "away": "Lexington W",
-   "hl": "https://media.api-sports.io/football/teams/24658.png",
-   "al": "https://media.api-sports.io/football/teams/24664.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-05T00:00:00+00:00",
-   "ev": []
   }
  ]
 }
