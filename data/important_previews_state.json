@@ -298,7 +298,7 @@
           }
         }
       ],
-      "selected_at": "2026-12-05T03:26:42.578384+03:00"
+      "selected_at": "2026-12-05T03:36:42.320772+03:00"
     },
     "2026-12-06": {
       "fixtures": [
@@ -373,7 +373,7 @@
           }
         }
       ],
-      "selected_at": "2026-12-05T03:26:42.578384+03:00"
+      "selected_at": "2026-12-05T03:36:42.320772+03:00"
     }
   },
   "posts": {
@@ -393,5 +393,182 @@
       "title": "النصر والقادسية: معركة الوصافة واختبار التوازن"
     }
   },
-  "pending": {}
+  "pending": {},
+  "generation_attempts": {
+    "1557500": {
+      "fid": "1557500",
+      "home_id": 49,
+      "away_id": 40,
+      "league_id": 39,
+      "kickoff": "2026-12-05T15:30:00+03:00",
+      "generator_version": "sha256:e9b76e5dc1f99d59dce847f29e418766188d6cfcb837c2593fdc3b058d67cbda",
+      "facts_sha256": "42367cbeb7a9e7fc927f177a547328417ea830ac5e43446a95b885dae5a90f70",
+      "attempted_at": "2026-12-05T03:36:42.320772+03:00"
+    }
+  },
+  "held": {
+    "1557500": {
+      "fid": "1557500",
+      "home_id": 49,
+      "away_id": 40,
+      "league_id": 39,
+      "kickoff": "2026-12-05T15:30:00+03:00",
+      "fixture": {
+        "fixture": {
+          "id": 1557500,
+          "referee": "Simon Hooper",
+          "timezone": "UTC",
+          "date": "2026-12-05T12:30:00+00:00",
+          "timestamp": 1796473800,
+          "periods": {
+            "first": null,
+            "second": null
+          },
+          "venue": {
+            "id": 519,
+            "name": "Stamford Bridge",
+            "city": "London"
+          },
+          "status": {
+            "long": "Not Started",
+            "short": "NS",
+            "elapsed": null,
+            "extra": null
+          }
+        },
+        "league": {
+          "id": 39,
+          "name": "Premier League",
+          "country": "England",
+          "logo": "https://media.api-sports.io/football/leagues/39.png",
+          "flag": "https://media.api-sports.io/flags/gb-eng.svg",
+          "season": 2026,
+          "round": "Regular Season - 14",
+          "standings": true
+        },
+        "teams": {
+          "home": {
+            "id": 49,
+            "name": "Chelsea",
+            "logo": "https://media.api-sports.io/football/teams/49.png",
+            "winner": null
+          },
+          "away": {
+            "id": 40,
+            "name": "Liverpool",
+            "logo": "https://media.api-sports.io/football/teams/40.png",
+            "winner": null
+          }
+        },
+        "goals": {
+          "home": null,
+          "away": null
+        },
+        "score": {
+          "halftime": {
+            "home": null,
+            "away": null
+          },
+          "fulltime": {
+            "home": null,
+            "away": null
+          },
+          "extratime": {
+            "home": null,
+            "away": null
+          },
+          "penalty": {
+            "home": null,
+            "away": null
+          }
+        },
+        "events": [],
+        "lineups": [],
+        "statistics": [],
+        "players": []
+      },
+      "status": "held",
+      "candidate": {
+        "title": "تشيلسي وليفربول: قراءة قبل المواجهة",
+        "description": "سياق موثق قبل مباراة تشيلسي ضد ليفربول في الدوري الإنجليزي الممتاز عبر Footballcia: النتائج والغيابات والتشكيل المحتمل وحدود البيانات المتاحة للتحليل.",
+        "body": "<div dir=\"rtl\" class=\"important-preview\"><p>يجمع Footballcia الوقائع المتاحة قبل مواجهة تشيلسي ضد ليفربول في الدوري الإنجليزي الممتاز. هذا سياق تحضيري، لا تحليل مكتمل ولا توقع نتيجة.</p><h2>موعد المباراة والملعب</h2><p>2026-12-05 الساعة 15:30 بتوقيت السعودية (التاريخ الميلادي).</p><p>الملعب: Stamford Bridge — London.</p><h2>أهمية المباراة</h2><ul><li>قمة بين ناديين من قائمة الأندية المعتمدة للمعاينات المهمة</li></ul><h2>ما الذي تثبته النتائج وما الذي لا تثبته؟</h2><p>تثبت العينة المتاحة أن تشيلسي سجل 7 هدفًا واستقبل 9 في 5 مباريات رسمية منتهية. هذه حصيلة نتائج محدودة؛ لا تثبت وحدها جودة الفرص أو طريقة الضغط ولا تكفي لتوقع نتيجة المواجهة المقبلة.</p><p>تثبت العينة المتاحة أن ليفربول سجل 13 هدفًا واستقبل 3 في 5 مباريات رسمية منتهية. هذه حصيلة نتائج محدودة؛ لا تثبت وحدها جودة الفرص أو طريقة الضغط ولا تكفي لتوقع نتيجة المواجهة المقبلة.</p><aside class=\"article-sources\"><h3>مصادر عينة النتائج</h3><p><a href=\"https://v3.football.api-sports.io/fixtures?id=1557490\" rel=\"noopener\" target=\"_blank\">API-Football: 1557490</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557485\" rel=\"noopener\" target=\"_blank\">API-Football: 1557485</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557470\" rel=\"noopener\" target=\"_blank\">API-Football: 1557470</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557466\" rel=\"noopener\" target=\"_blank\">API-Football: 1557466</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557450\" rel=\"noopener\" target=\"_blank\">API-Football: 1557450</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557493\" rel=\"noopener\" target=\"_blank\">API-Football: 1557493</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557480\" rel=\"noopener\" target=\"_blank\">API-Football: 1557480</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1635642\" rel=\"noopener\" target=\"_blank\">API-Football: 1635642</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557473\" rel=\"noopener\" target=\"_blank\">API-Football: 1557473</a> · <a href=\"https://v3.football.api-sports.io/fixtures?id=1557459\" rel=\"noopener\" target=\"_blank\">API-Football: 1557459</a></p></aside><h2>القنوات الناقلة</h2><p>لم تُعلن القناة لهذه المباراة. لا تُعد حقوق البطولة العامة تأكيدًا لقناة هذه المباراة.</p><h2>الغيابات المسجلة</h2><h3>تشيلسي</h3><ul><li>A. Anselmino: مسجل كغائب عن المباراة — Injury</li><li>J. Hato: مسجل كغائب عن المباراة — Back Injury</li><li>R. James: مسجل كغائب عن المباراة — Knee Injury</li><li>Joao Pedro: مسجل كغائب عن المباراة — Thigh Injury</li><li>M. Lacroix: مسجل كغائب عن المباراة — Muscle Injury</li></ul><h3>ليفربول</h3><ul><li>C. Bradley: مسجل كغائب عن المباراة — Knee Injury</li><li>H. Ekitike: مسجل كغائب عن المباراة — Achilles Tendon Injury</li><li>C. Gakpo: مسجل كغائب عن المباراة — Calf Injury</li><li>R. Gravenberch: مسجل كغائب عن المباراة — Heel Injury</li><li>A. Nallo: مسجل كغائب عن المباراة — Leg Injury</li></ul><!-- important-preview:section=lineups --><h2>التشكيل المتوقع</h2><p>لم يُعلن التشكيل الرسمي هنا بعد. الأسماء التالية محتملة وليست تشكيلة رسمية، ولا تؤكد جاهزية اللاعبين.</p><h3>تشيلسي</h3><p>الأساس: آخر مباراة رسمية منتهية بتاريخ 2026-12-02، وليست إعلانًا لهذه المباراة.</p><p>أسماء محتملة: E. Martínez، M. Gusto، M. Caicedo، L. Colwill، Pep Chavarría، J. Henderson، R. Lavia، C. Palmer، M. Rogers، Pedro Neto، E. Emegha.</p><h3>ليفربول</h3><p>الأساس: آخر مباراة رسمية منتهية بتاريخ 2026-12-02، وليست إعلانًا لهذه المباراة.</p><p>أسماء محتملة: Alisson Becker، R. Araújo، J. Jacquet، V. van Dijk، K. Tsimikas، D. Szoboszlai، T. Nyoni، Víctor Muñoz، F. Wirtz، R. Ngumoha، A. Isak.</p><!-- important-preview:end=lineups --><h2>آخر المواجهات المباشرة المنتهية</h2><ul><li>2026-10-28: ليفربول 1 - 1 تشيلسي</li><li>2026-05-09: ليفربول 1 - 1 تشيلسي</li><li>2025-10-04: تشيلسي 2 - 1 ليفربول</li><li>2025-05-04: تشيلسي 3 - 1 ليفربول</li><li>2024-10-20: ليفربول 2 - 1 تشيلسي</li></ul><h2>الترتيب الحالي</h2><p>تشيلسي — المركز: 9؛ النقاط: 19 (Premier League).</p><p>ليفربول — المركز: 3؛ النقاط: 25 (Premier League).</p><h2>لاعبون بارزون وفق سجل التهديف</h2><p>تشيلسي: João Pedro (الأهداف: 5)، M. Rogers (الأهداف: 5) في البطولة والموسم الحاليين.</p><p>ليفربول: A. Isak (الأهداف: 7) في البطولة والموسم الحاليين.</p><h2>مؤشرات النتائج الأخيرة</h2><p>تشيلسي — حصيلة آخر المباريات الرسمية المنتهية المتاحة (عددها: 5): انتصارات: 2؛ تعادلات: 0؛ خسائر: 3؛ الأهداف المسجلة: 7؛ الأهداف المستقبلة: 9. هذه حصيلة فعلية وليست توقعًا لنتيجة اللقاء.</p><p>ليفربول — حصيلة آخر المباريات الرسمية المنتهية المتاحة (عددها: 5): انتصارات: 4؛ تعادلات: 1؛ خسائر: 0؛ الأهداف المسجلة: 13؛ الأهداف المستقبلة: 3. هذه حصيلة فعلية وليست توقعًا لنتيجة اللقاء.</p><!-- important-preview:section=events --><h2>أحداث المباراة</h2><p>لم تبدأ المباراة بعد؛ تظهر الأحداث بعد انطلاقها وتوفر بياناتها.</p><!-- important-preview:end=events --><!-- important-preview:section=reportlink --><p>سيُضاف رابط تقرير المباراة هنا بعد نشره.</p><!-- important-preview:end=reportlink --><p><a href=\"https://www.fottballcia.com/p/matches-today.html\">جدول المباريات</a></p></div>",
+        "home_ar": "تشيلسي",
+        "away_ar": "ليفربول",
+        "league_ar": "الدوري الإنجليزي الممتاز",
+        "blocked": true,
+        "blocked_reasons": [
+          "insufficient-original-analysis: conservative prose count below 600"
+        ],
+        "original_prose_words": 66,
+        "analysis_basis": [
+          {
+            "team_id": "49",
+            "fixture_id": "1557490",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557490"
+          },
+          {
+            "team_id": "49",
+            "fixture_id": "1557485",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557485"
+          },
+          {
+            "team_id": "49",
+            "fixture_id": "1557470",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557470"
+          },
+          {
+            "team_id": "49",
+            "fixture_id": "1557466",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557466"
+          },
+          {
+            "team_id": "49",
+            "fixture_id": "1557450",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557450"
+          },
+          {
+            "team_id": "40",
+            "fixture_id": "1557493",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557493"
+          },
+          {
+            "team_id": "40",
+            "fixture_id": "1557480",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557480"
+          },
+          {
+            "team_id": "40",
+            "fixture_id": "1635642",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1635642"
+          },
+          {
+            "team_id": "40",
+            "fixture_id": "1557473",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557473"
+          },
+          {
+            "team_id": "40",
+            "fixture_id": "1557459",
+            "url": "https://v3.football.api-sports.io/fixtures?id=1557459"
+          }
+        ]
+      },
+      "reasons": [
+        "insufficient-original-analysis: conservative prose count below 600"
+      ],
+      "held_at": "2026-12-05T03:36:42.320772+03:00",
+      "source": "render",
+      "generator_version": "sha256:e9b76e5dc1f99d59dce847f29e418766188d6cfcb837c2593fdc3b058d67cbda",
+      "generation_attempt": {
+        "fid": "1557500",
+        "home_id": 49,
+        "away_id": 40,
+        "league_id": 39,
+        "kickoff": "2026-12-05T15:30:00+03:00",
+        "generator_version": "sha256:e9b76e5dc1f99d59dce847f29e418766188d6cfcb837c2593fdc3b058d67cbda",
+        "facts_sha256": "42367cbeb7a9e7fc927f177a547328417ea830ac5e43446a95b885dae5a90f70",
+        "attempted_at": "2026-12-05T03:36:42.320772+03:00"
+      }
+    }
+  }
 }
