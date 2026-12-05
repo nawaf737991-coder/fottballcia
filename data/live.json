@@ -1,30 +1,7 @@
 {
- "updated": "2026-12-05T10:40:25+03:00",
- "ts": 1796456425,
+ "updated": "2026-12-05T10:50:28+03:00",
+ "ts": 1796457028,
  "matches": [
-  {
-   "id": 1650219,
-   "league": "Hong-Kong - League Cup",
-   "home": "Warriors",
-   "away": "Eastern District",
-   "hl": "https://media.api-sports.io/football/teams/4207.png",
-   "al": "https://media.api-sports.io/football/teams/4467.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 41,
-   "time": "2026-12-05T07:00:00+00:00",
-   "ev": [
-    {
-     "m": 11,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Luizinho"
-    }
-   ]
-  },
   {
    "id": 1654174,
    "league": "South-Korea - K League 2",
@@ -33,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/2749.png",
    "al": "https://media.api-sports.io/football/teams/2747.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 10,
+   "minute": 21,
    "time": "2026-12-05T07:30:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 18,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Matheus Serafim"
+    }
+   ]
   },
   {
    "id": 1556172,
@@ -46,10 +32,10 @@
    "away": "Mito Hollyhock",
    "hl": "https://media.api-sports.io/football/teams/291.png",
    "al": "https://media.api-sports.io/football/teams/305.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-05T06:00:00+00:00",
    "ev": [
     {
@@ -83,6 +69,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Ayumu Ohata"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Javi Hernández"
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Satoki Uejo"
     }
    ]
   },
@@ -94,9 +96,9 @@
    "hl": "https://media.api-sports.io/football/teams/285.png",
    "al": "https://media.api-sports.io/football/teams/283.png",
    "gh": 2,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-05T06:00:00+00:00",
    "ev": [
     {
@@ -122,6 +124,45 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Thiago Santana"
+    },
+    {
+     "m": 78,
+     "x": null,
+     "s": "a",
+     "t": "Var",
+     "d": "Penalty confirmed",
+     "p": "Ryo Germain"
+    },
+    {
+     "m": 80,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Ryo Germain"
+    }
+   ]
+  },
+  {
+   "id": 1650219,
+   "league": "Hong-Kong - League Cup",
+   "home": "Warriors",
+   "away": "Eastern District",
+   "hl": "https://media.api-sports.io/football/teams/4207.png",
+   "al": "https://media.api-sports.io/football/teams/4467.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-05T07:00:00+00:00",
+   "ev": [
+    {
+     "m": 11,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Luizinho"
     }
    ]
   }
