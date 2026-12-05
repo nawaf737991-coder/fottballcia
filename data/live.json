@@ -1,108 +1,7 @@
 {
- "updated": "2026-12-05T03:50:19+03:00",
- "ts": 1796431819,
+ "updated": "2026-12-05T04:00:27+03:00",
+ "ts": 1796432427,
  "matches": [
-  {
-   "id": 1653402,
-   "league": "USA - USL Super League",
-   "home": "Carolina Ascent W",
-   "away": "Lexington W",
-   "hl": "https://media.api-sports.io/football/teams/24658.png",
-   "al": "https://media.api-sports.io/football/teams/24664.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "1H",
-   "minute": 42,
-   "time": "2026-12-05T00:00:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1632076,
-   "league": "Paraguay - Division Profesional - Clausura",
-   "home": "Club Guarani",
-   "away": "Sportivo Trinidense",
-   "hl": "https://media.api-sports.io/football/teams/1174.png",
-   "al": "https://media.api-sports.io/football/teams/1187.png",
-   "gh": 1,
-   "ga": 1,
-   "status": "2H",
-   "minute": 90,
-   "time": "2026-12-04T23:00:00+00:00",
-   "ev": [
-    {
-     "m": 5,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Carlos Arrua"
-    },
-    {
-     "m": 18,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Miguel Jacquet"
-    },
-    {
-     "m": 42,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Diego Melgarejo"
-    },
-    {
-     "m": 43,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Carlos Arrua"
-    },
-    {
-     "m": 45,
-     "x": 1,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Agustín Da Silveira Muñoa"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Bruno Valdez"
-    },
-    {
-     "m": 67,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Jorge Recalde"
-    },
-    {
-     "m": 72,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Axel Rolando Cañete Ortiz"
-    },
-    {
-     "m": 90,
-     "x": 1,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Axel Rolando Cañete Ortiz"
-    }
-   ]
-  },
   {
    "id": 1652987,
    "league": "Brazil - Copa do Brasil U20",
@@ -111,9 +10,9 @@
    "hl": "https://media.api-sports.io/football/teams/12968.png",
    "al": "https://media.api-sports.io/football/teams/12952.png",
    "gh": 2,
-   "ga": 1,
-   "status": "2H",
-   "minute": 89,
+   "ga": 2,
+   "status": "BT",
+   "minute": null,
    "time": "2026-12-04T23:00:00+00:00",
    "ev": [
     {
@@ -139,8 +38,30 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Joao Gabriel"
+    },
+    {
+     "m": 90,
+     "x": 4,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": null
     }
    ]
+  },
+  {
+   "id": 1653402,
+   "league": "USA - USL Super League",
+   "home": "Carolina Ascent W",
+   "away": "Lexington W",
+   "hl": "https://media.api-sports.io/football/teams/24658.png",
+   "al": "https://media.api-sports.io/football/teams/24664.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "HT",
+   "minute": 45,
+   "time": "2026-12-05T00:00:00+00:00",
+   "ev": []
   }
  ]
 }
