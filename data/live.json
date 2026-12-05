@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06T02:20:04+03:00",
- "ts": 1796512804,
+ "updated": "2026-12-06T02:30:05+03:00",
+ "ts": 1796513405,
  "matches": [
   {
    "id": 1653409,
@@ -9,12 +9,21 @@
    "away": "CD Arabe Unido",
    "hl": "https://media.api-sports.io/football/teams/2883.png",
    "al": "https://media.api-sports.io/football/teams/2882.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 0,
    "status": "1H",
-   "minute": 5,
+   "minute": 15,
    "time": "2026-12-05T23:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 9,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "J. Murillo"
+    }
+   ]
   },
   {
    "id": 1639812,
@@ -26,7 +35,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-05T21:30:00+00:00",
    "ev": [
     {
@@ -52,6 +61,14 @@
      "t": "Card",
      "d": "Red Card",
      "p": "Robiño Quiñónez"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Daniel Clavijo"
     }
    ]
   },
@@ -62,10 +79,10 @@
    "away": "Independiente del Valle",
    "hl": "https://media.api-sports.io/football/teams/1158.png",
    "al": "https://media.api-sports.io/football/teams/1153.png",
-   "gh": 1,
+   "gh": 2,
    "ga": 1,
    "status": "2H",
-   "minute": 82,
+   "minute": 90,
    "time": "2026-12-05T21:30:00+00:00",
    "ev": [
     {
@@ -94,6 +111,22 @@
     },
     {
      "m": 45,
+     "x": 4,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Junior Sornoza"
+    },
+    {
+     "m": 45,
+     "x": 4,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Deyverson"
+    },
+    {
+     "m": 45,
      "x": 3,
      "s": "h",
      "t": "Card",
@@ -107,22 +140,6 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Marcelo Weigandt"
-    },
-    {
-     "m": 45,
-     "x": 4,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Deyverson"
-    },
-    {
-     "m": 45,
-     "x": 4,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Junior Sornoza"
     },
     {
      "m": 56,
@@ -147,6 +164,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Michael Estrada"
+    },
+    {
+     "m": 83,
+     "x": null,
+     "s": "h",
+     "t": "Var",
+     "d": "",
+     "p": "Washington Nahir Olvera Zambrano"
+    },
+    {
+     "m": 87,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Michael Estrada"
     }
    ]
   },
@@ -160,7 +193,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 60,
+   "minute": 70,
    "time": "2026-12-05T22:00:00+00:00",
    "ev": [
     {
@@ -186,6 +219,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "A. Gonzalez"
+    },
+    {
+     "m": 59,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "R. Pollero"
     }
    ]
   }
