@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06T01:30:02+03:00",
- "ts": 1796509802,
+ "updated": "2026-12-06T01:40:07+03:00",
+ "ts": 1796510407,
  "matches": [
   {
    "id": 1653792,
@@ -10,11 +10,20 @@
    "hl": "https://media.api-sports.io/football/teams/2807.png",
    "al": "https://media.api-sports.io/football/teams/2810.png",
    "gh": 0,
-   "ga": 0,
+   "ga": 1,
    "status": "1H",
-   "minute": 29,
+   "minute": 39,
    "time": "2026-12-05T22:00:00+00:00",
-   "ev": []
+   "ev": [
+    {
+     "m": 39,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "E. Neira"
+    }
+   ]
   },
   {
    "id": 1505580,
@@ -24,9 +33,9 @@
    "hl": "https://media.api-sports.io/football/teams/2328.png",
    "al": "https://media.api-sports.io/football/teams/2337.png",
    "gh": 1,
-   "ga": 0,
+   "ga": 1,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -73,7 +82,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -136,7 +145,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -178,6 +187,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Fausto Grillo"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Gonzalo Sosa"
+    },
+    {
+     "m": 73,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Marcelo Pablo Flores Vivallo"
     }
    ]
   },
@@ -191,7 +216,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 69,
+   "minute": 79,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -278,7 +303,7 @@
    "gh": 0,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -309,7 +334,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 70,
+   "minute": 80,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -359,6 +384,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Luca Andrea Falabella"
+    },
+    {
+     "m": 77,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Elvio de Jesús Vera Brítez"
     }
    ]
   },
@@ -370,9 +403,9 @@
    "hl": "https://media.api-sports.io/football/teams/4441.png",
    "al": "https://media.api-sports.io/football/teams/12561.png",
    "gh": 3,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 67,
+   "minute": 77,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -406,6 +439,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "R. Jean"
+    },
+    {
+     "m": 69,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "L. Phillip"
     }
    ]
   },
@@ -419,7 +460,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 62,
+   "minute": 72,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -479,10 +520,10 @@
    "away": "Vila Real",
    "hl": "https://media.api-sports.io/football/teams/7874.png",
    "al": "https://media.api-sports.io/football/teams/26142.png",
-   "gh": 3,
+   "gh": 4,
    "ga": 0,
    "status": "2H",
-   "minute": 66,
+   "minute": 76,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -508,109 +549,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": null
-    }
-   ]
-  },
-  {
-   "id": 1649673,
-   "league": "England - FA Cup",
-   "home": "Barrow",
-   "away": "Kidderminster Harriers",
-   "hl": "https://media.api-sports.io/football/teams/1819.png",
-   "al": "https://media.api-sports.io/football/teams/4695.png",
-   "gh": 3,
-   "ga": 3,
-   "status": "ET",
-   "minute": 113,
-   "time": "2026-12-05T20:00:00+00:00",
-   "ev": [
-    {
-     "m": 6,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Luey Giles"
     },
     {
-     "m": 15,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Max Brogan"
-    },
-    {
-     "m": 43,
+     "m": 71,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": "Siyabonga Ligendza"
-    },
-    {
-     "m": 56,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Xavier Deandrae Benjamin"
-    },
-    {
-     "m": 65,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Callum Stewart"
-    },
-    {
-     "m": 85,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Dani Amos"
-    },
-    {
-     "m": 86,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Cian Harries"
-    },
-    {
-     "m": 93,
-     "x": null,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Paul Kalambayi"
-    },
-    {
-     "m": 94,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Penalty",
-     "p": "Callum Stewart"
-    },
-    {
-     "m": 110,
-     "x": null,
-     "s": "h",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "Arian Allen"
-    },
-    {
-     "m": 112,
-     "x": null,
-     "s": "a",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Ben Crompton"
+     "p": null
     }
    ]
   },
