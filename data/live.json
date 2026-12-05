@@ -1,30 +1,7 @@
 {
- "updated": "2026-12-06T01:40:07+03:00",
- "ts": 1796510407,
+ "updated": "2026-12-06T01:50:06+03:00",
+ "ts": 1796511006,
  "matches": [
-  {
-   "id": 1653792,
-   "league": "Venezuela - Primera División",
-   "home": "Deportivo Tachira FC",
-   "away": "Carabobo FC",
-   "hl": "https://media.api-sports.io/football/teams/2807.png",
-   "al": "https://media.api-sports.io/football/teams/2810.png",
-   "gh": 0,
-   "ga": 1,
-   "status": "1H",
-   "minute": 39,
-   "time": "2026-12-05T22:00:00+00:00",
-   "ev": [
-    {
-     "m": 39,
-     "x": null,
-     "s": "a",
-     "t": "Goal",
-     "d": "Normal Goal",
-     "p": "E. Neira"
-    }
-   ]
-  },
   {
    "id": 1505580,
    "league": "Chile - Primera División",
@@ -35,7 +12,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -69,6 +46,22 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "Maximiliano Rodríguez"
+    },
+    {
+     "m": 74,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Gabriel Graciani"
+    },
+    {
+     "m": 76,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Claudio Torres"
     }
    ]
   },
@@ -82,7 +75,7 @@
    "gh": 0,
    "ga": 0,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -145,7 +138,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -203,6 +196,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Marcelo Pablo Flores Vivallo"
+    },
+    {
+     "m": 79,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Red Card",
+     "p": "Marcos Arturia"
     }
    ]
   },
@@ -214,9 +215,9 @@
    "hl": "https://media.api-sports.io/football/teams/2318.png",
    "al": "https://media.api-sports.io/football/teams/2325.png",
    "gh": 0,
-   "ga": 1,
+   "ga": 2,
    "status": "2H",
-   "minute": 79,
+   "minute": 89,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -290,6 +291,22 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Josué Miguel Nehemías Ovalle Aranda"
+    },
+    {
+     "m": 82,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Braian Aaron Martínez"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ian Garguez"
     }
    ]
   },
@@ -300,10 +317,10 @@
    "away": "Nacional Asuncion",
    "hl": "https://media.api-sports.io/football/teams/2140.png",
    "al": "https://media.api-sports.io/football/teams/1175.png",
-   "gh": 0,
+   "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -321,6 +338,14 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Ignacio Bailone"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Jorge Sanguina"
     }
    ]
   },
@@ -334,7 +359,7 @@
    "gh": 1,
    "ga": 1,
    "status": "2H",
-   "minute": 80,
+   "minute": 90,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -392,6 +417,108 @@
      "t": "Card",
      "d": "Yellow Card",
      "p": "Elvio de Jesús Vera Brítez"
+    },
+    {
+     "m": 89,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Alvaro Campuzado"
+    }
+   ]
+  },
+  {
+   "id": 1639812,
+   "league": "Ecuador - Liga Pro",
+   "home": "Aucas",
+   "away": "Universidad Catolica",
+   "hl": "https://media.api-sports.io/football/teams/1156.png",
+   "al": "https://media.api-sports.io/football/teams/1157.png",
+   "gh": 0,
+   "ga": 0,
+   "status": "2H",
+   "minute": 53,
+   "time": "2026-12-05T21:30:00+00:00",
+   "ev": [
+    {
+     "m": 47,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Luis Arroyo"
+    }
+   ]
+  },
+  {
+   "id": 1639814,
+   "league": "Ecuador - Liga Pro",
+   "home": "LDU de Quito",
+   "away": "Independiente del Valle",
+   "hl": "https://media.api-sports.io/football/teams/1158.png",
+   "al": "https://media.api-sports.io/football/teams/1153.png",
+   "gh": 0,
+   "ga": 1,
+   "status": "2H",
+   "minute": 52,
+   "time": "2026-12-05T21:30:00+00:00",
+   "ev": [
+    {
+     "m": 34,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Own Goal",
+     "p": "Jesús Pretell"
+    },
+    {
+     "m": 41,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Luis Segovia"
+    },
+    {
+     "m": 44,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Jordy Alcivar"
+    },
+    {
+     "m": 45,
+     "x": 3,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Alexander Alvarado"
+    },
+    {
+     "m": 45,
+     "x": 4,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Marcelo Weigandt"
+    },
+    {
+     "m": 45,
+     "x": 4,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Deyverson"
+    },
+    {
+     "m": 45,
+     "x": 4,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Junior Sornoza"
     }
    ]
   },
@@ -405,7 +532,7 @@
    "gh": 3,
    "ga": 2,
    "status": "2H",
-   "minute": 77,
+   "minute": 87,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -447,6 +574,14 @@
      "t": "Goal",
      "d": "Normal Goal",
      "p": "L. Phillip"
+    },
+    {
+     "m": 84,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "F. Ciceron"
     }
    ]
   },
@@ -460,7 +595,7 @@
    "gh": 1,
    "ga": 0,
    "status": "2H",
-   "minute": 72,
+   "minute": 82,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
@@ -523,24 +658,24 @@
    "gh": 4,
    "ga": 0,
    "status": "2H",
-   "minute": 76,
+   "minute": 86,
    "time": "2026-12-05T21:00:00+00:00",
    "ev": [
     {
-     "m": 11,
+     "m": 12,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Dentinho"
     },
     {
-     "m": 20,
+     "m": 21,
      "x": null,
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Juliano"
     },
     {
      "m": 30,
@@ -548,7 +683,7 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Tiaguinho"
     },
     {
      "m": 71,
@@ -556,92 +691,221 @@
      "s": "h",
      "t": "Goal",
      "d": "Normal Goal",
-     "p": null
+     "p": "Tiaguinho"
     }
    ]
   },
   {
-   "id": 1639812,
-   "league": "Ecuador - Liga Pro",
-   "home": "Aucas",
-   "away": "Universidad Catolica",
-   "hl": "https://media.api-sports.io/football/teams/1156.png",
-   "al": "https://media.api-sports.io/football/teams/1157.png",
-   "gh": 0,
-   "ga": 0,
-   "status": "HT",
-   "minute": 45,
-   "time": "2026-12-05T21:30:00+00:00",
-   "ev": []
-  },
-  {
-   "id": 1639814,
-   "league": "Ecuador - Liga Pro",
-   "home": "LDU de Quito",
-   "away": "Independiente del Valle",
-   "hl": "https://media.api-sports.io/football/teams/1158.png",
-   "al": "https://media.api-sports.io/football/teams/1153.png",
+   "id": 1653792,
+   "league": "Venezuela - Primera División",
+   "home": "Deportivo Tachira FC",
+   "away": "Carabobo FC",
+   "hl": "https://media.api-sports.io/football/teams/2807.png",
+   "al": "https://media.api-sports.io/football/teams/2810.png",
    "gh": 0,
    "ga": 1,
    "status": "HT",
    "minute": 45,
-   "time": "2026-12-05T21:30:00+00:00",
+   "time": "2026-12-05T22:00:00+00:00",
    "ev": [
     {
-     "m": 34,
+     "m": 38,
      "x": null,
      "s": "a",
      "t": "Goal",
-     "d": "Own Goal",
-     "p": "Jesús Pretell"
+     "d": "Normal Goal",
+     "p": "E. Neira"
     },
     {
-     "m": 41,
-     "x": null,
-     "s": "h",
+     "m": 45,
+     "x": 1,
+     "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Luis Segovia"
-    },
+     "p": "M. Nunez"
+    }
+   ]
+  },
+  {
+   "id": 1649673,
+   "league": "England - FA Cup",
+   "home": "Barrow",
+   "away": "Kidderminster Harriers",
+   "hl": "https://media.api-sports.io/football/teams/1819.png",
+   "al": "https://media.api-sports.io/football/teams/4695.png",
+   "gh": 3,
+   "ga": 3,
+   "status": "P",
+   "minute": null,
+   "time": "2026-12-05T20:00:00+00:00",
+   "ev": [
     {
-     "m": 44,
+     "m": 6,
      "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Jordy Alcivar"
+     "p": "Luey Giles"
     },
     {
-     "m": 45,
-     "x": 3,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Alexander Alvarado"
-    },
-    {
-     "m": 45,
-     "x": 4,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Marcelo Weigandt"
-    },
-    {
-     "m": 45,
-     "x": 4,
-     "s": "h",
-     "t": "Card",
-     "d": "Yellow Card",
-     "p": "Deyverson"
-    },
-    {
-     "m": 45,
-     "x": 4,
+     "m": 15,
+     "x": null,
      "s": "a",
      "t": "Card",
      "d": "Yellow Card",
-     "p": "Junior Sornoza"
+     "p": "Max Brogan"
+    },
+    {
+     "m": 43,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Siyabonga Ligendza"
+    },
+    {
+     "m": 56,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Xavier Deandrae Benjamin"
+    },
+    {
+     "m": 65,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Callum Stewart"
+    },
+    {
+     "m": 85,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Dani Amos"
+    },
+    {
+     "m": 86,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Cian Harries"
+    },
+    {
+     "m": 93,
+     "x": null,
+     "s": "h",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Paul Kalambayi"
+    },
+    {
+     "m": 94,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Callum Stewart"
+    },
+    {
+     "m": 110,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Normal Goal",
+     "p": "Arian Allen"
+    },
+    {
+     "m": 112,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Ben Crompton"
+    },
+    {
+     "m": 113,
+     "x": null,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Paul Wotton"
+    },
+    {
+     "m": 120,
+     "x": 1,
+     "s": "a",
+     "t": "Card",
+     "d": "Yellow Card",
+     "p": "Richard Faakye"
+    },
+    {
+     "m": 121,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Keaton Brodie Ward"
+    },
+    {
+     "m": 121,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Missed Penalty",
+     "p": "Callum Stewart"
+    },
+    {
+     "m": 122,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Kelsey Mooney"
+    },
+    {
+     "m": 123,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Cian Harries"
+    },
+    {
+     "m": 124,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Rekeem Harper"
+    },
+    {
+     "m": 124,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "S. Austin"
+    },
+    {
+     "m": 125,
+     "x": null,
+     "s": "h",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Thierry Latty-Fairweather"
+    },
+    {
+     "m": 126,
+     "x": null,
+     "s": "a",
+     "t": "Goal",
+     "d": "Penalty",
+     "p": "Layton love"
     }
    ]
   }
