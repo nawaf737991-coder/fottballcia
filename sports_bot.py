@@ -199,6 +199,14 @@ def claude(prompt, max_tokens=900):
     gkey = os.environ.get("GEMINI_API_KEY", "").strip()
     if gkey:
         return gemini(prompt, max_tokens, gkey)
+    if not os.environ.get("ANTHROPIC_API_KEY", "").strip() and os.environ.get("CLAUDE_CLI"):
+        # سيرفر فوتبولسيا: Claude المحلي بدل مفتاح API
+        import subprocess
+        r = subprocess.run([os.environ["CLAUDE_CLI"], "-p", prompt, "--output-format", "text"],
+                           capture_output=True, text=True, timeout=600)
+        if r.returncode != 0:
+            raise RuntimeError("claude cli: " + (r.stderr or r.stdout)[-300:])
+        return r.stdout.strip()
     data = http(
         "https://api.anthropic.com/v1/messages",
         method="POST",
